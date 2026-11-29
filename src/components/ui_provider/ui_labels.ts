@@ -5,10 +5,16 @@ import { type Theme } from '#types/theme';
 export interface UILabels {
 	/** Accessible name of the modal close button. */
 	close: string;
+	/** Accessible name of the `BottomSheet` button that expands it to full screen. Optional: the English "Full screen" is used when omitted. */
+	enterFullScreen?: string;
+	/** Accessible name of the `BottomSheet` button that collapses it back. Optional: the English "Exit full screen" is used when omitted. */
+	exitFullScreen?: string;
 	/** Confirm button of `ConfirmModal`. */
 	confirm: string;
 	/** Cancel button of `ConfirmModal`. */
 	cancel: string;
+	/** Accessible name of the `SidePanel` collapse button. Optional: the English "Collapse panel" is used when omitted. */
+	collapsePanel?: string;
 	/** Empty state of `Combobox` and `MultiCombobox`. */
 	noResults: string;
 	/** Accessible name of the button clearing a selection. */
@@ -48,14 +54,20 @@ export interface UILabels {
 	maxSelectedHint: (maxSelectedValues: number) => string;
 }
 
+export const DEFAULT_ENTER_FULL_SCREEN_LABEL = 'Full screen';
+export const DEFAULT_EXIT_FULL_SCREEN_LABEL = 'Exit full screen';
+export const DEFAULT_COLLAPSE_PANEL_LABEL = 'Collapse panel';
 export const DEFAULT_COPY_LABEL = 'Copy';
 export const DEFAULT_NOTIFICATIONS_LABEL = 'Notifications';
 export const DEFAULT_CLOSE_NOTIFICATION_LABEL = 'Close notification';
 
 export const DEFAULT_LABELS: UILabels = {
 	close: 'Close',
+	enterFullScreen: DEFAULT_ENTER_FULL_SCREEN_LABEL,
+	exitFullScreen: DEFAULT_EXIT_FULL_SCREEN_LABEL,
 	confirm: 'Confirm',
 	cancel: 'Cancel',
+	collapsePanel: DEFAULT_COLLAPSE_PANEL_LABEL,
 	noResults: 'No results found',
 	clearSelection: 'Clear selection',
 	search: 'Search',

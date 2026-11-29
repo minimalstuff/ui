@@ -2,6 +2,7 @@ import clsx from 'clsx';
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 
 import { CharacterCount } from '#components/character_count/character_count';
+import { CONTROL_MIN_HEIGHT } from '#components/shared/control_min_size';
 import { Field } from '#components/shared/field';
 import {
 	BASE_INPUT_STYLES,
@@ -77,6 +78,7 @@ export function Input({
 						BASE_INPUT_STYLES,
 						RADIUS_CLASSES[radius],
 						'px-3 py-2 text-sm',
+						CONTROL_MIN_HEIGHT,
 					],
 					!unstyled &&
 						error &&

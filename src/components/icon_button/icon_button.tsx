@@ -13,6 +13,7 @@ import {
 	type ButtonColor,
 	type ButtonVariant,
 } from '#components/shared/button_styles';
+import { CONTROL_MIN_SIZE } from '#components/shared/control_min_size';
 import { RADIUS_CLASSES, type Radius } from '#components/shared/radius';
 import { type ControlSize } from '#components/shared/sizes';
 import { Tooltip } from '#components/tooltip/tooltip';
@@ -103,6 +104,7 @@ export function IconButton(iconButtonProps: Readonly<IconButtonProps>) {
 				!unstyled && [
 					BUTTON_INTERACTIVE_CLASSES,
 					'border',
+					CONTROL_MIN_SIZE,
 					RADIUS_CLASSES[radius],
 					SIZE_CLASSES[size],
 					getButtonToneClasses(color, variant, pressed ?? false),

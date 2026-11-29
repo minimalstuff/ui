@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 
 import { BUTTON_COLOR_TOKENS } from '#components/shared/button_styles';
+import { CONTROL_MIN_HEIGHT } from '#components/shared/control_min_size';
 import { BUTTON_FOCUS_OUTLINE } from '#components/shared/focus_styles';
 import { RADIUS_CLASSES, type Radius } from '#components/shared/radius';
 import type { ControlSize } from '#components/shared/sizes';
@@ -204,6 +205,7 @@ export function tabClasses(params: Readonly<TabClassesParams>): string {
 		!unstyled && [
 			'font-medium transition-colors duration-200',
 			TAB_SIZE_CLASSES[size],
+			CONTROL_MIN_HEIGHT,
 			tokens.byOrientation[orientation].tab,
 			isActive
 				? tokens.activeTab

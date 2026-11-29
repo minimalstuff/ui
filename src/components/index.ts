@@ -55,6 +55,11 @@ export {
 	splitIntoHighlightSegments,
 } from '#lib/split_into_highlight_segments';
 export {
+	BottomSheet,
+	type BottomSheetHeight,
+	type BottomSheetProps,
+} from './bottom_sheet/bottom_sheet';
+export {
 	Drawer,
 	type DrawerProps,
 	type DrawerSide,
@@ -123,12 +128,20 @@ export {
 export type { RadioOption } from './radio_options/radio_options';
 export { Select, type SelectProps } from './select/select';
 export type { SelectOption } from './select/select';
+export { SidePanel, type SidePanelProps } from './side_panel/side_panel';
+export type {
+	SidePanelOverlayBelow,
+	SidePanelSide,
+	SidePanelSize,
+} from './side_panel/side_panel';
 export {
 	SplitButton,
 	type SplitButtonProps,
 } from './split_button/split_button';
 export { Spinner, type SpinnerProps } from './spinner/spinner';
 export { Switch, type SwitchProps } from './switch/switch';
+export { TabBar, type TabBarProps } from './tab_bar/tab_bar';
+export { TabBarLink, type TabBarLinkProps } from './tab_bar/tab_bar_link';
 export { Tabs, type TabsProps } from './tabs/tabs';
 export type { TabItem } from './tabs/tabs';
 export type {

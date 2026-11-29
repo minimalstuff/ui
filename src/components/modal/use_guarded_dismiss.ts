@@ -16,7 +16,8 @@ interface UseGuardedDismissOptions {
 }
 
 interface GuardedDismiss {
-	dismiss: () => void;
+	/** Returns `true` when `onDismiss` ran synchronously; `false` when a guard refused, a verdict is still pending or a guard threw. */
+	dismiss: () => boolean;
 	registry: DismissGuardRegistry;
 }
 
@@ -75,22 +76,23 @@ export function useGuardedDismiss({
 		);
 	}, []);
 
-	const dismiss = useCallback(() => {
-		if (isPendingRef.current) return;
+	const dismiss = useCallback((): boolean => {
+		if (isPendingRef.current) return false;
 
 		const guardRef = guardRefsRef.current.at(-1);
 		if (!guardRef) {
 			onDismissRef.current();
-			return;
+			return true;
 		}
 
 		const verdict = runGuard(guardRef.current);
-		if (verdict === null) return;
+		if (verdict === null) return false;
 		if (typeof verdict === 'boolean') {
 			if (verdict) onDismissRef.current();
-			return;
+			return verdict;
 		}
 		settleAsyncVerdict(verdict);
+		return false;
 	}, [settleAsyncVerdict]);
 
 	return { dismiss, registry };

@@ -10,8 +10,11 @@ const THEME_NAMES: Record<Theme, string> = {
 /** French translation of every `UILabels` entry, ready for `<UIProvider labels={FRENCH_UI_LABELS}>`. */
 export const FRENCH_UI_LABELS: UILabels = {
 	close: 'Fermer',
+	enterFullScreen: 'Plein écran',
+	exitFullScreen: 'Quitter le plein écran',
 	confirm: 'Confirmer',
 	cancel: 'Annuler',
+	collapsePanel: 'Replier le panneau',
 	noResults: 'Aucun résultat',
 	clearSelection: 'Effacer la sélection',
 	search: 'Rechercher',

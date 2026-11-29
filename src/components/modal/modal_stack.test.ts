@@ -2,6 +2,7 @@ import { describe, expect, test, vi } from 'vitest';
 
 import {
 	clearModalStack,
+	hasOpenModal,
 	isTopmostModal,
 	registerModal,
 } from '#components/modal/modal_stack';
@@ -69,5 +70,15 @@ describe('modal stack', () => {
 		clearModalStack();
 
 		expect(isTopmostModal(token)).toBe(false);
+	});
+
+	test('should report an open modal only between registering and unregistering', () => {
+		expect(hasOpenModal()).toBe(false);
+
+		const unregister = registerModal(Symbol('modal'), vi.fn());
+		expect(hasOpenModal()).toBe(true);
+
+		unregister();
+		expect(hasOpenModal()).toBe(false);
 	});
 });

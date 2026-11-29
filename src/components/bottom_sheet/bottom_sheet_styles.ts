@@ -1,0 +1,39 @@
+import { type Radius } from '#components/shared/radius';
+
+export type BottomSheetHeight = 'auto' | 'fixed';
+
+export const HEIGHT_CLASSES: Record<BottomSheetHeight, string> = {
+	auto: 'ms-bottom-sheet-height-auto',
+	fixed: 'ms-bottom-sheet-height-fixed',
+};
+
+/**
+ * Full dynamic viewport height with the top safe area as padding. Layout, so
+ * `unstyled` keeps it.
+ */
+export const EXPANDED_CLASSES = 'ms-bottom-sheet-expanded';
+
+/**
+ * Position, safe areas and the drag translate. The panel sits `--ms-keyboard-inset`
+ * above the bottom edge and has no `translate` at rest: the offset applies only
+ * while `data-dragging` is set, because a `translate` on the open panel would
+ * make it the containing block of `position: fixed` descendants (Menus portalled
+ * into the dialog would be mispositioned).
+ */
+export const PANEL_LAYOUT_CLASSES =
+	'fixed inset-x-0 bottom-[var(--ms-keyboard-inset,0px)] flex flex-col overflow-hidden pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] pb-[max(0px,calc(env(safe-area-inset-bottom)_-_var(--ms-keyboard-inset,0px)))] focus:outline-none data-[dragging]:translate-y-[var(--ms-sheet-drag-offset,0px)] data-[dragging]:transition-none';
+
+/** Reduced motion keeps the panel in place so it only fades with its wrapper. */
+export const OFFSCREEN_CLASSES = 'ms-bottom-sheet-offscreen';
+
+export const TRANSITION_CLASSES = 'ms-bottom-sheet-transition';
+
+/** Only the top corners are rounded; the panel sits flush with the bottom edge. */
+export const TOP_RADIUS_CLASSES: Record<Radius, string> = {
+	none: 'rounded-t-none',
+	sm: 'rounded-t-sm',
+	md: 'rounded-t-md',
+	lg: 'rounded-t-lg',
+	xl: 'rounded-t-xl',
+	full: 'rounded-t-lg',
+};

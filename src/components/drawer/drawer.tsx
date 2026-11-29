@@ -27,6 +27,7 @@ import { useGuardedDismiss } from '#components/modal/use_guarded_dismiss';
 import { useKeyboardScrollRegion } from '#components/modal/use_keyboard_scroll_region';
 import { useModalDialog } from '#components/modal/use_modal_dialog';
 import { DRAWER_EXIT_DURATION_MS } from '#components/shared/animation';
+import { getMainElement } from '#components/shared/get_main_element';
 import { type Radius } from '#components/shared/radius';
 import {
 	OVERLAY_BG,
@@ -73,12 +74,6 @@ type DrawerDialogProps = Omit<DrawerProps, 'isOpen' | 'onClose'> &
 		isEnded: boolean;
 		onDismiss: () => void;
 	};
-
-function getMainElement(): HTMLElement | null {
-	const main = document.querySelector('main');
-	if (main && !main.hasAttribute('tabindex')) main.tabIndex = -1;
-	return main;
-}
 
 function DrawerDialog({
 	isEnded,

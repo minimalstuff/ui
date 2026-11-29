@@ -1,0 +1,334 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
+import { expect, userEvent, within } from 'storybook/test';
+
+import {
+	BottomSheet,
+	type BottomSheetProps,
+} from '#components/bottom_sheet/bottom_sheet';
+import { Button } from '#components/button/button';
+import { Combobox } from '#components/combobox/combobox';
+import { Input } from '#components/input/input';
+import { ModalFooter } from '#components/modal/modal_footer';
+import {
+	expectDialogCreatesNoContainingBlock,
+	expectFocusOn,
+	expectWithinViewport,
+	getPortalScope,
+	waitForDialogOpen,
+	waitForRemoval,
+} from '#storybook/play_helpers';
+
+type BottomSheetTriggerProps = Omit<BottomSheetProps, 'isOpen' | 'onClose'>;
+
+const TALL_SHEET_CLASS = '[--ms-sheet-height:76svh]';
+const DRAG_STEP_COUNT = 5;
+const DRAG_DISTANCE_PX = 400;
+
+function BottomSheetTrigger(props: Readonly<BottomSheetTriggerProps>) {
+	const [isOpen, setIsOpen] = useState(false);
+
+	return (
+		<>
+			<Button onClick={() => setIsOpen(true)}>Open sheet</Button>
+			<BottomSheet
+				{...props}
+				isOpen={isOpen}
+				onClose={() => setIsOpen(false)}
+			/>
+		</>
+	);
+}
+// Pins the name the "Show code" panel reconstructs from `component.name`;
+// without it, production minification mangles `BottomSheetTrigger`.
+BottomSheetTrigger.displayName = 'BottomSheet';
+
+const COMMENTS_TITLE = 'Comments';
+const SHARE_TITLE = 'Share';
+const ADDRESS_TITLE = 'Edit address';
+
+const CommentList = () => (
+	<div className="space-y-3">
+		{Array.from({ length: 12 }, (_, index) => (
+			<p key={index} className="rounded-lg bg-gray-100 p-3 dark:bg-gray-800">
+				Comment {index + 1}: thanks for the update, this looks good to me.
+			</p>
+		))}
+	</div>
+);
+
+const Composer = (
+	<Input
+		aria-label="Comment"
+		placeholder="Write a comment..."
+		className="w-full"
+	/>
+);
+
+const meta = {
+	title: 'Components/BottomSheet',
+	component: BottomSheetTrigger,
+	parameters: {
+		layout: 'centered',
+	},
+	tags: ['autodocs'],
+	argTypes: {
+		height: {
+			control: 'select',
+			options: ['auto', 'fixed'],
+			description:
+				'`auto` fits the content, `fixed` uses `--ms-sheet-height` (default 85svh)',
+		},
+		radius: {
+			control: 'select',
+			options: ['none', 'sm', 'md', 'lg', 'xl', 'full'],
+			description: 'Border radius of the top corners',
+		},
+		expandable: {
+			control: 'boolean',
+			description: 'Adds a full-screen toggle to the header',
+		},
+		title: {
+			control: 'text',
+			description: 'Header title',
+		},
+	},
+	args: {
+		title: COMMENTS_TITLE,
+		children: <CommentList />,
+		footer: Composer,
+		height: 'fixed',
+		panelClassName: TALL_SHEET_CLASS,
+	},
+} satisfies Meta<typeof BottomSheetTrigger>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+async function openSheet(
+	canvasElement: HTMLElement,
+	title = COMMENTS_TITLE
+): Promise<HTMLElement> {
+	const canvas = within(canvasElement);
+	const body = getPortalScope(canvasElement);
+	await userEvent.click(canvas.getByRole('button', { name: 'Open sheet' }));
+	const dialog = await body.findByRole('dialog', { name: title });
+	await waitForDialogOpen(dialog);
+	return dialog;
+}
+
+function getHandle(dialog: HTMLElement): HTMLElement {
+	const handle = dialog.querySelector<HTMLElement>('[data-sheet-handle]');
+	if (!handle) throw new Error('The sheet has no handle');
+	return handle;
+}
+
+function createTouch(target: Element, clientY: number): Touch {
+	return new Touch({ identifier: 1, target, clientX: 100, clientY });
+}
+
+function dispatchTouch(
+	target: Element,
+	type: 'touchstart' | 'touchmove' | 'touchend',
+	clientY: number
+): void {
+	const touch = createTouch(target, clientY);
+	const isEnd = type === 'touchend';
+	target.dispatchEvent(
+		new TouchEvent(type, {
+			bubbles: true,
+			cancelable: true,
+			touches: isEnd ? [] : [touch],
+			changedTouches: [touch],
+		})
+	);
+}
+
+export const Default: Story = {
+	play: async ({ canvasElement, step }) => {
+		const body = getPortalScope(canvasElement);
+		const trigger = within(canvasElement).getByRole('button', {
+			name: 'Open sheet',
+		});
+
+		await step(
+			'opens named by its title, without a containing block',
+			async () => {
+				const dialog = await openSheet(canvasElement);
+				await expectDialogCreatesNoContainingBlock(dialog);
+			}
+		);
+
+		await step(
+			'Escape closes it and returns focus to the trigger',
+			async () => {
+				await userEvent.keyboard('{Escape}');
+				await waitForRemoval(() => body.queryByRole('dialog'));
+				await expectFocusOn(trigger);
+			}
+		);
+	},
+};
+
+export const ActionSheet: Story = {
+	args: {
+		title: SHARE_TITLE,
+		height: 'auto',
+		panelClassName: undefined,
+		footer: undefined,
+		children: (
+			<div className="flex flex-col gap-2">
+				<Button variant="outline" color="neutral">
+					Copy link
+				</Button>
+				<Button variant="outline" color="neutral">
+					Send by email
+				</Button>
+				<Button variant="outline" color="neutral">
+					Download
+				</Button>
+			</div>
+		),
+	},
+};
+
+export const Expandable: Story = {
+	args: { expandable: true },
+	play: async ({ canvasElement }) => {
+		const dialog = await openSheet(canvasElement);
+		const body = getPortalScope(canvasElement);
+
+		await userEvent.click(body.getByRole('button', { name: 'Full screen' }));
+		await body.findByRole('button', { name: 'Exit full screen' });
+		await expect(getHandleOrNull(dialog)).toBeNull();
+	},
+};
+
+function getHandleOrNull(dialog: HTMLElement): HTMLElement | null {
+	return dialog.querySelector<HTMLElement>('[data-sheet-handle]');
+}
+
+export const NotDismissible: Story = {
+	args: { dismissible: false },
+	play: async ({ canvasElement }) => {
+		const body = getPortalScope(canvasElement);
+		const dialog = await openSheet(canvasElement);
+
+		await expect(getHandleOrNull(dialog)).toBeNull();
+		await expect(
+			body.queryByRole('button', { name: 'Close' })
+		).not.toBeInTheDocument();
+		await userEvent.keyboard('{Escape}');
+		await expect(
+			body.getByRole('dialog', { name: COMMENTS_TITLE })
+		).toBeVisible();
+	},
+};
+
+export const FormWithCombobox: Story = {
+	args: {
+		title: ADDRESS_TITLE,
+		height: 'auto',
+		panelClassName: undefined,
+		footer: undefined,
+		children: (
+			<>
+				<div className="space-y-4">
+					<Combobox
+						label="Country"
+						options={[
+							{ value: 'fr', label: 'France' },
+							{ value: 'de', label: 'Germany' },
+							{ value: 'es', label: 'Spain' },
+						]}
+					/>
+					<Input label="Street" />
+					<Input label="City" />
+				</div>
+				<ModalFooter>
+					<Button size="sm">Save</Button>
+				</ModalFooter>
+			</>
+		),
+	},
+	play: async ({ canvasElement }) => {
+		const body = getPortalScope(canvasElement);
+		const dialog = await openSheet(canvasElement, ADDRESS_TITLE);
+
+		await expectFocusOn(body.getByRole('combobox', { name: 'Country' }));
+		await userEvent.keyboard('{ArrowDown}');
+		const listbox = await body.findByRole('listbox');
+		await expect(dialog.contains(listbox)).toBe(true);
+		await expectWithinViewport(listbox);
+	},
+};
+
+export const Unstyled: Story = {
+	args: {
+		unstyled: true,
+		expandable: true,
+		panelClassName: `${TALL_SHEET_CLASS} bg-slate-900 text-slate-100 p-4`,
+		backdropClassName: 'bg-fuchsia-950/70',
+	},
+};
+
+export const Dark: Story = {
+	globals: { theme: 'dark' },
+};
+
+export const DragHandleToClose: Story = {
+	play: async ({ canvasElement }) => {
+		const body = getPortalScope(canvasElement);
+		const dialog = await openSheet(canvasElement);
+		const handle = getHandle(dialog);
+		const { left, top, width, height } = handle.getBoundingClientRect();
+		const clientX = left + width / 2;
+		const startY = top + height / 2;
+		const pointerSteps = Array.from(
+			{ length: DRAG_STEP_COUNT },
+			(_, index) => ({
+				target: handle,
+				coords: {
+					clientX,
+					clientY: startY + ((index + 1) * DRAG_DISTANCE_PX) / DRAG_STEP_COUNT,
+				},
+			})
+		);
+
+		await userEvent.pointer([
+			{
+				keys: '[MouseLeft>]',
+				target: handle,
+				coords: { clientX, clientY: startY },
+			},
+			...pointerSteps,
+			{ keys: '[/MouseLeft]' },
+		]);
+
+		await waitForRemoval(() => body.queryByRole('dialog'));
+	},
+};
+
+export const TouchDragToClose: Story = {
+	play: async ({ canvasElement }) => {
+		const body = getPortalScope(canvasElement);
+		const dialog = await openSheet(canvasElement);
+		const target = within(dialog).getByRole('heading', {
+			name: COMMENTS_TITLE,
+		});
+		const startY = target.getBoundingClientRect().top;
+
+		dispatchTouch(target, 'touchstart', startY);
+		for (let step = 1; step <= DRAG_STEP_COUNT; step += 1) {
+			dispatchTouch(
+				target,
+				'touchmove',
+				startY + (step * DRAG_DISTANCE_PX) / DRAG_STEP_COUNT
+			);
+		}
+		dispatchTouch(target, 'touchend', startY + DRAG_DISTANCE_PX);
+
+		await waitForRemoval(() => body.queryByRole('dialog'));
+	},
+};

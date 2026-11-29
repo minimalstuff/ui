@@ -10,6 +10,9 @@ export const MODAL_EXIT_DURATION_MS = 200;
 /** Matches `duration-200` on the drawer backdrop and panel. */
 export const DRAWER_EXIT_DURATION_MS = 200;
 
+/** Matches `duration-200` on the bottom sheet backdrop and panel. */
+export const BOTTOM_SHEET_EXIT_DURATION_MS = 200;
+
 /** Matches `duration-150` on the menu and tooltip panels. */
 export const OVERLAY_EXIT_DURATION_MS = 150;
 

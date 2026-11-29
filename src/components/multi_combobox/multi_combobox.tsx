@@ -15,6 +15,7 @@ import {
 
 import { MultiComboboxCheckbox } from '#components/multi_combobox/multi_combobox_checkbox';
 import { BUTTON_COLOR_TOKENS } from '#components/shared/button_styles';
+import { CONTROL_MIN_HEIGHT_FROM_2_5_REM } from '#components/shared/control_min_size';
 import { Field } from '#components/shared/field';
 import {
 	BASE_INPUT_STYLES,
@@ -508,7 +509,8 @@ export function MultiCombobox({
 						!unstyled && [
 							BASE_INPUT_STYLES,
 							RADIUS_CLASSES[radius],
-							'pl-3 pr-8 py-2 text-sm min-h-10',
+							'pl-3 pr-8 py-2 text-sm',
+							CONTROL_MIN_HEIGHT_FROM_2_5_REM,
 						],
 						!unstyled &&
 							error &&

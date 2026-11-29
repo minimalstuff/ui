@@ -113,9 +113,100 @@ node --input-type=module -e "import { THEME_INIT_SCRIPT } from '@minimalstuff/ui
 
 The hash changes if a release changes the script: recompute it when you upgrade.
 
+### Bottom sheets
+
+`BottomSheet` is a modal sheet attached to the bottom edge at every viewport width. Set its height per sheet with the `--ms-sheet-height` custom property (default `85svh`): `height="auto"` fits the content up to that height, `height="fixed"` uses exactly that height.
+
+```tsx
+<BottomSheet
+  isOpen={isOpen}
+  onClose={close}
+  title="Comments"
+  height="fixed"
+  panelClassName="[--ms-sheet-height:76svh]"
+  footer={<CommentComposer />}
+  expandable
+>
+  …
+</BottomSheet>
+```
+
+Drag the handle (mouse, pen) or the header and body (touch, once the body is scrolled to the top) down to close it; the close button, Escape and the backdrop stay available. Put `data-sheet-no-drag` on an element, such as a custom slider, to keep touches there from dragging the sheet. While a sheet is open it follows the virtual keyboard (`window.visualViewport`), and bottom toasts move to the top.
+
 ### Modals and drawers lock page scroll
 
 While a `Modal` or `Drawer` is open, page scroll is locked on `<html>`. The scrollbar width this frees is compensated with right padding on `<html>`, so the page does not shift. That padding does not move `position: fixed` elements: anchor right-aligned ones with `right: var(--scrollbar-compensation, 0px)`. Paint the page background on `<html>` or `<body>` rather than only on a wrapper element, or the padding shows the root's background as a strip on the right.
+
+### Touch targets
+
+Controls keep their compact size unless you opt in. Set `--ms-control-min-height` and every styled control grows to at least that height: `Button`, `IconButton` (width too, so it stays square), `Input`, `Select`, `Combobox`, `MultiCombobox`, the tabs of `Tabs`, and so `SplitButton` and `CopyButton`, which are built from them. Components with `unstyled` do not read it. `Textarea`, `Checkbox`, `RadioOptions`, `Switch`, `Badge` and `Kbd` are left out.
+
+```css
+@media (pointer: coarse) {
+  :root {
+    --ms-control-min-height: 2.75rem;
+  }
+}
+```
+
+The variable inherits, so you can scope it to a container, or reset it to `0px` in a dense toolbar. Without it nothing changes. Every control already meets the 24 px minimum of WCAG 2.5.8 (AA); 44 px is WCAG 2.5.5 (AAA), which this variable lets you reach on touch screens.
+
+### Side panel
+
+`SidePanel` is a non-modal panel docked to one side, for something the user works with beside the page (an assistant, a details column). Use `Drawer` instead when the panel should block the page: `SidePanel` has no backdrop, no focus trap and no scroll lock, and the page stays usable. From the `overlayBelow` breakpoint up (`xl`, 1280 px, by default) it is a sticky column of the layout, so put it in a flex row next to `<main>` and the page reflows. Below it, the panel covers part of the page without a backdrop: do not open it by default at that width, since it can hide the focused control (WCAG 2.4.11). It unmounts after its exit, so keep its open state in your own store.
+
+```tsx
+<div className="flex">
+  <main className="min-w-0 flex-1">…</main>
+  <SidePanel isOpen={isOpen} onClose={close} title="Details" footer={<NoteComposer />}>
+    …
+  </SidePanel>
+</div>
+```
+
+Focus never moves on its own. Pass `focusOnOpen` when the user opened the panel (a button press), not when it opens by default or on a route change; focus then goes to `initialFocusRef`, else the heading. On close, focus moves only if it was inside the panel: to `returnFocusRef`, else to the element focused when the panel opened, else to `<main>`. A floating button that unmounts while the panel is open needs `returnFocusRef`:
+
+```tsx
+const openerRef = useRef<HTMLButtonElement>(null)
+
+{!isOpen && <IconButton ref={openerRef} icon="i-mdi-information-outline" aria-label="Show details" onClick={open} />}
+<SidePanel isOpen={isOpen} onClose={close} title="Details" focusOnOpen returnFocusRef={openerRef}>
+  …
+</SidePanel>
+```
+
+Escape inside the panel closes it, unless a `Modal`, `Drawer` or `BottomSheet` is open.
+
+### Tab bar
+
+`TabBar` is a bottom navigation for a few top-level destinations on a phone. It is site navigation (a `<nav>` holding a list of links), not an ARIA `tablist`. `TabBarLink` renders an `<a>` with an icon and a short label; mark the current page with `aria-current="page"`.
+
+```tsx
+<TabBar aria-label="Main" className="fixed inset-x-0 bottom-0">
+  <TabBarLink href="/" icon="i-mdi-home" aria-current="page">Home</TabBarLink>
+  <TabBarLink href="/search" icon="i-mdi-magnify">Search</TabBarLink>
+  <TabBarLink href="/inbox" icon="i-mdi-inbox">Inbox</TabBarLink>
+</TabBar>
+```
+
+With TanStack Router, wrap the link once. The router sets `aria-current="page"` on the active link; give the `/` link `activeOptions={{ exact: true }}`, or it is current on every route.
+
+```tsx
+const TabBarRouterLink = createLink(TabBarLink)
+
+<TabBarRouterLink to="/" activeOptions={{ exact: true }} icon="i-mdi-home">Home</TabBarRouterLink>
+```
+
+The bar is static: you position it. When it is fixed, keep focused controls and bottom toasts clear of it with `scroll-padding-bottom` on `html` and `--ms-toast-offset-bottom`:
+
+```css
+html {
+  scroll-padding-bottom: 5rem;
+}
+:root {
+  --ms-toast-offset-bottom: calc(5rem + env(safe-area-inset-bottom));
+}
+```
 
 ## Develop
 

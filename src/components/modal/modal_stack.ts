@@ -34,6 +34,11 @@ export function isTopmostModal(token: symbol): boolean {
 	return modalStack.at(-1)?.token === token;
 }
 
+/** Whether any dialog (`Modal`, `ConfirmModal`, `Drawer`) is open and not closing. */
+export function hasOpenModal(): boolean {
+	return modalStack.length > 0;
+}
+
 /**
  * Asks the topmost open dialog (`Modal`, `ConfirmModal`, `Drawer`) to close,
  * exactly as an Escape press would: dismiss guards are honoured, and a

@@ -4,6 +4,18 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ## [Unreleased]
 
+### Added
+
+- `BottomSheet`: a modal sheet attached to the bottom edge at every viewport width, with the same focus handling, stacking and footer slot as `Drawer`. `height="auto"` fits the content and `height="fixed"` uses a stable height, both sized by the `--ms-sheet-height` custom property (default `85svh`). `expandable` adds a full-screen button in the header (`onExpandedChange` reports it). Drag the handle with a mouse or pen, or the header and body with a finger when the body is scrolled to the top, to close it; a dismiss guard that refuses puts it back in place. The sheet stays above the virtual keyboard. Dragging has been tested in Chromium only, not yet on a phone nor in iOS Safari.
+- `SidePanel`: a non-modal panel docked to the right or left edge, named by its title as a complementary landmark. From `overlayBelow` up (1280 px by default) it sits in the page flow and the page reflows; below, it covers the page edge without a backdrop. It has a collapse button and closes on Escape. Focus only moves when you ask for it: `focusOnOpen` with `initialFocusRef` on open, `returnFocusRef` on close.
+- `TabBar` and `TabBarLink`: a bottom navigation bar of icon links with a short label, built as a navigation list (not an ARIA tablist). The link with `aria-current="page"` is shown bold, in blue, with a filled pill behind its icon. `TabBarLink` works with router links such as TanStack Router's `createLink`.
+- Larger touch targets, opt-in: the `--ms-control-min-height` CSS custom property. Set it (for example `2.75rem` under `@media (pointer: coarse)`, for 44 px targets on touch screens) to give `Button`, `IconButton` (width too), `Input`, `Select`, `Combobox`, `MultiCombobox` and `Tabs` a minimum height. Nothing changes while it is unset.
+- `UILabels` takes the optional `enterFullScreen`, `exitFullScreen` and `collapsePanel` labels, translated in `FRENCH_UI_LABELS`.
+
+### Changed
+
+- Bottom toasts move to the top of the screen while a `BottomSheet` is open, at every width, so they never cover its footer.
+
 ## [5.9.0] - 2026-11-22
 
 ### Added

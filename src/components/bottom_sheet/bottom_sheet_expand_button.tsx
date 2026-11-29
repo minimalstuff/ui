@@ -1,0 +1,48 @@
+import { IconButton } from '#components/icon_button/icon_button';
+import {
+	DEFAULT_ENTER_FULL_SCREEN_LABEL,
+	DEFAULT_EXIT_FULL_SCREEN_LABEL,
+} from '#components/ui_provider/ui_labels';
+import { useLabels } from '#components/ui_provider/use_labels';
+
+interface BottomSheetExpandButtonProps {
+	isExpanded: boolean;
+	onToggle: () => void;
+	unstyled: boolean;
+}
+
+/** @internal the header button of an `expandable` `BottomSheet`. Its name follows the state; it carries no `aria-pressed`. */
+export function BottomSheetExpandButton({
+	isExpanded,
+	onToggle,
+	unstyled,
+}: Readonly<BottomSheetExpandButtonProps>) {
+	const labels = useLabels();
+	const icon = isExpanded ? 'i-mdi-fullscreen-exit' : 'i-mdi-fullscreen';
+	const ariaLabel = isExpanded
+		? (labels.exitFullScreen ?? DEFAULT_EXIT_FULL_SCREEN_LABEL)
+		: (labels.enterFullScreen ?? DEFAULT_ENTER_FULL_SCREEN_LABEL);
+
+	if (unstyled) {
+		return (
+			<IconButton
+				icon={icon}
+				onClick={onToggle}
+				aria-label={ariaLabel}
+				className="min-h-6 min-w-6"
+				unstyled
+			/>
+		);
+	}
+
+	return (
+		<IconButton
+			icon={icon}
+			onClick={onToggle}
+			aria-label={ariaLabel}
+			variant="subtle"
+			size="sm"
+			radius="full"
+		/>
+	);
+}

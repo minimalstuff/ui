@@ -11,9 +11,11 @@ interface ModalHeaderProps {
 	dismissible: boolean;
 	closeLabel?: string;
 	unstyled?: boolean;
+	/** Rendered right before the close button, in the same group. */
+	actions?: ReactNode;
 }
 
-/** @internal the title row (heading and close button) shared by `Modal` and `Drawer` — not part of the public API. */
+/** @internal the title row (heading, optional actions and close button) shared by `Modal`, `Drawer` and `BottomSheet` — not part of the public API. */
 export function ModalHeader({
 	titleId,
 	title,
@@ -21,26 +23,13 @@ export function ModalHeader({
 	dismissible,
 	closeLabel,
 	unstyled = false,
+	actions,
 }: Readonly<ModalHeaderProps>) {
 	const labels = useLabels();
 	const closeAriaLabel = closeLabel ?? labels.close;
 
-	return (
-		<div
-			className={clsx(
-				'flex items-center justify-between flex-shrink-0',
-				!unstyled && 'gap-4 px-6 pt-5 pb-4'
-			)}
-		>
-			<h2
-				id={titleId}
-				className={clsx(
-					!unstyled &&
-						'text-base font-medium tracking-tight text-gray-900 dark:text-gray-100'
-				)}
-			>
-				{title}
-			</h2>
+	const closeButton = (
+		<>
 			{dismissible && unstyled && (
 				<IconButton
 					icon="i-mdi-close"
@@ -60,6 +49,33 @@ export function ModalHeader({
 					radius="full"
 					className="-mr-1"
 				/>
+			)}
+		</>
+	);
+
+	return (
+		<div
+			className={clsx(
+				'flex items-center justify-between flex-shrink-0',
+				!unstyled && 'gap-4 px-6 pt-5 pb-4'
+			)}
+		>
+			<h2
+				id={titleId}
+				className={clsx(
+					!unstyled &&
+						'text-base font-medium tracking-tight text-gray-900 dark:text-gray-100'
+				)}
+			>
+				{title}
+			</h2>
+			{actions ? (
+				<div className={clsx('flex items-center', !unstyled && 'gap-1')}>
+					{actions}
+					{closeButton}
+				</div>
+			) : (
+				closeButton
 			)}
 		</div>
 	);

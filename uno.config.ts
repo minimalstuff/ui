@@ -25,6 +25,8 @@ const TOAST_OFFSET_TOP =
 	'var(--ms-toast-offset-top,calc(1rem_+_env(safe-area-inset-top)))';
 const TOAST_OFFSET_BOTTOM =
 	'var(--ms-toast-offset-bottom,calc(1rem_+_env(safe-area-inset-bottom)))';
+const SHEET_AVAILABLE_HEIGHT =
+	'calc(100dvh_-_var(--ms-keyboard-inset,0px)_-_env(safe-area-inset-top))';
 const TOASTER_ITEM_CLOSED = 'data-[state=closed]:opacity-0';
 const TOASTER_ITEM_SLIDE_LEFT =
 	'sm:motion-safe:data-[state=closed]:-translate-x-4';
@@ -40,6 +42,22 @@ const TOASTER_ITEM_PHONE_BOTTOM =
 	'max-sm:motion-safe:data-[state=closed]:translate-y-2';
 
 /**
+ * `SidePanel` shortcuts for one breakpoint: below it the panel is fixed over
+ * the page and slides, from it up the panel is a sticky column in the page
+ * flow and appears and disappears instantly.
+ */
+function buildSidePanelShortcuts(breakpoint: string): Record<string, string> {
+	return {
+		[`ms-side-panel-layout-${breakpoint}`]: `fixed inset-y-0 z-40 shadow-2xl ${breakpoint}:sticky ${breakpoint}:top-0 ${breakpoint}:bottom-auto ${breakpoint}:z-auto ${breakpoint}:h-dvh ${breakpoint}:flex-none ${breakpoint}:shadow-none`,
+		[`ms-side-panel-edge-right-${breakpoint}`]: `right-0 ${breakpoint}:right-auto`,
+		[`ms-side-panel-edge-left-${breakpoint}`]: `left-0 ${breakpoint}:left-auto`,
+		[`ms-side-panel-offscreen-right-${breakpoint}`]: `translate-x-full ${breakpoint}:translate-x-0 motion-reduce:translate-x-0`,
+		[`ms-side-panel-offscreen-left-${breakpoint}`]: `-translate-x-full ${breakpoint}:translate-x-0 motion-reduce:translate-x-0`,
+		[`ms-side-panel-closed-${breakpoint}`]: `${breakpoint}:data-[state=closed]:hidden motion-reduce:data-[state=closed]:invisible`,
+	};
+}
+
+/**
  * Library-namespaced `ms-*` shortcuts hold every base + media-variant
  * combination. A consumer stylesheet loaded after `style.css` never generates
  * `ms-*` classes, so it cannot override the media rule at equal specificity.
@@ -52,6 +70,13 @@ const LIBRARY_SHORTCUTS: Record<string, string> = {
 	'ms-drawer-offscreen-left': '-translate-x-full motion-reduce:translate-x-0',
 	'ms-drawer-transition':
 		'transition-transform duration-200 ease-out motion-reduce:transition-none',
+	'ms-bottom-sheet-height-auto': `max-h-[min(var(--ms-sheet-height,85svh),${SHEET_AVAILABLE_HEIGHT})]`,
+	'ms-bottom-sheet-height-fixed': `h-[var(--ms-sheet-height,85svh)] max-h-[${SHEET_AVAILABLE_HEIGHT}]`,
+	'ms-bottom-sheet-expanded':
+		'h-[calc(100dvh_-_var(--ms-keyboard-inset,0px))] max-h-none pt-[env(safe-area-inset-top)]',
+	'ms-bottom-sheet-offscreen': 'translate-y-full motion-reduce:translate-y-0',
+	'ms-bottom-sheet-transition':
+		'[interpolate-size:allow-keywords] [transition-property:translate,height] duration-200 ease-out motion-reduce:transition-none',
 	'ms-modal-backdrop-padding':
 		'pt-[calc(0.5rem_+_env(safe-area-inset-top))] pr-[calc(0.5rem_+_env(safe-area-inset-right))] pb-[calc(0.5rem_+_env(safe-area-inset-bottom))] pl-[calc(0.5rem_+_env(safe-area-inset-left))] sm:pt-[calc(3rem_+_env(safe-area-inset-top))] sm:pb-[calc(3rem_+_env(safe-area-inset-bottom))] lg:pt-[calc(5rem_+_env(safe-area-inset-top))] lg:pb-[calc(5rem_+_env(safe-area-inset-bottom))]',
 	'ms-button-press':
@@ -74,7 +99,7 @@ const LIBRARY_SHORTCUTS: Record<string, string> = {
 	'ms-switch-thumb-transition':
 		'transition duration-200 ease-in-out motion-reduce:transition-none',
 	'ms-toaster': 'fixed z-[60] pointer-events-none max-sm:inset-x-0 max-sm:px-4',
-	'ms-toaster-bottom': `bottom-[${TOAST_OFFSET_BOTTOM}] max-sm:[body:has([data-phone-layout=sheet][data-state=open])_&]:bottom-auto max-sm:[body:has([data-phone-layout=sheet][data-state=open])_&]:top-[${TOAST_OFFSET_TOP}]`,
+	'ms-toaster-bottom': `bottom-[${TOAST_OFFSET_BOTTOM}] max-sm:[body:has([data-phone-layout=sheet][data-state=open])_&]:bottom-auto max-sm:[body:has([data-phone-layout=sheet][data-state=open])_&]:top-[${TOAST_OFFSET_TOP}] [body:has([data-bottom-sheet][data-state=open])_&]:bottom-auto [body:has([data-bottom-sheet][data-state=open])_&]:top-[${TOAST_OFFSET_TOP}]`,
 	'ms-toaster-top': `top-[${TOAST_OFFSET_TOP}]`,
 	'ms-toaster-region-height': `max-h-[calc(100dvh_-_${TOAST_OFFSET_TOP}_-_${TOAST_OFFSET_BOTTOM})]`,
 	'ms-toaster-left':
@@ -113,6 +138,10 @@ const LIBRARY_SHORTCUTS: Record<string, string> = {
 		'opacity-0 scale-95 translate-y-1 max-sm:scale-100 max-sm:motion-safe:translate-y-full motion-reduce:scale-100 motion-reduce:translate-y-0',
 	'ms-modal-max-height':
 		'max-h-[calc(100vh_-_4rem_-_env(safe-area-inset-top)_-_env(safe-area-inset-bottom))] sm:max-h-[calc(100vh_-_10rem_-_env(safe-area-inset-top)_-_env(safe-area-inset-bottom))]',
+	'ms-side-panel-transition':
+		'transition-transform duration-200 ease-out motion-reduce:transition-none',
+	...buildSidePanelShortcuts('lg'),
+	...buildSidePanelShortcuts('xl'),
 };
 
 export default defineConfig({

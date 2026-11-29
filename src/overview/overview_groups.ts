@@ -1,8 +1,10 @@
 import { composeStory } from '@storybook/react-vite';
 
+import * as AlertStories from '#components/alert/alert.stories';
 import * as AppBarStories from '#components/app_bar/app_bar.stories';
 import * as AvatarStories from '#components/avatar/avatar.stories';
 import * as BadgeStories from '#components/badge/badge.stories';
+import * as BottomSheetStories from '#components/bottom_sheet/bottom_sheet.stories';
 import * as ButtonStories from '#components/button/button.stories';
 import * as CardStories from '#components/card/card.stories';
 import * as CharacterCountStories from '#components/character_count/character_count.stories';
@@ -20,14 +22,18 @@ import * as MenuStories from '#components/menu/menu.stories';
 import * as ConfirmModalStories from '#components/modal/confirm_modal.stories';
 import * as ModalStories from '#components/modal/modal.stories';
 import * as MultiComboboxStories from '#components/multi_combobox/multi_combobox.stories';
+import * as PopoverStories from '#components/popover/popover.stories';
 import * as RadioOptionsStories from '#components/radio_options/radio_options.stories';
 import * as SelectStories from '#components/select/select.stories';
+import * as SidePanelStories from '#components/side_panel/side_panel.stories';
 import * as SpinnerStories from '#components/spinner/spinner.stories';
 import * as SplitButtonStories from '#components/split_button/split_button.stories';
 import * as SwitchStories from '#components/switch/switch.stories';
+import * as TabBarStories from '#components/tab_bar/tab_bar.stories';
 import * as TabsStories from '#components/tabs/tabs.stories';
 import * as TextareaStories from '#components/textarea/textarea.stories';
 import * as ThemeToggleStories from '#components/theme_toggle/theme_toggle.stories';
+import * as ToasterStories from '#components/toast/toaster.stories';
 import * as ToolbarStories from '#components/toolbar/toolbar.stories';
 import * as TooltipStories from '#components/tooltip/tooltip.stories';
 import type { OverviewGroup } from '#overview/overview_entry';
@@ -95,6 +101,18 @@ const ContextMenu = composeStory(
 	ContextMenuStories.default
 );
 const Tooltip = composeStory(TooltipStories.Default, TooltipStories.default);
+const Alert = composeStory(AlertStories.Default, AlertStories.default);
+const TabBar = composeStory(TabBarStories.Default, TabBarStories.default);
+const Popover = composeStory(PopoverStories.Default, PopoverStories.default);
+const Toaster = composeStory(ToasterStories.Default, ToasterStories.default);
+const BottomSheet = composeStory(
+	BottomSheetStories.Default,
+	BottomSheetStories.default
+);
+const SidePanel = composeStory(
+	SidePanelStories.Default,
+	SidePanelStories.default
+);
 
 export const OVERVIEW_GROUPS: readonly OverviewGroup[] = [
 	{
@@ -125,6 +143,7 @@ export const OVERVIEW_GROUPS: readonly OverviewGroup[] = [
 	{
 		label: 'Display',
 		entries: [
+			{ name: 'Alert', Story: Alert },
 			{ name: 'AppBar', Story: AppBar, isWide: true },
 			{ name: 'Avatar', Story: Avatar },
 			{ name: 'Badge', Story: Badge },
@@ -133,6 +152,7 @@ export const OVERVIEW_GROUPS: readonly OverviewGroup[] = [
 			{ name: 'Kbd', Story: Kbd },
 			{ name: 'Highlight', Story: Highlight },
 			{ name: 'Tabs', Story: Tabs },
+			{ name: 'TabBar', Story: TabBar, isWide: true },
 			{ name: 'Toolbar', Story: Toolbar },
 		],
 	},
@@ -142,6 +162,10 @@ export const OVERVIEW_GROUPS: readonly OverviewGroup[] = [
 			{ name: 'Modal', Story: Modal },
 			{ name: 'ConfirmModal', Story: ConfirmModal },
 			{ name: 'Drawer', Story: Drawer },
+			{ name: 'BottomSheet', Story: BottomSheet },
+			{ name: 'SidePanel', Story: SidePanel },
+			{ name: 'Popover', Story: Popover },
+			{ name: 'Toaster', Story: Toaster },
 			{ name: 'Menu', Story: Menu },
 			{ name: 'ContextMenu', Story: ContextMenu },
 			{ name: 'Tooltip', Story: Tooltip },
