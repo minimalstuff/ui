@@ -208,6 +208,14 @@ html {
 }
 ```
 
+## Why
+
+- **Purpose**: the components shared by my own apps, so each app stops re-implementing accessible dialogs, menus, fields and toasts.
+- **Users**: about fifteen apps of mine (Vite SPAs, AdonisJS + Inertia, TanStack Start), several with SSR. Anyone else may use it, but their needs do not drive the roadmap.
+- **Stakes**: an upgrade must not silently break a consumer (behaviour, SSR, dark mode), and an app must only pay for the components it imports.
+- **Non-goals**: being a general-purpose design system, theming beyond light and dark, supporting React before 19 or CommonJS.
+- **Hard constraints**: React 19, ESM only, UnoCSS (presetWind4) with one stylesheet, SSR-safe imports (no DOM access at module load), WCAG 2.2 AA behaviour (focus, keyboard, ARIA) without changing the existing colours, borders or spacing.
+
 ## Develop
 
 ```bash
