@@ -7,10 +7,10 @@ import {
 	screen,
 	waitFor,
 } from '@testing-library/react';
-import { afterEach, describe, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import { ThemeToggle } from '#components/theme_toggle/theme_toggle';
-import { useThemeStore } from '#stores/theme_store/theme_store';
+import { startThemeSync, useThemeStore } from '#stores/theme_store/theme_store';
 
 const WEBKIT_GTK_USER_AGENT =
 	'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15';
@@ -37,8 +37,15 @@ function mockViewTransition() {
 	return startViewTransition;
 }
 
+let stopThemeSync: () => void;
+
 describe('ThemeToggle', () => {
+	beforeEach(() => {
+		stopThemeSync = startThemeSync();
+	});
+
 	afterEach(() => {
+		stopThemeSync();
 		vi.restoreAllMocks();
 		vi.unstubAllGlobals();
 		Reflect.deleteProperty(document, 'startViewTransition');

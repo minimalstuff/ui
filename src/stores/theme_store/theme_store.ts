@@ -1,6 +1,10 @@
 import { create } from 'zustand';
 
 import { THEME_STORAGE_KEY } from '#stores/theme_store/theme_storage_key';
+import {
+	warnThemeSyncNotStarted,
+	warnWhenThemeSyncNotStarted,
+} from '#stores/theme_store/theme_sync_warning';
 import type { Theme } from '#types/theme';
 
 function isTheme(value: string | null): value is Theme {
@@ -57,39 +61,81 @@ interface ThemeStore {
 	setTheme: (theme: Theme) => void;
 }
 
-const initialTheme = readStoredTheme();
+const SYSTEM_DARK_QUERY = '(prefers-color-scheme: dark)';
 
-// Applied once here, at module load, rather than from a component's mount
-// effect: a `useEffect` only runs after first paint, which can flash the
-// wrong theme. This runs as the script evaluates, before React ever mounts.
-if (isBrowserEnvironment()) {
-	applyThemeToDocument(initialTheme);
+let stopSync: (() => void) | undefined;
+
+export const useThemeStore = create<ThemeStore>()(
+	warnWhenThemeSyncNotStarted(
+		(set) => ({
+			theme: readStoredTheme(),
+			setTheme: (theme) => {
+				if (stopSync === undefined) warnThemeSyncNotStarted();
+				applyThemeToDocument(theme);
+
+				writeStoredTheme(theme);
+
+				set({ theme });
+			},
+		}),
+		() => stopSync !== undefined
+	)
+);
+
+function noop() {
+	return;
 }
 
-export const useThemeStore = create<ThemeStore>((set) => ({
-	theme: initialTheme,
-	setTheme: (theme) => {
-		applyThemeToDocument(theme);
+function handleStorageEvent(event: StorageEvent) {
+	if (event.key !== THEME_STORAGE_KEY) return;
 
-		writeStoredTheme(theme);
+	const nextTheme = isTheme(event.newValue) ? event.newValue : 'system';
+	applyThemeToDocument(nextTheme);
+	useThemeStore.setState({ theme: nextTheme });
+}
 
-		set({ theme });
-	},
-}));
+function handleSystemThemeChange() {
+	if (useThemeStore.getState().theme !== 'system') return;
+	applyThemeToDocument('system');
+}
 
-if (isBrowserEnvironment()) {
-	globalThis.addEventListener('storage', (event) => {
-		if (event.key !== THEME_STORAGE_KEY) return;
+function listenToThemeChanges(): () => void {
+	const systemDarkQuery = globalThis.matchMedia(SYSTEM_DARK_QUERY);
+	globalThis.addEventListener('storage', handleStorageEvent);
+	systemDarkQuery.addEventListener('change', handleSystemThemeChange);
 
-		const nextTheme = isTheme(event.newValue) ? event.newValue : 'system';
-		applyThemeToDocument(nextTheme);
-		useThemeStore.setState({ theme: nextTheme });
-	});
+	return () => {
+		globalThis.removeEventListener('storage', handleStorageEvent);
+		systemDarkQuery.removeEventListener('change', handleSystemThemeChange);
+	};
+}
 
-	globalThis
-		.matchMedia('(prefers-color-scheme: dark)')
-		.addEventListener('change', () => {
-			if (useThemeStore.getState().theme !== 'system') return;
-			applyThemeToDocument('system');
-		});
+/**
+ * Applies the stored theme to the document and keeps the theme store in sync
+ * with other tabs (`storage` event) and with the OS (`prefers-color-scheme`
+ * while the theme is `system`). Call it once at startup, before the first
+ * render, at module level in the client entry only. Never call it from a
+ * component effect (`useEffect`, `useLayoutEffect`): child effects run first,
+ * so components would subscribe before it and the development warning would
+ * fire. It does nothing on the server.
+ *
+ * Idempotent: while started, further calls install nothing and return the same
+ * cleanup function. The cleanup removes the listeners and lets a later call
+ * start again (React StrictMode mount, unmount, mount).
+ */
+export function startThemeSync(): () => void {
+	if (stopSync) return stopSync;
+	if (!isBrowserEnvironment()) return noop;
+
+	const storedTheme = readStoredTheme();
+	applyThemeToDocument(storedTheme);
+	useThemeStore.setState({ theme: storedTheme });
+
+	const removeListeners = listenToThemeChanges();
+	const stopCurrentSync = () => {
+		removeListeners();
+		if (stopSync === stopCurrentSync) stopSync = undefined;
+	};
+	stopSync = stopCurrentSync;
+	return stopCurrentSync;
 }

@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { OVERVIEW_GROUPS } from '#overview/overview_groups';
 import { OverviewSection } from '#overview/overview_section';
+import { startThemeSync } from '#stores/theme_store/theme_store';
 
 function OverviewPage() {
 	return (
@@ -25,6 +26,7 @@ function OverviewPage() {
 const meta = {
 	title: 'Overview',
 	component: OverviewPage,
+	beforeEach: () => startThemeSync(),
 	parameters: {
 		layout: 'fullscreen',
 	},

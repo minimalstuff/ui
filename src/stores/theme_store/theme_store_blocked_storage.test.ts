@@ -1,40 +1,43 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
-function stubMatchMedia() {
-	vi.stubGlobal(
-		'matchMedia',
-		vi.fn().mockReturnValue({
-			matches: false,
-			addEventListener: vi.fn<() => void>(),
-			removeEventListener: vi.fn<() => void>(),
-		})
-	);
-}
+import { startThemeSync, useThemeStore } from '#stores/theme_store/theme_store';
+
+let stopThemeSync: (() => void) | undefined;
 
 describe('useThemeStore with blocked storage', () => {
 	beforeEach(() => {
-		vi.resetModules();
 		document.documentElement.classList.remove('dark');
-		stubMatchMedia();
+		vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+		vi.stubGlobal(
+			'matchMedia',
+			vi.fn().mockReturnValue({
+				matches: false,
+				addEventListener: vi.fn<() => void>(),
+				removeEventListener: vi.fn<() => void>(),
+			})
+		);
 	});
 
 	afterEach(() => {
+		stopThemeSync?.();
+		stopThemeSync = undefined;
+		useThemeStore.setState({ theme: 'system' });
 		vi.unstubAllGlobals();
 		vi.restoreAllMocks();
 	});
 
-	test('should fall back to system theme when localStorage access throws at load', async () => {
+	test('should fall back to system theme when localStorage access throws on start', () => {
+		useThemeStore.setState({ theme: 'dark' });
 		vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
 			throw new DOMException('blocked', 'SecurityError');
 		});
 
-		const { useThemeStore } = await import('#stores/theme_store/theme_store');
+		stopThemeSync = startThemeSync();
 
 		expect(useThemeStore.getState().theme).toBe('system');
 	});
 
-	test('should apply and set the theme when localStorage write throws', async () => {
-		const { useThemeStore } = await import('#stores/theme_store/theme_store');
+	test('should apply and set the theme when localStorage write throws', () => {
 		vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
 			throw new DOMException('quota', 'QuotaExceededError');
 		});

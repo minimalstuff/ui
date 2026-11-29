@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import { THEME_INIT_SCRIPT } from '#stores/theme_store/theme_init_script';
+import { startThemeSync, useThemeStore } from '#stores/theme_store/theme_store';
 
 const LIGHT_COLOR = '#ffffff';
 const DARK_COLOR = '#0b0b0b';
@@ -12,6 +13,7 @@ function stubSystemPrefersDark(prefersDark: boolean) {
 		vi.fn().mockReturnValue({
 			matches: prefersDark,
 			addEventListener: vi.fn<() => void>(),
+			removeEventListener: vi.fn<() => void>(),
 		})
 	);
 }
@@ -38,7 +40,7 @@ function resetDocumentState(meta: HTMLMetaElement) {
 	document.documentElement.classList.remove('dark');
 }
 
-describe('THEME_INIT_SCRIPT and useThemeStore parity', () => {
+describe('THEME_INIT_SCRIPT and startThemeSync parity', () => {
 	beforeEach(() => {
 		localStorage.clear();
 		document.head.innerHTML = '';
@@ -47,7 +49,7 @@ describe('THEME_INIT_SCRIPT and useThemeStore parity', () => {
 
 	afterEach(() => {
 		vi.unstubAllGlobals();
-		vi.resetModules();
+		useThemeStore.setState({ theme: 'system' });
 		document.head.innerHTML = '';
 		document.documentElement.classList.remove('dark');
 	});
@@ -62,8 +64,8 @@ describe('THEME_INIT_SCRIPT and useThemeStore parity', () => {
 		{ stored: null, prefersDark: false, expectedColor: LIGHT_COLOR },
 		{ stored: null, prefersDark: true, expectedColor: DARK_COLOR },
 	])(
-		'should produce the same document state in the script and the store when the stored theme is $stored and the OS prefers dark is $prefersDark',
-		async ({ stored, prefersDark, expectedColor }) => {
+		'should produce the same document state in the script and the sync when the stored theme is $stored and the OS prefers dark is $prefersDark',
+		({ stored, prefersDark, expectedColor }) => {
 			const meta = createThemeColorMeta();
 			stubSystemPrefersDark(prefersDark);
 			if (stored) localStorage.setItem('theme', stored);
@@ -73,9 +75,9 @@ describe('THEME_INIT_SCRIPT and useThemeStore parity', () => {
 			const scriptState = readDocumentState(meta);
 
 			resetDocumentState(meta);
-			vi.resetModules();
-			await import('#stores/theme_store/theme_store');
+			const stopThemeSync = startThemeSync();
 			const storeState = readDocumentState(meta);
+			stopThemeSync();
 
 			expect(scriptState.content).toBe(expectedColor);
 			expect(storeState).toEqual(scriptState);

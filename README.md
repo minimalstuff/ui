@@ -70,9 +70,39 @@ Only the first mounted `Toaster` renders. Toasts sit above `Modal` and `Drawer`.
 
 ### Dark mode
 
-Dark styles apply when `<html>` has the `dark` class. `useThemeStore` (and the `ThemeToggle` built on it) sets that class from the `light`, `dark` or `system` preference and keeps it in `localStorage`.
+Dark styles apply when `<html>` has the `dark` class. `useThemeStore` (and the `ThemeToggle` built on it) sets that class when you change the `light`, `dark` or `system` preference, and keeps it in `localStorage`.
 
-To avoid a light flash before your bundle runs, inline `THEME_INIT_SCRIPT` in `<head>`, before the stylesheet. It reads the same `localStorage` key as the store and sets the `dark` class the same way.
+Importing the library does nothing by itself: call `startThemeSync()` once at startup, before the first render. It applies the stored theme to the document, then keeps the store and the document in step with other tabs (`storage` event) and with the OS (`prefers-color-scheme`, while the theme is `system`). `ThemeToggle` and `useThemeStore` alone do not apply the stored theme and do not follow other tabs or the OS. In development they log a warning, once, when a component subscribes to the store or `setTheme` is called while the sync was never started.
+
+`startThemeSync()` returns a cleanup function that removes its listeners. Calling it again while started installs nothing and returns the same cleanup, so React StrictMode is safe. On the server it does nothing.
+
+Call it at module level in the client entry only, never from a component effect (`useEffect`, `useLayoutEffect`): child effects run first, so components would subscribe before it and the development warning would fire.
+
+```tsx
+// Vite SPA: src/main.tsx
+import { startThemeSync } from '@minimalstuff/ui';
+
+startThemeSync();
+createRoot(document.getElementById('root')!).render(<App />);
+```
+
+```tsx
+// AdonisJS + Inertia: inertia/app/app.tsx (the client entry, not the SSR entry)
+import { startThemeSync } from '@minimalstuff/ui';
+
+startThemeSync();
+```
+
+```tsx
+// TanStack Start: top of src/routes/__root.tsx
+import { startThemeSync } from '@minimalstuff/ui';
+
+startThemeSync();
+```
+
+`__root.tsx` also runs on the server, which is safe: `startThemeSync()` does nothing there.
+
+To avoid a light flash before your bundle runs, inline `THEME_INIT_SCRIPT` in `<head>`, before the stylesheet. It reads the same `localStorage` key as the store and sets the `dark` class the same way. It is still needed: `startThemeSync()` only runs once your bundle has loaded.
 
 ```tsx
 import { THEME_INIT_SCRIPT } from '@minimalstuff/ui';
@@ -85,7 +115,7 @@ import { THEME_INIT_SCRIPT } from '@minimalstuff/ui';
 
 #### Status bar and `theme-color`
 
-To make the browser or installed PWA status bar follow the theme, add a `theme-color` meta with a `data-light` and a `data-dark` color. `THEME_INIT_SCRIPT` and `useThemeStore` copy the matching one into `content` every time the theme is applied (init, `setTheme`, OS change while on `system`, another tab). A meta without both attributes is left alone, and without such a meta nothing changes.
+To make the browser or installed PWA status bar follow the theme, add a `theme-color` meta with a `data-light` and a `data-dark` color. `THEME_INIT_SCRIPT` and `useThemeStore` copy the matching one into `content` every time the theme is applied (init script, `startThemeSync()`, `setTheme`, OS change while on `system`, another tab). Updates from the OS and from other tabs only happen once `startThemeSync()` has been called. A meta without both attributes is left alone, and without such a meta nothing changes.
 
 ```html
 <head>

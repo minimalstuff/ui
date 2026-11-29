@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 
 import { ThemeToggle } from '#components/theme_toggle/theme_toggle';
+import { startThemeSync } from '#stores/theme_store/theme_store';
 
 const meta = {
 	title: 'Components/ThemeToggle',
@@ -29,6 +30,7 @@ const meta = {
 			options: ['solid', 'outline', 'ghost', 'subtle', 'unstyled'],
 		},
 	},
+	beforeEach: () => startThemeSync(),
 	tags: ['autodocs'],
 } satisfies Meta<typeof ThemeToggle>;
 

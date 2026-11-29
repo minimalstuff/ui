@@ -4,8 +4,21 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ## [Unreleased]
 
+### Added
+
+- `startThemeSync()`: call it once at startup, before the first render. It applies the stored theme to `<html>` and the `theme-color` metas, then keeps the theme store in step with other tabs and with the OS while the theme is `system`. It returns a cleanup function, does nothing on the server, and a second call while started returns the same cleanup.
+
 ### Changed
 
+- **Breaking:** importing the library no longer applies the stored theme nor listens to other tabs and to the OS; this is what lets bundlers drop unused code. Until now, importing the library applied the stored theme (and, since 5.3.0, the `theme-color` metas) and made `useThemeStore` and `ThemeToggle` follow other tabs and the system preference. `ThemeToggle`'s props and rendering are unchanged, but without `startThemeSync()` it and `useThemeStore` only apply a theme when the user changes it. To migrate, add this to your client entry, before rendering (not to a server-only entry):
+
+  ```tsx
+  import { startThemeSync } from '@minimalstuff/ui';
+
+  startThemeSync();
+  ```
+
+  `THEME_INIT_SCRIPT` is unchanged (same hash) and is still needed to avoid a flash before your bundle runs. In development, a component that subscribes to the theme store, or a `setTheme` call, while the sync is not started logs a one-time warning.
 - The `zustand` dependency now requires `^5.1.0` (was `^5.0.16`); consumers that pin their own `zustand` below 5.1.0 get it upgraded.
 
 ### Fixed
