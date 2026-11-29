@@ -8,6 +8,7 @@ interface UseSheetExpansionInput {
 interface SheetExpansion {
 	isExpanded: boolean;
 	toggle: () => void;
+	expand: () => void;
 	collapse: () => void;
 }
 
@@ -39,7 +40,8 @@ export function useSheetExpansion({
 	};
 
 	const toggle = () => changeExpanded(!isExpanded);
+	const expand = () => changeExpanded(true);
 	const collapse = () => changeExpanded(false);
 
-	return { isExpanded, toggle, collapse };
+	return { isExpanded, toggle, expand, collapse };
 }

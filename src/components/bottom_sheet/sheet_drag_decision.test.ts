@@ -4,6 +4,7 @@ import {
 	appendRecentSample,
 	getDownwardVelocity,
 	shouldCloseSheet,
+	shouldExpandSheet,
 } from '#components/bottom_sheet/sheet_drag_decision';
 
 describe('shouldCloseSheet', () => {
@@ -75,5 +76,44 @@ describe('appendRecentSample', () => {
 			{ y: 10, time: 60 },
 			{ y: 20, time: 150 },
 		]);
+	});
+});
+
+describe('shouldExpandSheet', () => {
+	const sheet = { currentHeight: 400, fullHeight: 800 };
+
+	test('should expand when it grew past a quarter of the room up to the full height', () => {
+		expect(
+			shouldExpandSheet({ ...sheet, growth: 101, upwardVelocity: 0 })
+		).toBe(true);
+	});
+
+	test('should spring back at a quarter of the room or less and slowly', () => {
+		expect(
+			shouldExpandSheet({ ...sheet, growth: 100, upwardVelocity: 0.1 })
+		).toBe(false);
+	});
+
+	test('should expand on an upward flick faster than 0.5 px/ms whatever the growth', () => {
+		expect(
+			shouldExpandSheet({ ...sheet, growth: 10, upwardVelocity: 0.51 })
+		).toBe(true);
+	});
+
+	test('should spring back on a flick of exactly 0.5 px/ms over a short growth', () => {
+		expect(
+			shouldExpandSheet({ ...sheet, growth: 10, upwardVelocity: 0.5 })
+		).toBe(false);
+	});
+
+	test('should not expand a sheet that already has the full height', () => {
+		expect(
+			shouldExpandSheet({
+				currentHeight: 800,
+				fullHeight: 800,
+				growth: 0,
+				upwardVelocity: 2,
+			})
+		).toBe(false);
 	});
 });

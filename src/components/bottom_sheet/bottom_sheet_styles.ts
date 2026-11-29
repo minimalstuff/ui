@@ -18,10 +18,11 @@ export const EXPANDED_CLASSES = 'ms-bottom-sheet-expanded';
  * above the bottom edge and has no `translate` at rest: the offset applies only
  * while `data-dragging` is set, because a `translate` on the open panel would
  * make it the containing block of `position: fixed` descendants (Menus portalled
- * into the dialog would be mispositioned).
+ * into the dialog would be mispositioned). An upward drag that expands the sheet
+ * grows the height instead (`data-dragging="grow"`, `--ms-sheet-drag-height`).
  */
 export const PANEL_LAYOUT_CLASSES =
-	'fixed inset-x-0 bottom-[var(--ms-keyboard-inset,0px)] flex flex-col overflow-hidden pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] pb-[max(0px,calc(env(safe-area-inset-bottom)_-_var(--ms-keyboard-inset,0px)))] focus:outline-none data-[dragging]:translate-y-[var(--ms-sheet-drag-offset,0px)] data-[dragging]:transition-none';
+	'fixed inset-x-0 bottom-[var(--ms-keyboard-inset,0px)] flex flex-col overflow-hidden pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] pb-[max(0px,calc(env(safe-area-inset-bottom)_-_var(--ms-keyboard-inset,0px)))] focus:outline-none data-[dragging]:translate-y-[var(--ms-sheet-drag-offset,0px)] data-[dragging]:transition-none data-[dragging=grow]:h-[var(--ms-sheet-drag-height)] data-[dragging=grow]:max-h-none';
 
 /** Reduced motion keeps the panel in place so it only fades with its wrapper. */
 export const OFFSCREEN_CLASSES = 'ms-bottom-sheet-offscreen';

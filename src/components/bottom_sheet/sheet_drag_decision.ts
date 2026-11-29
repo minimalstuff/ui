@@ -1,10 +1,20 @@
 const CLOSE_DISTANCE_RATIO = 0.25;
+const EXPAND_DISTANCE_RATIO = 0.25;
 const CLOSE_VELOCITY_PX_PER_MS = 0.5;
+const EXPAND_VELOCITY_PX_PER_MS = 0.5;
 const VELOCITY_WINDOW_MS = 100;
 
 export interface PointerSample {
 	y: number;
 	time: number;
+}
+
+interface ExpandMeasure {
+	growth: number;
+	currentHeight: number;
+	fullHeight: number;
+	/** Upward speed in px/ms (positive when moving up). */
+	upwardVelocity: number;
 }
 
 interface ReleaseMeasure {
@@ -47,5 +57,20 @@ export function shouldCloseSheet({
 	return (
 		distance > panelHeight * CLOSE_DISTANCE_RATIO ||
 		velocity > CLOSE_VELOCITY_PX_PER_MS
+	);
+}
+
+/** An upward release expands the sheet when it grew past a quarter of the room left up to the full height, or on an upward flick faster than 0.5 px/ms; anything else springs back. A sheet already at full height has nothing to expand. */
+export function shouldExpandSheet({
+	growth,
+	currentHeight,
+	fullHeight,
+	upwardVelocity,
+}: Readonly<ExpandMeasure>): boolean {
+	const room = fullHeight - currentHeight;
+	if (room <= 0) return false;
+	return (
+		growth > room * EXPAND_DISTANCE_RATIO ||
+		upwardVelocity > EXPAND_VELOCITY_PX_PER_MS
 	);
 }

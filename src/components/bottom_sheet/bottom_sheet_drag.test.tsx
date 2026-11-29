@@ -84,6 +84,7 @@ function expectAtRest(): void {
 	const dialog = getDialog();
 	expect(dialog).not.toHaveAttribute('data-dragging');
 	expect(dialog.style.getPropertyValue('--ms-sheet-drag-offset')).toBe('');
+	expect(dialog.style.getPropertyValue('--ms-sheet-drag-height')).toBe('');
 }
 
 beforeEach(() => {
@@ -405,6 +406,196 @@ describe('BottomSheet expandable', () => {
 		expect(
 			screen.getByRole('button', { name: 'Full screen' })
 		).toBeInTheDocument();
+		expectAtRest();
+	});
+});
+
+describe('BottomSheet drag up to expand', () => {
+	const EXPAND_DRAG_PX = -200;
+	const SHORT_EXPAND_DRAG_PX = -30;
+
+	function queryExitButton(): HTMLElement | null {
+		return screen.queryByRole('button', { name: 'Exit full screen' });
+	}
+
+	test('should expand when the handle is dragged up past the threshold', () => {
+		const onExpandedChange = vi.fn<(isExpanded: boolean) => void>();
+		const { onClose } = renderSheet({ expandable: true, onExpandedChange });
+		dragHandle(EXPAND_DRAG_PX);
+		expect(onExpandedChange).toHaveBeenCalledWith(true);
+		expect(queryExitButton()).toBeInTheDocument();
+		expect(onClose).not.toHaveBeenCalled();
+		expectAtRest();
+	});
+
+	test('should grow the panel with the finger while the handle is dragged up', () => {
+		renderSheet({ expandable: true });
+		const handle = getHandle();
+		const pointer = { pointerId: 1, isPrimary: true, clientX: 0 };
+		fireEvent.pointerDown(handle, { ...pointer, clientY: 0 });
+		fireEvent.pointerMove(handle, { ...pointer, clientY: -60 });
+		expect(getDialog()).toHaveAttribute('data-dragging', 'grow');
+		expect(getDialog().style.getPropertyValue('--ms-sheet-drag-height')).toBe(
+			`${PANEL_HEIGHT_PX + 60}px`
+		);
+		expect(getDialog().style.getPropertyValue('--ms-sheet-drag-offset')).toBe(
+			''
+		);
+	});
+
+	test('should spring back when the handle is dragged up a short and slow way', () => {
+		const onExpandedChange = vi.fn<(isExpanded: boolean) => void>();
+		renderSheet({ expandable: true, onExpandedChange });
+		dragHandle(SHORT_EXPAND_DRAG_PX);
+		expect(onExpandedChange).not.toHaveBeenCalled();
+		expect(queryExitButton()).not.toBeInTheDocument();
+		expectAtRest();
+	});
+
+	test('should expand on a fast upward flick even over a short distance', () => {
+		renderSheet({ expandable: true });
+		const handle = getHandle();
+		const pointer = { pointerId: 1, isPrimary: true, clientX: 0 };
+		fireEvent.pointerDown(handle, { ...pointer, clientY: 0 });
+		advanceClock(10);
+		fireEvent.pointerMove(handle, { ...pointer, clientY: -20 });
+		advanceClock(10);
+		fireEvent.pointerUp(handle, { ...pointer, clientY: -40 });
+		expect(queryExitButton()).toBeInTheDocument();
+	});
+
+	test('should expand when the header is touch-dragged up past the threshold', () => {
+		const onExpandedChange = vi.fn<(isExpanded: boolean) => void>();
+		renderSheet({ expandable: true, onExpandedChange });
+		dragWithTouch(
+			screen.getByRole('heading', { name: 'Details' }),
+			EXPAND_DRAG_PX
+		);
+		expect(onExpandedChange).toHaveBeenCalledWith(true);
+		expect(queryExitButton()).toBeInTheDocument();
+	});
+
+	test('should expand from the header even when the body is scrolled', () => {
+		renderSheet({ expandable: true });
+		getBody().scrollTop = 20;
+		dragWithTouch(
+			screen.getByRole('heading', { name: 'Details' }),
+			EXPAND_DRAG_PX
+		);
+		expect(queryExitButton()).toBeInTheDocument();
+	});
+
+	test('should expand from the header of a sheet that is not dismissible', () => {
+		const { onClose } = renderSheet({ expandable: true, dismissible: false });
+		dragWithTouch(
+			screen.getByRole('heading', { name: 'Details' }),
+			EXPAND_DRAG_PX
+		);
+		expect(queryExitButton()).toBeInTheDocument();
+		expect(onClose).not.toHaveBeenCalled();
+	});
+
+	test('should leave an upward touch in the body to scroll', () => {
+		renderSheet({ expandable: true });
+		dragWithTouch(screen.getByText('Body'), EXPAND_DRAG_PX);
+		expect(queryExitButton()).not.toBeInTheDocument();
+		expectAtRest();
+	});
+
+	test('should not expand from the footer', () => {
+		renderSheet({
+			expandable: true,
+			footer: <button type="button">Send</button>,
+		});
+		dragWithTouch(screen.getByRole('button', { name: 'Send' }), EXPAND_DRAG_PX);
+		expect(queryExitButton()).not.toBeInTheDocument();
+		expectAtRest();
+	});
+
+	test('should do nothing on an upward drag when not expandable', () => {
+		const { onClose } = renderSheet();
+		dragHandle(EXPAND_DRAG_PX);
+		dragWithTouch(
+			screen.getByRole('heading', { name: 'Details' }),
+			EXPAND_DRAG_PX
+		);
+		expect(onClose).not.toHaveBeenCalled();
+		expectAtRest();
+	});
+
+	test('should still collapse with a downward drag after expanding by drag', () => {
+		const onExpandedChange = vi.fn<(isExpanded: boolean) => void>();
+		renderSheet({ expandable: true, onExpandedChange });
+		dragHandle(EXPAND_DRAG_PX);
+		dragWithTouch(
+			screen.getByRole('heading', { name: 'Details' }),
+			FAR_DRAG_PX
+		);
+		expect(onExpandedChange).toHaveBeenLastCalledWith(false);
+		expect(queryExitButton()).not.toBeInTheDocument();
+	});
+});
+
+describe('BottomSheet touch gestures from the header and with several fingers', () => {
+	test('should collapse an expanded sheet dragged down from the header while the body is scrolled', () => {
+		const { onClose } = renderSheet({ expandable: true });
+		fireEvent.click(screen.getByRole('button', { name: 'Full screen' }));
+		getBody().scrollTop = 20;
+		dragWithTouch(
+			screen.getByRole('heading', { name: 'Details' }),
+			FAR_DRAG_PX
+		);
+		expect(
+			screen.getByRole('button', { name: 'Full screen' })
+		).toBeInTheDocument();
+		expect(onClose).not.toHaveBeenCalled();
+	});
+
+	test('should collapse an expanded sheet that is not dismissible with a downward drag, without closing it', () => {
+		const { onClose } = renderSheet({ expandable: true, dismissible: false });
+		fireEvent.click(screen.getByRole('button', { name: 'Full screen' }));
+		dragWithTouch(
+			screen.getByRole('heading', { name: 'Details' }),
+			FAR_DRAG_PX
+		);
+		expect(
+			screen.getByRole('button', { name: 'Full screen' })
+		).toBeInTheDocument();
+		expect(getDialog()).toBeInTheDocument();
+		expect(onClose).not.toHaveBeenCalled();
+	});
+
+	test('should spring back when a second finger lands mid-drag', () => {
+		const { onClose } = renderSheet();
+		const target = screen.getByRole('heading', { name: 'Details' });
+		fireEvent.touchStart(target, touchAt(0));
+		fireEvent.touchMove(target, touchAt(40));
+		fireEvent.touchMove(target, touchAt(80));
+		expect(getDialog()).toHaveAttribute('data-dragging');
+		fireEvent.touchStart(target, {
+			touches: [
+				{ clientX: 0, clientY: 80 },
+				{ clientX: 50, clientY: 90 },
+			],
+		});
+		fireEvent.touchEnd(target, touchAt(FAR_DRAG_PX));
+		expect(onClose).not.toHaveBeenCalled();
+		expectAtRest();
+	});
+
+	test('should leave no growth behind when a second finger lands during an upward drag', () => {
+		renderSheet({ expandable: true });
+		const target = screen.getByRole('heading', { name: 'Details' });
+		fireEvent.touchStart(target, touchAt(0));
+		fireEvent.touchMove(target, touchAt(-40));
+		fireEvent.touchMove(target, touchAt(-80));
+		expect(getDialog()).toHaveAttribute('data-dragging', 'grow');
+		fireEvent.touchMove(target, {
+			touches: [
+				{ clientX: 0, clientY: -90 },
+				{ clientX: 50, clientY: -90 },
+			],
+		});
 		expectAtRest();
 	});
 });

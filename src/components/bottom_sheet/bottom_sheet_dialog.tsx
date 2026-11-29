@@ -85,7 +85,7 @@ export function BottomSheetDialog({
 		initialFocusFallbackScope: 'content',
 		getFocusFallback: getMainElement,
 	});
-	const { isExpanded, toggle, collapse } = useSheetExpansion({
+	const { isExpanded, toggle, expand, collapse } = useSheetExpansion({
 		isEnded,
 		onExpandedChange,
 	});
@@ -95,9 +95,13 @@ export function BottomSheetDialog({
 		collapse();
 		return false;
 	};
+	const canExpand = expandable && !isExpanded;
 	const core = useSheetDragCore({
 		dialogRef,
 		isEnded,
+		isExpanded,
+		canExpand,
+		onExpand: expand,
 		onRelease: handleRelease,
 	});
 	useSheetContentDrag({
@@ -105,7 +109,8 @@ export function BottomSheetDialog({
 		bodyRef: contentRef,
 		footerSlot,
 		core,
-		isEnabled: dismissible,
+		canDragDown: dismissible || isExpanded,
+		canDragUp: canExpand,
 	});
 	useKeyboardInset(dialogRef, isEnded);
 

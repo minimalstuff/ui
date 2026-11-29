@@ -8,7 +8,14 @@ const SWALLOW_CLICK_WINDOW_MS = 400;
 
 type TouchGesture =
 	| { phase: 'idle' | 'ignored' | 'dragging' }
-	| { phase: 'pending'; startX: number; startY: number };
+	| {
+			phase: 'pending';
+			startX: number;
+			startY: number;
+			canDragDown: boolean;
+			canDragUp: boolean;
+			isFromBody: boolean;
+	  };
 
 interface UseSheetContentDragInput {
 	dialogRef: RefObject<HTMLDivElement | null>;
@@ -17,15 +24,18 @@ interface UseSheetContentDragInput {
 	/** The pinned footer, which never starts a drag. */
 	footerSlot: HTMLDivElement | null;
 	core: SheetDragCore;
-	/** `false` leaves every touch to the browser (a sheet that is not dismissible). */
-	isEnabled: boolean;
+	/** Whether a downward drag may close (or collapse) the sheet; `false` for a sheet that is not dismissible. */
+	canDragDown: boolean;
+	/** Whether an upward drag from the header may expand the sheet. */
+	canDragUp: boolean;
 }
 
 /**
- * @internal lets a touch user drag the sheet down from its header and body.
- * The drag is recognised, once and for the whole gesture, on the first move
- * past the slop: only when the body is scrolled to the top and the move is
- * downward and vertical-dominant. Anything else is left to the browser, and
+ * @internal lets a touch user drag the sheet from its header and body. The
+ * drag is recognised, once and for the whole gesture, on the first move past
+ * the slop and when the move is vertical-dominant: downward only while the
+ * body is scrolled to the top, upward (to expand) only from the header, so an
+ * upward move in the body stays a scroll. Anything else is left to the browser, and
  * `touchmove` is only default-prevented once the drag is recognised. Native
  * listeners on the dialog, never React handlers, so the touches of a nested
  * sheet (a React-tree child, a DOM sibling) never reach its parent. The click
@@ -36,45 +46,78 @@ export function useSheetContentDrag({
 	bodyRef,
 	footerSlot,
 	core,
-	isEnabled,
+	canDragDown,
+	canDragUp,
 }: Readonly<UseSheetContentDragInput>): void {
 	const coreRef = useRef(core);
 	const footerSlotRef = useRef(footerSlot);
+	const canDragDownRef = useRef(canDragDown);
+	const canDragUpRef = useRef(canDragUp);
 	const gestureRef = useRef<TouchGesture>({ phase: 'idle' });
 	const isClickSwallowedRef = useRef(false);
 
 	useLayoutEffect(() => {
 		coreRef.current = core;
 		footerSlotRef.current = footerSlot;
+		canDragDownRef.current = canDragDown;
+		canDragUpRef.current = canDragUp;
 	});
 
 	useEffect(() => {
 		const dialog = dialogRef.current;
-		if (dialog === null || !isEnabled) return;
+		if (dialog === null) return;
 		let swallowTimeoutId: ReturnType<typeof setTimeout> | undefined;
 
 		const isAtTop = () => (bodyRef.current?.scrollTop ?? 0) <= 0;
 
-		const isEligibleStart = (event: TouchEvent) => {
-			const footer = footerSlotRef.current;
+		const isInFooter = (target: EventTarget | null) =>
+			target instanceof Node &&
+			footerSlotRef.current?.contains(target) === true;
+
+		const isInHeader = (target: EventTarget | null) =>
+			target instanceof Node &&
+			dialog.contains(target) &&
+			!bodyRef.current?.contains(target) &&
+			!isInFooter(target);
+
+		const createPendingGesture = (event: TouchEvent): TouchGesture => {
+			const touch = event.touches[0];
 			const boundaries = [dialog, bodyRef.current].filter(
 				(element) => element !== null
 			);
-			return (
-				event.touches.length === 1 &&
-				isAtTop() &&
-				!(event.target instanceof Node && footer?.contains(event.target)) &&
-				!isSheetDragExcluded(event.target, boundaries)
-			);
+			const isFromBody = !isInHeader(event.target);
+			const canDragDown = canDragDownRef.current && (!isFromBody || isAtTop());
+			const canDragUp = canDragUpRef.current && isInHeader(event.target);
+			const isExcluded =
+				event.touches.length !== 1 ||
+				isInFooter(event.target) ||
+				isSheetDragExcluded(event.target, boundaries);
+			if (isExcluded || !(canDragDown || canDragUp))
+				return { phase: 'ignored' };
+			return {
+				phase: 'pending',
+				startX: touch.clientX,
+				startY: touch.clientY,
+				canDragDown,
+				canDragUp,
+				isFromBody,
+			};
+		};
+
+		const abandonGesture = () => {
+			const wasDragging = gestureRef.current.phase === 'dragging';
+			gestureRef.current = { phase: 'ignored' };
+			if (wasDragging) coreRef.current.cancel();
 		};
 
 		const handleTouchStart = (event: TouchEvent) => {
 			clearTimeout(swallowTimeoutId);
 			isClickSwallowedRef.current = false;
-			const touch = event.touches[0];
-			gestureRef.current = isEligibleStart(event)
-				? { phase: 'pending', startX: touch.clientX, startY: touch.clientY }
-				: { phase: 'ignored' };
+			if (event.touches.length !== 1) {
+				abandonGesture();
+				return;
+			}
+			gestureRef.current = createPendingGesture(event);
 		};
 
 		const recognise = (
@@ -86,17 +129,25 @@ export function useSheetContentDrag({
 			if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) <= RECOGNITION_SLOP_PX) {
 				return;
 			}
-			const isDownwardDrag =
-				deltaY > 0 && Math.abs(deltaY) > Math.abs(deltaX) && isAtTop();
-			if (!isDownwardDrag) {
+			const isVertical = Math.abs(deltaY) > Math.abs(deltaX);
+			const direction = deltaY > 0 ? 'down' : 'up';
+			const isAllowed =
+				direction === 'down'
+					? gesture.canDragDown && (!gesture.isFromBody || isAtTop())
+					: gesture.canDragUp;
+			if (!isVertical || !isAllowed) {
 				gestureRef.current = { phase: 'ignored' };
 				return;
 			}
 			gestureRef.current = { phase: 'dragging' };
-			coreRef.current.begin(gesture.startY);
+			coreRef.current.begin(gesture.startY, direction);
 		};
 
 		const handleTouchMove = (event: TouchEvent) => {
+			if (event.touches.length !== 1) {
+				abandonGesture();
+				return;
+			}
 			const touch = event.touches[0];
 			const gesture = gestureRef.current;
 			if (gesture.phase === 'pending') recognise(gesture, touch);
@@ -143,5 +194,5 @@ export function useSheetContentDrag({
 			dialog.removeEventListener('touchcancel', handleTouchCancel);
 			dialog.removeEventListener('click', handleClickCapture, true);
 		};
-	}, [dialogRef, bodyRef, isEnabled]);
+	}, [dialogRef, bodyRef]);
 }
