@@ -4,6 +4,8 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ## [Unreleased]
 
+## [5.10.0] - 2026-11-29
+
 ### Added
 
 - `BottomSheet`: a modal sheet attached to the bottom edge at every viewport width, with the same focus handling, stacking and footer slot as `Drawer`. `height="auto"` fits the content and `height="fixed"` uses a stable height, both sized by the `--ms-sheet-height` custom property (default `85svh`). `expandable` adds a full-screen button in the header (`onExpandedChange` reports it), and dragging the handle or the header up also expands the sheet; an upward move in the body still scrolls. Drag the handle with a mouse or pen, or the header and body with a finger when the body is scrolled to the top, to close it; a dismiss guard that refuses puts it back in place. The sheet stays above the virtual keyboard. Dragging has been tested in Chromium only, not yet on a phone nor in iOS Safari.
@@ -650,7 +652,8 @@ No user-visible changes.
 - Hooks: `useClientOnly` and the `withClientOnly` HOC run logic or render only on the client, `useIsClient` tells whether the component is mounted on the client, and `useRunAfterAnimation` runs a callback once a CSS animation ends.
 - Utilities and types: `applyTheme` applies the light or dark theme to the document, and the `Theme` type.
 
-[Unreleased]: https://github.com/minimalstuff/ui/compare/5.9.0...HEAD
+[Unreleased]: https://github.com/minimalstuff/ui/compare/5.10.0...HEAD
+[5.10.0]: https://github.com/minimalstuff/ui/compare/5.9.0...5.10.0
 [5.9.0]: https://github.com/minimalstuff/ui/compare/5.8.0...5.9.0
 [5.8.0]: https://github.com/minimalstuff/ui/compare/5.7.2...5.8.0
 [5.7.2]: https://github.com/minimalstuff/ui/compare/5.7.1...5.7.2
