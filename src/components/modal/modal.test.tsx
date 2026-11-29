@@ -480,7 +480,7 @@ describe('Modal', () => {
 			});
 			void Modal.call({ title: 'Hello', children: 'Body' });
 			void Modal.call({ 'aria-label': 'Notice', children: 'Body' });
-			void ({ 'aria-label': 'Notice', children: 'Body' } satisfies ModalProps);
+			({ 'aria-label': 'Notice', children: 'Body' }) satisfies ModalProps;
 			Modal.update({ title: 'Updated' });
 		};
 
