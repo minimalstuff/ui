@@ -4,10 +4,15 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ## [Unreleased]
 
+### Added
+
+- `Drawer`, `Modal` and `ConfirmModal` take a `returnFocusRef` prop: when the dialog closes, focus goes to that element if it is in the page, instead of the element that opened the dialog. Use it when the opener may be gone by then (a deleted row, an emptied list), so focus lands in one move instead of falling to `<main>` first.
+
 ### Changed
 
 - The `zustand` dependency now requires `^5.1.0` (was `^5.0.16`); consumers that pin their own `zustand` below 5.1.0 get it upgraded.
 - `Button` receiving the `disabledReason` prop, even as `undefined` or `''`, is now always wrapped in a `<span>` (`display: contents` while there is no reason, so layout does not change). A parent selector that targets the button directly (`[&>button]:`, `space-x-*`, `divide-*`, `first:`/`last:` from a group) reaches the wrapper instead. Buttons that never receive the prop are unchanged.
+- `Modal` and `ConfirmModal` return focus to `<main>` on close when the element that opened them is gone or never had focus (opened from a timer, or a click in Safari), instead of letting it fall to `<body>`. `Drawer` and `BottomSheet`, which already fell back to `<main>` when the opener was gone, now do it too when nothing had focus.
 
 ### Fixed
 

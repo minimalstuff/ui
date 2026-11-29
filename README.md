@@ -137,6 +137,18 @@ Drag the handle (mouse, pen) or the header and body (touch, once the body is scr
 
 While a `Modal` or `Drawer` is open, page scroll is locked on `<html>`. The scrollbar width this frees is compensated with right padding on `<html>`, so the page does not shift. That padding does not move `position: fixed` elements: anchor right-aligned ones with `right: var(--scrollbar-compensation, 0px)`. Paint the page background on `<html>` or `<body>` rather than only on a wrapper element, or the padding shows the root's background as a strip on the right.
 
+### Choose where focus goes when a modal or drawer closes
+
+When a `Modal`, `ConfirmModal`, `Drawer` or `BottomSheet` closes, focus goes back to the element that opened it, else to `<main>`. When that element may be gone by then (the row a `ConfirmModal` deleted, a list the drawer emptied), pass `returnFocusRef` to `Drawer`, `Modal` or `ConfirmModal`: focus goes there first, in one move. The element must be focusable (`tabIndex={-1}` on a heading or container).
+
+```tsx
+const listHeadingRef = useRef<HTMLHeadingElement>(null)
+
+<h2 ref={listHeadingRef} tabIndex={-1}>Corrections</h2>
+…
+ConfirmModal.call({ title: 'Delete this correction?', returnFocusRef: listHeadingRef })
+```
+
 ### Touch targets
 
 Controls keep their compact size unless you opt in. Set `--ms-control-min-height` and every styled control grows to at least that height: `Button`, `IconButton` (width too, so it stays square), `Input`, `Select`, `Combobox`, `MultiCombobox`, the tabs of `Tabs`, and so `SplitButton` and `CopyButton`, which are built from them. Components with `unstyled` do not read it. `Textarea`, `Checkbox`, `RadioOptions`, `Switch`, `Badge` and `Kbd` are left out.

@@ -11,6 +11,7 @@ import {
 } from '#components/modal/modal_sheet_classes';
 import { useKeyboardScrollRegion } from '#components/modal/use_keyboard_scroll_region';
 import { useModalDialog } from '#components/modal/use_modal_dialog';
+import { getMainElement } from '#components/shared/get_main_element';
 import { RADIUS_CLASSES, type Radius } from '#components/shared/radius';
 import {
 	OVERLAY_BG,
@@ -56,6 +57,8 @@ interface ModalShellProps {
 	role?: ModalRole;
 	/** Wins over the first-tabbable rule for where focus lands on open, once it holds an element. */
 	initialFocusRef?: RefObject<HTMLElement | null>;
+	/** Where focus goes when the dialog closes, when it holds a connected element; wins over the element focused when the dialog opened. Use it when the opener may be gone by then (a deleted row, an emptied list). Must be focusable: give a heading or container `tabIndex={-1}`. Read when the dialog closes, so it may point at an element rendered after it opened. */
+	returnFocusRef?: RefObject<HTMLElement | null>;
 	/** Names the dialog when there is no `title`; ignored when `title` is set since the title labels it. */
 	'aria-label'?: string;
 }
@@ -95,6 +98,7 @@ export function ModalShell({
 	closeLabel,
 	role = 'dialog',
 	initialFocusRef,
+	returnFocusRef,
 	'aria-label': ariaLabel,
 }: Readonly<ModalShellProps>) {
 	const titleId = useId();
@@ -107,7 +111,14 @@ export function ModalShell({
 		isVisible,
 		handleBackdropClick,
 		handleBackdropMouseDown,
-	} = useModalDialog({ isEnded, onDismiss, dismissible, initialFocusRef });
+	} = useModalDialog({
+		isEnded,
+		onDismiss,
+		dismissible,
+		initialFocusRef,
+		returnFocusRef,
+		getFocusFallback: getMainElement,
+	});
 
 	useWarnUnnamed(
 		'Modal',

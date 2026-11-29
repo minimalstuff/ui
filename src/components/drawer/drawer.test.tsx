@@ -187,6 +187,110 @@ describe('Drawer', () => {
 		main.remove();
 	});
 
+	test('should move focus to returnFocusRef on close even when the opener is still connected', () => {
+		vi.useFakeTimers();
+		const opener = document.createElement('button');
+		const target = document.createElement('h1');
+		target.tabIndex = -1;
+		document.body.append(opener, target);
+		opener.focus();
+		const returnFocusRef = { current: target };
+		const { rerender } = renderDrawer({ returnFocusRef });
+
+		rerenderDrawer(rerender, { isOpen: false, returnFocusRef });
+
+		expect(target).toHaveFocus();
+		opener.remove();
+		target.remove();
+	});
+
+	test('should fall back to the opener when returnFocusRef.current is null', () => {
+		vi.useFakeTimers();
+		const opener = document.createElement('button');
+		document.body.appendChild(opener);
+		opener.focus();
+		const returnFocusRef = { current: null };
+		const { rerender } = renderDrawer({ returnFocusRef });
+
+		rerenderDrawer(rerender, { isOpen: false, returnFocusRef });
+
+		expect(opener).toHaveFocus();
+		opener.remove();
+	});
+
+	test('should fall back to main when the opener and returnFocusRef are both gone', () => {
+		vi.useFakeTimers();
+		const main = document.createElement('main');
+		const opener = document.createElement('button');
+		document.body.append(main, opener);
+		opener.focus();
+		const returnFocusRef = { current: null };
+		const { rerender } = renderDrawer({ returnFocusRef });
+		opener.remove();
+
+		rerenderDrawer(rerender, { isOpen: false, returnFocusRef });
+
+		expect(main).toHaveFocus();
+		main.remove();
+	});
+
+	test('should skip a non-focusable returnFocusRef target and use the opener', () => {
+		vi.useFakeTimers();
+		const opener = document.createElement('button');
+		const target = document.createElement('button');
+		target.disabled = true;
+		document.body.append(opener, target);
+		opener.focus();
+		const returnFocusRef = { current: target };
+		const { rerender } = renderDrawer({ returnFocusRef });
+
+		rerenderDrawer(rerender, { isOpen: false, returnFocusRef });
+
+		expect(opener).toHaveFocus();
+		opener.remove();
+		target.remove();
+	});
+
+	test('should not steal focus back when a new returnFocusRef object arrives during the exit', () => {
+		vi.useFakeTimers();
+		const opener = document.createElement('button');
+		const elsewhere = document.createElement('button');
+		const target = document.createElement('h1');
+		target.tabIndex = -1;
+		document.body.append(opener, elsewhere, target);
+		opener.focus();
+		const { rerender } = renderDrawer({ returnFocusRef: { current: target } });
+		rerenderDrawer(rerender, {
+			isOpen: false,
+			returnFocusRef: { current: target },
+		});
+
+		elsewhere.focus();
+		rerenderDrawer(rerender, {
+			isOpen: false,
+			returnFocusRef: { current: target },
+		});
+
+		expect(elsewhere).toHaveFocus();
+		opener.remove();
+		elsewhere.remove();
+		target.remove();
+	});
+
+	test('should fall back to main when nothing was focused at open', () => {
+		vi.useFakeTimers();
+		const main = document.createElement('main');
+		document.body.appendChild(main);
+		if (document.activeElement instanceof HTMLElement)
+			document.activeElement.blur();
+		const { rerender } = renderDrawer();
+
+		rerenderDrawer(rerender, { isOpen: false });
+
+		expect(main).toHaveFocus();
+		main.remove();
+	});
+
 	test('should call onClose when Escape is pressed', () => {
 		const { onClose } = renderDrawer();
 		pressEscape();

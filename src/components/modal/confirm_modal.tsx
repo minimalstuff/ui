@@ -1,4 +1,4 @@
-import { type ReactNode, useRef, useState } from 'react';
+import { type ReactNode, type RefObject, useRef, useState } from 'react';
 import { createCallable } from 'react-call';
 
 import { Button, type ButtonColor } from '#components/button/button';
@@ -25,6 +25,8 @@ export interface ConfirmModalProps {
 	closeLabel?: string;
 	onConfirm?: () => void | Promise<void>;
 	onError?: (error: unknown) => void;
+	/** Where focus goes when the dialog closes, when it holds a connected element; wins over the element focused when the dialog opened. Use it when the opener may be gone by then (a deleted row, an emptied list). Must be focusable: give a heading or container `tabIndex={-1}`. Read when the dialog closes, so it may point at an element rendered after it opened. */
+	returnFocusRef?: RefObject<HTMLElement | null>;
 }
 
 export type ConfirmModalResponse = boolean;
@@ -44,6 +46,7 @@ export const ConfirmModal = createCallable<
 		closeLabel,
 		onConfirm,
 		onError,
+		returnFocusRef,
 	}) => {
 		useDisableHotkeysWhileMounted();
 		const [isConfirming, setIsConfirming] = useState(false);
@@ -83,6 +86,7 @@ export const ConfirmModal = createCallable<
 				closeLabel={closeLabel}
 				role="alertdialog"
 				initialFocusRef={cancelButtonRef}
+				returnFocusRef={returnFocusRef}
 				footer={
 					<>
 						<Button

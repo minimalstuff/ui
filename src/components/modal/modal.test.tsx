@@ -197,6 +197,74 @@ describe('Modal', () => {
 		expect(trigger).toHaveFocus();
 	});
 
+	test('should move focus to returnFocusRef on close', async () => {
+		render(
+			<>
+				<button type="button">Open</button>
+				<h1 tabIndex={-1}>Page title</h1>
+				<Modal />
+			</>
+		);
+		screen.getByRole('button', { name: 'Open' }).focus();
+		const returnFocusRef = {
+			current: screen.getByRole('heading', { name: 'Page title' }),
+		};
+
+		let result: Promise<void> = Promise.resolve();
+		act(() => {
+			result = Modal.call({ title: 'Hello', children: 'Body', returnFocusRef });
+		});
+		await screen.findByText('Hello');
+		fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+		await result;
+
+		expect(returnFocusRef.current).toHaveFocus();
+	});
+
+	test('should fall back to main when the opener was removed and no returnFocusRef is given', async () => {
+		render(
+			<>
+				<main />
+				<Modal />
+			</>
+		);
+		const opener = document.createElement('button');
+		document.body.appendChild(opener);
+		opener.focus();
+
+		let result: Promise<void> = Promise.resolve();
+		act(() => {
+			result = Modal.call({ title: 'Hello', children: 'Body' });
+		});
+		await screen.findByText('Hello');
+		opener.remove();
+		fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+		await result;
+
+		expect(screen.getByRole('main')).toHaveFocus();
+	});
+
+	test('should fall back to main when nothing was focused at open', async () => {
+		render(
+			<>
+				<main />
+				<Modal />
+			</>
+		);
+		if (document.activeElement instanceof HTMLElement)
+			document.activeElement.blur();
+
+		let result: Promise<void> = Promise.resolve();
+		act(() => {
+			result = Modal.call({ title: 'Hello', children: 'Body' });
+		});
+		await screen.findByText('Hello');
+		fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+		await result;
+
+		expect(screen.getByRole('main')).toHaveFocus();
+	});
+
 	test('renders a ModalFooter as a pinned footer, outside the scrollable content region', async () => {
 		render(<Modal />);
 
