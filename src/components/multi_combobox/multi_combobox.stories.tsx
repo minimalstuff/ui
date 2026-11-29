@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
-import { page } from 'vitest/browser';
 
 import {
 	MultiCombobox,
 	type MultiComboboxOption,
 } from '#components/multi_combobox/multi_combobox';
+import { setViewport } from '#storybook/browser_page';
 import {
 	expectActiveOptionInView,
 	expectBoundedOptionCount,
@@ -872,7 +872,7 @@ export const WideDropdownNarrowViewport: Story = {
 	play: async ({ canvasElement }) => {
 		const previousWidth = window.innerWidth;
 		const previousHeight = window.innerHeight;
-		await page.viewport(NARROW_VIEWPORT_WIDTH, NARROW_VIEWPORT_HEIGHT);
+		await setViewport(NARROW_VIEWPORT_WIDTH, NARROW_VIEWPORT_HEIGHT);
 		try {
 			const canvas = within(canvasElement);
 			await userEvent.click(canvas.getByRole('combobox', { name: 'Fruit' }));
@@ -890,7 +890,7 @@ export const WideDropdownNarrowViewport: Story = {
 				await expect(root.scrollWidth).toBeLessThanOrEqual(root.clientWidth);
 			});
 		} finally {
-			await page.viewport(previousWidth, previousHeight);
+			await setViewport(previousWidth, previousHeight);
 		}
 	},
 };

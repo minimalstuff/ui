@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
-import { page } from 'vitest/browser';
 
 import { Button } from '#components/button/button';
 import { Modal } from '#components/modal/modal';
@@ -9,6 +8,7 @@ import { ModalFooter } from '#components/modal/modal_footer';
 import { toast } from '#components/toast/toast';
 import { Toaster, type ToasterProps } from '#components/toast/toaster';
 import { useToastStore } from '#stores/toast_store/toast_store';
+import { setViewport } from '#storybook/browser_page';
 import { getPortalScope } from '#storybook/play_helpers';
 
 const DESKTOP_VIEWPORT = { width: 1024, height: 768 };
@@ -309,7 +309,7 @@ export const OverAModalKeepsItsCloseButtonClickable: Story = {
 
 export const OverAPhoneSheetKeepsItsFooterClickable: Story = {
 	play: async ({ canvasElement }) => {
-		await page.viewport(PHONE_VIEWPORT.width, PHONE_VIEWPORT.height);
+		await setViewport(PHONE_VIEWPORT.width, PHONE_VIEWPORT.height);
 		try {
 			const body = getPortalScope(canvasElement);
 			await clickButton(canvasElement, 'Open sheet');
@@ -335,7 +335,7 @@ export const OverAPhoneSheetKeepsItsFooterClickable: Story = {
 			);
 			await expect(footerButton.contains(hit)).toBe(true);
 		} finally {
-			await page.viewport(DESKTOP_VIEWPORT.width, DESKTOP_VIEWPORT.height);
+			await setViewport(DESKTOP_VIEWPORT.width, DESKTOP_VIEWPORT.height);
 		}
 	},
 };
@@ -344,7 +344,7 @@ const SHORT_VIEWPORT = { width: 320, height: 256 };
 
 export const ShortViewportKeepsEveryCloseButtonReachable: Story = {
 	play: async ({ canvasElement }) => {
-		await page.viewport(SHORT_VIEWPORT.width, SHORT_VIEWPORT.height);
+		await setViewport(SHORT_VIEWPORT.width, SHORT_VIEWPORT.height);
 		try {
 			await Array.from({ length: STACK_SIZE }).reduce<Promise<void>>(
 				(previous) =>
@@ -374,7 +374,7 @@ export const ShortViewportKeepsEveryCloseButtonReachable: Story = {
 				await expect(oldestClose.contains(hit)).toBe(true);
 			});
 		} finally {
-			await page.viewport(DESKTOP_VIEWPORT.width, DESKTOP_VIEWPORT.height);
+			await setViewport(DESKTOP_VIEWPORT.width, DESKTOP_VIEWPORT.height);
 		}
 	},
 };
@@ -382,7 +382,7 @@ export const ShortViewportKeepsEveryCloseButtonReachable: Story = {
 export const RaisedOffsetKeepsTheStackInsideTheViewport: Story = {
 	play: async ({ canvasElement }) => {
 		const RAISED_OFFSET = '6rem';
-		await page.viewport(SHORT_VIEWPORT.width, SHORT_VIEWPORT.height);
+		await setViewport(SHORT_VIEWPORT.width, SHORT_VIEWPORT.height);
 		document.documentElement.style.setProperty(
 			'--ms-toast-offset-bottom',
 			RAISED_OFFSET
@@ -402,7 +402,7 @@ export const RaisedOffsetKeepsTheStackInsideTheViewport: Story = {
 			await expect(rect.bottom).toBeLessThanOrEqual(window.innerHeight);
 		} finally {
 			document.documentElement.style.removeProperty('--ms-toast-offset-bottom');
-			await page.viewport(DESKTOP_VIEWPORT.width, DESKTOP_VIEWPORT.height);
+			await setViewport(DESKTOP_VIEWPORT.width, DESKTOP_VIEWPORT.height);
 		}
 	},
 };
@@ -441,7 +441,7 @@ async function expectToasterAtCorner(
 	canvasElement: HTMLElement,
 	{ isTop, horizontal }: Readonly<Corner>
 ) {
-	await page.viewport(DESKTOP_VIEWPORT.width, DESKTOP_VIEWPORT.height);
+	await setViewport(DESKTOP_VIEWPORT.width, DESKTOP_VIEWPORT.height);
 	await clickButton(canvasElement, 'Info');
 	await waitFor(() => expect(getToasts(canvasElement)).toHaveLength(1));
 	const rect = getToasts(canvasElement)[0].getBoundingClientRect();
