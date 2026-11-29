@@ -43,7 +43,7 @@
 	},
 	"scripts": {
 		"dev": "storybook dev -p ${STORYBOOK_PORT:-6006}",
-		"build": "tsc -b && VITE_BUILD_LIB=1 vite build && node scripts/verify_bundled_types.ts && node scripts/verify_css_cascade.ts",
+		"build": "tsc -b && VITE_BUILD_LIB=1 vite build && node scripts/verify_bundled_types.ts && node scripts/verify_css_cascade.ts && node scripts/verify_tree_shaking.ts",
 		"lint": "oxlint . --deny-warnings",
 		"test": "vitest run --config vitest.ci.config.ts",
 		"test:stories": "vitest run",
