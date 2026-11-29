@@ -7,6 +7,11 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 ### Changed
 
 - The `zustand` dependency now requires `^5.1.0` (was `^5.0.16`); consumers that pin their own `zustand` below 5.1.0 get it upgraded.
+- `Button` receiving the `disabledReason` prop, even as `undefined` or `''`, is now always wrapped in a `<span>` (`display: contents` while there is no reason, so layout does not change). A parent selector that targets the button directly (`[&>button]:`, `space-x-*`, `divide-*`, `first:`/`last:` from a group) reaches the wrapper instead. Buttons that never receive the prop are unchanged.
+
+### Fixed
+
+- `Button` keeps keyboard focus when its `disabledReason` appears or disappears (a countdown that ends, a check that finishes); it used to be recreated and focus fell to the page.
 
 ## [5.10.0] - 2026-11-29
 
