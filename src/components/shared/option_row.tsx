@@ -7,6 +7,7 @@ import {
 	type ChoiceOption,
 } from '#components/shared/option_card_styles';
 import { type Radius } from '#components/shared/radius';
+import { useWarnAccessibleLabel } from '#components/shared/use_warn_accessible_label';
 
 interface OptionRowProps {
 	item: ChoiceOption;
@@ -42,6 +43,8 @@ export function OptionRow({
 	control,
 	indicator,
 }: Readonly<OptionRowProps>) {
+	useWarnAccessibleLabel(item.label, item.accessibleLabel);
+
 	return (
 		<label
 			htmlFor={htmlFor}
@@ -78,6 +81,7 @@ export function OptionRow({
 					)}
 					<span
 						lang={item.lang}
+						aria-hidden={item.accessibleLabel ? 'true' : undefined}
 						className={clsx(
 							'select-none text-sm font-medium',
 							isSelected
@@ -89,6 +93,11 @@ export function OptionRow({
 					>
 						{item.label}
 					</span>
+					{item.accessibleLabel && (
+						<span className="sr-only" lang={item.lang}>
+							{item.accessibleLabel}
+						</span>
+					)}
 				</span>
 				{item.description && (
 					<span

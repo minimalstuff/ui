@@ -16,6 +16,10 @@ import {
 export interface ChoiceOption {
 	value: string;
 	label: string;
+	/**
+	 * Accessible name of the option when `label` is an abbreviation (`'Lu'` for `'Lundi'`). Must start with the visible `label` so voice-control users can say what they see (WCAG 2.5.3).
+	 */
+	accessibleLabel?: string;
 	description?: string;
 	icon?: string;
 	disabled?: boolean;

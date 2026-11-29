@@ -30,6 +30,9 @@ export interface RadioOptionsProps extends Omit<
 	unstyled?: boolean;
 	className?: string;
 	wrapperClassName?: string;
+	/**
+	 * Set on the `<fieldset>`; option inputs get `${id}-0`, `${id}-1`… An error summary linking to `#id` scrolls to the group; pass `tabIndex={-1}` too if the link must move focus onto it (the group's `aria-describedby` already includes the error).
+	 */
 	id?: string;
 }
 
@@ -71,6 +74,7 @@ export function RadioOptions({
 
 	return (
 		<fieldset
+			id={groupId}
 			className={clsx('m-0 border-0 p-0', wrapperClassName)}
 			role="radiogroup"
 			disabled={disabled}
@@ -88,7 +92,7 @@ export function RadioOptions({
 			<div
 				className={clsx(
 					orientation === 'horizontal'
-						? 'flex flex-row gap-2'
+						? 'flex flex-row flex-wrap gap-2'
 						: 'flex flex-col gap-2'
 				)}
 			>

@@ -1,7 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
+import { expect } from 'storybook/test';
 
 import { CheckboxOptions } from '#components/checkbox_options/checkbox_options';
+import { setViewport } from '#storybook/browser_page';
+
+const NARROW_VIEWPORT_WIDTH = 320;
+const NARROW_VIEWPORT_HEIGHT = 640;
 
 const meta = {
 	title: 'Components/CheckboxOptions',
@@ -144,6 +149,39 @@ export const Horizontal: Story = {
 			{ value: 'md', label: 'Medium' },
 			{ value: 'lg', label: 'Large' },
 		],
+	},
+};
+
+export const DayPicker: Story = {
+	args: {
+		label: 'Jours',
+		orientation: 'horizontal',
+		defaultValues: ['1', '3'],
+		options: [
+			{ value: '1', label: 'Lu', accessibleLabel: 'Lundi', lang: 'fr' },
+			{ value: '2', label: 'Ma', accessibleLabel: 'Mardi', lang: 'fr' },
+			{ value: '3', label: 'Me', accessibleLabel: 'Mercredi', lang: 'fr' },
+			{ value: '4', label: 'Je', accessibleLabel: 'Jeudi', lang: 'fr' },
+			{ value: '5', label: 'Ve', accessibleLabel: 'Vendredi', lang: 'fr' },
+			{ value: '6', label: 'Sa', accessibleLabel: 'Samedi', lang: 'fr' },
+			{ value: '7', label: 'Di', accessibleLabel: 'Dimanche', lang: 'fr' },
+		],
+	},
+};
+
+export const DayPickerWrapsOnANarrowScreen: Story = {
+	...DayPicker,
+	tags: ['!dev', '!autodocs'],
+	play: async ({ canvasElement }) => {
+		const previousWidth = window.innerWidth;
+		const previousHeight = window.innerHeight;
+		await setViewport(NARROW_VIEWPORT_WIDTH, NARROW_VIEWPORT_HEIGHT);
+		try {
+			const root = canvasElement.ownerDocument.documentElement;
+			await expect(root.scrollWidth).toBeLessThanOrEqual(root.clientWidth);
+		} finally {
+			await setViewport(previousWidth, previousHeight);
+		}
 	},
 };
 
