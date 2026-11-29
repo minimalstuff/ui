@@ -62,6 +62,7 @@ export function BottomSheetDialog({
 	dismissible,
 	closeLabel,
 	initialFocusRef,
+	returnFocusRef,
 }: Readonly<BottomSheetDialogProps>) {
 	useDisableHotkeysWhileMounted();
 	const titleId = useId();
@@ -82,6 +83,7 @@ export function BottomSheetDialog({
 		onDismiss: dismiss,
 		dismissible,
 		initialFocusRef,
+		returnFocusRef,
 		initialFocusFallbackScope: 'content',
 		getFocusFallback: getMainElement,
 	});

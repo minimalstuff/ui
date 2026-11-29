@@ -6,7 +6,7 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ### Added
 
-- `Drawer`, `Modal` and `ConfirmModal` take a `returnFocusRef` prop: when the dialog closes, focus goes to that element if it is in the page, instead of the element that opened the dialog. Use it when the opener may be gone by then (a deleted row, an emptied list), so focus lands in one move instead of falling to `<main>` first.
+- `Drawer`, `BottomSheet`, `Modal` and `ConfirmModal` take a `returnFocusRef` prop: when the dialog closes, focus goes to that element if it is in the page, instead of the element that opened the dialog. Use it when the opener may be gone by then (a deleted row, an emptied list), so focus lands in one move instead of falling to `<main>` first.
 - `CheckboxOptions` and `RadioOptions` options take an `accessibleLabel`: the option's accessible name when its visible `label` is an abbreviation (`label: 'Lu'`, `accessibleLabel: 'Lundi'`). It must start with the visible label; a development warning says when it does not.
 
 ### Changed

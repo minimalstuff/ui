@@ -139,7 +139,7 @@ While a `Modal` or `Drawer` is open, page scroll is locked on `<html>`. The scro
 
 ### Choose where focus goes when a modal or drawer closes
 
-When a `Modal`, `ConfirmModal`, `Drawer` or `BottomSheet` closes, focus goes back to the element that opened it, else to `<main>`. When that element may be gone by then (the row a `ConfirmModal` deleted, a list the drawer emptied), pass `returnFocusRef` to `Drawer`, `Modal` or `ConfirmModal`: focus goes there first, in one move. The element must be focusable (`tabIndex={-1}` on a heading or container).
+When a `Modal`, `ConfirmModal`, `Drawer` or `BottomSheet` closes, focus goes back to the element that opened it, else to `<main>`. When that element may be gone by then (the row a `ConfirmModal` deleted, a list the drawer emptied), pass `returnFocusRef` to `Drawer`, `BottomSheet`, `Modal` or `ConfirmModal`: focus goes there first, in one move. The element must be focusable (`tabIndex={-1}` on a heading or container).
 
 ```tsx
 const listHeadingRef = useRef<HTMLHeadingElement>(null)

@@ -40,6 +40,22 @@ function getHandle(): HTMLElement | null {
 	return getDialog().querySelector('[data-sheet-handle]');
 }
 
+function rerenderSheet(
+	rerender: (ui: React.ReactElement) => void,
+	props: Partial<BottomSheetProps>
+) {
+	rerender(
+		<BottomSheet
+			isOpen
+			onClose={vi.fn<() => void>()}
+			title="Details"
+			{...props}
+		>
+			Body
+		</BottomSheet>
+	);
+}
+
 afterEach(() => {
 	vi.useRealTimers();
 });
@@ -299,5 +315,50 @@ describe('BottomSheet onExited', () => {
 		});
 		expect(onExited).toHaveBeenCalledTimes(1);
 		expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+	});
+
+	test('should move focus to returnFocusRef on close even when the opener is still connected', () => {
+		vi.useFakeTimers();
+		const opener = document.createElement('button');
+		const target = document.createElement('h1');
+		target.tabIndex = -1;
+		document.body.append(opener, target);
+		opener.focus();
+		const returnFocusRef = { current: target };
+		const { rerender } = renderSheet({ returnFocusRef });
+
+		rerenderSheet(rerender, { isOpen: false, returnFocusRef });
+
+		expect(target).toHaveFocus();
+		opener.remove();
+		target.remove();
+	});
+
+	test('should fall back to the opener when returnFocusRef.current is null', () => {
+		vi.useFakeTimers();
+		const opener = document.createElement('button');
+		document.body.appendChild(opener);
+		opener.focus();
+		const returnFocusRef = { current: null };
+		const { rerender } = renderSheet({ returnFocusRef });
+
+		rerenderSheet(rerender, { isOpen: false, returnFocusRef });
+
+		expect(opener).toHaveFocus();
+		opener.remove();
+	});
+
+	test('should fall back to main when nothing was focused at open', () => {
+		vi.useFakeTimers();
+		const main = document.createElement('main');
+		document.body.appendChild(main);
+		if (document.activeElement instanceof HTMLElement)
+			document.activeElement.blur();
+		const { rerender } = renderSheet();
+
+		rerenderSheet(rerender, { isOpen: false });
+
+		expect(main).toHaveFocus();
+		main.remove();
 	});
 });
