@@ -124,7 +124,7 @@ pnpm install
 pnpm dev
 ```
 
-`pnpm dev` starts Storybook on port 6006.
+`pnpm dev` starts Storybook on port 6006, or on `STORYBOOK_PORT` when set (devslot sets it per checkout).
 
 Before pushing, run what CI runs (see [`ci.yml`](.github/workflows/ci.yml)):
 

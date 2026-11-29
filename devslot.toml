@@ -1,0 +1,7 @@
+run = "pnpm storybook"
+
+[ports]
+extra = ["STORYBOOK_PORT"]
+
+[web]
+port = "STORYBOOK_PORT"
