@@ -6,6 +6,16 @@ import { build } from 'vite';
 
 type Specificity = readonly [number, number, number];
 
+type ConsumerTargetSet = {
+	readonly name: string;
+	readonly cssTarget: readonly string[] | undefined;
+};
+
+type StylesheetToCheck = {
+	readonly origin: string;
+	readonly content: string;
+};
+
 const STYLESHEET_PATH = 'dist/minimalstuff-ui.css';
 const NO_SPECIFICITY: Specificity = [0, 0, 0];
 const MAXIMUM_ARGUMENT_PSEUDO_CLASSES = new Set([
@@ -18,6 +28,17 @@ const MAXIMUM_ARGUMENT_PSEUDO_CLASSES = new Set([
 ]);
 const IS_FUNCTION_PATTERN = /:(?:is|matches|-webkit-any|-moz-any)\(/g;
 const REMINIFIED_ENTRY_FILE_NAME = 'entry.js';
+const CONSUMER_TARGET_SETS: readonly ConsumerTargetSet[] = [
+	{ name: "Vite's default targets", cssTarget: undefined },
+	{
+		name: 'older targets (es2020, edge88, firefox78, chrome87, safari14)',
+		cssTarget: ['es2020', 'edge88', 'firefox78', 'chrome87', 'safari14'],
+	},
+	{
+		name: 'recent targets (chrome120, firefox121, safari17)',
+		cssTarget: ['chrome120', 'firefox121', 'safari17'],
+	},
+];
 const LEGACY_PSEUDO_ELEMENTS = new Set([
 	'before',
 	'after',
@@ -233,7 +254,10 @@ function reportMixedSpecificitySelector(
 }
 
 /** Bundles the stylesheet the way a consumer's Vite build does (default minifier and targets). */
-async function minifyLikeConsumer(stylesheetPath: string): Promise<string> {
+async function minifyLikeConsumer(
+	stylesheetPath: string,
+	cssTarget: ConsumerTargetSet['cssTarget']
+): Promise<string> {
 	const workingDirectory = await mkdtemp(path.join(tmpdir(), 'ms-ui-css-'));
 	try {
 		const entryPath = path.join(workingDirectory, REMINIFIED_ENTRY_FILE_NAME);
@@ -246,6 +270,7 @@ async function minifyLikeConsumer(stylesheetPath: string): Promise<string> {
 			logLevel: 'silent',
 			build: {
 				write: false,
+				...(cssTarget && { cssTarget: [...cssTarget] }),
 				lib: { entry: entryPath, formats: ['es'] },
 			},
 		});
@@ -262,18 +287,27 @@ async function minifyLikeConsumer(stylesheetPath: string): Promise<string> {
 	}
 }
 
-async function main(): Promise<void> {
-	const stylesheetPath = process.argv[2] ?? STYLESHEET_PATH;
-	const stylesheets = [
+async function collectStylesheets(
+	stylesheetPath: string
+): Promise<readonly StylesheetToCheck[]> {
+	const reminified = await Promise.all(
+		CONSUMER_TARGET_SETS.map(async ({ name, cssTarget }) => ({
+			origin: `after a consumer's re-minification with ${name}`,
+			content: await minifyLikeConsumer(stylesheetPath, cssTarget),
+		}))
+	);
+	return [
 		{
 			origin: 'in the published stylesheet',
 			content: readFileSync(stylesheetPath, 'utf-8'),
 		},
-		{
-			origin: "after a consumer's re-minification of the stylesheet",
-			content: await minifyLikeConsumer(stylesheetPath),
-		},
+		...reminified,
 	];
+}
+
+async function main(): Promise<void> {
+	const stylesheetPath = process.argv[2] ?? STYLESHEET_PATH;
+	const stylesheets = await collectStylesheets(stylesheetPath);
 	let hasProblem = false;
 
 	for (const { origin, content } of stylesheets) {
