@@ -145,6 +145,7 @@ const LIBRARY_SHORTCUTS: Record<string, string> = {
 };
 
 export default defineConfig({
+	mergeSelectors: false,
 	shortcuts: LIBRARY_SHORTCUTS,
 	theme: {
 		animation: {

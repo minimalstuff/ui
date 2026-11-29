@@ -8,6 +8,10 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 - The `zustand` dependency now requires `^5.1.0` (was `^5.0.16`); consumers that pin their own `zustand` below 5.1.0 get it upgraded.
 
+### Fixed
+
+- Keyboard focus outline missing in production builds on `Button`, `IconButton`, `MenuItem`, `Tabs` and the other components that hide the browser outline: the minified stylesheet let `outline-hidden` override the `focus-visible` outline (`Checkbox`, `RadioOptions` and `Switch` focus rings were affected the same way). The `Switch` error ring also stayed red-500 in dark mode.
+
 ## [5.10.0] - 2026-11-29
 
 ### Added
