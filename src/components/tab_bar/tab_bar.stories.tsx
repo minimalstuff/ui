@@ -72,18 +72,10 @@ function renderFiveLinks(labels: readonly string[]) {
 
 export const Default: Story = {
 	render: renderFiveLinks(SHORT_LABELS),
-	play: async ({ canvasElement }) => {
-		const canvas = within(canvasElement);
-		const current = canvas.getByRole('link', { name: 'Home' });
-		await expect(current).toHaveAttribute('aria-current', 'page');
-		await expect(getComputedStyle(current).fontWeight).toBe('600');
-		await expect(current.getBoundingClientRect().height).toBeGreaterThanOrEqual(
-			MINIMUM_LINK_HEIGHT_PX
-		);
-	},
 };
 
 export const CurrentStaysBlueOnHover: Story = {
+	tags: ['!dev', '!autodocs'],
 	render: renderFiveLinks(SHORT_LABELS),
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
@@ -108,20 +100,10 @@ export const Dark: Story = {
 
 export const LongFrenchLabelsOnNarrowScreen: Story = {
 	render: renderFiveLinks(LONG_LABELS),
-	play: async ({ canvasElement }) => {
-		const previousWidth = window.innerWidth;
-		const previousHeight = window.innerHeight;
-		await setViewport(NARROW_VIEWPORT_WIDTH, NARROW_VIEWPORT_HEIGHT);
-		try {
-			const root = canvasElement.ownerDocument.documentElement;
-			await expect(root.scrollWidth).toBeLessThanOrEqual(root.clientWidth);
-		} finally {
-			await setViewport(previousWidth, previousHeight);
-		}
-	},
 };
 
 export const KeyboardFocus: Story = {
+	tags: ['!dev', '!autodocs'],
 	render: renderFiveLinks(SHORT_LABELS),
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
@@ -145,6 +127,41 @@ const SIX_LONG_WORDS = [
 
 export const SixLinksWithLongWordsOnNarrowScreen: Story = {
 	render: renderFiveLinks(SIX_LONG_WORDS),
+};
+
+export const CurrentLinkIsBold: Story = {
+	...Default,
+	tags: ['!dev', '!autodocs'],
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const current = canvas.getByRole('link', { name: 'Home' });
+		await expect(current).toHaveAttribute('aria-current', 'page');
+		await expect(getComputedStyle(current).fontWeight).toBe('600');
+		await expect(current.getBoundingClientRect().height).toBeGreaterThanOrEqual(
+			MINIMUM_LINK_HEIGHT_PX
+		);
+	},
+};
+
+export const LongFrenchLabelsFitTheNarrowScreen: Story = {
+	...LongFrenchLabelsOnNarrowScreen,
+	tags: ['!dev', '!autodocs'],
+	play: async ({ canvasElement }) => {
+		const previousWidth = window.innerWidth;
+		const previousHeight = window.innerHeight;
+		await setViewport(NARROW_VIEWPORT_WIDTH, NARROW_VIEWPORT_HEIGHT);
+		try {
+			const root = canvasElement.ownerDocument.documentElement;
+			await expect(root.scrollWidth).toBeLessThanOrEqual(root.clientWidth);
+		} finally {
+			await setViewport(previousWidth, previousHeight);
+		}
+	},
+};
+
+export const LongWordsStayInsideTheirColumn: Story = {
+	...SixLinksWithLongWordsOnNarrowScreen,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const previousWidth = window.innerWidth;
 		const previousHeight = window.innerHeight;

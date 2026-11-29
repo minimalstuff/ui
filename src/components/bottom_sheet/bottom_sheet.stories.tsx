@@ -24,6 +24,7 @@ type BottomSheetTriggerProps = Omit<BottomSheetProps, 'isOpen' | 'onClose'>;
 const TALL_SHEET_CLASS = '[--ms-sheet-height:76svh]';
 const DRAG_STEP_COUNT = 5;
 const DRAG_DISTANCE_PX = 400;
+const DRAG_UP_DISTANCE_PX = 150;
 
 function BottomSheetTrigger(props: Readonly<BottomSheetTriggerProps>) {
 	const [isOpen, setIsOpen] = useState(false);
@@ -145,7 +146,10 @@ function dispatchTouch(
 	);
 }
 
-export const Default: Story = {
+export const Default: Story = {};
+
+export const OpensWithoutContainingBlockAndEscapeReturnsFocus: Story = {
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement, step }) => {
 		const body = getPortalScope(canvasElement);
 		const trigger = within(canvasElement).getByRole('button', {
@@ -195,6 +199,11 @@ export const ActionSheet: Story = {
 
 export const Expandable: Story = {
 	args: { expandable: true },
+};
+
+export const ExpandButtonTogglesFullScreen: Story = {
+	...Expandable,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const dialog = await openSheet(canvasElement);
 		const body = getPortalScope(canvasElement);
@@ -211,6 +220,11 @@ function getHandleOrNull(dialog: HTMLElement): HTMLElement | null {
 
 export const NotDismissible: Story = {
 	args: { dismissible: false },
+};
+
+export const NotDismissibleBlocksEscape: Story = {
+	...NotDismissible,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const body = getPortalScope(canvasElement);
 		const dialog = await openSheet(canvasElement);
@@ -252,6 +266,11 @@ export const FormWithCombobox: Story = {
 			</>
 		),
 	},
+};
+
+export const ComboboxMenuPositionedInsideSheet: Story = {
+	...FormWithCombobox,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const body = getPortalScope(canvasElement);
 		const dialog = await openSheet(canvasElement, ADDRESS_TITLE);
@@ -277,40 +296,62 @@ export const Dark: Story = {
 	globals: { theme: 'dark' },
 };
 
+async function dragHandleBy(
+	handle: HTMLElement,
+	distance: number
+): Promise<void> {
+	const { left, top, width, height } = handle.getBoundingClientRect();
+	const clientX = left + width / 2;
+	const startY = top + height / 2;
+	const pointerSteps = Array.from({ length: DRAG_STEP_COUNT }, (_, index) => ({
+		target: handle,
+		coords: {
+			clientX,
+			clientY: startY + ((index + 1) * distance) / DRAG_STEP_COUNT,
+		},
+	}));
+
+	await userEvent.pointer([
+		{
+			keys: '[MouseLeft>]',
+			target: handle,
+			coords: { clientX, clientY: startY },
+		},
+		...pointerSteps,
+		{ keys: '[/MouseLeft]' },
+	]);
+}
+
 export const DragHandleToClose: Story = {
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const body = getPortalScope(canvasElement);
 		const dialog = await openSheet(canvasElement);
-		const handle = getHandle(dialog);
-		const { left, top, width, height } = handle.getBoundingClientRect();
-		const clientX = left + width / 2;
-		const startY = top + height / 2;
-		const pointerSteps = Array.from(
-			{ length: DRAG_STEP_COUNT },
-			(_, index) => ({
-				target: handle,
-				coords: {
-					clientX,
-					clientY: startY + ((index + 1) * DRAG_DISTANCE_PX) / DRAG_STEP_COUNT,
-				},
-			})
-		);
 
-		await userEvent.pointer([
-			{
-				keys: '[MouseLeft>]',
-				target: handle,
-				coords: { clientX, clientY: startY },
-			},
-			...pointerSteps,
-			{ keys: '[/MouseLeft]' },
-		]);
+		await dragHandleBy(getHandle(dialog), DRAG_DISTANCE_PX);
 
 		await waitForRemoval(() => body.queryByRole('dialog'));
 	},
 };
 
+export const DragHandleUpToExpand: Story = {
+	...Expandable,
+	tags: ['!dev', '!autodocs'],
+	play: async ({ canvasElement }) => {
+		const body = getPortalScope(canvasElement);
+		const dialog = await openSheet(canvasElement);
+
+		await dragHandleBy(getHandle(dialog), -DRAG_UP_DISTANCE_PX);
+
+		await body.findByRole('button', { name: 'Exit full screen' });
+		await expect(
+			body.getByRole('dialog', { name: COMMENTS_TITLE })
+		).toBeVisible();
+	},
+};
+
 export const TouchDragToClose: Story = {
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const body = getPortalScope(canvasElement);
 		const dialog = await openSheet(canvasElement);

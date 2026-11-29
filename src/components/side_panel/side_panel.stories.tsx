@@ -123,56 +123,14 @@ OpenerDemo.displayName = 'SidePanel';
 /** A compact preview that fits a card: the panel is forced over the page instead of into a layout flow. See the other stories for the page layout. */
 export const Default: Story = {
 	render: () => <OpenerDemo />,
-	play: async ({ canvasElement }) => {
-		const canvas = within(canvasElement);
-		await userEvent.click(canvas.getByRole('button', { name: 'Show details' }));
-		const panel = await canvas.findByRole('complementary', { name: 'Details' });
-		await expect(getComputedStyle(panel).position).toBe('fixed');
-	},
 };
 
-export const Inline: Story = {
-	play: async ({ canvasElement }) => {
-		await withViewport(DESKTOP_VIEWPORT, async () => {
-			const panel = within(canvasElement).getByRole('complementary', {
-				name: 'Details',
-			});
-			await expect(getComputedStyle(panel).position).toBe('sticky');
-			const main = canvasElement.querySelector('main');
-			if (!main) throw new Error('expected a main element');
-			await expect(main.getBoundingClientRect().right).toBeLessThanOrEqual(
-				panel.getBoundingClientRect().left
-			);
-		});
-	},
-};
+export const Inline: Story = {};
 
-export const OverlayBelowBreakpoint: Story = {
-	play: async ({ canvasElement }) => {
-		await withViewport(LAPTOP_VIEWPORT, async () => {
-			const panel = within(canvasElement).getByRole('complementary', {
-				name: 'Details',
-			});
-			await expect(getComputedStyle(panel).position).toBe('fixed');
-			const main = canvasElement.querySelector('main');
-			if (!main) throw new Error('expected a main element');
-			await expect(main.getBoundingClientRect().width).toBe(
-				LAPTOP_VIEWPORT.width
-			);
-		});
-	},
-};
+export const OverlayBelowBreakpoint: Story = {};
 
 export const OverlayBelowLarge: Story = {
 	args: { overlayBelow: 'lg' },
-	play: async ({ canvasElement }) => {
-		await withViewport(LAPTOP_VIEWPORT, async () => {
-			const panel = within(canvasElement).getByRole('complementary', {
-				name: 'Details',
-			});
-			await expect(getComputedStyle(panel).position).toBe('sticky');
-		});
-	},
 };
 
 export const LeftSide: Story = {
@@ -192,6 +150,71 @@ export const Dark: Story = {
 
 export const NeverOverlay: Story = {
 	args: { overlayBelow: 'never' },
+};
+
+export const OpensFixedOverTheCard: Story = {
+	...Default,
+	tags: ['!dev', '!autodocs'],
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		await userEvent.click(canvas.getByRole('button', { name: 'Show details' }));
+		const panel = await canvas.findByRole('complementary', { name: 'Details' });
+		await expect(getComputedStyle(panel).position).toBe('fixed');
+	},
+};
+
+export const InlineAtDesktopWidth: Story = {
+	...Inline,
+	tags: ['!dev', '!autodocs'],
+	play: async ({ canvasElement }) => {
+		await withViewport(DESKTOP_VIEWPORT, async () => {
+			const panel = within(canvasElement).getByRole('complementary', {
+				name: 'Details',
+			});
+			await expect(getComputedStyle(panel).position).toBe('sticky');
+			const main = canvasElement.querySelector('main');
+			if (!main) throw new Error('expected a main element');
+			await expect(main.getBoundingClientRect().right).toBeLessThanOrEqual(
+				panel.getBoundingClientRect().left
+			);
+		});
+	},
+};
+
+export const OverlayBelowBreakpointIsFixed: Story = {
+	...OverlayBelowBreakpoint,
+	tags: ['!dev', '!autodocs'],
+	play: async ({ canvasElement }) => {
+		await withViewport(LAPTOP_VIEWPORT, async () => {
+			const panel = within(canvasElement).getByRole('complementary', {
+				name: 'Details',
+			});
+			await expect(getComputedStyle(panel).position).toBe('fixed');
+			const main = canvasElement.querySelector('main');
+			if (!main) throw new Error('expected a main element');
+			await expect(main.getBoundingClientRect().width).toBe(
+				LAPTOP_VIEWPORT.width
+			);
+		});
+	},
+};
+
+export const OverlayBelowLargeStaysInlineAtLaptopWidth: Story = {
+	...OverlayBelowLarge,
+	tags: ['!dev', '!autodocs'],
+	play: async ({ canvasElement }) => {
+		await withViewport(LAPTOP_VIEWPORT, async () => {
+			const panel = within(canvasElement).getByRole('complementary', {
+				name: 'Details',
+			});
+			await expect(getComputedStyle(panel).position).toBe('sticky');
+		});
+	},
+};
+
+export const NeverOverlayStaysInlineAtLaptopWidth: Story = {
+	...NeverOverlay,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		await withViewport(LAPTOP_VIEWPORT, async () => {
 			const panel = within(canvasElement).getByRole('complementary', {
@@ -256,6 +279,7 @@ async function closeWithCollapseButton(canvasElement: HTMLElement) {
 
 export const KeyboardOpenShowsFocusRingOnHeading: StoryObj<typeof OpenerPage> =
 	{
+		tags: ['!dev', '!autodocs'],
 		render: () => <OpenerPage startsOpen={false} />,
 		play: async ({ canvasElement }) => {
 			await userEvent.tab();
@@ -270,6 +294,7 @@ export const KeyboardOpenShowsFocusRingOnHeading: StoryObj<typeof OpenerPage> =
 	};
 
 export const EscapeReturnsFocusInline: StoryObj<typeof OpenerPage> = {
+	tags: ['!dev', '!autodocs'],
 	render: () => <OpenerPage startsOpen />,
 	play: async ({ canvasElement }) => {
 		await withViewport(DESKTOP_VIEWPORT, () =>
@@ -279,6 +304,7 @@ export const EscapeReturnsFocusInline: StoryObj<typeof OpenerPage> = {
 };
 
 export const EscapeReturnsFocusOverlay: StoryObj<typeof OpenerPage> = {
+	tags: ['!dev', '!autodocs'],
 	render: () => <OpenerPage startsOpen />,
 	play: async ({ canvasElement }) => {
 		await withViewport(LAPTOP_VIEWPORT, () =>
@@ -288,6 +314,7 @@ export const EscapeReturnsFocusOverlay: StoryObj<typeof OpenerPage> = {
 };
 
 export const CollapseButtonReturnsFocusInline: StoryObj<typeof OpenerPage> = {
+	tags: ['!dev', '!autodocs'],
 	render: () => <OpenerPage startsOpen />,
 	play: async ({ canvasElement }) => {
 		await withViewport(DESKTOP_VIEWPORT, () =>
@@ -299,6 +326,7 @@ export const CollapseButtonReturnsFocusInline: StoryObj<typeof OpenerPage> = {
 };
 
 export const CollapseButtonReturnsFocusOverlay: StoryObj<typeof OpenerPage> = {
+	tags: ['!dev', '!autodocs'],
 	render: () => <OpenerPage startsOpen />,
 	play: async ({ canvasElement }) => {
 		await withViewport(LAPTOP_VIEWPORT, () =>
