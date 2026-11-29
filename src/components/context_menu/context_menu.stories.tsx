@@ -96,7 +96,11 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
+export const Default: Story = {};
+
+export const ContextMenuKeyOpensTheMenuOnTheFirstItem: Story = {
+	...Default,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement, step }) => {
 		const canvas = within(canvasElement);
 		const body = getPortalScope(canvasElement);
@@ -120,6 +124,11 @@ export const Default: Story = {
 
 export const InModal: Story = {
 	render: () => <ModalWithContextMenuTrigger />,
+};
+
+export const TabClosesTheContextMenuInsideTheModalAndKeepsFocus: Story = {
+	...InModal,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const body = getPortalScope(canvasElement);
@@ -177,6 +186,11 @@ export const Unstyled: Story = {
 			</>
 		),
 	},
+};
+
+export const UnstyledContextMenuAppliesItsOwnClasses: Story = {
+	...Unstyled,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const body = getPortalScope(canvasElement);

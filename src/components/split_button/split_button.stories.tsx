@@ -62,7 +62,11 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
+export const Default: Story = {};
+
+export const KeyboardOpensTheMenuAndMainButtonClicks: Story = {
+	...Default,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement, args, step }) => {
 		const canvas = within(canvasElement);
 		const body = getPortalScope(canvasElement);
@@ -149,6 +153,11 @@ export const WithSeparator: Story = {
 
 export const Loading: Story = {
 	args: { loading: true },
+};
+
+export const LoadingBlocksTheMenu: Story = {
+	...Loading,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const body = getPortalScope(canvasElement);
@@ -162,6 +171,11 @@ export const Loading: Story = {
 
 export const Disabled: Story = {
 	args: { disabled: true },
+};
+
+export const DisabledDisablesBothHalves: Story = {
+	...Disabled,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		await expect(canvas.getByRole('button', { name: 'Save' })).toBeDisabled();
@@ -184,6 +198,7 @@ export const Radius: Story = {
 };
 
 export const JoinWithConsumerUtilities: Story = {
+	tags: ['!dev', '!autodocs'],
 	decorators: [consumerUtilitiesDecorator],
 	render: (args) => (
 		<div className="flex flex-col gap-4">

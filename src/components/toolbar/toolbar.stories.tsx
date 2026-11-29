@@ -42,7 +42,11 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
+export const Default: Story = {};
+
+export const ArrowKeysRoveFocusAndWrap: Story = {
+	...Default,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement, step }) => {
 		const canvas = within(canvasElement);
 
@@ -75,6 +79,11 @@ export const Default: Story = {
 
 export const Vertical: Story = {
 	args: { orientation: 'vertical' },
+};
+
+export const VerticalUsesUpAndDownArrows: Story = {
+	...Vertical,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		await userEvent.tab();
@@ -93,6 +102,11 @@ export const WithDisabledItems: Story = {
 			</>
 		),
 	},
+};
+
+export const ArrowKeysSkipDisabledItems: Story = {
+	...WithDisabledItems,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		await userEvent.tab();

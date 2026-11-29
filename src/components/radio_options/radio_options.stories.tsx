@@ -77,6 +77,11 @@ export const StringOptions: Story = {
 		label: 'Pick a fruit',
 		options: ['Apple', 'Banana', 'Cherry'],
 	},
+};
+
+export const TabFocusesTheFirstOptionWithARing: Story = {
+	...StringOptions,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement, step }) => {
 		const canvas = within(canvasElement);
 		const firstOption = canvas.getByRole('radio', { name: 'Apple' });
@@ -320,6 +325,7 @@ const SCROLL_PANEL_LEADING_CONTENT_PX = 600;
 
 /** Form and overlay components inside a fixed-height scrolling panel: focusing or interacting with them must never scroll anything but the panel itself. */
 export const InsideScrollingPanel: Story = {
+	tags: ['!dev', '!autodocs'],
 	args: { options: [] },
 	render: () => (
 		<div

@@ -70,7 +70,11 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
+export const Default: Story = {};
+
+export const TabFocusesTheButtonWithAnOutline: Story = {
+	...Default,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement, step }) => {
 		const canvas = within(canvasElement);
 		const button = canvas.getByRole('button', { name: 'Close' });
@@ -151,6 +155,11 @@ export const WithTooltip: Story = {
 			/>
 		</div>
 	),
+};
+
+export const TooltipOpensOnFocusAndClosesOnEscape: Story = {
+	...WithTooltip,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const body = getPortalScope(canvasElement);

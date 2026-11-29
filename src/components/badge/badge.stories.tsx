@@ -88,6 +88,11 @@ export const Unstyled: Story = {
 			'gap-1 rounded-full bg-purple-100 px-3 py-1 text-sm text-purple-800',
 		children: 'Custom badge',
 	},
+};
+
+export const UnstyledBadgeKeepsOnlyLayoutClasses: Story = {
+	...Unstyled,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvas }) => {
 		const badge = canvas.getByText('Custom badge');
 		await expect(badge).toHaveClass('inline-flex', 'items-center');

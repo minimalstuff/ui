@@ -42,7 +42,11 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
+export const Default: Story = {};
+
+export const EscapeClosesThePopoverAndReturnsFocus: Story = {
+	...Default,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const body = getPortalScope(canvasElement);
@@ -115,6 +119,11 @@ const ModalWithPopover = () => {
 
 export const InModal: Story = {
 	render: () => <ModalWithPopover />,
+};
+
+export const EscapeClosesThePopoverNotTheModal: Story = {
+	...InModal,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const body = getPortalScope(canvasElement);
@@ -148,6 +157,11 @@ export const TallContent: Story = {
 			</div>
 		),
 	},
+};
+
+export const TallPopoverStaysWithinTheViewport: Story = {
+	...TallContent,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const body = getPortalScope(canvasElement);

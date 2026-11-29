@@ -57,6 +57,11 @@ type Story = StoryObj<typeof meta>;
 
 export const ShortList: Story = {
 	render: () => <ScrollList itemCount={SHORT_ITEM_COUNT} />,
+};
+
+export const ShortListIsNotFocusable: Story = {
+	...ShortList,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const container = within(canvasElement).getByTestId('scroll-container');
 
@@ -68,6 +73,11 @@ export const ShortList: Story = {
 
 export const LongList: Story = {
 	render: () => <ScrollList itemCount={LONG_ITEM_COUNT} />,
+};
+
+export const LongListIsFocusableWithAnOutline: Story = {
+	...LongList,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const region = await canvas.findByRole('region', { name: 'Items' });
@@ -80,6 +90,11 @@ export const LongList: Story = {
 
 export const ShownAfterDelay: Story = {
 	render: () => <DelayedScrollList />,
+};
+
+export const LateListBecomesFocusable: Story = {
+	...ShownAfterDelay,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const region = await canvas.findByRole('region', { name: 'Items' });

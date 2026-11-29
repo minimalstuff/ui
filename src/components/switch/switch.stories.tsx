@@ -130,6 +130,11 @@ export const Unlabelled: Story = {
 	args: {
 		'aria-label': 'Enable notifications',
 	},
+};
+
+export const UnlabelledInputCoversTheTrack: Story = {
+	...Unlabelled,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const toggle = canvas.getByRole('switch', {

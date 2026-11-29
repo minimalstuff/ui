@@ -159,6 +159,11 @@ export const Unstyled: Story = {
 		className:
 			'rounded-lg bg-indigo-950 px-4 py-2 text-sm text-white hover:bg-indigo-800 focus-visible:bg-indigo-800',
 	},
+};
+
+export const UnstyledItemKeepsOnlyItsOwnClasses: Story = {
+	...Unstyled,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const item = within(canvasElement).getByRole('menuitem', {
 			name: 'Move up',

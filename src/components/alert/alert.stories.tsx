@@ -126,6 +126,11 @@ function DynamicErrorDemo() {
 
 export const DynamicError: Story = {
 	render: () => <DynamicErrorDemo />,
+};
+
+export const ErrorAppearsWhenSaveFails: Story = {
+	...DynamicError,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		await expect(canvas.queryByRole('alert')).toBeNull();
@@ -167,6 +172,11 @@ function DismissibleDemo() {
 
 export const Dismissible: Story = {
 	render: () => <DismissibleDemo />,
+};
+
+export const DismissingMovesFocusToTheHeading: Story = {
+	...Dismissible,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const closeButton = canvas.getByRole('button', { name: 'Close' });
@@ -187,6 +197,11 @@ export const LongText: Story = {
 			'This message is long on purpose so that it wraps over several lines while the icon and the close button stay aligned at the top of the alert. Averyveryverylongunbrokenwordtoprovethatnothingoverflowstherow.',
 		onDismiss: () => undefined,
 	},
+};
+
+export const LongTextWrapsInsideTheAlert: Story = {
+	...LongText,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const closeButton = canvas.getByRole('button', { name: 'Close' });
@@ -217,6 +232,11 @@ export const Radius: Story = {
 
 export const Unstyled: Story = {
 	args: { unstyled: true, onDismiss: () => undefined },
+};
+
+export const UnstyledCloseButtonIsReachable: Story = {
+	...Unstyled,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		await expectCloseButtonReachable(
