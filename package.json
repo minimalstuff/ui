@@ -11,8 +11,11 @@
 		"dist"
 	],
 	"type": "module",
-	"main": "./dist/minimalstuff-ui.js",
-	"module": "./dist/minimalstuff-ui.js",
+	"sideEffects": [
+		"**/*.css"
+	],
+	"main": "./dist/index.js",
+	"module": "./dist/index.js",
 	"types": "./dist/index.d.ts",
 	"imports": {
 		"#components/*.css": "./src/components/*.css",
@@ -30,8 +33,8 @@
 	"exports": {
 		".": {
 			"types": "./dist/index.d.ts",
-			"import": "./dist/minimalstuff-ui.js",
-			"default": "./dist/minimalstuff-ui.js"
+			"import": "./dist/index.js",
+			"default": "./dist/index.js"
 		},
 		"./style.css": "./dist/minimalstuff-ui.css"
 	},

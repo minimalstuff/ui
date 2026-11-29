@@ -66,6 +66,9 @@ export default defineConfig({
 			external: isExternalModule,
 			output: {
 				globals: {},
+				preserveModules: true,
+				preserveModulesRoot: 'src',
+				entryFileNames: '[name].js',
 			},
 		},
 		cssCodeSplit: false,
