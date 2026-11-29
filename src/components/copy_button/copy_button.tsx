@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
-import { IconButton } from '#components/icon_button/icon_button';
+import { IconButtonBase } from '#components/icon_button/icon_button_base';
 import { DEFAULT_COPY_LABEL } from '#components/ui_provider/ui_labels';
 import { useLabels } from '#components/ui_provider/use_labels';
 import { surfaceError } from '#lib/surface_error';
@@ -73,7 +73,7 @@ export function CopyButton({
 	const content =
 		customContent ??
 		(children ? null : (
-			<IconButton
+			<IconButtonBase
 				icon={copied ? 'i-mdi-check' : 'i-mdi-content-copy'}
 				aria-label={label ?? labels.copy ?? DEFAULT_COPY_LABEL}
 				onClick={() => void copy()}

@@ -21,6 +21,7 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
   `THEME_INIT_SCRIPT` is unchanged (same hash) and is still needed to avoid a flash before your bundle runs. In development, a component that subscribes to the theme store, or a `setTheme` call, while the sync is not started logs a one-time warning.
 - The `zustand` dependency now requires `^5.1.0` (was `^5.0.16`); consumers that pin their own `zustand` below 5.1.0 get it upgraded.
 - The package now ships one ES module per component, with `sideEffects` limited to CSS files, so bundlers drop the components an app does not import (in a Vite 8.4 production build, an app that imports only `Button` now adds 2.6 kB of gzipped JavaScript instead of 19.5 kB, and one that imports only `Badge` adds 1.2 kB instead of 19.6 kB). **Breaking:** deep imports of `@minimalstuff/ui/dist/minimalstuff-ui.js` no longer work; import from `@minimalstuff/ui` instead.
+- `Modal`, `Drawer`, `BottomSheet`, `Alert`, `SidePanel` and `CopyButton` no longer bring the tooltip positioning code (`@floating-ui/react-dom`) into your bundle through their internal buttons: an app that imports only `Modal` now adds 7.8 kB of gzipped JavaScript instead of 16.4 kB, with no visual or behaviour change.
 
 ### Fixed
 

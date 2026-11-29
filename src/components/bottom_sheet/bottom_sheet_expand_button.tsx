@@ -1,4 +1,4 @@
-import { IconButton } from '#components/icon_button/icon_button';
+import { IconButtonBase } from '#components/icon_button/icon_button_base';
 import {
 	DEFAULT_ENTER_FULL_SCREEN_LABEL,
 	DEFAULT_EXIT_FULL_SCREEN_LABEL,
@@ -25,7 +25,7 @@ export function BottomSheetExpandButton({
 
 	if (unstyled) {
 		return (
-			<IconButton
+			<IconButtonBase
 				icon={icon}
 				onClick={onToggle}
 				aria-label={ariaLabel}
@@ -36,7 +36,7 @@ export function BottomSheetExpandButton({
 	}
 
 	return (
-		<IconButton
+		<IconButtonBase
 			icon={icon}
 			onClick={onToggle}
 			aria-label={ariaLabel}

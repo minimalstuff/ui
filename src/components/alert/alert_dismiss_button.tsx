@@ -1,4 +1,4 @@
-import { IconButton } from '#components/icon_button/icon_button';
+import { IconButtonBase } from '#components/icon_button/icon_button_base';
 import { type ButtonColor } from '#components/shared/button_styles';
 import { type Radius } from '#components/shared/radius';
 
@@ -20,7 +20,7 @@ export function AlertDismissButton({
 }: Readonly<AlertDismissButtonProps>) {
 	if (unstyled) {
 		return (
-			<IconButton
+			<IconButtonBase
 				icon="i-mdi-close"
 				aria-label={label}
 				className="min-h-6 min-w-6"
@@ -31,7 +31,7 @@ export function AlertDismissButton({
 	}
 
 	return (
-		<IconButton
+		<IconButtonBase
 			icon="i-mdi-close"
 			aria-label={label}
 			className="-my-0.5 -mr-1.5"

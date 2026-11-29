@@ -13,22 +13,40 @@ export type ChunkDescription = {
 type EntryExpectation = {
 	readonly exportName: string;
 	readonly maximumGzipBytes: number;
+	readonly forbiddenDependencies: readonly string[];
 };
 
 const LIBRARY_ENTRY_PATH = path.resolve('dist/index.js');
 const ENTRY_FILE_NAME = 'entry.js';
-const EXTERNAL_DEPENDENCIES = [
-	'zustand',
-	'react-call',
-	'@floating-ui/react-dom',
-];
+const STATE_DEPENDENCY = 'zustand';
+const CALL_DEPENDENCY = 'react-call';
+const POSITIONING_DEPENDENCY = '@floating-ui/react-dom';
 const CONTROL_EXPORT_NAME = 'useThemeStore';
-const CONTROL_DEPENDENCY = 'zustand';
+const CONTROL_DEPENDENCY = STATE_DEPENDENCY;
 const BUTTON_MAXIMUM_GZIP_BYTES = 5400;
 const BADGE_MAXIMUM_GZIP_BYTES = 2500;
+const MODAL_MAXIMUM_GZIP_BYTES = 13400;
+const ALL_HEAVY_DEPENDENCIES = [
+	STATE_DEPENDENCY,
+	CALL_DEPENDENCY,
+	POSITIONING_DEPENDENCY,
+];
 const TREE_SHAKEN_ENTRIES: readonly EntryExpectation[] = [
-	{ exportName: 'Button', maximumGzipBytes: BUTTON_MAXIMUM_GZIP_BYTES },
-	{ exportName: 'Badge', maximumGzipBytes: BADGE_MAXIMUM_GZIP_BYTES },
+	{
+		exportName: 'Button',
+		maximumGzipBytes: BUTTON_MAXIMUM_GZIP_BYTES,
+		forbiddenDependencies: ALL_HEAVY_DEPENDENCIES,
+	},
+	{
+		exportName: 'Badge',
+		maximumGzipBytes: BADGE_MAXIMUM_GZIP_BYTES,
+		forbiddenDependencies: ALL_HEAVY_DEPENDENCIES,
+	},
+	{
+		exportName: 'Modal',
+		maximumGzipBytes: MODAL_MAXIMUM_GZIP_BYTES,
+		forbiddenDependencies: [POSITIONING_DEPENDENCY],
+	},
 ];
 
 function isImportOf(importedModule: string, packageName: string): boolean {
@@ -42,13 +60,13 @@ export function findTreeShakingProblems(
 	chunk: ChunkDescription,
 	expectation: Readonly<EntryExpectation>
 ): readonly string[] {
-	const { exportName, maximumGzipBytes } = expectation;
+	const { exportName, maximumGzipBytes, forbiddenDependencies } = expectation;
 	const problems: string[] = [];
 
 	if (!chunk.exports.includes(exportName)) {
 		problems.push(`${exportName}: the bundle does not export it.`);
 	}
-	for (const dependency of EXTERNAL_DEPENDENCIES) {
+	for (const dependency of forbiddenDependencies) {
 		if (chunk.imports.some((imported) => isImportOf(imported, dependency))) {
 			problems.push(
 				`${exportName}: the bundle imports '${dependency}', so unused components are not tree-shaken.`

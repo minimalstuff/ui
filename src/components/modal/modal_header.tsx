@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import { type ReactNode } from 'react';
 
-import { IconButton } from '#components/icon_button/icon_button';
+import { IconButtonBase } from '#components/icon_button/icon_button_base';
 import { useLabels } from '#components/ui_provider/use_labels';
 
 interface ModalHeaderProps {
@@ -31,7 +31,7 @@ export function ModalHeader({
 	const closeButton = (
 		<>
 			{dismissible && unstyled && (
-				<IconButton
+				<IconButtonBase
 					icon="i-mdi-close"
 					onClick={onDismiss}
 					aria-label={closeAriaLabel}
@@ -40,7 +40,7 @@ export function ModalHeader({
 				/>
 			)}
 			{dismissible && !unstyled && (
-				<IconButton
+				<IconButtonBase
 					icon="i-mdi-close"
 					onClick={onDismiss}
 					aria-label={closeAriaLabel}

@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import type { ReactNode, RefObject } from 'react';
 
-import { IconButton } from '#components/icon_button/icon_button';
+import { IconButtonBase } from '#components/icon_button/icon_button_base';
 import { ACTIVE_ITEM_FOCUS_OUTLINE } from '#components/shared/focus_styles';
 import type { SidePanelSide } from '#components/side_panel/side_panel_styles';
 import { DEFAULT_COLLAPSE_PANEL_LABEL } from '#components/ui_provider/ui_labels';
@@ -60,7 +60,7 @@ export function SidePanelHeader({
 			</h2>
 			{actions}
 			{unstyled ? (
-				<IconButton
+				<IconButtonBase
 					icon={COLLAPSE_ICONS[side]}
 					onClick={onCollapse}
 					aria-label={collapseAriaLabel}
@@ -68,7 +68,7 @@ export function SidePanelHeader({
 					unstyled
 				/>
 			) : (
-				<IconButton
+				<IconButtonBase
 					icon={COLLAPSE_ICONS[side]}
 					onClick={onCollapse}
 					aria-label={collapseAriaLabel}

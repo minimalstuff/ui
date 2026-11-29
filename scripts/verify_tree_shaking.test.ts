@@ -6,7 +6,11 @@ import {
 	type ChunkDescription,
 } from '#scripts/verify_tree_shaking';
 
-const EXPECTATION = { exportName: 'Button', maximumGzipBytes: 3000 };
+const EXPECTATION = {
+	exportName: 'Button',
+	maximumGzipBytes: 3000,
+	forbiddenDependencies: ['zustand', 'react-call', '@floating-ui/react-dom'],
+};
 
 function buildChunk(
 	overrides: Partial<ChunkDescription> = {}
@@ -71,4 +75,11 @@ test('should report a control chunk that does not import zustand', () => {
 
 	expect(problems).toHaveLength(1);
 	expect(problems[0]).toContain('Fix the check itself');
+});
+
+test('should allow a dependency that the entry does not forbid', () => {
+	const expectation = { ...EXPECTATION, forbiddenDependencies: ['zustand'] };
+	const chunk = buildChunk({ imports: ['react-call'] });
+
+	expect(findTreeShakingProblems(chunk, expectation)).toEqual([]);
 });
