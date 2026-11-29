@@ -4,6 +4,17 @@ A small, unambitious React component library, styled with UnoCSS and focused on 
 
 Browse every component in the [Storybook](https://minimalstuff.github.io/ui/) (latest release), or the [`next` Storybook](https://minimalstuff.github.io/ui/next/) built from `main`.
 
+## Why
+
+- **Purpose:** one set of components shared by its author's apps, so each app does not rebuild its own dialogs, menus, comboboxes, toasts and form fields, nor their keyboard and screen-reader behaviour.
+- **Users:** those apps first, React 19 projects styled with UnoCSS or Tailwind. It is public and follows semantic versioning; every user-visible change is described in the [CHANGELOG](CHANGELOG.md).
+- **Stakes:** a regression reaches every app on its next upgrade, so behaviour is covered by unit tests and by tests that run every Storybook story in a real browser, in light and dark mode.
+- **Priorities:** accessibility (WCAG 2.2 AA: keyboard use, focus, names, screen readers) comes before features. A component that cannot be made accessible is not added.
+- **Hard constraints:**
+  - Colours, borders and spacing are shared by every component: they change for all of them at once or not at all, so the components stay visually consistent with each other.
+  - Apps can restyle components (`className` props, and `unstyled` and `radius` on most of them), and component styles never depend on stylesheet load order.
+- **Non-goals:** changing a component's structure from the outside (an app that needs another structure uses `unstyled` or its own component), other frameworks than React, React Native.
+
 ## Install
 
 ```bash
