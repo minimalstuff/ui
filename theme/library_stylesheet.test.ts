@@ -85,9 +85,21 @@ test('should keep the forced-colors outline of ms-outline-hidden on the focus to
 	expect(css).not.toContain('2px');
 });
 
+test('should compose a shadow token with the ring variables, so a ring and a shadow share an element', async () => {
+	const { css } = await generateCss(
+		'ms-shadow-floating ms-shadow-none ms-ring-focus-width'
+	);
+
+	expect(css).toContain('--un-shadow:var(--ms-shadow-floating)');
+	expect(css).toContain('--un-shadow:0 0 #0000');
+	expect(
+		css.match(/var\(--un-ring-shadow\), var\(--un-shadow\)/g)
+	).toHaveLength(3);
+});
+
 test('should emit no variable outside --ms-* and --un-* for the utilities the library uses', async () => {
 	const { css } = await generateCss(
-		'ms-p-2 ms-bg-primary ms-rounded-lg ms-text-xs ms-transition-colors ms-ring-focus-width ms-shadow-lg ms-max-w-md ms-leading-relaxed ms-tracking-tight ms-ease-out',
+		'ms-p-2 ms-bg-primary ms-rounded-lg ms-text-xs ms-transition-colors ms-ring-focus-width ms-shadow-floating ms-max-w-md ms-leading-relaxed ms-tracking-tight ms-ease-out',
 		true
 	);
 

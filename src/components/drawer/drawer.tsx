@@ -163,7 +163,7 @@ function DrawerDialog({
 								'ms-scheme',
 								OVERLAY_BG,
 								THIN_SCROLLBAR_SCOPE,
-								'ms-shadow-2xl',
+								'ms-shadow-dialog',
 								INNER_EDGE_RADIUS_CLASSES[side][radius ?? 'family'],
 								'ms-drawer-transition',
 							],

@@ -442,7 +442,7 @@ describe('Drawer', () => {
 			const { dialog, backdrop, content, heading } = getParts();
 			expect(dialog).not.toHaveClass(
 				'ms-bg-surface',
-				'ms-shadow-2xl',
+				'ms-shadow-dialog',
 				'ms-drawer-transition'
 			);
 			expect(backdrop).not.toHaveClass('ms-bg-backdrop', 'ms-backdrop-blur-md');
@@ -499,7 +499,7 @@ describe('Drawer', () => {
 		test('should keep the visual classes by default', () => {
 			renderDrawer();
 			const { dialog, backdrop, content } = getParts();
-			expect(dialog).toHaveClass('ms-bg-surface-overlay', 'ms-shadow-2xl');
+			expect(dialog).toHaveClass('ms-bg-surface-overlay', 'ms-shadow-dialog');
 			expect(backdrop).toHaveClass('ms-bg-backdrop');
 			expect(content).toHaveClass('ms-px-6');
 		});

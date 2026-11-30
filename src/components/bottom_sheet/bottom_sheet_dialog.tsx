@@ -169,7 +169,7 @@ export function BottomSheetDialog({
 								'ms-scheme',
 								OVERLAY_BG,
 								THIN_SCROLLBAR_SCOPE,
-								'ms-shadow-2xl',
+								'ms-shadow-dialog',
 								topRadiusClasses,
 								TRANSITION_CLASSES,
 							],

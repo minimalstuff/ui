@@ -3,7 +3,12 @@ import { expect, test } from 'vitest';
 
 import { resolvePaletteColor } from '#theme/resolve_palette_color.ts';
 import { TOKEN_MANIFEST } from '#theme/token_manifest.ts';
-import type { ColorToken, Token, ValueToken } from '#theme/token_types.ts';
+import type {
+	ColorToken,
+	ModeValueToken,
+	Token,
+	ValueToken,
+} from '#theme/token_types.ts';
 
 const EXPECTED_COLOR_TOKEN_COUNT = 78;
 const EXPECTED_BASE_COLOR_TOKEN_COUNT = 24;
@@ -17,6 +22,14 @@ function findValueToken(name: string): ValueToken {
 		(candidate) => candidate.type === 'value' && candidate.name === name
 	);
 	if (token?.type !== 'value') throw new Error(`No value token ${name}.`);
+	return token;
+}
+
+function findModeValueToken(name: string): ModeValueToken {
+	const token = TOKEN_MANIFEST.find(
+		(candidate) => candidate.type === 'mode-value' && candidate.name === name
+	);
+	if (token?.type !== 'mode-value') throw new Error(`No mode token ${name}.`);
 	return token;
 }
 
@@ -90,6 +103,34 @@ test.each(RADIUS_FAMILY_DEFAULTS)(
 		expect(findValueToken(`--ms-radius-${family}`).value).toBe(value);
 	}
 );
+
+test.each([
+	[
+		'--ms-shadow-raised',
+		'0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)',
+	],
+	[
+		'--ms-shadow-floating',
+		'0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)',
+	],
+	['--ms-shadow-dialog', '0 25px 50px -12px rgb(0 0 0 / 0.25)'],
+])('should give both modes of %s the shadow of today', (name, shadow) => {
+	const token = findModeValueToken(name);
+
+	expect(token).toMatchObject({ light: shadow, dark: shadow });
+});
+
+test('should keep the shadows presetWind4 renders for shadow, shadow-lg and shadow-2xl', () => {
+	expect(
+		[theme.shadow.DEFAULT, theme.shadow.lg, theme.shadow['2xl']].map((shadow) =>
+			[shadow].flat().join(', ')
+		)
+	).toEqual([
+		findModeValueToken('--ms-shadow-raised').light,
+		findModeValueToken('--ms-shadow-floating').light,
+		findModeValueToken('--ms-shadow-dialog').light,
+	]);
+});
 
 test.each([
 	['--ms-border-width', '1px'],

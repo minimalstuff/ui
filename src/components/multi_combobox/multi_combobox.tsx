@@ -563,7 +563,7 @@ export function MultiCombobox({
 						className={clsx(
 							'ms-absolute ms-z-10 ms-mt-1',
 							dropdownClassName ? 'ms-min-w-full' : 'ms-w-full',
-							'ms-text-sm ms-shadow-lg',
+							'ms-text-sm ms-shadow-floating',
 							!unstyled && [
 								'ms-border ms-overflow-hidden',
 								'ms-scheme',

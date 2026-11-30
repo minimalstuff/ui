@@ -502,7 +502,7 @@ describe('Modal', () => {
 
 		const dialog = await screen.findByRole('dialog', { name: 'Hello' });
 		expect(dialog).toHaveClass('my-panel');
-		expect(dialog).not.toHaveClass('ms-shadow-2xl');
+		expect(dialog).not.toHaveClass('ms-shadow-dialog');
 		expect(dialog.previousElementSibling).toHaveClass('my-backdrop');
 	});
 

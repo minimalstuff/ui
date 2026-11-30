@@ -178,7 +178,7 @@ export function ModalShell({
 						'ms-scheme',
 						OVERLAY_BG,
 						THIN_SCROLLBAR_SCOPE,
-						'ms-shadow-2xl',
+						'ms-shadow-dialog',
 						isSheet
 							? MODAL_SHEET_RADIUS_CLASSES[radius ?? 'family']
 							: getRadiusClass(radius, 'dialog'),

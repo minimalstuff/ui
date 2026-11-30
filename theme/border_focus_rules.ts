@@ -1,5 +1,7 @@
 import { symbols, type CSSObject, type Rule } from 'unocss';
 
+import { SHADOW_COMPOSITION } from '#theme/shadow_composition.ts';
+
 const BORDER_WIDTH_PROPERTIES: Readonly<Record<string, string>> = {
 	'': 'border-width',
 	t: 'border-top-width',
@@ -8,9 +10,6 @@ const BORDER_WIDTH_PROPERTIES: Readonly<Record<string, string>> = {
 	l: 'border-left-width',
 };
 
-const RING_SHADOW_COMPOSITION =
-	'var(--un-inset-shadow), var(--un-inset-ring-shadow), var(--un-ring-offset-shadow), var(--un-ring-shadow), var(--un-shadow)';
-
 function readBorderWidthProperty(side: string | undefined): string {
 	return BORDER_WIDTH_PROPERTIES[side ?? ''] ?? 'border-width';
 }
@@ -18,7 +17,7 @@ function readBorderWidthProperty(side: string | undefined): string {
 function buildRingRule(width: string): CSSObject {
 	return {
 		'--un-ring-shadow': `var(--un-ring-inset,) 0 0 0 calc(${width} + var(--un-ring-offset-width)) var(--un-ring-color, currentColor)`,
-		'box-shadow': RING_SHADOW_COMPOSITION,
+		'box-shadow': SHADOW_COMPOSITION,
 	};
 }
 

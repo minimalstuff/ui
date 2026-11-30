@@ -132,7 +132,7 @@ function ToasterItemView({
 			className={clsx(
 				'ms-pointer-events-auto ms-w-full',
 				!unstyled && [
-					'ms-shadow-lg',
+					'ms-shadow-floating',
 					'ms-scheme',
 					OVERLAY_BG,
 					getPanelRadiusClass(radius, 'panel'),

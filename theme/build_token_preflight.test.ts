@@ -70,6 +70,31 @@ test('should remap resolved tokens to their dark source under :where(.dark), aft
 	expect(darkBlock).toContain('--ms-color-scheme:dark;');
 });
 
+test('should give a mode value token a source per mode and resolve it like a colour', () => {
+	const css = buildTokenPreflight([
+		{
+			type: 'mode-value',
+			family: 'shadow',
+			kind: 'contract',
+			name: '--ms-shadow-floating',
+			description: 'Test shadow.',
+			light: '0 1px #000',
+			dark: '0 2px #fff',
+		},
+	]);
+	const rootBlock = css.slice(0, css.indexOf(':where(.dark)'));
+	const darkBlock = css.slice(css.indexOf(':where(.dark)'));
+
+	expect(rootBlock).toContain('--ms-light-shadow-floating:0 1px #000;');
+	expect(rootBlock).toContain('--ms-dark-shadow-floating:0 2px #fff;');
+	expect(rootBlock).toContain(
+		'--ms-shadow-floating:var(--ms-light-shadow-floating);'
+	);
+	expect(darkBlock).toContain(
+		'--ms-shadow-floating:var(--ms-dark-shadow-floating);'
+	);
+});
+
 test('should declare the mode-less tokens and the light colour scheme on :root only', () => {
 	const css = buildTokenPreflight([buildValueToken(), buildSchemeToken()]);
 	const rootBlock = css.slice(0, css.indexOf(':where(.dark)'));

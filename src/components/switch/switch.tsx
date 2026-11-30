@@ -157,7 +157,7 @@ export function Switch({
 					/>
 					<span
 						className={clsx(
-							'ms-pointer-events-none ms-inline-block ms-h-5 ms-w-5 ms-transform ms-rounded-pill ms-bg-on-selected ms-shadow ms-ring-0',
+							'ms-pointer-events-none ms-inline-block ms-h-5 ms-w-5 ms-transform ms-rounded-pill ms-bg-on-selected ms-shadow-raised ms-ring-0',
 							'ms-switch-thumb-transition',
 							isChecked ? 'ms-translate-x-5.25' : 'ms-translate-x-0'
 						)}

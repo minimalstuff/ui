@@ -25,7 +25,7 @@ const TOASTER_ITEM_PHONE_BOTTOM =
  */
 function buildSidePanelShortcuts(breakpoint: string): Record<string, string> {
 	return {
-		[`ms-side-panel-layout-${breakpoint}`]: `ms-fixed ms-inset-y-0 ms-z-40 ms-shadow-2xl ${breakpoint}:ms-sticky ${breakpoint}:ms-top-0 ${breakpoint}:ms-bottom-auto ${breakpoint}:ms-z-auto ${breakpoint}:ms-h-dvh ${breakpoint}:ms-flex-none ${breakpoint}:ms-shadow-none`,
+		[`ms-side-panel-layout-${breakpoint}`]: `ms-fixed ms-inset-y-0 ms-z-40 ms-shadow-dialog ${breakpoint}:ms-sticky ${breakpoint}:ms-top-0 ${breakpoint}:ms-bottom-auto ${breakpoint}:ms-z-auto ${breakpoint}:ms-h-dvh ${breakpoint}:ms-flex-none ${breakpoint}:ms-shadow-none`,
 		[`ms-side-panel-edge-right-${breakpoint}`]: `ms-right-0 ${breakpoint}:ms-right-auto`,
 		[`ms-side-panel-edge-left-${breakpoint}`]: `ms-left-0 ${breakpoint}:ms-left-auto`,
 		[`ms-side-panel-offscreen-right-${breakpoint}`]: `ms-translate-x-full ${breakpoint}:ms-translate-x-0 motion-reduce:ms-translate-x-0`,

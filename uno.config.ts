@@ -11,6 +11,7 @@ import { LIBRARY_COLORS } from '#theme/library_colors.ts';
 import { libraryPostprocess } from '#theme/library_postprocess.ts';
 import { LIBRARY_RADIUS_FAMILIES } from '#theme/library_radius_families.ts';
 import { LIBRARY_SHORTCUTS } from '#theme/library_shortcuts.ts';
+import { SHADOW_RULES } from '#theme/shadow_rules.ts';
 import { TOKEN_MANIFEST } from '#theme/token_manifest.ts';
 import { withLibraryPreflights } from '#theme/with_library_preflights.ts';
 
@@ -43,7 +44,7 @@ const interactiveVariant: Variant = (matcher) => {
 export default defineConfig<Theme>({
 	mergeSelectors: false,
 	shortcuts: LIBRARY_SHORTCUTS,
-	rules: [...BORDER_FOCUS_RULES],
+	rules: [...BORDER_FOCUS_RULES, ...SHADOW_RULES],
 	extendTheme: (theme) => {
 		theme.colors = { ...LIBRARY_COLORS };
 		theme.animation = { ...LIBRARY_ANIMATION };

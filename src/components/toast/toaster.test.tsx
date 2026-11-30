@@ -356,7 +356,7 @@ describe('Toaster radius and unstyled', () => {
 
 		const item = showEntry({});
 
-		expect(item).toHaveClass('ms-rounded-panel', 'ms-shadow-lg');
+		expect(item).toHaveClass('ms-rounded-panel', 'ms-shadow-floating');
 	});
 
 	test('should prefer the Toaster radius over the default', () => {
@@ -376,7 +376,7 @@ describe('Toaster radius and unstyled', () => {
 
 		const item = showEntry({});
 
-		expect(item).not.toHaveClass('ms-shadow-lg');
+		expect(item).not.toHaveClass('ms-shadow-floating');
 		expect(
 			within(item).getByRole('button', { name: 'Close notification' })
 		).toBeInTheDocument();
@@ -385,7 +385,7 @@ describe('Toaster radius and unstyled', () => {
 	test('should prefer the entry unstyled flag over the Toaster', () => {
 		render(<Toaster unstyled />);
 
-		expect(showEntry({ unstyled: false })).toHaveClass('ms-shadow-lg');
+		expect(showEntry({ unstyled: false })).toHaveClass('ms-shadow-floating');
 	});
 });
 

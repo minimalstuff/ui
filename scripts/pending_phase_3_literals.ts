@@ -6,8 +6,6 @@ type PendingLiteral = {
 	readonly reason: string;
 };
 
-const SHADOWS_REASON =
-	'phase 3: shadows become the --ms-shadow-* tokens, composed through --un-shadow';
 const DIMENSIONS_REASON =
 	'phase 3: component widths and viewport-based heights move to hooks or the written list of component widths';
 const EFFECTS_REASON =
@@ -149,28 +147,6 @@ const PENDING_PHASE_3_LITERALS: readonly PendingLiteral[] = [
 		propertyClass: 'motion',
 		value: 'calc(var(--ms-spacing) * 5.25)',
 		reason: MOTION_REASON,
-	},
-	{
-		propertyClass: 'shadow',
-		value: '0 0 var(--un-shadow-color,#0000)',
-		reason: SHADOWS_REASON,
-	},
-	{
-		propertyClass: 'shadow',
-		value:
-			'0 10px 15px -3px var(--un-shadow-color,#0000001a),0 4px 6px -4px var(--un-shadow-color,#0000001a)',
-		reason: SHADOWS_REASON,
-	},
-	{
-		propertyClass: 'shadow',
-		value:
-			'0 1px 3px 0 var(--un-shadow-color,#0000001a),0 1px 2px -1px var(--un-shadow-color,#0000001a)',
-		reason: SHADOWS_REASON,
-	},
-	{
-		propertyClass: 'shadow',
-		value: '0 25px 50px -12px var(--un-shadow-color,#00000040)',
-		reason: SHADOWS_REASON,
 	},
 	{ propertyClass: 'spacing', value: '-1px', reason: SAFE_AREA_REASON },
 	{

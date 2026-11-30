@@ -1,6 +1,7 @@
 import { BORDER_FOCUS_TOKENS } from '#theme/border_focus_tokens.ts';
 import { LISTED_TOKENS } from '#theme/listed_tokens.ts';
 import { RADIUS_FAMILY_TOKENS } from '#theme/radius_family_tokens.ts';
+import { SHADOW_TOKENS } from '#theme/shadow_tokens.ts';
 import { SURFACE_COLOR_TOKENS } from '#theme/surface_color_tokens.ts';
 import type { SchemeToken, Token } from '#theme/token_types.ts';
 import { TONE_COLOR_TOKENS } from '#theme/tone_color_tokens.ts';
@@ -28,5 +29,6 @@ export const TOKEN_MANIFEST: readonly Token[] = [
 	...VALUE_TOKENS,
 	...RADIUS_FAMILY_TOKENS,
 	...BORDER_FOCUS_TOKENS,
+	...SHADOW_TOKENS,
 	...LISTED_TOKENS,
 ];

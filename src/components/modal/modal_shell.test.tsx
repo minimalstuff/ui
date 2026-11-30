@@ -725,7 +725,7 @@ describe('ModalShell unstyled and styling hooks', () => {
 		});
 		expect(dialog).not.toHaveClass(
 			'ms-bg-surface',
-			'ms-shadow-2xl',
+			'ms-shadow-dialog',
 			'ms-rounded-xl',
 			'ms-transition-all'
 		);
@@ -770,7 +770,7 @@ describe('ModalShell unstyled and styling hooks', () => {
 
 	test('should keep the visual classes by default', () => {
 		const { dialog, backdrop, content } = renderShell({});
-		expect(dialog).toHaveClass('ms-bg-surface-overlay', 'ms-shadow-2xl');
+		expect(dialog).toHaveClass('ms-bg-surface-overlay', 'ms-shadow-dialog');
 		expect(backdrop).toHaveClass('ms-bg-backdrop');
 		expect(content).toHaveClass('ms-px-6');
 	});
