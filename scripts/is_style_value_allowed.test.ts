@@ -1,0 +1,93 @@
+import { expect, test } from 'vitest';
+
+import { isStyleValueAllowed } from '#scripts/is_style_value_allowed';
+
+test('should allow a colour that reads a token, or a mix of tokens, or a keyword', () => {
+	expect(isStyleValueAllowed('color', 'var(--ms-color-primary)')).toBe(true);
+	expect(
+		isStyleValueAllowed(
+			'color',
+			'color-mix(in oklab, var(--ms-color-on-primary) 40%, transparent)'
+		)
+	).toBe(true);
+	expect(isStyleValueAllowed('color', 'currentColor')).toBe(true);
+	expect(isStyleValueAllowed('color', '#0000')).toBe(true);
+});
+
+test('should refuse a literal colour', () => {
+	expect(isStyleValueAllowed('color', '#123456')).toBe(false);
+	expect(isStyleValueAllowed('color', 'oklch(54.6% .245 262.881)')).toBe(false);
+	expect(isStyleValueAllowed('color', 'red')).toBe(false);
+});
+
+test('should allow a radius token, zero and the full radius constant', () => {
+	expect(isStyleValueAllowed('radius', 'var(--ms-radius-md)')).toBe(true);
+	expect(isStyleValueAllowed('radius', '0')).toBe(true);
+	expect(isStyleValueAllowed('radius', 'calc(infinity * 1px)')).toBe(true);
+	expect(isStyleValueAllowed('radius', '.375rem')).toBe(false);
+});
+
+test('should allow spacing in steps, hooks and keywords, and refuse a free length', () => {
+	expect(isStyleValueAllowed('spacing', 'calc(var(--ms-spacing) * 2)')).toBe(
+		true
+	);
+	expect(isStyleValueAllowed('spacing', 'calc(var(--ms-spacing) * -.5)')).toBe(
+		true
+	);
+	expect(isStyleValueAllowed('spacing', 'var(--ms-dialog-padding-x)')).toBe(
+		true
+	);
+	expect(isStyleValueAllowed('spacing', 'auto')).toBe(true);
+	expect(isStyleValueAllowed('spacing', '1rem')).toBe(false);
+	expect(
+		isStyleValueAllowed('spacing', 'calc(.5rem + env(safe-area-inset-top))')
+	).toBe(false);
+});
+
+test('should allow border widths from tokens and zero only', () => {
+	expect(isStyleValueAllowed('border-width', 'var(--ms-border-width)')).toBe(
+		true
+	);
+	expect(isStyleValueAllowed('border-width', '0')).toBe(true);
+	expect(isStyleValueAllowed('border-width', '1px')).toBe(false);
+});
+
+test('should allow a shadow from a token or the --un-* composition, and refuse a literal one', () => {
+	expect(isStyleValueAllowed('shadow', 'var(--ms-shadow-floating)')).toBe(true);
+	expect(
+		isStyleValueAllowed(
+			'shadow',
+			'var(--un-inset-shadow), var(--un-inset-ring-shadow), var(--un-ring-offset-shadow), var(--un-ring-shadow), var(--un-shadow)'
+		)
+	).toBe(true);
+	expect(isStyleValueAllowed('shadow', '0 25px 50px -12px #00000040')).toBe(
+		false
+	);
+});
+
+test('should allow motion tokens and structural constants, and refuse a literal duration', () => {
+	expect(isStyleValueAllowed('motion', 'var(--ms-duration-fast)')).toBe(true);
+	expect(isStyleValueAllowed('motion', '-100%')).toBe(true);
+	expect(isStyleValueAllowed('motion', '.2s')).toBe(false);
+	expect(isStyleValueAllowed('motion', 'cubic-bezier(.4,0,.2,1)')).toBe(false);
+});
+
+test('should allow effects from tokens, zero and one, and refuse a literal blur or opacity', () => {
+	expect(isStyleValueAllowed('effect', 'var(--ms-backdrop-filter)')).toBe(true);
+	expect(isStyleValueAllowed('effect', '0')).toBe(true);
+	expect(isStyleValueAllowed('effect', 'blur(12px)')).toBe(false);
+	expect(isStyleValueAllowed('effect', '.5')).toBe(false);
+});
+
+test('should allow dimensions from steps and structural constants, and refuse a free length', () => {
+	expect(isStyleValueAllowed('dimension', 'calc(var(--ms-spacing) * 4)')).toBe(
+		true
+	);
+	expect(isStyleValueAllowed('dimension', '100%')).toBe(true);
+	expect(isStyleValueAllowed('dimension', 'fit-content')).toBe(true);
+	expect(isStyleValueAllowed('dimension', '22.5rem')).toBe(false);
+});
+
+test('should take any value for a structural property', () => {
+	expect(isStyleValueAllowed('structure', 'flex')).toBe(true);
+});

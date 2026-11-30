@@ -14,6 +14,8 @@ function buildDetector(
 	return {
 		isGenerated: async (token) => generated.has(token),
 		isUtility: async (token) => utilities.has(token),
+		isGeneratedByDefaultWind4: async (token) =>
+			unprefixedUtilities.includes(token),
 	};
 }
 

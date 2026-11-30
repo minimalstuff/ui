@@ -277,7 +277,7 @@ importers:
         specifier: ^66.13.0
         version: 66.13.0
       '@unocss/preset-wind4':
-        specifier: 66.13.0
+        specifier: ^66.13.0
         version: 66.13.0
       '@vitejs/plugin-react':
         specifier: ^6.3.0
@@ -306,6 +306,9 @@ importers:
       playwright:
         specifier: ^1.65.1
         version: 1.65.1
+      postcss:
+        specifier: ^8.5.34
+        version: 8.5.34
       react:
         specifier: ^19.3.1
         version: 19.3.1

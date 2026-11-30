@@ -1,0 +1,166 @@
+[
+	{
+		"name": "--un-backdrop-blur",
+		"syntax": "\"*\"",
+		"inherits": "false"
+	},
+	{
+		"name": "--un-backdrop-brightness",
+		"syntax": "\"*\"",
+		"inherits": "false"
+	},
+	{
+		"name": "--un-backdrop-contrast",
+		"syntax": "\"*\"",
+		"inherits": "false"
+	},
+	{
+		"name": "--un-backdrop-grayscale",
+		"syntax": "\"*\"",
+		"inherits": "false"
+	},
+	{
+		"name": "--un-backdrop-hue-rotate",
+		"syntax": "\"*\"",
+		"inherits": "false"
+	},
+	{
+		"name": "--un-backdrop-invert",
+		"syntax": "\"*\"",
+		"inherits": "false"
+	},
+	{
+		"name": "--un-backdrop-saturate",
+		"syntax": "\"*\"",
+		"inherits": "false"
+	},
+	{
+		"name": "--un-backdrop-sepia",
+		"syntax": "\"*\"",
+		"inherits": "false"
+	},
+	{
+		"name": "--un-content",
+		"syntax": "\"*\"",
+		"inherits": "false",
+		"initialValue": "\"\""
+	},
+	{
+		"name": "--un-ease",
+		"syntax": "\"*\"",
+		"inherits": "false"
+	},
+	{
+		"name": "--un-inset-ring-color",
+		"syntax": "\"*\"",
+		"inherits": "false"
+	},
+	{
+		"name": "--un-inset-ring-shadow",
+		"syntax": "\"*\"",
+		"inherits": "false",
+		"initialValue": "0 0 #0000"
+	},
+	{
+		"name": "--un-inset-shadow",
+		"syntax": "\"*\"",
+		"inherits": "false",
+		"initialValue": "0 0 #0000"
+	},
+	{
+		"name": "--un-inset-shadow-color",
+		"syntax": "\"*\"",
+		"inherits": "false"
+	},
+	{
+		"name": "--un-leading",
+		"syntax": "\"*\"",
+		"inherits": "false"
+	},
+	{
+		"name": "--un-outline-style",
+		"syntax": "\"*\"",
+		"inherits": "false",
+		"initialValue": "solid"
+	},
+	{
+		"name": "--un-ring-color",
+		"syntax": "\"*\"",
+		"inherits": "false"
+	},
+	{
+		"name": "--un-ring-inset",
+		"syntax": "\"*\"",
+		"inherits": "false"
+	},
+	{
+		"name": "--un-ring-offset-color",
+		"syntax": "\"*\"",
+		"inherits": "false"
+	},
+	{
+		"name": "--un-ring-offset-shadow",
+		"syntax": "\"*\"",
+		"inherits": "false",
+		"initialValue": "0 0 #0000"
+	},
+	{
+		"name": "--un-ring-offset-width",
+		"syntax": "\"<length>\"",
+		"inherits": "false",
+		"initialValue": "0"
+	},
+	{
+		"name": "--un-ring-shadow",
+		"syntax": "\"*\"",
+		"inherits": "false",
+		"initialValue": "0 0 #0000"
+	},
+	{
+		"name": "--un-scale-x",
+		"syntax": "\"*\"",
+		"inherits": "false",
+		"initialValue": "1"
+	},
+	{
+		"name": "--un-scale-y",
+		"syntax": "\"*\"",
+		"inherits": "false",
+		"initialValue": "1"
+	},
+	{
+		"name": "--un-scale-z",
+		"syntax": "\"*\"",
+		"inherits": "false",
+		"initialValue": "1"
+	},
+	{
+		"name": "--un-shadow",
+		"syntax": "\"*\"",
+		"inherits": "false",
+		"initialValue": "0 0 #0000"
+	},
+	{
+		"name": "--un-shadow-color",
+		"syntax": "\"*\"",
+		"inherits": "false"
+	},
+	{
+		"name": "--un-translate-x",
+		"syntax": "\"*\"",
+		"inherits": "false",
+		"initialValue": "0"
+	},
+	{
+		"name": "--un-translate-y",
+		"syntax": "\"*\"",
+		"inherits": "false",
+		"initialValue": "0"
+	},
+	{
+		"name": "--un-translate-z",
+		"syntax": "\"*\"",
+		"inherits": "false",
+		"initialValue": "0"
+	}
+]

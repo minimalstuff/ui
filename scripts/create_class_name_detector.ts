@@ -7,6 +7,8 @@ export type ClassNameDetector = {
 	isUtility(token: string): Promise<boolean>;
 	/** True when the library's own config generates CSS for the token (or it is a marker class). */
 	isGenerated(token: string): Promise<boolean>;
+	/** True when a default, unprefixed presetWind4 generates CSS for the token. */
+	isGeneratedByDefaultWind4(token: string): Promise<boolean>;
 };
 
 const INTERACTIVE_VARIANT_PREFIX = 'interactive:';
@@ -66,13 +68,15 @@ export async function createClassNameDetector(): Promise<ClassNameDetector> {
 		if (token.startsWith('ms-') && ICON_CLASS_PATTERN.test(token)) return true;
 		return canGenerate(library, token);
 	});
+	const isGeneratedByDefaultWind4 = memoize((token) =>
+		canGenerate(unprefixed, token.replaceAll(INTERACTIVE_VARIANT_PREFIX, ''))
+	);
 	const isUtility = memoize(async (token) => {
 		if (await isGenerated(token)) return true;
 		if (UNPREFIXED_ICON_CLASS_PATTERN.test(token)) {
 			return ICON_CLASS_PATTERN.test(token);
 		}
-		const unprefixedToken = token.replaceAll(INTERACTIVE_VARIANT_PREFIX, '');
-		return canGenerate(unprefixed, unprefixedToken);
+		return isGeneratedByDefaultWind4(token);
 	});
-	return { isUtility, isGenerated };
+	return { isUtility, isGenerated, isGeneratedByDefaultWind4 };
 }

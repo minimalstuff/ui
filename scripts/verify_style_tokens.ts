@@ -1,0 +1,169 @@
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
+
+import {
+	collectStylesheetFacts,
+	type PropertyRegistration,
+} from '#node-scripts/collect_stylesheet_facts.ts';
+import {
+	compareUnRegistrations,
+	listUnRegistrations,
+} from '#node-scripts/compare_property_registrations.ts';
+import { createClassNameDetector } from '#node-scripts/create_class_name_detector.ts';
+import { findBudgetProblems } from '#node-scripts/find_budget_problems.ts';
+import {
+	findStyleTokenViolations,
+	type StyleTokenRule,
+	type StyleTokenViolation,
+} from '#node-scripts/find_style_token_violations.ts';
+import { TOKEN_MANIFEST } from '#theme/token_manifest.ts';
+
+/**
+ * `report` prints the problems and exits 0: components still use the old
+ * class names, so the stylesheet is not the final one. The component
+ * migration flips it to `blocking`.
+ */
+const STYLE_TOKEN_CHECK_MODE: 'report' | 'blocking' = 'report';
+const STYLESHEET_PATH = 'dist/minimalstuff-ui.css';
+const UN_PROPERTY_SNAPSHOT_PATH = 'scripts/un_property_snapshot.json';
+const DETAILS_FLAG = '--details';
+const UPDATE_SNAPSHOT_FLAG = '--update-snapshot';
+/** Today's stylesheet size: the migration may only make it smaller. */
+const STYLESHEET_BUDGET = {
+	maximumRawBytes: 120_000,
+	maximumGzipBytes: 15_500,
+};
+
+const RULE_EXPLANATIONS: Readonly<Record<StyleTokenRule, string>> = {
+	'foreign-variable':
+		'a custom property outside --ms-* and --un-* is declared, read or registered',
+	'unregistered-un-read':
+		'an --un-* variable is read without an @property registration, so it inherits from an app',
+	'unknown-token-read':
+		'a --ms-* variable is read that the manifest does not list',
+	'source-read-outside-preflight':
+		'a rule outside the token preflight reads a --ms-light-* or --ms-dark-* source',
+	'unprefixed-class': 'a class name does not start with ms- after its variants',
+	'unprefixed-keyframes': 'a @keyframes name does not start with ms-',
+	'default-wind4-collision':
+		'a default unprefixed presetWind4 generates the same class name',
+	'unclassified-property':
+		'a property is not in scripts/style_property_classes.ts',
+	'style-literal':
+		'a declaration holds a literal style value instead of a token, and is not in the pending phase 3 list',
+};
+
+function countByRule(
+	violations: readonly StyleTokenViolation[]
+): Map<StyleTokenRule, number> {
+	const counts = new Map<StyleTokenRule, number>();
+	for (const { rule } of violations) {
+		counts.set(rule, (counts.get(rule) ?? 0) + 1);
+	}
+	return counts;
+}
+
+function listUniqueViolations(
+	violations: readonly StyleTokenViolation[]
+): string[] {
+	return Array.from(
+		new Set(violations.map(({ rule, subject }) => `${rule}: ${subject}`))
+	).toSorted();
+}
+
+function isPropertyRegistration(value: unknown): value is PropertyRegistration {
+	if (typeof value !== 'object' || value === null) return false;
+	return (
+		'name' in value &&
+		typeof value.name === 'string' &&
+		'syntax' in value &&
+		typeof value.syntax === 'string' &&
+		'inherits' in value &&
+		typeof value.inherits === 'string'
+	);
+}
+
+function readSnapshot(): PropertyRegistration[] {
+	if (!existsSync(UN_PROPERTY_SNAPSHOT_PATH)) return [];
+	const snapshot: unknown = JSON.parse(
+		readFileSync(UN_PROPERTY_SNAPSHOT_PATH, 'utf-8')
+	);
+	if (!Array.isArray(snapshot) || !snapshot.every(isPropertyRegistration)) {
+		throw new Error(
+			`${UN_PROPERTY_SNAPSHOT_PATH} is not a list of registrations.`
+		);
+	}
+	return snapshot;
+}
+
+function reportProblems(problems: readonly string[]): void {
+	problems.forEach((problem) => console.error(problem));
+}
+
+function summarize(violations: readonly StyleTokenViolation[]): string[] {
+	return Array.from(countByRule(violations), ([rule, count]) => {
+		return `${String(count).padStart(5)} ${rule}: ${RULE_EXPLANATIONS[rule]}`;
+	});
+}
+
+function summarizeSnapshot(snapshotProblems: readonly string[]): string[] {
+	if (snapshotProblems.length === 0) return [];
+	return [
+		`${String(snapshotProblems.length).padStart(5)} @property: registrations differ from ${UN_PROPERTY_SNAPSHOT_PATH} (run with --update-snapshot to accept)`,
+	];
+}
+
+async function main(): Promise<void> {
+	const css = readFileSync(STYLESHEET_PATH, 'utf-8');
+	const facts = collectStylesheetFacts(css);
+	const registrations = listUnRegistrations(facts.registrations);
+
+	if (process.argv.includes(UPDATE_SNAPSHOT_FLAG)) {
+		writeFileSync(
+			UN_PROPERTY_SNAPSHOT_PATH,
+			`${JSON.stringify(registrations, null, '\t')}\n`
+		);
+		return;
+	}
+
+	const detector = await createClassNameDetector();
+	const violations = await findStyleTokenViolations(facts, {
+		manifestNames: new Set(TOKEN_MANIFEST.map(({ name }) => name)),
+		isGeneratedByDefaultWind4: (className) =>
+			detector.isGeneratedByDefaultWind4(className),
+	});
+	const sizeProblems = findBudgetProblems(
+		{
+			rawBytes: Buffer.byteLength(css),
+			gzipBytes: gzipSync(css).length,
+		},
+		STYLESHEET_BUDGET
+	);
+	const snapshotProblems = compareUnRegistrations(
+		readSnapshot(),
+		registrations
+	);
+	const problemCount =
+		violations.length + sizeProblems.length + snapshotProblems.length;
+
+	if (problemCount === 0) return;
+	if (process.argv.includes(DETAILS_FLAG)) {
+		reportProblems(listUniqueViolations(violations));
+		reportProblems(snapshotProblems.map((problem) => `@property ${problem}`));
+	}
+	reportProblems(sizeProblems);
+	reportProblems([
+		'',
+		'Stylesheet token problems per rule:',
+		...summarize(violations),
+		...summarizeSnapshot(snapshotProblems),
+	]);
+	if (STYLE_TOKEN_CHECK_MODE === 'blocking') process.exit(1);
+	console.error(
+		`\nReport mode: ${problemCount} problems, exiting 0 until the components are migrated (--details lists each one).`
+	);
+}
+
+if (import.meta.main) {
+	await main();
+}
