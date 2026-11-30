@@ -28,7 +28,7 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 - `color-scheme` follows the theme on every library component and surface (menus, popovers, modals, drawers, tooltips, toasts), so native controls and scrollbars match the mode.
 - `.tabs-panel-inner` is now `.ms-tabs-panel-inner`, and its `tabs-panel-in` animation `ms-tabs-panel-in`.
 - Default colours: outline and ghost buttons are tinted with the soft tone on hover and press in dark mode, and neutral ones use `neutral-soft` in light mode.
-- Default colours: a pressed button's fill follows the tone's hover and active colours instead of darker shades.
+- Default colours: a pressed solid `Button` or `IconButton` keeps its pressed fill on hover and press instead of changing shade.
 - Default colours: every button, in every tone, now has the same blue focus outline.
 - Default colours: the outline of the active option in a list is the focus colour in dark mode.
 - Default colours: tone text (Button, Badge, Alert, ConfirmModal, character count) uses one shade per mode instead of 600 or 700 in light mode and 300 or 400 in dark mode.
@@ -48,8 +48,6 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 - A disabled `Switch`, `Checkbox`, `CheckboxOptions` and `RadioOptions` shows the not-allowed cursor instead of the pointer.
 - The border of an invalid field is red in light mode again (a neutral border rule used to win over it).
 - The close icon of `Alert` and toasts is 16 px (was 14 px) and the icon of a medium `IconButton` or `CopyButton` is 20 px (was 16 px), the sizes the components always declared: a story stylesheet used to override them.
-- The focus ring of an invalid `Switch` is red, as the other invalid controls (it was blue while focused).
-- A pressed neutral solid `Button` is told apart by its inset ring only: its darker fill gave dark mode text a 2.4:1 contrast.
 
 ## [5.10.0] - 2026-11-29
 
