@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { commands } from 'vitest/browser';
 
 import { BottomSheet } from '#components/bottom_sheet/bottom_sheet';
@@ -223,6 +223,22 @@ export const FontFamily: Story = {
 			await expect(
 				readStyle(await body.findByRole('tooltip'), 'font-family')
 			).toContain(COURIER);
+		});
+	},
+};
+
+export const PressScale: Story = {
+	globals: { motion: 'full' },
+	render: () => <Button>Press</Button>,
+	play: async ({ canvasElement }) => {
+		const button = within(canvasElement).getByRole('button');
+		await withTokens({ '--ms-press-scale': '.8' }, async () => {
+			await commands.forceStoryPseudoState('active');
+			try {
+				await waitFor(() => expect(readStyle(button, 'scale')).toBe('0.8'));
+			} finally {
+				await commands.clearStoryPseudoStates();
+			}
 		});
 	},
 };
