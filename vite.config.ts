@@ -164,7 +164,11 @@ export default defineConfig({
 					browser: {
 						enabled: true,
 						headless: true,
-						commands: { movePointerOutOfStory },
+						commands: {
+							movePointerOutOfStory,
+							forceStoryPseudoState,
+							clearStoryPseudoStates,
+						},
 						instances: [
 							{
 								browser: 'chromium',
