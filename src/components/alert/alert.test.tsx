@@ -79,7 +79,9 @@ describe('Alert', () => {
 			</Alert>
 		);
 		const icon = getIcon(container);
-		expect(icon).toHaveClass('i-mdi-bell', 'ms-text-danger-ink');
+		expect(icon).toHaveClass('i-mdi-bell');
+		expect(icon?.parentElement).toHaveClass('ms-text-danger-ink');
+		expect(icon).not.toHaveClass('ms-text-danger-ink');
 		expect(icon).not.toHaveClass('ms-i-mdi-alert-circle-outline');
 	});
 

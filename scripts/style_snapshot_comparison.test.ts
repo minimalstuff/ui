@@ -189,3 +189,26 @@ test('should match a property that is absent on one side with a null value', () 
 	expect(difference && isAllowed(difference, matching)).toBe(true);
 	expect(difference && isAllowed(difference, notMatching)).toBe(false);
 });
+
+test('should cover an added element only with an entry of its kind', () => {
+	const head = buildEntry({
+		rest: {
+			[BUTTON_PATH]: { self: { color: 'rgb(0, 0, 0)', 'font-size': '14px' } },
+			[LABEL_PATH]: { self: { color: 'rgb(0, 0, 0)' } },
+		},
+	});
+	const [difference] = compareSnapshotSets([buildEntry()], [head]);
+	const matching: AllowlistEntry[] = [
+		{ kind: 'element-only-in-head', reason: 'wrapper added' },
+	];
+	const storyFileOnly: AllowlistEntry[] = [
+		{ storyFile: 'src/components/button/*', reason: 'too broad' },
+	];
+	const otherKind: AllowlistEntry[] = [
+		{ kind: 'element-only-in-base', reason: 'wrong kind' },
+	];
+
+	expect(difference && isAllowed(difference, matching)).toBe(true);
+	expect(difference && isAllowed(difference, storyFileOnly)).toBe(false);
+	expect(difference && isAllowed(difference, otherKind)).toBe(false);
+});

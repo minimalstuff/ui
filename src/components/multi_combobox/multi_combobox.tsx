@@ -19,13 +19,12 @@ import { CONTROL_MIN_HEIGHT_FROM_2_5_REM } from '#components/shared/control_min_
 import { Field } from '#components/shared/field';
 import {
 	BASE_INPUT_STYLES,
-	FIELD_ERROR_BORDER,
+	getFieldStateClasses,
 	FIELD_TEXT_COLORS,
 } from '#components/shared/field_styles';
 import {
 	ACTIVE_ITEM_FOCUS_OUTLINE,
 	BUTTON_FOCUS_OUTLINE,
-	FIELD_FOCUS_RING_ERROR,
 } from '#components/shared/focus_styles';
 import { hasModifierKey } from '#components/shared/has_modifier_key';
 import { joinIds } from '#components/shared/join_ids';
@@ -512,9 +511,7 @@ export function MultiCombobox({
 							'ms-pl-3 ms-pr-8 ms-py-2 ms-text-sm',
 							CONTROL_MIN_HEIGHT_FROM_2_5_REM,
 						],
-						!unstyled &&
-							error &&
-							clsx(FIELD_ERROR_BORDER, FIELD_FOCUS_RING_ERROR),
+						!unstyled && getFieldStateClasses(Boolean(error)),
 						className
 					)}
 				>

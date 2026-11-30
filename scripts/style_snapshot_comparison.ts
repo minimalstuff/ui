@@ -42,6 +42,8 @@ export type Difference = PresenceDifference | PropertyDifference;
  */
 export type AllowlistEntry = {
 	readonly storyFile?: string;
+	/** Covers presence differences of this kind (an element added or removed) in the story files. */
+	readonly kind?: PresenceKind;
 	readonly property?: string;
 	readonly before?: string | null;
 	readonly after?: string | null;
@@ -264,11 +266,13 @@ function isCoveredByEntry(
 	difference: Difference
 ): boolean {
 	if (!matchesStoryFile(entry, difference)) return false;
-	if (!isPropertyDifference(difference)) return !hasPropertyFields(entry);
-	return matchesPropertyFields(entry, difference);
+	if (!isPropertyDifference(difference)) {
+		return entry.kind === difference.kind && !hasPropertyFields(entry);
+	}
+	return entry.kind === undefined && matchesPropertyFields(entry, difference);
 }
 
-/** A presence difference is only covered by an entry that names no property, before or after. */
+/** A presence difference is only covered by an entry that names its kind and no property, before or after. */
 export function isAllowed(
 	difference: Difference,
 	allowlist: readonly AllowlistEntry[]

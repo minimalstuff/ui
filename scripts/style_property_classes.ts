@@ -150,6 +150,8 @@ const PROPERTY_CLASS_ENTRIES: readonly PropertyClassEntry[] = [
 			'-webkit-mask-size',
 			'-webkit-mask-repeat',
 			'--un-icon',
+			'--un-url',
+			'background-image',
 			'--un-backdrop-blur',
 			'--un-backdrop-brightness',
 			'--un-backdrop-contrast',

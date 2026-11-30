@@ -13,12 +13,9 @@ import { CONTROL_MIN_HEIGHT } from '#components/shared/control_min_size';
 import { Field } from '#components/shared/field';
 import {
 	BASE_INPUT_STYLES,
-	FIELD_ERROR_BORDER,
+	getFieldStateClasses,
 } from '#components/shared/field_styles';
-import {
-	BUTTON_FOCUS_OUTLINE,
-	FIELD_FOCUS_RING_ERROR,
-} from '#components/shared/focus_styles';
+import { BUTTON_FOCUS_OUTLINE } from '#components/shared/focus_styles';
 import { hasModifierKey } from '#components/shared/has_modifier_key';
 import { joinIds } from '#components/shared/join_ids';
 import type { ListboxOptionData } from '#components/shared/listbox_option';
@@ -341,9 +338,7 @@ export function Combobox({
 							'ms-pl-9 ms-pr-8 ms-py-2 ms-text-sm',
 							CONTROL_MIN_HEIGHT,
 						],
-						!unstyled &&
-							error &&
-							clsx(FIELD_ERROR_BORDER, FIELD_FOCUS_RING_ERROR),
+						!unstyled && getFieldStateClasses(Boolean(error)),
 						className
 					)}
 				/>

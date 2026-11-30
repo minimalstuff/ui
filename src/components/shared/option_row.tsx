@@ -2,6 +2,7 @@ import clsx from 'clsx';
 import { type ReactNode } from 'react';
 
 import { FIELD_DESCRIPTION_TEXT } from '#components/shared/field_styles';
+import { IconColorSlot } from '#components/shared/icon_color_slot';
 import {
 	optionCardClasses,
 	type ChoiceOption,
@@ -42,6 +43,12 @@ export function OptionRow({
 	control,
 	indicator,
 }: Readonly<OptionRowProps>) {
+	const iconColorClassName = isSelected
+		? isError
+			? 'ms-text-danger-ink'
+			: 'ms-text-selected-ink'
+		: 'ms-text-ink-subtle';
+
 	return (
 		<label
 			htmlFor={htmlFor}
@@ -63,18 +70,12 @@ export function OptionRow({
 			<span className="ms-flex ms-min-w-0 ms-flex-col">
 				<span className="ms-flex ms-items-center ms-gap-1.5">
 					{item.icon && (
-						<span
-							className={clsx(
-								item.icon,
-								'ms-h-4 ms-w-4 ms-shrink-0',
-								isSelected
-									? isError
-										? 'ms-text-danger-ink'
-										: 'ms-text-selected-ink'
-									: 'ms-text-ink-subtle'
-							)}
-							aria-hidden
-						/>
+						<IconColorSlot colorClassName={iconColorClassName}>
+							<span
+								className={clsx(item.icon, 'ms-h-4 ms-w-4 ms-shrink-0')}
+								aria-hidden
+							/>
+						</IconColorSlot>
 					)}
 					<span
 						lang={item.lang}

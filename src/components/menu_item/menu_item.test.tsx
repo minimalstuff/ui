@@ -45,9 +45,9 @@ describe('MenuItem', () => {
 				Settings
 			</MenuItem>
 		);
-		expect(container.querySelector('.i-mdi-cog')).toHaveClass(
-			'ms-text-ink-subtle'
-		);
+		const icon = container.querySelector('.i-mdi-cog');
+		expect(icon?.parentElement).toHaveClass('ms-text-ink-subtle');
+		expect(icon).not.toHaveClass('ms-text-ink-subtle');
 	});
 
 	test('lets the icon of a danger row inherit the red text', () => {

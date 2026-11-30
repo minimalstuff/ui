@@ -10,8 +10,10 @@
 export const BUTTON_FOCUS_OUTLINE =
 	'ms-outline-hidden focus-visible:ms-outline-2 focus-visible:ms-outline-offset-2';
 
+/** Pair with exactly one of the two ring colours below: both would compete for `--un-ring-color`. */
 export const FIELD_FOCUS_RING =
-	'focus:ms-outline-hidden focus:ms-ring-2 focus:ms-ring-focus focus:ms-border-transparent';
+	'focus:ms-outline-hidden focus:ms-ring-2 focus:ms-border-transparent';
+export const FIELD_FOCUS_RING_COLOR = 'focus:ms-ring-focus';
 export const FIELD_FOCUS_RING_ERROR = 'focus:ms-ring-focus-invalid';
 
 /** Pair with one of the two colours below, which are mutually exclusive. */

@@ -252,10 +252,12 @@ export function Checkbox({
 							!unstyled && [
 								RADIUS_CLASSES[radius],
 								'ms-border-2',
-								isFilled
-									? clsx('ms-border-selected', SELECTED_FILL)
-									: clsx(CONTROL_BORDER, CONTROL_BG),
-								error && FIELD_ERROR_BORDER,
+								error
+									? FIELD_ERROR_BORDER
+									: isFilled
+										? 'ms-border-selected'
+										: CONTROL_BORDER,
+								isFilled ? SELECTED_FILL : CONTROL_BG,
 							],
 							className
 						)}

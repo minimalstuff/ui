@@ -9,6 +9,7 @@ import {
 	ALERT_TONE_CLASSES,
 } from '#components/alert/alert_styles';
 import { type AlertTone } from '#components/alert/alert_tone';
+import { IconColorSlot } from '#components/shared/icon_color_slot';
 import { PANEL_RADIUS_CLASSES, type Radius } from '#components/shared/radius';
 import { useLabels } from '#components/ui_provider/use_labels';
 
@@ -108,14 +109,16 @@ export function Alert({
 			{...props}
 		>
 			{iconClass && (
-				<span
-					aria-hidden="true"
-					className={clsx(
-						'ms-h-5 ms-w-5 ms-shrink-0',
-						iconClass,
-						!unstyled && ALERT_ICON_COLOR_CLASSES[tone]
-					)}
-				/>
+				<IconColorSlot
+					colorClassName={
+						!unstyled ? ALERT_ICON_COLOR_CLASSES[tone] : undefined
+					}
+				>
+					<span
+						aria-hidden="true"
+						className={clsx('ms-h-5 ms-w-5 ms-shrink-0', iconClass)}
+					/>
+				</IconColorSlot>
 			)}
 			<div className="ms-min-w-0 ms-flex-1 ms-break-words">
 				{title && <div className="ms-font-semibold">{title}</div>}

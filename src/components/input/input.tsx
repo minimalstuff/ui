@@ -6,9 +6,8 @@ import { CONTROL_MIN_HEIGHT } from '#components/shared/control_min_size';
 import { Field } from '#components/shared/field';
 import {
 	BASE_INPUT_STYLES,
-	FIELD_ERROR_BORDER,
+	getFieldStateClasses,
 } from '#components/shared/field_styles';
-import { FIELD_FOCUS_RING_ERROR } from '#components/shared/focus_styles';
 import { joinIds } from '#components/shared/join_ids';
 import { RADIUS_CLASSES, type Radius } from '#components/shared/radius';
 import { resolveNodeLabelledBy } from '#components/shared/resolve_node_labelled_by';
@@ -80,9 +79,7 @@ export function Input({
 						'ms-px-3 ms-py-2 ms-text-sm',
 						CONTROL_MIN_HEIGHT,
 					],
-					!unstyled &&
-						error &&
-						clsx(FIELD_ERROR_BORDER, FIELD_FOCUS_RING_ERROR),
+					!unstyled && getFieldStateClasses(Boolean(error)),
 					className
 				)}
 				{...(value === undefined ? { defaultValue } : { value })}

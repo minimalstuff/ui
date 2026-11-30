@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 
 import type { MenuItemBaseProps } from '#components/menu_item/menu_item_props';
+import { IconColorSlot } from '#components/shared/icon_color_slot';
 
 /**
  * Leading part of a menu row: the optional icon, then the label. The icon is
@@ -16,14 +17,14 @@ export const MenuItemContent = ({
 >) => (
 	<>
 		{icon && (
-			<span
-				className={clsx(
-					icon,
-					'ms-h-4 ms-w-4 ms-flex-shrink-0',
-					!danger && !unstyled && 'ms-text-ink-subtle'
-				)}
-				aria-hidden="true"
-			/>
+			<IconColorSlot
+				colorClassName={!danger && !unstyled ? 'ms-text-ink-subtle' : undefined}
+			>
+				<span
+					className={clsx(icon, 'ms-h-4 ms-w-4 ms-flex-shrink-0')}
+					aria-hidden="true"
+				/>
+			</IconColorSlot>
 		)}
 		{children}
 	</>

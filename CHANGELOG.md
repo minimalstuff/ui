@@ -40,7 +40,6 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 - Default colours: `MultiCombobox` chips, the segmented `Tabs` background and `Kbd` use the soft neutral fill.
 - Default colours: the SplitButton divider of a neutral solid button is the text colour at 40 % instead of gray-400.
 - Default colours: the `ThemeToggle` icons use the warning, neutral text and primary text colours.
-- Icon classes of your own UnoCSS icon preset (`icon="i-mdi-home"`) set `color: inherit`, and as app classes they now beat the colour the library gives an icon slot (option icons, for example): the icon takes the colour of its parent text.
 
 ### Fixed
 
@@ -49,6 +48,7 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 - A disabled `Switch`, `Checkbox`, `CheckboxOptions` and `RadioOptions` shows the not-allowed cursor instead of the pointer.
 - The border of an invalid field is red in light mode again (a neutral border rule used to win over it).
 - The close icon of `Alert` and toasts is 16 px (was 14 px) and the icon of a medium `IconButton` or `CopyButton` is 20 px (was 16 px), the sizes the components always declared: a story stylesheet used to override them.
+- The focus ring of an invalid `Switch` is red, as the other invalid controls (it was blue while focused).
 - A pressed neutral solid `Button` is told apart by its inset ring only: its darker fill gave dark mode text a 2.4:1 contrast.
 
 ## [5.10.0] - 2026-11-29
