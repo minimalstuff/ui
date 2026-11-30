@@ -7,6 +7,11 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 ### Added
 
 - `startThemeSync()`: call it once at startup, before the first render. It applies the stored theme to `<html>` and the `theme-color` metas, then keeps the theme store in step with other tabs and with the OS while the theme is `system`. It returns a cleanup function, does nothing on the server, and a second call while started returns the same cleanup.
+- Radius tokens: ten family tokens, `--ms-radius-control`, `-selector`, `-item`, `-floating`, `-panel`, `-dialog`, `-tag`, `-mark`, `-pill` and `-edge`, each the default radius of a group of components and each pointing at a step of the scale (`--ms-radius-sm` to `-xl`) or a constant.
+- Border and focus tokens: `--ms-border-width` (1px), `--ms-border-width-thick` (2px), `--ms-focus-width` (2px) and `--ms-focus-offset-width` (2px).
+- Shadow tokens: `--ms-shadow-raised`, `--ms-shadow-floating` and `--ms-shadow-dialog`, each with a `--ms-light-shadow-*` and a `--ms-dark-shadow-*` source holding the whole shadow.
+- Typography tokens: `--ms-font-family` and the title tokens `--ms-heading-font-family`, `-font-weight`, `-font-size`, `-line-height` and `-letter-spacing`, read by the titles of `Modal`, `ConfirmModal`, `Drawer`, `BottomSheet` and `SidePanel` (the `Card` title reads the family and the weight).
+- Effect tokens: `--ms-backdrop-filter` (the veil behind dialogs), `--ms-floating-backdrop-filter` (menus and popovers), `--ms-disabled-opacity`, `--ms-divider-opacity` (the `SplitButton` divider) and `--ms-press-scale` (a pressed button).
 
 ### Changed
 
@@ -40,6 +45,10 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 - Default colours: `MultiCombobox` chips, the segmented `Tabs` background and `Kbd` use the soft neutral fill.
 - Default colours: the SplitButton divider of a neutral solid button is the text colour at 40 % instead of gray-400.
 - Default colours: the `ThemeToggle` icons use the warning, neutral text and primary text colours.
+- The `radius` prop of every component has no default written in the component any more: absent, it reads its radius family token, and an explicit value reads the scale, so `radius="md"` follows a `--ms-radius-md` you redefine. The rendering is unchanged, except for the two entries below, and `MenuItem` now reads `--ms-radius-item` (square by default).
+- Default rendering: the `MultiCombobox` field and list use the medium radius instead of the small one, and the `Tooltip` uses the medium radius instead of the large one.
+- Default rendering: the timer bar of a toast is at the disabled opacity (50 %) instead of 40 %.
+- The paddings that clear the safe areas, the heights of `Modal` and its sheet, the offsets of the toasts, the minimum height of the controls and of `Textarea`, and the touch target of the comboboxes are written in `--ms-spacing` steps, so changing `--ms-spacing` scales them with the rest.
 
 ### Fixed
 
