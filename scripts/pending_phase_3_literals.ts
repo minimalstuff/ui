@@ -33,13 +33,14 @@ const PENDING_PHASE_3_LITERALS: readonly PendingLiteral[] = [
 		reason: BORDER_WIDTHS_REASON,
 	},
 	{ propertyClass: 'border-width', value: '1px', reason: BORDER_WIDTHS_REASON },
-	{ propertyClass: 'border-width', value: '2px', reason: BORDER_WIDTHS_REASON },
 	{
 		propertyClass: 'border-width',
 		value: '2px solid #0000',
 		reason: BORDER_WIDTHS_REASON,
 	},
+	{ propertyClass: 'border-width', value: '2px', reason: BORDER_WIDTHS_REASON },
 	{ propertyClass: 'dimension', value: '1em', reason: DIMENSIONS_REASON },
+	{ propertyClass: 'dimension', value: '1px', reason: DIMENSIONS_REASON },
 	{ propertyClass: 'dimension', value: '22.5rem', reason: DIMENSIONS_REASON },
 	{ propertyClass: 'dimension', value: '22rem', reason: DIMENSIONS_REASON },
 	{ propertyClass: 'dimension', value: '26.25rem', reason: DIMENSIONS_REASON },
@@ -73,6 +74,11 @@ const PENDING_PHASE_3_LITERALS: readonly PendingLiteral[] = [
 		propertyClass: 'dimension',
 		value:
 			'calc(100vh - 4rem - env(safe-area-inset-top) - env(safe-area-inset-bottom))',
+		reason: DIMENSIONS_REASON,
+	},
+	{
+		propertyClass: 'dimension',
+		value: 'max(2.5rem,var(--ms-control-min-height,0px))',
 		reason: DIMENSIONS_REASON,
 	},
 	{
@@ -151,6 +157,11 @@ const PENDING_PHASE_3_LITERALS: readonly PendingLiteral[] = [
 	{
 		propertyClass: 'motion',
 		value: 'calc(var(--ms-spacing) * 4)',
+		reason: MOTION_REASON,
+	},
+	{
+		propertyClass: 'motion',
+		value: 'calc(var(--ms-spacing) * 5.25)',
 		reason: MOTION_REASON,
 	},
 	{

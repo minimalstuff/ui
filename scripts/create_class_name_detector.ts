@@ -24,6 +24,7 @@ const LIBRARY_CLASSES_WITHOUT_UTILITY = new Set([
 	'ms-group',
 	'ms-peer',
 	'ms-tabs-panel-inner',
+	'ms-tabs-indicator',
 ]);
 
 async function canGenerate(

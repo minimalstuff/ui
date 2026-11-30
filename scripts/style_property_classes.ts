@@ -212,6 +212,8 @@ const PROPERTY_CLASS_ENTRIES: readonly PropertyClassEntry[] = [
 			'aspect-ratio',
 			'appearance',
 			'-webkit-appearance',
+			'clip',
+			'text-decoration',
 			'transform-origin',
 			'-webkit-user-select',
 			'background-position',

@@ -30,6 +30,11 @@
 		"inherits": "false"
 	},
 	{
+		"name": "--un-backdrop-opacity",
+		"syntax": "\"*\"",
+		"inherits": "false"
+	},
+	{
 		"name": "--un-backdrop-saturate",
 		"syntax": "\"*\"",
 		"inherits": "false"
@@ -44,6 +49,11 @@
 		"syntax": "\"*\"",
 		"inherits": "false",
 		"initialValue": "\"\""
+	},
+	{
+		"name": "--un-duration",
+		"syntax": "\"*\"",
+		"inherits": "false"
 	},
 	{
 		"name": "--un-ease",
@@ -117,6 +127,21 @@
 		"initialValue": "0 0 #0000"
 	},
 	{
+		"name": "--un-rotate-x",
+		"syntax": "\"*\"",
+		"inherits": "false"
+	},
+	{
+		"name": "--un-rotate-y",
+		"syntax": "\"*\"",
+		"inherits": "false"
+	},
+	{
+		"name": "--un-rotate-z",
+		"syntax": "\"*\"",
+		"inherits": "false"
+	},
+	{
 		"name": "--un-scale-x",
 		"syntax": "\"*\"",
 		"inherits": "false",
@@ -142,6 +167,16 @@
 	},
 	{
 		"name": "--un-shadow-color",
+		"syntax": "\"*\"",
+		"inherits": "false"
+	},
+	{
+		"name": "--un-skew-x",
+		"syntax": "\"*\"",
+		"inherits": "false"
+	},
+	{
+		"name": "--un-skew-y",
 		"syntax": "\"*\"",
 		"inherits": "false"
 	},

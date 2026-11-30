@@ -59,3 +59,22 @@ test('should keep a colon inside brackets in the utility when splitting', () => 
 		utility: 'ms-ring-2',
 	});
 });
+
+test('should report a group-aria or group-data variant, and accept the bracket form', () => {
+	expect(findStaticClassViolations('group-aria-[current=page]:ms-p-2')).toEqual(
+		['attribute-group-variant']
+	);
+	expect(findStaticClassViolations('group-data-[open]:ms-p-2')).toEqual([
+		'attribute-group-variant',
+	]);
+	expect(
+		findStaticClassViolations('group-[[aria-current=page]]:ms-p-2')
+	).toEqual([]);
+});
+
+test('should accept the neutral role but report a neutral palette shade', () => {
+	expect(findStaticClassViolations('ms-bg-neutral')).toEqual([]);
+	expect(findStaticClassViolations('ms-bg-neutral-500')).toEqual([
+		'palette-color',
+	]);
+});

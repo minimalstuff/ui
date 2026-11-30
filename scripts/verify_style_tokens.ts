@@ -19,19 +19,18 @@ import {
 import { TOKEN_MANIFEST } from '#theme/token_manifest.ts';
 
 /**
- * `report` prints the problems and exits 0: components still use the old
- * class names, so the stylesheet is not the final one. The component
- * migration flips it to `blocking`.
+ * `report` prints the problems and exits 0; `blocking` also exits 1. The
+ * components use the tokens, so the check blocks the build.
  */
-const STYLE_TOKEN_CHECK_MODE: 'report' | 'blocking' = 'report';
+const STYLE_TOKEN_CHECK_MODE: 'report' | 'blocking' = 'blocking';
 const STYLESHEET_PATH = 'dist/minimalstuff-ui.css';
 const UN_PROPERTY_SNAPSHOT_PATH = 'scripts/un_property_snapshot.json';
 const DETAILS_FLAG = '--details';
 const UPDATE_SNAPSHOT_FLAG = '--update-snapshot';
-/** Today's stylesheet size: the migration may only make it smaller. */
+/** The stylesheet size of the token migration (83.4 KB, 12.9 KB gzipped) plus about 5 %. */
 const STYLESHEET_BUDGET = {
-	maximumRawBytes: 120_000,
-	maximumGzipBytes: 15_500,
+	maximumRawBytes: 87_600,
+	maximumGzipBytes: 13_600,
 };
 
 const RULE_EXPLANATIONS: Readonly<Record<StyleTokenRule, string>> = {
@@ -160,7 +159,7 @@ async function main(): Promise<void> {
 	]);
 	if (STYLE_TOKEN_CHECK_MODE === 'blocking') process.exit(1);
 	console.error(
-		`\nReport mode: ${problemCount} problems, exiting 0 until the components are migrated (--details lists each one).`
+		`\nReport mode: ${problemCount} problems (--details lists each one).`
 	);
 }
 

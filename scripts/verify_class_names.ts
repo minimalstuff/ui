@@ -9,10 +9,10 @@ import {
 import { listLibrarySourceFiles } from '#node-scripts/list_library_source_files.ts';
 
 /**
- * `report` prints the violations and exits 0: components still use the old
- * class names. The component migration flips it to `blocking`.
+ * `report` prints the violations and exits 0; `blocking` also exits 1. The
+ * components use the `ms-` prefix and the colour roles, so the check blocks.
  */
-const CLASS_NAME_CHECK_MODE: 'report' | 'blocking' = 'report';
+const CLASS_NAME_CHECK_MODE: 'report' | 'blocking' = 'blocking';
 const DETAILS_FLAG = '--details';
 
 const RULE_EXPLANATIONS: Readonly<Record<ClassNameRule, string>> = {
@@ -24,6 +24,8 @@ const RULE_EXPLANATIONS: Readonly<Record<ClassNameRule, string>> = {
 		'dark: variants are replaced by colour tokens that switch with the mode',
 	'palette-color':
 		'colours come from tokens (ms-bg-primary), never from the palette',
+	'attribute-group-variant':
+		'group-aria-* and group-data-* expect the unprefixed .group marker: use group-[[aria-...]]: with ms-group',
 	'opacity-modifier':
 		'opacity modifiers are replaced by tokens that carry their own alpha',
 };
@@ -69,7 +71,7 @@ async function main(): Promise<void> {
 	console.error(formatSummary(violations));
 	if (CLASS_NAME_CHECK_MODE === 'blocking') process.exit(1);
 	console.error(
-		`\nReport mode: ${violations.length} violations, exiting 0 until the components are migrated (--details lists each one).`
+		`\nReport mode: ${violations.length} violations (--details lists each one).`
 	);
 }
 

@@ -1,6 +1,9 @@
 export type StringLiteral = {
 	readonly value: string;
 	readonly line: number;
+	/** Offsets of the raw text between the quotes (or of the template chunk) in the source. */
+	readonly contentStart: number;
+	readonly contentEnd: number;
 	/** The first word of a template chunk that follows an expression: the expression completes it. */
 	readonly isFirstWordPartial: boolean;
 	/** The last word of a template chunk that precedes an expression: the expression completes it. */
@@ -10,6 +13,8 @@ export type StringLiteral = {
 type PositionedLiteral = {
 	readonly value: string;
 	readonly startIndex: number;
+	readonly contentStart: number;
+	readonly contentEnd: number;
 	readonly isFirstWordPartial: boolean;
 	readonly isLastWordPartial: boolean;
 };
@@ -54,6 +59,8 @@ function readQuotedString(source: string, startIndex: number): ScanResult {
 			{
 				value,
 				startIndex,
+				contentStart: startIndex + 1,
+				contentEnd: index,
 				isFirstWordPartial: false,
 				isLastWordPartial: false,
 			},
@@ -64,6 +71,7 @@ function readQuotedString(source: string, startIndex: number): ScanResult {
 type TemplateChunk = {
 	readonly text: string;
 	readonly startIndex: number;
+	readonly endIndex: number;
 	readonly followsExpression: boolean;
 	readonly precedesExpression: boolean;
 };
@@ -71,6 +79,7 @@ type TemplateChunk = {
 function toTemplateChunk({
 	text,
 	startIndex,
+	endIndex,
 	followsExpression,
 	precedesExpression,
 }: TemplateChunk): readonly PositionedLiteral[] {
@@ -79,6 +88,8 @@ function toTemplateChunk({
 		{
 			value: text,
 			startIndex,
+			contentStart: startIndex,
+			contentEnd: endIndex,
 			isFirstWordPartial: followsExpression && !/^\s/.test(text),
 			isLastWordPartial: precedesExpression && !/\s$/.test(text),
 		},
@@ -89,11 +100,13 @@ function readTemplate(source: string, startIndex: number): ScanResult {
 	const literals: PositionedLiteral[] = [];
 	let chunk = '';
 	let chunkStart = startIndex + 1;
+	let chunkEnd = source.length;
 	let followsExpression = false;
 	let index = startIndex + 1;
 	while (index < source.length) {
 		const character = source[index];
 		if (character === '`') {
+			chunkEnd = index;
 			index++;
 			break;
 		}
@@ -102,6 +115,7 @@ function readTemplate(source: string, startIndex: number): ScanResult {
 				...toTemplateChunk({
 					text: chunk,
 					startIndex: chunkStart,
+					endIndex: index,
 					followsExpression,
 					precedesExpression: true,
 				})
@@ -122,6 +136,7 @@ function readTemplate(source: string, startIndex: number): ScanResult {
 		...toTemplateChunk({
 			text: chunk,
 			startIndex: chunkStart,
+			endIndex: chunkEnd,
 			followsExpression,
 			precedesExpression: false,
 		})
