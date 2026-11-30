@@ -107,7 +107,7 @@ const SURFACE_TOKEN_DEFINITIONS: readonly SurfaceTokenDefinition[] = [
 		light: shade('red', 500),
 		dark: shade('red', 500),
 		description:
-			'Focus ring of an invalid field, checkbox or switch (derived from danger).',
+			'Focus ring of an invalid field or checkbox, and static error ring of an invalid switch (derived from danger).',
 	},
 	{
 		role: 'selected',
@@ -135,7 +135,7 @@ const SURFACE_TOKEN_DEFINITIONS: readonly SurfaceTokenDefinition[] = [
 		role: 'selected-soft',
 		origin: 'derived',
 		light: shade('blue', 50),
-		dark: shade('blue', 950, 25),
+		dark: shade('blue', 500, 20),
 		description: 'Selected option card fill and current tab bar link fill.',
 	},
 	{
