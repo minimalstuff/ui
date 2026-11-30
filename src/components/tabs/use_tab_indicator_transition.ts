@@ -3,7 +3,7 @@ import { type RefObject, useLayoutEffect, useRef } from 'react';
 import type { TabsOrientation } from '#components/tabs/tabs_styles';
 
 const TAB_INDICATOR_TRANSITION_DURATION_MS = 200;
-const TAB_INDICATOR_TRANSITION_EASING = 'ms-ease-out';
+const TAB_INDICATOR_TRANSITION_EASING = 'ease-out';
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 
 type UseTabIndicatorTransitionParams = {

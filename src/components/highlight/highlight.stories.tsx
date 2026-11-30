@@ -53,6 +53,6 @@ export const Unstyled: Story = {
 	play: async ({ canvas }) => {
 		const mark = canvas.getByText('quick');
 		await expect(mark).toHaveClass('bg-pink-200');
-		await expect(mark).not.toHaveClass('bg-yellow-200');
+		await expect(mark).not.toHaveClass('ms-bg-highlight');
 	},
 };

@@ -183,8 +183,10 @@ export function Checkbox({
 				unstyled,
 			})
 		: clsx(
-				'ms-flex ms-items-start ms-gap-3 ms-cursor-pointer',
-				props.disabled && 'ms-cursor-not-allowed ms-opacity-50'
+				'ms-flex ms-items-start ms-gap-3',
+				props.disabled
+					? 'ms-cursor-not-allowed ms-opacity-50'
+					: 'ms-cursor-pointer'
 			);
 
 	const labelTextClassName = isCardVariant

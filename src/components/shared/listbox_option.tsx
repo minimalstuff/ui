@@ -61,7 +61,7 @@ function getOptionClassName(
 }
 
 function syncTitle(row: HTMLElement, label: string): void {
-	const truncatedElement = row.querySelector('.truncate') ?? row;
+	const truncatedElement = row.querySelector('.ms-truncate') ?? row;
 	const isCutOff = truncatedElement.scrollWidth > truncatedElement.clientWidth;
 	if (isCutOff) row.setAttribute('title', label);
 	else row.removeAttribute('title');

@@ -42,7 +42,7 @@ export const BUTTON_COLOR_TOKENS: Record<ButtonColor, ButtonColorTokens> = {
 		subtle:
 			'ms-border-transparent ms-bg-neutral-soft ms-text-neutral-ink interactive:hover:ms-bg-neutral-soft-hover interactive:active:ms-bg-neutral-soft-active',
 		pressedSolid:
-			'ms-border-transparent ms-bg-neutral-active ms-text-on-neutral ms-ring-2 ms-ring-inset ms-ring-on-neutral interactive:hover:ms-bg-neutral-hover interactive:active:ms-bg-neutral-active',
+			'ms-border-transparent ms-bg-neutral ms-text-on-neutral ms-ring-2 ms-ring-inset ms-ring-on-neutral interactive:hover:ms-bg-neutral-hover interactive:active:ms-bg-neutral-active',
 		focusOutline: 'focus-visible:ms-outline-focus',
 	},
 	danger: {

@@ -82,6 +82,6 @@ export const Unstyled: Story = {
 	play: async ({ canvas }) => {
 		const button = canvas.getByRole('button');
 		await expect(button).toHaveAccessibleName(/Current theme/);
-		await expect(button).not.toHaveClass('border');
+		await expect(button).not.toHaveClass('ms-border');
 	},
 };

@@ -165,7 +165,7 @@ export const Unstyled: Story = {
 		});
 
 		await expect(item).toHaveClass('bg-indigo-950');
-		await expect(item).not.toHaveClass('px-3');
+		await expect(item).not.toHaveClass('ms-px-3');
 	},
 };
 

@@ -90,7 +90,7 @@ export const Unstyled: Story = {
 	},
 	play: async ({ canvas }) => {
 		const badge = canvas.getByText('Custom badge');
-		await expect(badge).toHaveClass('inline-flex', 'items-center');
-		await expect(badge).not.toHaveClass('border');
+		await expect(badge).toHaveClass('ms-inline-flex', 'ms-items-center');
+		await expect(badge).not.toHaveClass('ms-border');
 	},
 };

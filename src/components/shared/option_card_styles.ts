@@ -39,7 +39,7 @@ export function optionCardClasses(options: {
 	const { isSelected, isError, isDisabled, radius, unstyled } = options;
 
 	return clsx(
-		'ms-relative ms-flex ms-cursor-pointer ms-items-start ms-gap-3 ms-transition-colors ms-duration-150',
+		'ms-relative ms-flex ms-items-start ms-gap-3 ms-transition-colors ms-duration-150',
 		CONTROL_FOCUS_RING,
 		isError ? CONTROL_FOCUS_RING_ERROR_COLOR : CONTROL_FOCUS_RING_COLOR,
 		!unstyled && [
@@ -56,7 +56,7 @@ export function optionCardClasses(options: {
 							'ms-bg-neutral-soft hover:ms-border-border-strong hover:ms-bg-surface'
 						),
 		],
-		isDisabled && 'ms-cursor-not-allowed ms-opacity-50'
+		isDisabled ? 'ms-cursor-not-allowed ms-opacity-50' : 'ms-cursor-pointer'
 	);
 }
 

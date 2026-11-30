@@ -120,8 +120,10 @@ export function Switch({
 			<ControlRow
 				htmlFor={hasLabel ? switchId : undefined}
 				className={clsx(
-					'ms-flex ms-items-center ms-gap-3 ms-cursor-pointer',
-					props.disabled && 'ms-cursor-not-allowed ms-opacity-50'
+					'ms-flex ms-items-center ms-gap-3',
+					props.disabled
+						? 'ms-cursor-not-allowed ms-opacity-50'
+						: 'ms-cursor-pointer'
 				)}
 			>
 				<span
