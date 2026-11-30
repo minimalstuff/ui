@@ -1,0 +1,131 @@
+[
+	{
+		"storyFile": "src/components/multi_combobox/multi_combobox.stories.tsx",
+		"property": "border-top-left-radius",
+		"before": "4px",
+		"after": "6px",
+		"reason": "Section 4.3: the MultiCombobox default radius goes from sm to md (control family for its field, floating family for its list), an intended change"
+	},
+	{
+		"storyFile": "src/components/multi_combobox/multi_combobox.stories.tsx",
+		"property": "border-top-right-radius",
+		"before": "4px",
+		"after": "6px",
+		"reason": "Section 4.3: the MultiCombobox default radius goes from sm to md (control family for its field, floating family for its list), an intended change"
+	},
+	{
+		"storyFile": "src/components/multi_combobox/multi_combobox.stories.tsx",
+		"property": "border-bottom-right-radius",
+		"before": "4px",
+		"after": "6px",
+		"reason": "Section 4.3: the MultiCombobox default radius goes from sm to md (control family for its field, floating family for its list), an intended change"
+	},
+	{
+		"storyFile": "src/components/multi_combobox/multi_combobox.stories.tsx",
+		"property": "border-bottom-left-radius",
+		"before": "4px",
+		"after": "6px",
+		"reason": "Section 4.3: the MultiCombobox default radius goes from sm to md (control family for its field, floating family for its list), an intended change"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-top-left-radius",
+		"before": "4px",
+		"after": "6px",
+		"reason": "Section 4.3: the MultiCombobox default radius goes from sm to md (control family for its field, floating family for its list), an intended change"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-top-right-radius",
+		"before": "4px",
+		"after": "6px",
+		"reason": "Section 4.3: the MultiCombobox default radius goes from sm to md (control family for its field, floating family for its list), an intended change"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-bottom-right-radius",
+		"before": "4px",
+		"after": "6px",
+		"reason": "Section 4.3: the MultiCombobox default radius goes from sm to md (control family for its field, floating family for its list), an intended change"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-bottom-left-radius",
+		"before": "4px",
+		"after": "6px",
+		"reason": "Section 4.3: the MultiCombobox default radius goes from sm to md (control family for its field, floating family for its list), an intended change"
+	},
+	{
+		"storyFile": "src/components/tooltip/tooltip.stories.tsx",
+		"property": "border-top-left-radius",
+		"before": "8px",
+		"after": "6px",
+		"reason": "Section 4.3: the Tooltip default radius goes from lg to md (floating family), an intended change"
+	},
+	{
+		"storyFile": "src/components/tooltip/tooltip.stories.tsx",
+		"property": "border-top-right-radius",
+		"before": "8px",
+		"after": "6px",
+		"reason": "Section 4.3: the Tooltip default radius goes from lg to md (floating family), an intended change"
+	},
+	{
+		"storyFile": "src/components/tooltip/tooltip.stories.tsx",
+		"property": "border-bottom-right-radius",
+		"before": "8px",
+		"after": "6px",
+		"reason": "Section 4.3: the Tooltip default radius goes from lg to md (floating family), an intended change"
+	},
+	{
+		"storyFile": "src/components/tooltip/tooltip.stories.tsx",
+		"property": "border-bottom-left-radius",
+		"before": "8px",
+		"after": "6px",
+		"reason": "Section 4.3: the Tooltip default radius goes from lg to md (floating family), an intended change"
+	},
+	{
+		"storyFile": "src/components/split_button/split_button.stories.tsx",
+		"property": "border-top-left-radius",
+		"before": "8px",
+		"after": "6px",
+		"reason": "Section 4.3: the Tooltip default radius goes from lg to md (floating family), an intended change (the tooltip shown by the SplitButton story)"
+	},
+	{
+		"storyFile": "src/components/split_button/split_button.stories.tsx",
+		"property": "border-top-right-radius",
+		"before": "8px",
+		"after": "6px",
+		"reason": "Section 4.3: the Tooltip default radius goes from lg to md (floating family), an intended change (the tooltip shown by the SplitButton story)"
+	},
+	{
+		"storyFile": "src/components/split_button/split_button.stories.tsx",
+		"property": "border-bottom-right-radius",
+		"before": "8px",
+		"after": "6px",
+		"reason": "Section 4.3: the Tooltip default radius goes from lg to md (floating family), an intended change (the tooltip shown by the SplitButton story)"
+	},
+	{
+		"storyFile": "src/components/split_button/split_button.stories.tsx",
+		"property": "border-bottom-left-radius",
+		"before": "8px",
+		"after": "6px",
+		"reason": "Section 4.3: the Tooltip default radius goes from lg to md (floating family), an intended change (the tooltip shown by the SplitButton story)"
+	},
+	{
+		"storyFile": "src/components/toast/toaster.stories.tsx",
+		"property": "opacity",
+		"before": "0.4",
+		"after": "0.5",
+		"reason": "Section 5, disabled opacity: the toast timer bar, the only element at .4, takes --ms-disabled-opacity (.5), an intended change"
+	},
+	{
+		"storyFile": "src/components/shared/radius_tokens.stories.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Phase 3a: the stories that check that the style tokens drive the components, added after the baseline"
+	},
+	{
+		"storyFile": "src/components/shared/style_tokens.stories.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Phase 3a: the stories that check that the style tokens drive the components, added after the baseline"
+	}
+]
