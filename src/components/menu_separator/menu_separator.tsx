@@ -19,8 +19,8 @@ export const MenuSeparator = ({
 	<hr
 		aria-orientation="horizontal"
 		className={clsx(
-			'w-full',
-			!unstyled && ['my-1 border-0 border-t', OVERLAY_BORDER],
+			'ms-w-full',
+			!unstyled && ['ms-my-1 ms-border-0 ms-border-t', OVERLAY_BORDER],
 			className
 		)}
 	/>

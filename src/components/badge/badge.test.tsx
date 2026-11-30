@@ -14,12 +14,17 @@ describe('Badge', () => {
 	test('applies default color, variant and size', () => {
 		render(<Badge>New</Badge>);
 		const badge = screen.getByText('New');
-		expect(badge).toHaveClass('bg-blue-50', 'text-sm', 'px-2.5', 'py-1');
+		expect(badge).toHaveClass(
+			'ms-bg-primary-soft',
+			'ms-text-sm',
+			'ms-px-2.5',
+			'ms-py-1'
+		);
 	});
 
 	test('applies color class', () => {
 		render(<Badge color="danger">Error</Badge>);
-		expect(screen.getByText('Error')).toHaveClass('bg-red-50');
+		expect(screen.getByText('Error')).toHaveClass('ms-bg-danger-soft');
 	});
 
 	test('applies solid variant', () => {
@@ -28,7 +33,10 @@ describe('Badge', () => {
 				Error
 			</Badge>
 		);
-		expect(screen.getByText('Error')).toHaveClass('bg-red-600', 'text-white');
+		expect(screen.getByText('Error')).toHaveClass(
+			'ms-bg-danger',
+			'ms-text-on-danger'
+		);
 	});
 
 	test('applies outline variant', () => {
@@ -37,29 +45,29 @@ describe('Badge', () => {
 				Error
 			</Badge>
 		);
-		expect(screen.getByText('Error')).toHaveClass('border-red-300');
+		expect(screen.getByText('Error')).toHaveClass('ms-border-danger-border');
 	});
 
 	test('applies size classes', () => {
 		render(<Badge size="xs">Small</Badge>);
-		expect(screen.getByText('Small')).toHaveClass('text-xs', 'px-1.5');
+		expect(screen.getByText('Small')).toHaveClass('ms-text-xs', 'ms-px-1.5');
 	});
 
 	test('applies text-base (not text-md) for the md size', () => {
 		render(<Badge size="md">Medium</Badge>);
-		expect(screen.getByText('Medium')).toHaveClass('text-base');
+		expect(screen.getByText('Medium')).toHaveClass('ms-text-base');
 	});
 
 	test('applies radius class', () => {
 		render(<Badge radius="full">Pill</Badge>);
-		expect(screen.getByText('Pill')).toHaveClass('rounded-full');
+		expect(screen.getByText('Pill')).toHaveClass('ms-rounded-full');
 	});
 
 	test('forwards a custom className alongside its own classes', () => {
 		render(<Badge className="custom">Pill</Badge>);
 		const badge = screen.getByText('Pill');
 		expect(badge).toHaveClass('custom');
-		expect(badge).toHaveClass('inline-flex');
+		expect(badge).toHaveClass('ms-inline-flex');
 	});
 
 	test('forwards a ref to the underlying span', () => {
@@ -75,14 +83,14 @@ describe('Badge', () => {
 			</Badge>
 		);
 		const badge = screen.getByText('Bare');
-		expect(badge).toHaveClass('inline-flex', 'items-center');
+		expect(badge).toHaveClass('ms-inline-flex', 'ms-items-center');
 		expect(badge).not.toHaveClass(
-			'gap-1',
-			'border',
-			'rounded-full',
-			'px-3.5',
-			'text-lg',
-			'bg-red-600'
+			'ms-gap-1',
+			'ms-border',
+			'ms-rounded-full',
+			'ms-px-3.5',
+			'ms-text-lg',
+			'ms-bg-danger'
 		);
 	});
 });

@@ -53,7 +53,7 @@ describe('Input', () => {
 		const { container } = render(
 			<Input label="Bio" showCharCount maxLength={10} defaultValue="hello" />
 		);
-		expect(container.querySelector('.text-right')).toHaveTextContent(
+		expect(container.querySelector('.ms-text-right')).toHaveTextContent(
 			'5/10 max'
 		);
 	});
@@ -98,7 +98,9 @@ describe('Input', () => {
 
 	test('unstyled variant drops the default input styling', () => {
 		render(<Input label="Email" unstyled />);
-		expect(screen.getByLabelText('Email')).not.toHaveClass('border-gray-300');
+		expect(screen.getByLabelText('Email')).not.toHaveClass(
+			'ms-border-border-strong'
+		);
 	});
 
 	test('uses the caller id verbatim so external labels can target it', () => {

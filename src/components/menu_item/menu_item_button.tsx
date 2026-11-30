@@ -10,11 +10,11 @@ import {
 } from '#components/menu_item/menu_item_styles';
 
 const HOVER_CLASSES: MenuItemHoverClasses = {
-	default: 'hover:enabled:bg-gray-50 dark:hover:enabled:bg-gray-800/60',
-	danger: 'hover:enabled:bg-red-50 dark:hover:enabled:bg-red-950/40',
+	default: 'hover:enabled:ms-bg-neutral-soft',
+	danger: 'hover:enabled:ms-bg-danger-soft',
 };
 
-const STATE_CLASSES = ['disabled:cursor-not-allowed disabled:opacity-50'];
+const STATE_CLASSES = ['disabled:ms-cursor-not-allowed disabled:ms-opacity-50'];
 
 /**
  * The `<button>` half of `MenuItem`, for rows that run an action rather than

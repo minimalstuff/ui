@@ -5,7 +5,15 @@
  */
 export const ToastAnnouncerSlot = () => (
 	<>
-		<div role="status" className="sr-only" data-ms-toast-announcer="polite" />
-		<div role="alert" className="sr-only" data-ms-toast-announcer="assertive" />
+		<div
+			role="status"
+			className="ms-sr-only"
+			data-ms-toast-announcer="polite"
+		/>
+		<div
+			role="alert"
+			className="ms-sr-only"
+			data-ms-toast-announcer="assertive"
+		/>
 	</>
 );

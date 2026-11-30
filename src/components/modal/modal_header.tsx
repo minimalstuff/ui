@@ -32,22 +32,22 @@ export function ModalHeader({
 		<>
 			{dismissible && unstyled && (
 				<IconButtonBase
-					icon="i-mdi-close"
+					icon="ms-i-mdi-close"
 					onClick={onDismiss}
 					aria-label={closeAriaLabel}
-					className="min-h-6 min-w-6"
+					className="ms-min-h-6 ms-min-w-6"
 					unstyled
 				/>
 			)}
 			{dismissible && !unstyled && (
 				<IconButtonBase
-					icon="i-mdi-close"
+					icon="ms-i-mdi-close"
 					onClick={onDismiss}
 					aria-label={closeAriaLabel}
 					variant="subtle"
 					size="sm"
 					radius="full"
-					className="-mr-1"
+					className="-ms-mr-1"
 				/>
 			)}
 		</>
@@ -56,21 +56,23 @@ export function ModalHeader({
 	return (
 		<div
 			className={clsx(
-				'flex items-center justify-between flex-shrink-0',
-				!unstyled && 'gap-4 px-6 pt-5 pb-4'
+				'ms-flex ms-items-center ms-justify-between ms-flex-shrink-0',
+				!unstyled && 'ms-gap-4 ms-px-6 ms-pt-5 ms-pb-4'
 			)}
 		>
 			<h2
 				id={titleId}
 				className={clsx(
 					!unstyled &&
-						'text-base font-medium tracking-tight text-gray-900 dark:text-gray-100'
+						'ms-text-base ms-font-medium ms-tracking-tight ms-text-ink'
 				)}
 			>
 				{title}
 			</h2>
 			{actions ? (
-				<div className={clsx('flex items-center', !unstyled && 'gap-1')}>
+				<div
+					className={clsx('ms-flex ms-items-center', !unstyled && 'ms-gap-1')}
+				>
 					{actions}
 					{closeButton}
 				</div>

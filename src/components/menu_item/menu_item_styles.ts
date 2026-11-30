@@ -8,15 +8,14 @@ type MenuItemVariant = 'default' | 'danger';
 export type MenuItemHoverClasses = Readonly<Record<MenuItemVariant, string>>;
 
 const LAYOUT_CLASSES =
-	'flex w-full cursor-pointer items-center whitespace-nowrap text-left';
+	'ms-flex ms-w-full ms-cursor-pointer ms-items-center ms-whitespace-nowrap ms-text-left';
 
-const VISUAL_CLASSES = 'gap-2 px-3 py-2 text-sm transition-colors';
+const VISUAL_CLASSES =
+	'ms-gap-2 ms-px-3 ms-py-2 ms-text-sm ms-transition-colors';
 
 const VARIANT_CLASSES: Readonly<Record<MenuItemVariant, string>> = {
-	default:
-		'text-gray-900 dark:text-gray-100 focus-visible:bg-blue-50 dark:focus-visible:bg-blue-900/40',
-	danger:
-		'text-red-700 dark:text-red-400 focus-visible:bg-red-50 dark:focus-visible:bg-red-950/40',
+	default: 'ms-text-ink focus-visible:ms-bg-item-active',
+	danger: 'ms-text-danger-ink focus-visible:ms-bg-danger-soft',
 };
 
 type MenuItemClassesOptions = Readonly<{

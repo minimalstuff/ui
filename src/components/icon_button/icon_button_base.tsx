@@ -14,17 +14,17 @@ import { RADIUS_CLASSES, type Radius } from '#components/shared/radius';
 import { type ControlSize } from '#components/shared/sizes';
 
 const SIZE_CLASSES: Record<ControlSize, string> = {
-	xs: 'p-1',
-	sm: 'p-2',
-	md: 'p-2',
-	lg: 'p-3',
+	xs: 'ms-p-1',
+	sm: 'ms-p-2',
+	md: 'ms-p-2',
+	lg: 'ms-p-3',
 };
 
 const ICON_SIZE_CLASSES: Record<ControlSize, string> = {
-	xs: 'w-4 h-4',
-	sm: 'w-4 h-4',
-	md: 'w-5 h-5',
-	lg: 'w-6 h-6',
+	xs: 'ms-w-4 ms-h-4',
+	sm: 'ms-w-4 ms-h-4',
+	md: 'ms-w-5 ms-h-5',
+	lg: 'ms-w-6 ms-h-6',
 };
 
 type IconButtonStyle =
@@ -84,8 +84,9 @@ export function IconButtonBase(iconButtonProps: Readonly<IconButtonBaseProps>) {
 			className={clsx(
 				BUTTON_LAYOUT_CLASSES,
 				!unstyled && [
+					'ms-scheme',
 					BUTTON_INTERACTIVE_CLASSES,
-					'border',
+					'ms-border',
 					CONTROL_MIN_SIZE,
 					RADIUS_CLASSES[radius],
 					SIZE_CLASSES[size],
@@ -97,7 +98,7 @@ export function IconButtonBase(iconButtonProps: Readonly<IconButtonBaseProps>) {
 			{...props}
 		>
 			<span
-				className={clsx(icon, ICON_SIZE_CLASSES[size], children && 'mr-1')}
+				className={clsx(icon, ICON_SIZE_CLASSES[size], children && 'ms-mr-1')}
 			/>
 			{children}
 		</button>

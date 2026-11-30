@@ -87,13 +87,13 @@ export function TabButton({
 				<span
 					aria-hidden="true"
 					className={clsx(
-						'relative shrink-0',
+						'ms-relative ms-shrink-0',
 						TAB_ICON_SIZE_CLASSES[size],
 						item.icon
 					)}
 				/>
 			)}
-			<span className="relative">{item.title}</span>
+			<span className="ms-relative">{item.title}</span>
 			{item.badge ? <> {item.badge}</> : null}
 		</button>
 	);

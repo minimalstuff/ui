@@ -99,18 +99,18 @@ export function CheckboxOptions({
 
 	return (
 		<fieldset
-			className={clsx('m-0 border-0 p-0', wrapperClassName)}
+			className={clsx('ms-scheme ms-m-0 ms-border-0 ms-p-0', wrapperClassName)}
 			disabled={disabled}
 			aria-describedby={joinIds(callerDescribedBy, error && errorId)}
 			{...props}
 		>
 			{label && (
-				<legend className={clsx(FIELD_LABEL_TEXT, 'mb-2')}>
+				<legend className={clsx(FIELD_LABEL_TEXT, 'ms-mb-2')}>
 					{label}
 					{required && (
 						<>
 							<RequiredMark />
-							<span className="sr-only">{` (${requiredLabel ?? labels.required})`}</span>
+							<span className="ms-sr-only">{` (${requiredLabel ?? labels.required})`}</span>
 						</>
 					)}
 				</legend>
@@ -119,8 +119,8 @@ export function CheckboxOptions({
 			<div
 				className={clsx(
 					orientation === 'horizontal'
-						? 'flex flex-row gap-2'
-						: 'flex flex-col gap-2'
+						? 'ms-flex ms-flex-row ms-gap-2'
+						: 'ms-flex ms-flex-col ms-gap-2'
 				)}
 			>
 				{normalizedOptions.map((option, index) => (
@@ -142,7 +142,7 @@ export function CheckboxOptions({
 				))}
 			</div>
 
-			<FieldError id={errorId} error={error} className="mt-2" />
+			<FieldError id={errorId} error={error} className="ms-mt-2" />
 		</fieldset>
 	);
 }

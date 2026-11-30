@@ -8,8 +8,8 @@ import { DEFAULT_COLLAPSE_PANEL_LABEL } from '#components/ui_provider/ui_labels'
 import { useLabels } from '#components/ui_provider/use_labels';
 
 const COLLAPSE_ICONS: Record<SidePanelSide, string> = {
-	right: 'i-mdi-chevron-right',
-	left: 'i-mdi-chevron-left',
+	right: 'ms-i-mdi-chevron-right',
+	left: 'ms-i-mdi-chevron-left',
 };
 
 type SidePanelHeaderProps = {
@@ -41,8 +41,8 @@ export function SidePanelHeader({
 	return (
 		<div
 			className={clsx(
-				'flex items-center justify-between flex-shrink-0',
-				!unstyled && 'gap-3 px-6 pt-5 pb-4'
+				'ms-flex ms-items-center ms-justify-between ms-flex-shrink-0',
+				!unstyled && 'ms-gap-3 ms-px-6 ms-pt-5 ms-pb-4'
 			)}
 		>
 			<h2
@@ -50,10 +50,10 @@ export function SidePanelHeader({
 				id={titleId}
 				tabIndex={-1}
 				className={clsx(
-					'min-w-0 flex-1',
+					'ms-min-w-0 ms-flex-1',
 					!unstyled && ACTIVE_ITEM_FOCUS_OUTLINE,
 					!unstyled &&
-						'text-base font-medium tracking-tight text-gray-900 dark:text-gray-100'
+						'ms-text-base ms-font-medium ms-tracking-tight ms-text-ink'
 				)}
 			>
 				{title}
@@ -64,7 +64,7 @@ export function SidePanelHeader({
 					icon={COLLAPSE_ICONS[side]}
 					onClick={onCollapse}
 					aria-label={collapseAriaLabel}
-					className="min-h-6 min-w-6"
+					className="ms-min-h-6 ms-min-w-6"
 					unstyled
 				/>
 			) : (
@@ -75,7 +75,7 @@ export function SidePanelHeader({
 					variant="subtle"
 					size="sm"
 					radius="full"
-					className="-mr-1"
+					className="-ms-mr-1"
 				/>
 			)}
 		</div>

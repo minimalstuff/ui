@@ -357,7 +357,7 @@ export function Tooltip({
 		<>
 			<span
 				ref={setTriggerRef}
-				className={clsx('inline-flex', className)}
+				className={clsx('ms-inline-flex', className)}
 				onPointerEnter={handlePointerEnter}
 				onPointerLeave={handlePointerLeave}
 				onFocus={handleFocus}
@@ -365,7 +365,7 @@ export function Tooltip({
 			>
 				{trigger}
 				{temporaryContent !== undefined && (
-					<span role="status" className="sr-only">
+					<span role="status" className="ms-sr-only">
 						{showTemporary ? temporaryContent : null}
 					</span>
 				)}
@@ -382,8 +382,8 @@ export function Tooltip({
 						ref={setTooltipRef}
 						style={floatingStyles}
 						className={clsx(
-							'z-50 inline-block',
-							!hoverable && 'pointer-events-none'
+							'ms-z-50 ms-inline-block',
+							!hoverable && 'ms-pointer-events-none'
 						)}
 						onPointerEnter={hoverable ? handleTooltipPointerEnter : undefined}
 						onPointerLeave={hoverable ? handlePointerLeave : undefined}
@@ -393,12 +393,12 @@ export function Tooltip({
 							role="tooltip"
 							data-state={isVisible ? 'open' : 'closed'}
 							className={clsx(
-								'whitespace-nowrap',
+								'ms-whitespace-nowrap',
 								!unstyled && [
-									'px-3 py-1.5 text-sm',
-									'text-white dark:text-gray-900 bg-gray-900 dark:bg-gray-100 shadow-lg',
-									'transition-[opacity,transform] duration-150 ease-out',
-									isVisible ? 'opacity-100' : 'opacity-0',
+									'ms-px-3 ms-py-1.5 ms-text-sm',
+									'ms-scheme ms-text-on-surface-inverse ms-bg-surface-inverse ms-shadow-lg',
+									'ms-transition-[opacity,transform] ms-duration-150 ms-ease-out',
+									isVisible ? 'ms-opacity-100' : 'ms-opacity-0',
 									ENTER_TRANSLATE_CLASSES[resolvedSide],
 									RADIUS_CLASSES[radius],
 								],
@@ -417,7 +417,7 @@ export function Tooltip({
 										top: arrowY !== undefined ? `${arrowY}px` : undefined,
 										[arrowStaticSide]: `-${ARROW_SIZE_PX / 2}px`,
 									}}
-									className="rotate-45 bg-gray-900 dark:bg-gray-100"
+									className="ms-rotate-45 ms-bg-surface-inverse"
 								/>
 							)}
 						</div>

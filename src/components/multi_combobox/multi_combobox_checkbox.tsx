@@ -22,19 +22,19 @@ export function MultiComboboxCheckbox({
 		<span
 			aria-hidden
 			className={clsx(
-				'flex h-4 w-4 shrink-0 items-center justify-center',
+				'ms-flex ms-h-4 ms-w-4 ms-shrink-0 ms-items-center ms-justify-center',
 				!unstyled && [
-					'border-2',
+					'ms-border-2',
 					RADIUS_CLASSES[radius],
 					isSelected
-						? clsx('border-blue-600 dark:border-blue-500', SELECTED_FILL)
+						? clsx('ms-border-selected', SELECTED_FILL)
 						: clsx(CONTROL_BORDER, CONTROL_BG),
 				]
 			)}
 		>
 			{isSelected && (
 				<svg
-					className="h-3 w-3 text-white"
+					className="ms-h-3 ms-w-3 ms-text-on-selected"
 					viewBox="0 0 12 12"
 					fill="none"
 					stroke="currentColor"

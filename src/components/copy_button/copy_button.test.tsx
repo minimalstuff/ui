@@ -166,7 +166,7 @@ describe('CopyButton', () => {
 			const { container } = render(<CopyButton value="hello" />);
 			expect(screen.getByRole('button', { name: 'Copy' })).toBeInTheDocument();
 			expect(
-				container.querySelector('.i-mdi-content-copy')
+				container.querySelector('.ms-i-mdi-content-copy')
 			).toBeInTheDocument();
 		});
 
@@ -195,14 +195,14 @@ describe('CopyButton', () => {
 				screen.getByRole('button').click();
 			});
 
-			expect(container.querySelector('.i-mdi-check')).toBeInTheDocument();
-			expect(container.querySelector('.i-mdi-content-copy')).toBeNull();
+			expect(container.querySelector('.ms-i-mdi-check')).toBeInTheDocument();
+			expect(container.querySelector('.ms-i-mdi-content-copy')).toBeNull();
 
 			await act(async () => {
 				vi.advanceTimersByTime(2_000);
 			});
 			expect(
-				container.querySelector('.i-mdi-content-copy')
+				container.querySelector('.ms-i-mdi-content-copy')
 			).toBeInTheDocument();
 		});
 

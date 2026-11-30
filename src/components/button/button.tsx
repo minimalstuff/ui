@@ -23,10 +23,10 @@ export type {
 } from '#components/shared/button_styles';
 
 const ICON_SIZE_CLASSES: Record<ControlSize, string> = {
-	xs: 'w-3.5 h-3.5',
-	sm: 'w-4 h-4',
-	md: 'w-4 h-4',
-	lg: 'w-5 h-5',
+	xs: 'ms-w-3.5 ms-h-3.5',
+	sm: 'ms-w-4 ms-h-4',
+	md: 'ms-w-4 ms-h-4',
+	lg: 'ms-w-5 ms-h-5',
 };
 
 type ButtonStyle =
@@ -143,13 +143,16 @@ export function Button(buttonProps: Readonly<ButtonProps>) {
 				<>
 					<span
 						className={clsx(
-							'i-svg-spinners-3-dots-fade ms-spinner-animated',
+							'ms-i-svg-spinners-3-dots-fade ms-spinner-animated',
 							iconSizeClass
 						)}
 						aria-hidden="true"
 					/>
 					<span
-						className={clsx('i-mdi-loading ms-spinner-static', iconSizeClass)}
+						className={clsx(
+							'ms-i-mdi-loading ms-spinner-static',
+							iconSizeClass
+						)}
 						aria-hidden="true"
 					/>
 				</>
@@ -159,7 +162,7 @@ export function Button(buttonProps: Readonly<ButtonProps>) {
 			)}
 			{children}
 			{loading && !hasAriaLabel && (
-				<span className="sr-only">{labels.loading}</span>
+				<span className="ms-sr-only">{labels.loading}</span>
 			)}
 			{!loading && endIcon && (
 				<span className={clsx(endIcon, iconSizeClass)} aria-hidden="true" />
@@ -172,8 +175,10 @@ export function Button(buttonProps: Readonly<ButtonProps>) {
 	return (
 		<div
 			className={clsx(
-				'gap-1',
-				fullWidth ? 'flex w-full flex-col' : 'inline-flex flex-col items-start'
+				'ms-gap-1',
+				fullWidth
+					? 'ms-flex ms-w-full ms-flex-col'
+					: 'ms-inline-flex ms-flex-col ms-items-start'
 			)}
 		>
 			{button}

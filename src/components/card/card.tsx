@@ -18,9 +18,9 @@ export type CardPadding = 'none' | 'sm' | 'md' | 'lg';
 
 const PADDING_CLASSES: Record<CardPadding, string> = {
 	none: '',
-	sm: 'p-4',
-	md: 'p-6',
-	lg: 'p-8',
+	sm: 'ms-p-4',
+	md: 'ms-p-6',
+	lg: 'ms-p-8',
 };
 
 export interface CardProps {
@@ -75,7 +75,7 @@ export function Card({
 			aria-labelledby={hasTitle ? titleId : undefined}
 			className={clsx(
 				!unstyled && [
-					'border',
+					'ms-scheme ms-border',
 					CONTROL_BG,
 					SURFACE_BORDER,
 					RADIUS_CLASSES[radius],

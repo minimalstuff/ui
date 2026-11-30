@@ -130,17 +130,17 @@ function DrawerDialog({
 			{createPortal(
 				<div
 					className={clsx(
-						'fixed inset-0 z-50',
-						!unstyled && 'transition-opacity duration-200 ease-out',
-						isVisible ? 'opacity-100' : 'opacity-0'
+						'ms-fixed ms-inset-0 ms-z-50',
+						!unstyled && 'ms-transition-opacity ms-duration-200 ms-ease-out',
+						isVisible ? 'ms-opacity-100' : 'ms-opacity-0'
 					)}
 					onClick={handleBackdropClick}
 					onMouseDown={handleBackdropMouseDown}
 				>
 					<div
 						className={clsx(
-							'fixed inset-0',
-							!unstyled && 'bg-black/60 backdrop-blur-md',
+							'ms-fixed ms-inset-0',
+							!unstyled && 'ms-bg-backdrop ms-backdrop-blur-md',
 							backdropClassName
 						)}
 						aria-hidden="true"
@@ -154,15 +154,16 @@ function DrawerDialog({
 						data-state={isVisible ? 'open' : 'closed'}
 						inert={isEnded}
 						className={clsx(
-							'fixed inset-y-0 h-full flex flex-col overflow-hidden',
+							'ms-fixed ms-inset-y-0 ms-h-full ms-flex ms-flex-col ms-overflow-hidden',
 							SIDE_CLASSES[side],
 							SAFE_AREA_CLASSES[side],
 							SIZE_CLASSES[size],
-							'focus:outline-none',
+							'focus:ms-outline-none',
 							!unstyled && [
+								'ms-scheme',
 								OVERLAY_BG,
 								THIN_SCROLLBAR_SCOPE,
-								'shadow-2xl',
+								'ms-shadow-2xl',
 								INNER_EDGE_RADIUS_CLASSES[side][radius],
 								'ms-drawer-transition',
 							],
@@ -184,9 +185,9 @@ function DrawerDialog({
 							ref={mergedContentRef}
 							{...scrollableProps}
 							className={clsx(
-								'flex-1 overflow-y-auto min-h-0',
+								'ms-flex-1 ms-overflow-y-auto ms-min-h-0',
 								!unstyled &&
-									'px-6 pb-6 text-sm leading-relaxed text-gray-600 dark:text-gray-400',
+									'ms-px-6 ms-pb-6 ms-text-sm ms-leading-relaxed ms-text-ink-subtle',
 								focusClassName,
 								className
 							)}

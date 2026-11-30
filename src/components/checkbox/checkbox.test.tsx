@@ -103,17 +103,17 @@ describe('Checkbox', () => {
 	test('unstyled variant drops the default box styling', () => {
 		render(<Checkbox label="Accept terms" unstyled />);
 		const box = screen.getByRole('checkbox').nextElementSibling;
-		expect(box).not.toHaveClass('border-2');
+		expect(box).not.toHaveClass('ms-border-2');
 	});
 
 	test('shrinks to content width by default', () => {
 		const { container } = render(<Checkbox label="Accept terms" />);
-		expect(container.firstChild).toHaveClass('w-fit');
+		expect(container.firstChild).toHaveClass('ms-w-fit');
 	});
 
 	test('spans the full width when fullWidth is set', () => {
 		const { container } = render(<Checkbox label="Accept terms" fullWidth />);
-		expect(container.firstChild).toHaveClass('w-full');
+		expect(container.firstChild).toHaveClass('ms-w-full');
 	});
 
 	test('uses the caller id verbatim so external labels can target it', () => {
@@ -129,7 +129,7 @@ describe('Checkbox', () => {
 	test('applies the radius to the focus ring wrapper and the box alike', () => {
 		render(<Checkbox label="Accept terms" radius="full" />);
 		const box = screen.getByRole('checkbox').nextElementSibling;
-		expect(box?.parentElement).toHaveClass('rounded-full');
+		expect(box?.parentElement).toHaveClass('ms-rounded-full');
 	});
 
 	test('renders no required mark when there is no label', () => {
@@ -140,19 +140,19 @@ describe('Checkbox', () => {
 	test('defaults to the inline variant when variant is omitted', () => {
 		render(<Checkbox label="Accept terms" />);
 		const label = screen.getByRole('checkbox').closest('label');
-		expect(label).not.toHaveClass('border');
+		expect(label).not.toHaveClass('ms-border');
 	});
 
 	test('card variant applies card chrome to the label', () => {
 		render(<Checkbox label="Accept terms" variant="card" />);
 		const label = screen.getByRole('checkbox').closest('label');
-		expect(label).toHaveClass('border');
+		expect(label).toHaveClass('ms-border');
 	});
 
 	test('card variant applies the selected styling when checked', () => {
 		render(<Checkbox label="Accept terms" variant="card" defaultChecked />);
 		const label = screen.getByRole('checkbox').closest('label');
-		expect(label).toHaveClass('border-blue-500');
+		expect(label).toHaveClass('ms-border-selected');
 	});
 
 	test('card variant applies the error styling when there is an error', () => {
@@ -160,7 +160,7 @@ describe('Checkbox', () => {
 			<Checkbox label="Accept terms" variant="card" error="Required field" />
 		);
 		const label = screen.getByRole('checkbox').closest('label');
-		expect(label).toHaveClass('border-red-300');
+		expect(label).toHaveClass('ms-border-danger-border');
 	});
 
 	test('description stays associated with the input in the card variant', () => {
@@ -180,7 +180,7 @@ describe('Checkbox', () => {
 	test('card variant with unstyled drops the card padding', () => {
 		render(<Checkbox label="Accept terms" variant="card" unstyled />);
 		const label = screen.getByRole('checkbox').closest('label');
-		expect(label).not.toHaveClass('px-3');
+		expect(label).not.toHaveClass('ms-px-3');
 	});
 
 	test('renders the error message in the card variant', () => {

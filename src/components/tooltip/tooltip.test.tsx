@@ -386,8 +386,8 @@ describe('Tooltip', () => {
 			</Tooltip>
 		);
 		const wrapper = screen.getByText('Hover me').parentElement;
-		expect(wrapper).toHaveClass('inline-flex');
-		expect(wrapper).not.toHaveClass('inline-block');
+		expect(wrapper).toHaveClass('ms-inline-flex');
+		expect(wrapper).not.toHaveClass('ms-inline-block');
 	});
 
 	test('forwards a ref to the wrapper alongside its own', () => {
@@ -597,7 +597,7 @@ describe('Tooltip', () => {
 		});
 
 		expect(screen.getByRole('tooltip').parentElement).toHaveClass(
-			'pointer-events-none'
+			'ms-pointer-events-none'
 		);
 	});
 
@@ -632,7 +632,7 @@ describe('Tooltip', () => {
 		});
 
 		expect(screen.getByRole('tooltip').parentElement).not.toHaveClass(
-			'pointer-events-none'
+			'ms-pointer-events-none'
 		);
 	});
 
@@ -939,8 +939,8 @@ describe('Tooltip', () => {
 				'px-3',
 				'py-1.5',
 				'text-sm',
-				'text-white',
-				'bg-gray-900',
+				'ms-text-on-surface-inverse',
+				'ms-bg-surface-inverse',
 				'shadow-lg',
 				'rounded-lg',
 				'opacity-100',
@@ -955,12 +955,12 @@ describe('Tooltip', () => {
 
 			expect(tooltip).toHaveAttribute('data-state', 'open');
 			expect(tooltip.parentElement).toHaveClass(
-				'z-50',
-				'inline-block',
-				'pointer-events-none'
+				'ms-z-50',
+				'ms-inline-block',
+				'ms-pointer-events-none'
 			);
 			expect(screen.getByRole('button').parentElement).toHaveClass(
-				'inline-flex'
+				'ms-inline-flex'
 			);
 		});
 
@@ -971,7 +971,7 @@ describe('Tooltip', () => {
 
 		test('should not render the arrow', async () => {
 			const tooltip = await showUnstyledTooltip();
-			expect(tooltip.querySelector('.rotate-45')).not.toBeInTheDocument();
+			expect(tooltip.querySelector('.ms-rotate-45')).not.toBeInTheDocument();
 			expect(tooltip.children).toHaveLength(0);
 		});
 
@@ -1014,7 +1014,7 @@ describe('Tooltip', () => {
 
 			expect(screen.getByRole('tooltip')).toHaveClass(
 				'custom-bubble',
-				'bg-gray-900'
+				'ms-bg-surface-inverse'
 			);
 		});
 	});

@@ -53,7 +53,7 @@ describe('Textarea', () => {
 		const { container } = render(
 			<Textarea label="Bio" showCharCount maxLength={10} defaultValue="hello" />
 		);
-		expect(container.querySelector('.text-right')).toHaveTextContent(
+		expect(container.querySelector('.ms-text-right')).toHaveTextContent(
 			'5/10 max'
 		);
 	});
@@ -99,7 +99,9 @@ describe('Textarea', () => {
 
 	test('unstyled variant drops the default input styling', () => {
 		render(<Textarea label="Bio" unstyled />);
-		expect(screen.getByLabelText('Bio')).not.toHaveClass('border-gray-300');
+		expect(screen.getByLabelText('Bio')).not.toHaveClass(
+			'ms-border-border-strong'
+		);
 	});
 
 	test('uses the caller id verbatim so external labels can target it', () => {

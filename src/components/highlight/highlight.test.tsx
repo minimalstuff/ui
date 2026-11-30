@@ -19,24 +19,24 @@ describe('Highlight', () => {
 	test('renders rounded-sm, equivalent to the former rounded, by default', () => {
 		render(<Highlight text="hello world" ranges={[6, 11]} />);
 		expect(screen.getByText('world')).toHaveClass(
-			'rounded-sm',
-			'bg-yellow-200',
-			'text-yellow-900'
+			'ms-rounded-sm',
+			'ms-bg-highlight',
+			'ms-text-on-highlight'
 		);
 	});
 
 	test('applies the radius prop', () => {
 		render(<Highlight text="hello world" ranges={[6, 11]} radius="full" />);
-		expect(screen.getByText('world')).toHaveClass('rounded-full');
+		expect(screen.getByText('world')).toHaveClass('ms-rounded-full');
 	});
 
 	test('removes the library classes when unstyled', () => {
 		render(<Highlight unstyled text="hello world" ranges={[6, 11]} />);
 		const mark = screen.getByText('world');
 		expect(mark).not.toHaveClass(
-			'rounded-sm',
-			'bg-yellow-200',
-			'text-yellow-900'
+			'ms-rounded-sm',
+			'ms-bg-highlight',
+			'ms-text-on-highlight'
 		);
 		expect(mark.className).toBe('');
 	});
@@ -61,6 +61,6 @@ describe('Highlight', () => {
 		render(
 			<Highlight text="hello world" ranges={[6, 11]} markClassName="custom" />
 		);
-		expect(screen.getByText('world')).toHaveClass('custom', 'bg-yellow-200');
+		expect(screen.getByText('world')).toHaveClass('custom', 'ms-bg-highlight');
 	});
 });

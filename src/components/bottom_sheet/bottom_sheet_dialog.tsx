@@ -132,7 +132,7 @@ export function BottomSheetDialog({
 		/>
 	);
 	const topRadiusClasses = isExpanded
-		? 'rounded-t-none'
+		? 'ms-rounded-t-none'
 		: TOP_RADIUS_CLASSES[radius];
 
 	return (
@@ -140,17 +140,17 @@ export function BottomSheetDialog({
 			{createPortal(
 				<div
 					className={clsx(
-						'fixed inset-0 z-50',
-						!unstyled && 'transition-opacity duration-200 ease-out',
-						isVisible ? 'opacity-100' : 'opacity-0'
+						'ms-fixed ms-inset-0 ms-z-50',
+						!unstyled && 'ms-transition-opacity ms-duration-200 ms-ease-out',
+						isVisible ? 'ms-opacity-100' : 'ms-opacity-0'
 					)}
 					onClick={handleBackdropClick}
 					onMouseDown={handleBackdropMouseDown}
 				>
 					<div
 						className={clsx(
-							'fixed inset-0',
-							!unstyled && 'bg-black/60 backdrop-blur-md',
+							'ms-fixed ms-inset-0',
+							!unstyled && 'ms-bg-backdrop ms-backdrop-blur-md',
 							backdropClassName
 						)}
 						aria-hidden="true"
@@ -168,9 +168,10 @@ export function BottomSheetDialog({
 							PANEL_LAYOUT_CLASSES,
 							isExpanded ? EXPANDED_CLASSES : HEIGHT_CLASSES[height],
 							!unstyled && [
+								'ms-scheme',
 								OVERLAY_BG,
 								THIN_SCROLLBAR_SCOPE,
-								'shadow-2xl',
+								'ms-shadow-2xl',
 								topRadiusClasses,
 								TRANSITION_CLASSES,
 							],
@@ -196,9 +197,9 @@ export function BottomSheetDialog({
 							ref={mergedContentRef}
 							{...scrollableProps}
 							className={clsx(
-								'flex-1 overflow-y-auto min-h-0 overscroll-y-contain',
+								'ms-flex-1 ms-overflow-y-auto ms-min-h-0 ms-overscroll-y-contain',
 								!unstyled &&
-									'px-6 pb-6 text-sm leading-relaxed text-gray-600 dark:text-gray-400',
+									'ms-px-6 ms-pb-6 ms-text-sm ms-leading-relaxed ms-text-ink-subtle',
 								focusClassName,
 								className
 							)}

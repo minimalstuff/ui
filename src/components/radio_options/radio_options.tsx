@@ -71,7 +71,7 @@ export function RadioOptions({
 
 	return (
 		<fieldset
-			className={clsx('m-0 border-0 p-0', wrapperClassName)}
+			className={clsx('ms-scheme ms-m-0 ms-border-0 ms-p-0', wrapperClassName)}
 			role="radiogroup"
 			disabled={disabled}
 			aria-invalid={error ? true : undefined}
@@ -79,7 +79,7 @@ export function RadioOptions({
 			{...props}
 		>
 			{label && (
-				<legend className={clsx(FIELD_LABEL_TEXT, 'mb-2')}>
+				<legend className={clsx(FIELD_LABEL_TEXT, 'ms-mb-2')}>
 					{label}
 					{required && <RequiredMark />}
 				</legend>
@@ -88,8 +88,8 @@ export function RadioOptions({
 			<div
 				className={clsx(
 					orientation === 'horizontal'
-						? 'flex flex-row gap-2'
-						: 'flex flex-col gap-2'
+						? 'ms-flex ms-flex-row ms-gap-2'
+						: 'ms-flex ms-flex-col ms-gap-2'
 				)}
 			>
 				{normalizedOptions.map((option, index) => (
@@ -113,7 +113,7 @@ export function RadioOptions({
 				))}
 			</div>
 
-			<FieldError id={errorId} error={error} className="mt-2" />
+			<FieldError id={errorId} error={error} className="ms-mt-2" />
 		</fieldset>
 	);
 }

@@ -52,7 +52,7 @@ import { useStableCallback } from '#components/shared/use_stable_callback';
 import { useLabels } from '#components/ui_provider/use_labels';
 
 const DEFAULT_MAX_DISPLAYED_VALUES = 2;
-const OPTION_ROW_CLASSES = 'flex items-center gap-2';
+const OPTION_ROW_CLASSES = 'ms-flex ms-items-center ms-gap-2';
 
 export interface MultiComboboxOption {
 	value: string;
@@ -183,7 +183,7 @@ function resolveSearchFieldName(
 }
 
 const PILL_CLASSES =
-	'inline-flex items-center rounded-full bg-gray-200 dark:bg-gray-700 px-2 py-0.5 text-xs text-gray-900 dark:text-gray-100';
+	'ms-inline-flex ms-items-center ms-rounded-full ms-bg-neutral-soft ms-px-2 ms-py-0.5 ms-text-xs ms-text-ink';
 
 /**
  * Multi-select combobox: a trigger button showing the selected options as
@@ -419,7 +419,7 @@ export function MultiCombobox({
 					radius={radius}
 				/>
 				{isTruncated ? (
-					<span className="min-w-0 truncate">{option.label}</span>
+					<span className="ms-min-w-0 ms-truncate">{option.label}</span>
 				) : (
 					option.label
 				)}
@@ -478,9 +478,9 @@ export function MultiCombobox({
 			required={required}
 			wrapperClassName={wrapperClassName}
 		>
-			<div ref={wrapperRef} className="relative" onBlur={handleWrapperBlur}>
+			<div ref={wrapperRef} className="ms-relative" onBlur={handleWrapperBlur}>
 				{hasSelectionSummary && (
-					<span id={selectionSummaryId} className="sr-only">
+					<span id={selectionSummaryId} className="ms-sr-only">
 						{selectedOptions.map((option) => option.label).join(', ')}
 					</span>
 				)}
@@ -505,11 +505,11 @@ export function MultiCombobox({
 					onClick={handleTriggerClick}
 					onKeyDown={handleKeyDown}
 					className={clsx(
-						'w-full flex flex-wrap items-center gap-1 text-left disabled:opacity-50 disabled:cursor-not-allowed',
+						'ms-w-full ms-flex ms-flex-wrap ms-items-center ms-gap-1 ms-text-left disabled:ms-opacity-50 disabled:ms-cursor-not-allowed',
 						!unstyled && [
 							BASE_INPUT_STYLES,
 							RADIUS_CLASSES[radius],
-							'pl-3 pr-8 py-2 text-sm',
+							'ms-pl-3 ms-pr-8 ms-py-2 ms-text-sm',
 							CONTROL_MIN_HEIGHT_FROM_2_5_REM,
 						],
 						!unstyled &&
@@ -519,9 +519,7 @@ export function MultiCombobox({
 					)}
 				>
 					{selectedOptions.length === 0 ? (
-						<span
-							className={clsx(!unstyled && 'text-gray-500 dark:text-gray-400')}
-						>
+						<span className={clsx(!unstyled && 'ms-text-ink-subtle')}>
 							{placeholder}
 						</span>
 					) : (
@@ -549,12 +547,15 @@ export function MultiCombobox({
 						onMouseDown={(event) => event.preventDefault()}
 						onClick={handleTriggerClearClick}
 						className={clsx(
-							"absolute right-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300 before:content-[''] before:absolute before:-inset-[4px]",
+							"ms-absolute ms-right-2.5 ms-top-1/2 -ms-translate-y-1/2 ms-w-4 ms-h-4 ms-text-ink-subtle hover:ms-text-ink-muted before:ms-content-[''] before:ms-absolute before:-ms-inset-[4px]",
 							BUTTON_FOCUS_OUTLINE,
 							BUTTON_COLOR_TOKENS.primary.focusOutline
 						)}
 					>
-						<span className="i-mdi-close block w-4 h-4" aria-hidden />
+						<span
+							className="ms-i-mdi-close ms-block ms-w-4 ms-h-4"
+							aria-hidden
+						/>
 					</button>
 				)}
 				{isOpen && (
@@ -562,11 +563,12 @@ export function MultiCombobox({
 						ref={dropdownRef}
 						onMouseDown={handlePanelMouseDown}
 						className={clsx(
-							'absolute z-10 mt-1',
-							dropdownClassName ? 'min-w-full' : 'w-full',
-							'text-sm shadow-lg',
+							'ms-absolute ms-z-10 ms-mt-1',
+							dropdownClassName ? 'ms-min-w-full' : 'ms-w-full',
+							'ms-text-sm ms-shadow-lg',
 							!unstyled && [
-								'border overflow-hidden',
+								'ms-border ms-overflow-hidden',
+								'ms-scheme',
 								OVERLAY_BG,
 								OVERLAY_BORDER,
 								PANEL_RADIUS_CLASSES[radius],
@@ -598,9 +600,9 @@ export function MultiCombobox({
 								maxSelectedValues !== undefined ? maxHintId : undefined
 							}
 							className={clsx(
-								'w-full',
+								'ms-w-full',
 								!unstyled && [
-									'px-3 py-2 border-b bg-transparent',
+									'ms-px-3 ms-py-2 ms-border-b ms-bg-transparent',
 									ACTIVE_ITEM_FOCUS_OUTLINE,
 									FIELD_TEXT_COLORS,
 									OVERLAY_BORDER,
@@ -611,9 +613,9 @@ export function MultiCombobox({
 							<div
 								id={maxHintId}
 								className={clsx(
-									'px-3 py-1 text-xs',
-									!unstyled && ['border-b', OVERLAY_BORDER],
-									!unstyled && 'text-gray-500 dark:text-gray-400'
+									'ms-px-3 ms-py-1 ms-text-xs',
+									!unstyled && ['ms-border-b', OVERLAY_BORDER],
+									!unstyled && 'ms-text-ink-subtle'
 								)}
 							>
 								{(formatMaxSelectedHint ?? labels.maxSelectedHint)(
@@ -642,11 +644,11 @@ export function MultiCombobox({
 						{maxSelectedValues !== undefined && (
 							<div
 								className={clsx(
-									'flex items-center justify-between px-3 py-2',
-									!unstyled && ['border-t', OVERLAY_BORDER]
+									'ms-flex ms-items-center ms-justify-between ms-px-3 ms-py-2',
+									!unstyled && ['ms-border-t', OVERLAY_BORDER]
 								)}
 							>
-								<span className="text-xs text-gray-500 dark:text-gray-400">
+								<span className="ms-text-xs ms-text-ink-subtle">
 									{(formatSelectedCount ?? labels.selectedCount)(
 										selectedValues.length
 									)}
@@ -655,7 +657,7 @@ export function MultiCombobox({
 									type="button"
 									disabled={selectedValues.length === 0}
 									onClick={handleFooterClearClick}
-									className="text-xs font-medium text-blue-600 hover:text-blue-700 disabled:opacity-50 disabled:cursor-not-allowed dark:text-blue-400 dark:hover:text-blue-300"
+									className="ms-text-xs ms-font-medium ms-text-primary-ink disabled:ms-opacity-50 disabled:ms-cursor-not-allowed"
 								>
 									{clearText ?? labels.clear}
 								</button>

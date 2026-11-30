@@ -17,7 +17,7 @@ import {
 	SPLIT_HALF_FOCUS_CLASSES,
 } from '#components/split_button/split_button_styles';
 
-const DEFAULT_MENU_ICON = 'i-mdi-chevron-down';
+const DEFAULT_MENU_ICON = 'ms-i-mdi-chevron-down';
 
 type SplitButtonStyle =
 	| { unstyled: true }
@@ -116,7 +116,7 @@ export function SplitButton(splitButtonProps: Readonly<SplitButtonProps>) {
 			role="group"
 			aria-label={ariaLabel}
 			aria-labelledby={ariaLabelledby}
-			className={clsx('inline-flex', className)}
+			className={clsx('ms-scheme ms-inline-flex', className)}
 		>
 			<Button
 				ref={ref}

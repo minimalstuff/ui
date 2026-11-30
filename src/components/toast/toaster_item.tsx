@@ -131,9 +131,10 @@ function ToasterItemView({
 			data-state={isOpen ? 'open' : 'closed'}
 			inert={isClosing}
 			className={clsx(
-				'pointer-events-auto w-full',
+				'ms-pointer-events-auto ms-w-full',
 				!unstyled && [
-					'shadow-lg',
+					'ms-shadow-lg',
+					'ms-scheme',
 					OVERLAY_BG,
 					PANEL_RADIUS_CLASSES[radius],
 					'ms-toaster-item-transition',

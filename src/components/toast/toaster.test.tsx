@@ -356,19 +356,19 @@ describe('Toaster radius and unstyled', () => {
 
 		const item = showEntry({});
 
-		expect(item).toHaveClass('rounded-lg', 'shadow-lg');
+		expect(item).toHaveClass('ms-rounded-lg', 'ms-shadow-lg');
 	});
 
 	test('should prefer the Toaster radius over the default', () => {
 		render(<Toaster radius="md" />);
 
-		expect(showEntry({})).toHaveClass('rounded-md');
+		expect(showEntry({})).toHaveClass('ms-rounded-md');
 	});
 
 	test('should prefer the entry radius over the Toaster radius', () => {
 		render(<Toaster radius="md" />);
 
-		expect(showEntry({ radius: 'xl' })).toHaveClass('rounded-xl');
+		expect(showEntry({ radius: 'xl' })).toHaveClass('ms-rounded-xl');
 	});
 
 	test('should strip the styling when the Toaster is unstyled', () => {
@@ -376,7 +376,7 @@ describe('Toaster radius and unstyled', () => {
 
 		const item = showEntry({});
 
-		expect(item).not.toHaveClass('shadow-lg');
+		expect(item).not.toHaveClass('ms-shadow-lg');
 		expect(
 			within(item).getByRole('button', { name: 'Close notification' })
 		).toBeInTheDocument();
@@ -385,7 +385,7 @@ describe('Toaster radius and unstyled', () => {
 	test('should prefer the entry unstyled flag over the Toaster', () => {
 		render(<Toaster unstyled />);
 
-		expect(showEntry({ unstyled: false })).toHaveClass('shadow-lg');
+		expect(showEntry({ unstyled: false })).toHaveClass('ms-shadow-lg');
 	});
 });
 

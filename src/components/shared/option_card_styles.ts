@@ -39,24 +39,24 @@ export function optionCardClasses(options: {
 	const { isSelected, isError, isDisabled, radius, unstyled } = options;
 
 	return clsx(
-		'relative flex cursor-pointer items-start gap-3 transition-colors duration-150',
+		'ms-relative ms-flex ms-cursor-pointer ms-items-start ms-gap-3 ms-transition-colors ms-duration-150',
 		CONTROL_FOCUS_RING,
 		isError ? CONTROL_FOCUS_RING_ERROR_COLOR : CONTROL_FOCUS_RING_COLOR,
 		!unstyled && [
 			RADIUS_CLASSES[radius],
-			'border px-3 py-2.5',
+			'ms-border ms-px-3 ms-py-2.5',
 			isSelected
 				? isError
-					? clsx(FIELD_ERROR_BORDER, 'bg-red-50 dark:bg-red-950/20')
-					: 'border-blue-500 bg-blue-50 dark:border-blue-500 dark:bg-blue-950/25'
+					? clsx(FIELD_ERROR_BORDER, 'ms-bg-danger-soft')
+					: 'ms-border-selected ms-bg-selected-soft'
 				: isError
-					? 'border-red-300 bg-white dark:border-red-800/50 dark:bg-gray-800/50'
+					? 'ms-border-danger-border ms-bg-surface'
 					: clsx(
 							SURFACE_BORDER,
-							'bg-gray-50 hover:border-gray-300 hover:bg-white dark:bg-gray-800/50 dark:hover:border-gray-600 dark:hover:bg-gray-800'
+							'ms-bg-neutral-soft hover:ms-border-border-strong hover:ms-bg-surface'
 						),
 		],
-		isDisabled && 'cursor-not-allowed opacity-50'
+		isDisabled && 'ms-cursor-not-allowed ms-opacity-50'
 	);
 }
 
@@ -68,9 +68,7 @@ export function optionIndicatorBorderClasses(options: {
 	const { isSelected, isError } = options;
 
 	if (isSelected) {
-		return isError
-			? FIELD_ERROR_BORDER
-			: 'border-blue-600 dark:border-blue-500';
+		return isError ? FIELD_ERROR_BORDER : 'ms-border-selected';
 	}
-	return isError ? 'border-red-400 dark:border-red-600' : CONTROL_BORDER;
+	return isError ? 'ms-border-danger-ink' : CONTROL_BORDER;
 }

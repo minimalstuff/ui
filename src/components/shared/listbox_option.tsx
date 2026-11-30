@@ -50,12 +50,12 @@ function getOptionClassName(
 	isTruncated: boolean
 ): string {
 	return clsx(
-		'px-3 py-2 text-gray-900 dark:text-gray-100',
-		isDisabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer',
+		'ms-px-3 ms-py-2 ms-text-ink',
+		isDisabled ? 'ms-opacity-50 ms-cursor-not-allowed' : 'ms-cursor-pointer',
 		isActive
-			? clsx('bg-blue-50 dark:bg-blue-900/40', ACTIVE_OPTION_OUTLINE)
-			: !isDisabled && 'hover:bg-gray-50 dark:hover:bg-gray-800/60',
-		isTruncated && 'truncate',
+			? clsx('ms-bg-item-active', ACTIVE_OPTION_OUTLINE)
+			: !isDisabled && 'hover:ms-bg-neutral-soft',
+		isTruncated && 'ms-truncate',
 		className
 	);
 }

@@ -131,16 +131,16 @@ describe('SplitButton', () => {
 	test('should square the inner corners and keep the outer ones', () => {
 		renderSplitButton({ radius: 'xl' });
 		expect(screen.getByRole('button', { name: 'Create' })).toHaveClass(
-			'rounded-xl',
-			'!rounded-r-none'
+			'ms-rounded-xl',
+			'!ms-rounded-r-none'
 		);
-		expect(getTrigger()).toHaveClass('rounded-xl', '!rounded-l-none');
+		expect(getTrigger()).toHaveClass('ms-rounded-xl', '!ms-rounded-l-none');
 	});
 
 	test('should drop the library styling when unstyled', () => {
 		renderSplitButton({ unstyled: true });
 		expect(screen.getByRole('button', { name: 'Create' })).not.toHaveClass(
-			'!rounded-r-none'
+			'!ms-rounded-r-none'
 		);
 	});
 });

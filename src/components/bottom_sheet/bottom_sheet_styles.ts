@@ -22,7 +22,7 @@ export const EXPANDED_CLASSES = 'ms-bottom-sheet-expanded';
  * grows the height instead (`data-dragging="grow"`, `--ms-sheet-drag-height`).
  */
 export const PANEL_LAYOUT_CLASSES =
-	'fixed inset-x-0 bottom-[var(--ms-keyboard-inset,0px)] flex flex-col overflow-hidden pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] pb-[max(0px,calc(env(safe-area-inset-bottom)_-_var(--ms-keyboard-inset,0px)))] focus:outline-none data-[dragging]:translate-y-[var(--ms-sheet-drag-offset,0px)] data-[dragging]:transition-none data-[dragging=grow]:h-[var(--ms-sheet-drag-height)] data-[dragging=grow]:max-h-none';
+	'ms-fixed ms-inset-x-0 ms-bottom-[var(--ms-keyboard-inset,0px)] ms-flex ms-flex-col ms-overflow-hidden ms-pl-[env(safe-area-inset-left)] ms-pr-[env(safe-area-inset-right)] ms-pb-[max(0px,calc(env(safe-area-inset-bottom)_-_var(--ms-keyboard-inset,0px)))] focus:ms-outline-none data-[dragging]:ms-translate-y-[var(--ms-sheet-drag-offset,0px)] data-[dragging]:ms-transition-none data-[dragging=grow]:ms-h-[var(--ms-sheet-drag-height)] data-[dragging=grow]:ms-max-h-none';
 
 /** Reduced motion keeps the panel in place so it only fades with its wrapper. */
 export const OFFSCREEN_CLASSES = 'ms-bottom-sheet-offscreen';
@@ -31,10 +31,10 @@ export const TRANSITION_CLASSES = 'ms-bottom-sheet-transition';
 
 /** Only the top corners are rounded; the panel sits flush with the bottom edge. */
 export const TOP_RADIUS_CLASSES: Record<Radius, string> = {
-	none: 'rounded-t-none',
-	sm: 'rounded-t-sm',
-	md: 'rounded-t-md',
-	lg: 'rounded-t-lg',
-	xl: 'rounded-t-xl',
-	full: 'rounded-t-lg',
+	none: 'ms-rounded-t-none',
+	sm: 'ms-rounded-t-sm',
+	md: 'ms-rounded-t-md',
+	lg: 'ms-rounded-t-lg',
+	xl: 'ms-rounded-t-xl',
+	full: 'ms-rounded-t-lg',
 };

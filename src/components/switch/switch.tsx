@@ -22,15 +22,15 @@ import { useWarnUnnamedInput } from '#components/shared/use_warn_unnamed';
 import { mergeRefs } from '#lib/merge_refs';
 
 const UNLABELLED_INPUT_CLASSES =
-	'absolute -inset-0.5 m-0 h-6 w-11 appearance-none opacity-0';
+	'ms-absolute -ms-inset-0.5 ms-m-0 ms-h-6 ms-w-11 ms-appearance-none ms-opacity-0';
 
 /** Input classes: visually hidden next to a label, otherwise transparent and stretched over the track (44x24 target). */
 function getInputClassName(hasLabel: boolean, isDisabled: boolean): string {
-	if (hasLabel) return 'sr-only';
+	if (hasLabel) return 'ms-sr-only';
 
 	return clsx(
 		UNLABELLED_INPUT_CLASSES,
-		isDisabled ? 'cursor-not-allowed' : 'cursor-pointer'
+		isDisabled ? 'ms-cursor-not-allowed' : 'ms-cursor-pointer'
 	);
 }
 
@@ -110,24 +110,30 @@ export function Switch({
 	};
 
 	return (
-		<div className={clsx(fullWidth ? 'w-full' : 'w-fit', wrapperClassName)}>
+		<div
+			className={clsx(
+				!unstyled && 'ms-scheme',
+				fullWidth ? 'ms-w-full' : 'ms-w-fit',
+				wrapperClassName
+			)}
+		>
 			<ControlRow
 				htmlFor={hasLabel ? switchId : undefined}
 				className={clsx(
-					'flex items-center gap-3 cursor-pointer',
-					props.disabled && 'cursor-not-allowed opacity-50'
+					'ms-flex ms-items-center ms-gap-3 ms-cursor-pointer',
+					props.disabled && 'ms-cursor-not-allowed ms-opacity-50'
 				)}
 			>
 				<span
 					className={clsx(
-						'relative inline-flex w-11 shrink-0',
-						'transition-colors duration-200 ease-in-out',
+						'ms-relative ms-inline-flex ms-w-11 ms-shrink-0',
+						'ms-transition-colors ms-duration-200 ms-ease-in-out',
 						CONTROL_FOCUS_RING,
 						CONTROL_FOCUS_RING_COLOR,
 						!unstyled && [
-							'rounded-full border-2 border-transparent',
-							isChecked ? SELECTED_FILL : 'bg-gray-200 dark:bg-gray-600',
-							error && 'ring-2 ring-red-500 dark:ring-red-400',
+							'ms-rounded-full ms-border-2 ms-border-transparent',
+							isChecked ? SELECTED_FILL : 'ms-bg-neutral',
+							error && 'ms-ring-2 ms-ring-focus-invalid',
 						],
 						className
 					)}
@@ -148,9 +154,9 @@ export function Switch({
 					/>
 					<span
 						className={clsx(
-							'pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0',
+							'ms-pointer-events-none ms-inline-block ms-h-5 ms-w-5 ms-transform ms-rounded-full ms-bg-on-selected ms-shadow ms-ring-0',
 							'ms-switch-thumb-transition',
-							isChecked ? 'translate-x-5.25' : 'translate-x-0'
+							isChecked ? 'ms-translate-x-5.25' : 'ms-translate-x-0'
 						)}
 						aria-hidden
 					/>
@@ -158,7 +164,7 @@ export function Switch({
 				{label && (
 					<>
 						{typeof label === 'string' ? (
-							<span className={clsx(FIELD_LABEL_TEXT, 'select-none')}>
+							<span className={clsx(FIELD_LABEL_TEXT, 'ms-select-none')}>
 								{label}
 								{props.required && <RequiredMark />}
 							</span>
@@ -174,9 +180,9 @@ export function Switch({
 			<FieldDescription
 				id={descriptionId}
 				description={description}
-				className="mt-1 ml-14"
+				className="ms-mt-1 ms-ml-14"
 			/>
-			<FieldError id={errorId} error={error} className="mt-1 ml-14" />
+			<FieldError id={errorId} error={error} className="ms-mt-1 ms-ml-14" />
 		</div>
 	);
 }

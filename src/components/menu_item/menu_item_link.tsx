@@ -13,15 +13,15 @@ const EXTERNAL_TARGET = '_blank';
 const EXTERNAL_REL = 'noopener noreferrer';
 
 const HOVER_CLASSES: MenuItemHoverClasses = {
-	default: 'hover:bg-gray-50 dark:hover:bg-gray-800/60',
-	danger: 'hover:bg-red-50 dark:hover:bg-red-950/40',
+	default: 'hover:ms-bg-neutral-soft',
+	danger: 'hover:ms-bg-danger-soft',
 };
 
 // `:enabled` only ever matches form controls, so this branch guards its hover
 // state with `aria-disabled` + `pointer-events-none` instead.
 const STATE_CLASSES = [
-	'no-underline',
-	'aria-disabled:pointer-events-none aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
+	'ms-no-underline',
+	'aria-disabled:ms-pointer-events-none aria-disabled:ms-cursor-not-allowed aria-disabled:ms-opacity-50',
 ];
 
 /**

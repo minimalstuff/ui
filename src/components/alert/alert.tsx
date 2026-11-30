@@ -97,9 +97,9 @@ export function Alert({
 	return (
 		<div
 			className={clsx(
-				'flex items-start gap-3',
+				'ms-flex ms-items-start ms-gap-3',
 				!unstyled && [
-					'px-4 py-3 border text-sm',
+					'ms-scheme ms-px-4 ms-py-3 ms-border ms-text-sm',
 					PANEL_RADIUS_CLASSES[radius],
 					ALERT_TONE_CLASSES[tone],
 				],
@@ -111,16 +111,18 @@ export function Alert({
 				<span
 					aria-hidden="true"
 					className={clsx(
-						'h-5 w-5 shrink-0',
+						'ms-h-5 ms-w-5 ms-shrink-0',
 						iconClass,
 						!unstyled && ALERT_ICON_COLOR_CLASSES[tone]
 					)}
 				/>
 			)}
-			<div className="min-w-0 flex-1 break-words">
-				{title && <div className="font-semibold">{title}</div>}
+			<div className="ms-min-w-0 ms-flex-1 ms-break-words">
+				{title && <div className="ms-font-semibold">{title}</div>}
 				{children}
-				{actions && <div className="mt-2 flex flex-wrap gap-2">{actions}</div>}
+				{actions && (
+					<div className="ms-mt-2 ms-flex ms-flex-wrap ms-gap-2">{actions}</div>
+				)}
 			</div>
 			{onDismiss && (
 				<AlertDismissButton

@@ -65,13 +65,13 @@ export function RadioOptionRow({
 					disabled={isDisabled}
 					required={required && isFirstOption}
 					aria-describedby={option.description ? descriptionId : undefined}
-					className="sr-only"
+					className="ms-sr-only"
 				/>
 			}
 			indicator={
 				<span
 					className={clsx(
-						'mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2 transition-colors duration-150',
+						'ms-mt-0.5 ms-flex ms-h-4 ms-w-4 ms-shrink-0 ms-items-center ms-justify-center ms-rounded-full ms-border-2 ms-transition-colors ms-duration-150',
 						optionIndicatorBorderClasses({ isSelected, isError })
 					)}
 					aria-hidden
@@ -79,8 +79,8 @@ export function RadioOptionRow({
 					{isSelected && (
 						<span
 							className={clsx(
-								'h-2 w-2 rounded-full',
-								error ? 'bg-red-500 dark:bg-red-400' : SELECTED_FILL
+								'ms-h-2 ms-w-2 ms-rounded-full',
+								error ? 'ms-bg-danger' : SELECTED_FILL
 							)}
 						/>
 					)}

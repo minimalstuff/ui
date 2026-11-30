@@ -224,7 +224,7 @@ describe('MultiCombobox', () => {
 		render(<MultiCombobox label="Fruits" options={OPTIONS} />);
 
 		expect(screen.getByRole('combobox', { name: 'Fruits' })).toHaveClass(
-			'rounded-sm'
+			'ms-rounded-sm'
 		);
 	});
 
@@ -232,14 +232,16 @@ describe('MultiCombobox', () => {
 		render(<MultiCombobox label="Fruits" options={OPTIONS} radius="full" />);
 		fireEvent.click(screen.getByRole('combobox', { name: 'Fruits' }));
 
-		expect(screen.getByRole('listbox').parentElement).toHaveClass('rounded-lg');
+		expect(screen.getByRole('listbox').parentElement).toHaveClass(
+			'ms-rounded-lg'
+		);
 	});
 
 	test('unstyled variant drops the styling classes but keeps the roles', () => {
 		render(<MultiCombobox label="Fruits" options={OPTIONS} unstyled />);
 		const trigger = screen.getByRole('combobox', { name: 'Fruits' });
 
-		expect(trigger).not.toHaveClass('border-gray-300');
+		expect(trigger).not.toHaveClass('ms-border-border-strong');
 		fireEvent.click(trigger);
 		expect(screen.getByRole('listbox')).toBeInTheDocument();
 	});
@@ -258,10 +260,10 @@ describe('MultiCombobox', () => {
 		fireEvent.keyDown(searchInput, { key: 'ArrowDown' });
 
 		expect(screen.getByRole('option', { name: 'Option B' })).toHaveClass(
-			'bg-blue-50',
-			'outline-2',
-			'-outline-offset-2',
-			'outline-blue-500'
+			'ms-bg-item-active',
+			'ms-outline-2',
+			'-ms-outline-offset-2',
+			'ms-outline-focus'
 		);
 	});
 
@@ -653,8 +655,8 @@ describe('MultiCombobox dropdownClassName', () => {
 		render(<MultiCombobox label="Fruits" options={OPTIONS} />);
 		fireEvent.click(screen.getByRole('combobox', { name: 'Fruits' }));
 
-		expect(getPanel()).toHaveClass('w-full');
-		expect(getPanel()).not.toHaveClass('min-w-full');
+		expect(getPanel()).toHaveClass('ms-w-full');
+		expect(getPanel()).not.toHaveClass('ms-min-w-full');
 	});
 
 	test('should use min-w-full instead of w-full with dropdownClassName', () => {
@@ -667,8 +669,8 @@ describe('MultiCombobox dropdownClassName', () => {
 		);
 		fireEvent.click(screen.getByRole('combobox', { name: 'Fruits' }));
 
-		expect(getPanel()).toHaveClass('min-w-full', 'w-96');
-		expect(getPanel()).not.toHaveClass('w-full');
+		expect(getPanel()).toHaveClass('ms-min-w-full', 'w-96');
+		expect(getPanel()).not.toHaveClass('ms-w-full');
 	});
 
 	test('should apply the class to the dropdown panel when styled', () => {
@@ -681,7 +683,7 @@ describe('MultiCombobox dropdownClassName', () => {
 		);
 		fireEvent.click(screen.getByRole('combobox', { name: 'Fruits' }));
 
-		expect(getPanel()).toHaveClass('min-w-80', 'border');
+		expect(getPanel()).toHaveClass('min-w-80', 'ms-border');
 	});
 
 	test('should apply the class to the dropdown panel when unstyled', () => {
@@ -717,12 +719,12 @@ describe('MultiCombobox optionLabelOverflow', () => {
 	test('should wrap the label in a truncating span when truncate', () => {
 		const [firstRow] = openWithOverflow('truncate');
 
-		expect(firstRow.querySelector('span.truncate')).not.toBeNull();
+		expect(firstRow.querySelector('span.ms-truncate')).not.toBeNull();
 	});
 
 	test('should render the label without a span by default', () => {
 		const [firstRow] = openWithOverflow(undefined);
 
-		expect(firstRow.querySelector('span.truncate')).toBeNull();
+		expect(firstRow.querySelector('span.ms-truncate')).toBeNull();
 	});
 });

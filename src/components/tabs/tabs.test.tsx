@@ -147,56 +147,56 @@ describe('Tabs', () => {
 
 	test('unstyled drops the default tablist and panel styling', () => {
 		render(<Tabs items={ITEMS} unstyled />);
-		expect(screen.getByRole('tablist')).not.toHaveClass('border-b');
-		expect(screen.getByRole('tabpanel')).not.toHaveClass('mt-4');
+		expect(screen.getByRole('tablist')).not.toHaveClass('ms-border-b');
+		expect(screen.getByRole('tabpanel')).not.toHaveClass('ms-mt-4');
 		expect(screen.getByRole('tab', { name: 'First' })).not.toHaveClass(
-			'border-blue-600'
+			'ms-border-selected'
 		);
 	});
 
 	test('disabled tabs stay visually flagged even when unstyled', () => {
 		render(<Tabs items={ITEMS} unstyled />);
 		expect(screen.getByRole('tab', { name: 'Third' })).toHaveClass(
-			'opacity-50',
-			'cursor-not-allowed'
+			'ms-opacity-50',
+			'ms-cursor-not-allowed'
 		);
 	});
 
 	test('line variant is the default', () => {
 		render(<Tabs items={ITEMS} />);
-		expect(screen.getByRole('tablist')).toHaveClass('border-b');
+		expect(screen.getByRole('tablist')).toHaveClass('ms-border-b');
 	});
 
 	test('segmented variant renders the track', () => {
 		render(<Tabs items={ITEMS} variant="segmented" />);
-		expect(screen.getByRole('tablist')).toHaveClass('bg-gray-100');
+		expect(screen.getByRole('tablist')).toHaveClass('ms-bg-neutral-soft');
 	});
 
 	test('segmented variant rounds the track', () => {
 		render(<Tabs items={ITEMS} variant="segmented" radius="lg" />);
-		expect(screen.getByRole('tablist')).toHaveClass('rounded-lg');
+		expect(screen.getByRole('tablist')).toHaveClass('ms-rounded-lg');
 	});
 
 	test('line variant leaves the track unrounded', () => {
 		render(<Tabs items={ITEMS} radius="lg" />);
-		expect(screen.getByRole('tablist')).not.toHaveClass('rounded-lg');
+		expect(screen.getByRole('tablist')).not.toHaveClass('ms-rounded-lg');
 	});
 
 	test('tabs carry a focus-visible outline when styled', () => {
 		render(<Tabs items={ITEMS} />);
 		expect(screen.getByRole('tab', { name: 'First' })).toHaveClass(
-			'focus-visible:outline-2'
+			'focus-visible:ms-outline-2'
 		);
 	});
 
 	test('fullWidth stretches the tabs', () => {
 		render(<Tabs items={ITEMS} fullWidth />);
-		expect(screen.getByRole('tab', { name: 'First' })).toHaveClass('flex-1');
+		expect(screen.getByRole('tab', { name: 'First' })).toHaveClass('ms-flex-1');
 	});
 
 	test('size drives the tab padding', () => {
 		render(<Tabs items={ITEMS} size="sm" />);
-		expect(screen.getByRole('tab', { name: 'First' })).toHaveClass('px-3');
+		expect(screen.getByRole('tab', { name: 'First' })).toHaveClass('ms-px-3');
 	});
 
 	test('icons render', () => {
@@ -209,7 +209,9 @@ describe('Tabs', () => {
 	});
 
 	test('renders the indicator in server-rendered markup', () => {
-		expect(renderToString(<Tabs items={ITEMS} />)).toContain('tabs-indicator');
+		expect(renderToString(<Tabs items={ITEMS} />)).toContain(
+			'ms-tabs-indicator'
+		);
 	});
 
 	test('renders the active panel content in server-rendered markup', () => {
@@ -326,7 +328,7 @@ describe('Tabs', () => {
 	test('indicator renders inside the active tab by default', () => {
 		render(<Tabs items={ITEMS} />);
 		const activeTab = screen.getByRole('tab', { name: 'First' });
-		expect(activeTab.querySelector('.tabs-indicator')).toBeInTheDocument();
+		expect(activeTab.querySelector('.ms-tabs-indicator')).toBeInTheDocument();
 	});
 
 	test('indicator moves with the active tab', () => {
@@ -335,7 +337,7 @@ describe('Tabs', () => {
 		fireEvent.click(screen.getByRole('tab', { name: 'Second' }));
 
 		const secondTab = screen.getByRole('tab', { name: 'Second' });
-		expect(secondTab.querySelector('.tabs-indicator')).toBeInTheDocument();
+		expect(secondTab.querySelector('.ms-tabs-indicator')).toBeInTheDocument();
 	});
 
 	test('indicator leaves the previously active tab', () => {
@@ -344,18 +346,22 @@ describe('Tabs', () => {
 		fireEvent.click(screen.getByRole('tab', { name: 'Second' }));
 
 		const firstTab = screen.getByRole('tab', { name: 'First' });
-		expect(firstTab.querySelector('.tabs-indicator')).not.toBeInTheDocument();
+		expect(
+			firstTab.querySelector('.ms-tabs-indicator')
+		).not.toBeInTheDocument();
 	});
 
 	test('no indicator when unstyled', () => {
 		const { container } = render(<Tabs items={ITEMS} unstyled />);
-		expect(container.querySelector('.tabs-indicator')).not.toBeInTheDocument();
+		expect(
+			container.querySelector('.ms-tabs-indicator')
+		).not.toBeInTheDocument();
 	});
 
 	test('animated={false} still renders the indicator', () => {
 		render(<Tabs items={ITEMS} animated={false} />);
 		const activeTab = screen.getByRole('tab', { name: 'First' });
-		expect(activeTab.querySelector('.tabs-indicator')).toBeInTheDocument();
+		expect(activeTab.querySelector('.ms-tabs-indicator')).toBeInTheDocument();
 	});
 
 	test('animated={false} drops the panel animation', () => {
@@ -368,9 +374,9 @@ describe('Tabs', () => {
 	test('segmented indicator is rounded', () => {
 		render(<Tabs items={ITEMS} variant="segmented" radius="lg" />);
 		const activeTab = screen.getByRole('tab', { name: 'First' });
-		const indicator = activeTab.querySelector('.tabs-indicator');
+		const indicator = activeTab.querySelector('.ms-tabs-indicator');
 		expect(indicator).toBeInTheDocument();
-		expect(indicator).toHaveClass('rounded-lg');
+		expect(indicator).toHaveClass('ms-rounded-lg');
 	});
 });
 
@@ -410,7 +416,7 @@ describe('Tabs vertical orientation', () => {
 
 	test('should use an inset focus outline on vertical tabs and panel', () => {
 		render(<Tabs items={ITEMS} orientation="vertical" />);
-		const insetOffset = 'focus-visible:-outline-offset-2';
+		const insetOffset = 'focus-visible:-ms-outline-offset-2';
 		expect(screen.getByRole('tab', { name: 'First' })).toHaveClass(insetOffset);
 		expect(screen.getByRole('tabpanel')).toHaveClass(insetOffset);
 	});
@@ -418,16 +424,16 @@ describe('Tabs vertical orientation', () => {
 	test('should keep the outward focus outline on horizontal tabs', () => {
 		render(<Tabs items={ITEMS} />);
 		expect(screen.getByRole('tab', { name: 'First' })).toHaveClass(
-			'focus-visible:outline-offset-2'
+			'focus-visible:ms-outline-offset-2'
 		);
 	});
 
 	test('should not overlap the list border or scroll horizontally when vertical', () => {
 		render(<Tabs items={ITEMS} orientation="vertical" />);
 		expect(screen.getByRole('tab', { name: 'First' })).not.toHaveClass(
-			'-mr-px'
+			'-ms-mr-px'
 		);
-		expect(screen.getByRole('tablist')).toHaveClass('overflow-x-hidden');
+		expect(screen.getByRole('tablist')).toHaveClass('ms-overflow-x-hidden');
 	});
 
 	test('should set aria-orientation to vertical when vertical', () => {
@@ -526,16 +532,20 @@ describe('Tabs vertical orientation', () => {
 		const { container } = render(
 			<Tabs items={ITEMS} orientation="vertical" className="custom-root" />
 		);
-		expect(container.firstChild).toHaveClass('flex', 'min-h-0', 'custom-root');
+		expect(container.firstChild).toHaveClass(
+			'ms-flex',
+			'ms-min-h-0',
+			'custom-root'
+		);
 	});
 
 	test('should stack the tablist in a column that scrolls on its own when vertical', () => {
 		render(<Tabs items={ITEMS} orientation="vertical" />);
 		expect(screen.getByRole('tablist')).toHaveClass(
-			'flex-col',
-			'min-h-0',
-			'overflow-y-auto',
-			'w-48'
+			'ms-flex-col',
+			'ms-min-h-0',
+			'ms-overflow-y-auto',
+			'ms-w-48'
 		);
 	});
 
@@ -550,45 +560,48 @@ describe('Tabs vertical orientation', () => {
 		render(<Tabs items={ITEMS} orientation="vertical" />);
 		const panel = screen.getByRole('tabpanel');
 		expect(panel).toHaveClass(
-			'flex-1',
-			'min-w-0',
-			'min-h-0',
-			'overflow-y-auto'
+			'ms-flex-1',
+			'ms-min-w-0',
+			'ms-min-h-0',
+			'ms-overflow-y-auto'
 		);
-		expect(panel).not.toHaveClass('mt-4');
+		expect(panel).not.toHaveClass('ms-mt-4');
 	});
 
 	test('should let tabs wrap and align left when vertical', () => {
 		render(<Tabs items={ITEMS} orientation="vertical" />);
 		expect(screen.getByRole('tab', { name: 'First' })).toHaveClass(
-			'whitespace-normal',
-			'justify-start',
-			'text-left'
+			'ms-whitespace-normal',
+			'ms-justify-start',
+			'ms-text-left'
 		);
 	});
 
 	test('should ignore fullWidth when vertical', () => {
 		render(<Tabs items={ITEMS} orientation="vertical" fullWidth />);
 		expect(screen.getByRole('tab', { name: 'First' })).not.toHaveClass(
-			'flex-1'
+			'ms-flex-1'
 		);
-		expect(screen.getByRole('tablist')).not.toHaveClass('w-full');
+		expect(screen.getByRole('tablist')).not.toHaveClass('ms-w-full');
 	});
 
 	test('should put the line variant border on the side when vertical', () => {
 		render(<Tabs items={ITEMS} orientation="vertical" />);
-		expect(screen.getByRole('tablist')).toHaveClass('border-r');
-		expect(screen.getByRole('tablist')).not.toHaveClass('border-b');
+		expect(screen.getByRole('tablist')).toHaveClass('ms-border-r');
+		expect(screen.getByRole('tablist')).not.toHaveClass('ms-border-b');
 		expect(
 			screen
 				.getByRole('tab', { name: 'First' })
-				.querySelector('.tabs-indicator')
-		).toHaveClass('w-0.5', '-right-0.5');
+				.querySelector('.ms-tabs-indicator')
+		).toHaveClass('ms-w-0.5', '-ms-right-0.5');
 	});
 
 	test('should keep the segmented track padding when vertical', () => {
 		render(<Tabs items={ITEMS} orientation="vertical" variant="segmented" />);
-		expect(screen.getByRole('tablist')).toHaveClass('p-1', 'bg-gray-100');
+		expect(screen.getByRole('tablist')).toHaveClass(
+			'ms-p-1',
+			'ms-bg-neutral-soft'
+		);
 	});
 
 	test('should animate the indicator along the Y axis when vertical', () => {

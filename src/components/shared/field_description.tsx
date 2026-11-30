@@ -29,7 +29,10 @@ export const FieldDescription = ({
 	}
 
 	return (
-		<span id={id} className={clsx(FIELD_DESCRIPTION_TEXT, 'block', className)}>
+		<span
+			id={id}
+			className={clsx(FIELD_DESCRIPTION_TEXT, 'ms-block', className)}
+		>
 			{description}
 		</span>
 	);

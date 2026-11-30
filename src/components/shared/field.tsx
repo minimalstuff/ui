@@ -38,12 +38,12 @@ export const Field = ({
 	wrapperClassName,
 	children,
 }: Readonly<FieldProps>) => (
-	<div className={clsx('w-full', wrapperClassName)}>
+	<div className={clsx('ms-w-full', wrapperClassName)}>
 		{Boolean(label) &&
 			(typeof label === 'string' ? (
 				<label
 					id={`${fieldId}-label`}
-					className={clsx(FIELD_LABEL_TEXT, 'block mb-1')}
+					className={clsx(FIELD_LABEL_TEXT, 'ms-block ms-mb-1')}
 					htmlFor={fieldId}
 				>
 					{label}
@@ -68,9 +68,9 @@ export const Field = ({
 			<FieldDescription
 				id={descriptionId}
 				description={description}
-				className="mt-1"
+				className="ms-mt-1"
 			/>
 		)}
-		<FieldError id={errorId} error={error} className="mt-1" />
+		<FieldError id={errorId} error={error} className="ms-mt-1" />
 	</div>
 );

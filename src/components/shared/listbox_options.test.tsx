@@ -52,7 +52,7 @@ describe('ListboxOptions', () => {
 	test('should not truncate options when not windowed', () => {
 		const { getAllByRole } = renderListbox({ isWindowed: false });
 
-		expect(getAllByRole('option')[0]).not.toHaveClass('truncate');
+		expect(getAllByRole('option')[0]).not.toHaveClass('ms-truncate');
 	});
 
 	test('should mount a bounded number of options when windowed', () => {
@@ -70,7 +70,7 @@ describe('ListboxOptions', () => {
 			labelOverflow: 'wrap-active',
 		});
 
-		expect(getAllByRole('option')[0]).toHaveClass('truncate');
+		expect(getAllByRole('option')[0]).toHaveClass('ms-truncate');
 	});
 
 	test('should read the state of mounted options only when windowed', () => {
@@ -212,14 +212,16 @@ describe('ListboxOptions label overflow', () => {
 	test('should neither truncate nor add titles by default', () => {
 		const rows = renderSmall(undefined);
 
-		expect(rows.some((row) => row.classList.contains('truncate'))).toBe(false);
+		expect(rows.some((row) => row.classList.contains('ms-truncate'))).toBe(
+			false
+		);
 		expect(rows.some((row) => row.hasAttribute('title'))).toBe(false);
 	});
 
 	test('should truncate inactive rows and let the active row wrap when wrap-active', () => {
 		const rows = renderSmall('wrap-active');
 
-		expect(rows.map((row) => row.classList.contains('truncate'))).toEqual([
+		expect(rows.map((row) => row.classList.contains('ms-truncate'))).toEqual([
 			true,
 			false,
 			true,
@@ -265,7 +267,9 @@ describe('ListboxOptions label overflow', () => {
 	test('should truncate every row including the active one when truncate', () => {
 		const rows = renderSmall('truncate');
 
-		expect(rows.every((row) => row.classList.contains('truncate'))).toBe(true);
+		expect(rows.every((row) => row.classList.contains('ms-truncate'))).toBe(
+			true
+		);
 	});
 
 	test('should set a title on the active row on hover when truncate', () => {

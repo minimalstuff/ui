@@ -6,8 +6,8 @@ import { useToolbarRovingFocus } from '#components/toolbar/use_toolbar_roving_fo
 import { mergeRefs } from '#lib/merge_refs';
 
 const LAYOUT_CLASSES: Record<ToolbarOrientation, string> = {
-	horizontal: 'flex items-center gap-1',
-	vertical: 'flex flex-col items-stretch gap-1',
+	horizontal: 'ms-flex ms-items-center ms-gap-1',
+	vertical: 'ms-flex ms-flex-col ms-items-stretch ms-gap-1',
 };
 
 type ToolbarAccessibleName =
@@ -53,7 +53,10 @@ export function Toolbar(toolbarProps: Readonly<ToolbarProps>) {
 			ref={mergeRefs(toolbarRef, ref)}
 			role="toolbar"
 			aria-orientation={orientation}
-			className={clsx(!unstyled && LAYOUT_CLASSES[orientation], className)}
+			className={clsx(
+				!unstyled && ['ms-scheme', LAYOUT_CLASSES[orientation]],
+				className
+			)}
 			onFocus={(event) => {
 				handleFocus(event);
 				onFocus?.(event);

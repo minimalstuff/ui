@@ -480,12 +480,12 @@ describe('ModalShell', () => {
 		);
 		const content = screen.getByText('Body');
 		expect(content).toHaveClass(
-			'overflow-hidden',
-			'flex',
-			'flex-col',
-			'min-h-0'
+			'ms-overflow-hidden',
+			'ms-flex',
+			'ms-flex-col',
+			'ms-min-h-0'
 		);
-		expect(content).not.toHaveClass('overflow-y-auto');
+		expect(content).not.toHaveClass('ms-overflow-y-auto');
 	});
 
 	test('should keep header and footer outside the content when height is fixed', () => {
@@ -511,7 +511,7 @@ describe('ModalShell', () => {
 				Body
 			</ModalShell>
 		);
-		expect(screen.getByText('Body')).toHaveClass('overflow-y-auto');
+		expect(screen.getByText('Body')).toHaveClass('ms-overflow-y-auto');
 		expect(screen.getByRole('dialog')).not.toHaveClass('ms-modal-height-fixed');
 	});
 
@@ -724,15 +724,15 @@ describe('ModalShell unstyled and styling hooks', () => {
 			unstyled: true,
 		});
 		expect(dialog).not.toHaveClass(
-			'bg-white',
-			'shadow-2xl',
-			'rounded-xl',
-			'transition-all'
+			'ms-bg-surface',
+			'ms-shadow-2xl',
+			'ms-rounded-xl',
+			'ms-transition-all'
 		);
-		expect(backdrop).not.toHaveClass('bg-black/60', 'backdrop-blur-md');
-		expect(content).not.toHaveClass('px-6', 'text-sm');
-		expect(heading).not.toHaveClass('text-base');
-		expect(heading.parentElement).not.toHaveClass('px-6');
+		expect(backdrop).not.toHaveClass('ms-bg-backdrop', 'ms-backdrop-blur-md');
+		expect(content).not.toHaveClass('ms-px-6', 'ms-text-sm');
+		expect(heading).not.toHaveClass('ms-text-base');
+		expect(heading.parentElement).not.toHaveClass('ms-px-6');
 	});
 
 	test('should keep the layout classes when unstyled', () => {
@@ -741,30 +741,38 @@ describe('ModalShell unstyled and styling hooks', () => {
 			size: 'lg',
 		});
 		expect(dialog).toHaveClass(
-			'flex',
-			'flex-col',
+			'ms-flex',
+			'ms-flex-col',
 			'ms-modal-max-height',
-			'overflow-hidden',
-			'focus:outline-none',
-			'max-w-2xl'
+			'ms-overflow-hidden',
+			'focus:ms-outline-none',
+			'ms-max-w-2xl'
 		);
-		expect(backdrop).toHaveClass('fixed', 'inset-0');
-		expect(dialog.parentElement).toHaveClass('fixed', 'inset-0', 'z-50');
-		expect(content).toHaveClass('flex-1', 'min-h-0', 'overflow-y-auto');
+		expect(backdrop).toHaveClass('ms-fixed', 'ms-inset-0');
+		expect(dialog.parentElement).toHaveClass(
+			'ms-fixed',
+			'ms-inset-0',
+			'ms-z-50'
+		);
+		expect(content).toHaveClass(
+			'ms-flex-1',
+			'ms-min-h-0',
+			'ms-overflow-y-auto'
+		);
 	});
 
 	test('should render the close button without library styling when unstyled', () => {
 		renderShell({ unstyled: true });
 		const closeButton = screen.getByRole('button', { name: 'Close' });
-		expect(closeButton).not.toHaveClass('border');
-		expect(closeButton).toHaveClass('min-h-6', 'min-w-6');
+		expect(closeButton).not.toHaveClass('ms-border');
+		expect(closeButton).toHaveClass('ms-min-h-6', 'ms-min-w-6');
 	});
 
 	test('should keep the visual classes by default', () => {
 		const { dialog, backdrop, content } = renderShell({});
-		expect(dialog).toHaveClass('bg-white', 'shadow-2xl');
-		expect(backdrop).toHaveClass('bg-black/60');
-		expect(content).toHaveClass('px-6');
+		expect(dialog).toHaveClass('ms-bg-surface-overlay', 'ms-shadow-2xl');
+		expect(backdrop).toHaveClass('ms-bg-backdrop');
+		expect(content).toHaveClass('ms-px-6');
 	});
 
 	test('should apply panelClassName to the dialog and backdropClassName to the backdrop', () => {
@@ -830,30 +838,35 @@ describe('ModalShell unstyled and styling hooks', () => {
 
 	test('should drop the wrapper transition but keep its visibility when unstyled', async () => {
 		const { dialog } = renderShell({ unstyled: true });
-		expect(dialog.parentElement).not.toHaveClass('transition-opacity');
+		expect(dialog.parentElement).not.toHaveClass('ms-transition-opacity');
 		await waitFor(() =>
-			expect(dialog.parentElement).toHaveClass('opacity-100')
+			expect(dialog.parentElement).toHaveClass('ms-opacity-100')
 		);
 	});
 
 	test('should keep the wrapper transition by default', () => {
 		const { dialog } = renderShell({});
-		expect(dialog.parentElement).toHaveClass('transition-opacity');
+		expect(dialog.parentElement).toHaveClass('ms-transition-opacity');
 	});
 
 	test('should strip the footer slot visual classes when unstyled', () => {
 		renderShell({ unstyled: true, footer: <button>Save</button> });
 		const slot = screen.getByRole('button', { name: 'Save' })
 			.parentElement as HTMLElement;
-		expect(slot).not.toHaveClass('px-6', 'py-4', 'border-t', 'gap-3');
-		expect(slot).toHaveClass('flex', 'items-center', 'justify-end');
+		expect(slot).not.toHaveClass(
+			'ms-px-6',
+			'ms-py-4',
+			'ms-border-t',
+			'ms-gap-3'
+		);
+		expect(slot).toHaveClass('ms-flex', 'ms-items-center', 'ms-justify-end');
 	});
 
 	test('should keep the footer slot visual classes by default', () => {
 		renderShell({ footer: <button>Save</button> });
 		const slot = screen.getByRole('button', { name: 'Save' })
 			.parentElement as HTMLElement;
-		expect(slot).toHaveClass('px-6', 'py-4', 'border-t', 'gap-3');
+		expect(slot).toHaveClass('ms-px-6', 'ms-py-4', 'ms-border-t', 'ms-gap-3');
 	});
 
 	test('should set data-state to open then closed once ended', async () => {

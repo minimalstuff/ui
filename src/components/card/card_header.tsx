@@ -6,13 +6,13 @@ export type CardHeadingLevel = 2 | 3 | 4;
 export type CardTitleSize = 'sm' | 'md';
 
 const TITLE_SIZE_CLASSES: Record<CardTitleSize, string> = {
-	sm: 'text-base',
-	md: 'text-lg',
+	sm: 'ms-text-base',
+	md: 'ms-text-lg',
 };
 
 const HEADER_MARGIN_CLASSES: Record<CardTitleSize, string> = {
-	sm: 'mb-3',
-	md: 'mb-4',
+	sm: 'ms-mb-3',
+	md: 'ms-mb-4',
 };
 
 const HEADING_TAGS = {
@@ -47,12 +47,12 @@ export function CardHeader({
 
 	return (
 		<div className={HEADER_MARGIN_CLASSES[size]}>
-			<div className="flex items-center justify-between gap-4">
+			<div className="ms-flex ms-items-center ms-justify-between ms-gap-4">
 				<Heading
 					id={titleId}
 					className={clsx(
 						TITLE_SIZE_CLASSES[size],
-						'font-medium text-gray-900 dark:text-gray-100'
+						'ms-font-medium ms-text-ink'
 					)}
 				>
 					{title}
@@ -60,9 +60,7 @@ export function CardHeader({
 				{actions}
 			</div>
 			{description && (
-				<p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-					{description}
-				</p>
+				<p className="ms-mt-1 ms-text-sm ms-text-ink-subtle">{description}</p>
 			)}
 		</div>
 	);

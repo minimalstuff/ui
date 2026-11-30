@@ -67,12 +67,15 @@ function ToasterView({
 				aria-label={labels.notifications ?? DEFAULT_NOTIFICATIONS_LABEL}
 				tabIndex={-1}
 				className={clsx(
-					'-m-2 ms-toaster-region-height overflow-y-auto overscroll-contain p-2',
+					'-ms-m-2 ms-toaster-region-height ms-overflow-y-auto ms-overscroll-contain ms-p-2',
 					ACTIVE_ITEM_FOCUS_OUTLINE
 				)}
 				onFocus={handleFocus}
 			>
-				<ol ref={listRef} className="m-0 flex list-none flex-col gap-2 p-0">
+				<ol
+					ref={listRef}
+					className="ms-m-0 ms-flex ms-list-none ms-flex-col ms-gap-2 ms-p-0"
+				>
 					{visualEntries.map((entry) => (
 						<ToasterItem
 							key={entry.id}
@@ -88,8 +91,8 @@ function ToasterView({
 					))}
 				</ol>
 			</section>
-			<div ref={politeRef} role="status" className="sr-only" />
-			<div ref={assertiveRef} role="alert" className="sr-only" />
+			<div ref={politeRef} role="status" className="ms-sr-only" />
+			<div ref={assertiveRef} role="alert" className="ms-sr-only" />
 		</div>,
 		document.body
 	);

@@ -74,7 +74,7 @@ export function PopoverSurface({
 	};
 
 	return createPortal(
-		<div ref={setFloating} style={floatingStyles} className="z-50">
+		<div ref={setFloating} style={floatingStyles} className="ms-z-50">
 			<div
 				ref={panelRef}
 				id={id}
@@ -85,11 +85,14 @@ export function PopoverSurface({
 				data-state={isVisible ? 'open' : 'closed'}
 				onKeyDown={handleKeyDown}
 				className={clsx(
-					'w-max ms-floating-panel-scroll',
+					'ms-w-max ms-floating-panel-scroll',
 					!unstyled && [
-						'max-w-sm origin-top border p-3 shadow-lg backdrop-blur-sm',
-						'transition-[opacity,transform] duration-150 ease-out',
-						isVisible ? 'scale-100 opacity-100' : 'ms-menu-surface-closed',
+						'ms-max-w-sm ms-origin-top ms-border ms-p-3 ms-shadow-lg ms-backdrop-blur-sm',
+						'ms-transition-[opacity,transform] ms-duration-150 ms-ease-out',
+						isVisible
+							? 'ms-scale-100 ms-opacity-100'
+							: 'ms-menu-surface-closed',
+						'ms-scheme',
 						OVERLAY_BG,
 						OVERLAY_BORDER,
 						RADIUS_CLASSES[radius],

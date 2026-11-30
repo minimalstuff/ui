@@ -15,10 +15,10 @@ export type AvatarSize = ControlSize;
 // Each step keeps the initial at roughly 40-45% of the circle: a fixed text
 // size makes the letter shrink into an empty disc as the avatar grows.
 const SIZE_CLASSES: Record<AvatarSize, string> = {
-	xs: 'h-6 w-6 text-xs',
-	sm: 'h-8 w-8 text-sm',
-	md: 'h-10 w-10 text-base',
-	lg: 'h-12 w-12 text-xl',
+	xs: 'ms-h-6 ms-w-6 ms-text-xs',
+	sm: 'ms-h-8 ms-w-8 ms-text-sm',
+	md: 'ms-h-10 ms-w-10 ms-text-base',
+	lg: 'ms-h-12 ms-w-12 ms-text-xl',
 };
 
 export interface AvatarProps {
@@ -83,7 +83,7 @@ export function Avatar({
 			src={src}
 			alt=""
 			onError={handleImageError}
-			className="h-full w-full object-cover"
+			className="ms-h-full ms-w-full ms-object-cover"
 		/>
 	) : (
 		<span aria-hidden="true">{deriveInitial(name)}</span>
@@ -95,15 +95,15 @@ export function Avatar({
 			aria-label={hasName ? name : undefined}
 			aria-hidden={hasName ? undefined : true}
 			className={clsx(
-				'inline-flex flex-shrink-0 items-center justify-center overflow-hidden',
+				'ms-inline-flex ms-flex-shrink-0 ms-items-center ms-justify-center ms-overflow-hidden',
 				SIZE_CLASSES[size],
-				!unstyled && RADIUS_CLASSES[radius],
+				!unstyled && ['ms-scheme', RADIUS_CLASSES[radius]],
 				// The filled circle is the backdrop for the initial. A picture
 				// covers it, and its `border-transparent` would only let the fill
 				// bleed out as a ring around the image.
 				!unstyled &&
 					!isShowingImage && [
-						'border font-semibold',
+						'ms-border ms-font-semibold',
 						BUTTON_COLOR_TOKENS[color].solid,
 					],
 				className

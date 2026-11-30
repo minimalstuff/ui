@@ -19,13 +19,13 @@ describe('Button', () => {
 	test('applies default variant and size', () => {
 		render(<Button>Submit</Button>);
 		const btn = screen.getByRole('button');
-		expect(btn).toHaveClass('bg-blue-600');
-		expect(btn).toHaveClass('px-4', 'py-2');
+		expect(btn).toHaveClass('ms-bg-primary');
+		expect(btn).toHaveClass('ms-px-4', 'ms-py-2');
 	});
 
 	test('applies color class', () => {
 		render(<Button color="danger">Delete</Button>);
-		expect(screen.getByRole('button')).toHaveClass('bg-red-600');
+		expect(screen.getByRole('button')).toHaveClass('ms-bg-danger');
 	});
 
 	test('applies variant class', () => {
@@ -34,7 +34,7 @@ describe('Button', () => {
 				Cancel
 			</Button>
 		);
-		expect(screen.getByRole('button')).toHaveClass('border-gray-300');
+		expect(screen.getByRole('button')).toHaveClass('ms-border-neutral-border');
 	});
 
 	test('forwards disabled', () => {
@@ -112,17 +112,17 @@ describe('Button', () => {
 
 	test('shows an animated spinner and a static one for reduced motion while loading', () => {
 		const { container } = render(<Button loading>Submit</Button>);
-		expect(container.querySelector('.i-svg-spinners-3-dots-fade')).toHaveClass(
-			'ms-spinner-animated'
-		);
-		expect(container.querySelector('.i-mdi-loading')).toHaveClass(
+		expect(
+			container.querySelector('.ms-i-svg-spinners-3-dots-fade')
+		).toHaveClass('ms-spinner-animated');
+		expect(container.querySelector('.ms-i-mdi-loading')).toHaveClass(
 			'ms-spinner-static'
 		);
 	});
 
 	test('renders no spinner when not loading', () => {
 		const { container } = render(<Button>Submit</Button>);
-		expect(container.querySelector('.i-mdi-loading')).toBeNull();
+		expect(container.querySelector('.ms-i-mdi-loading')).toBeNull();
 	});
 
 	test('is not marked busy when not loading', () => {
@@ -132,12 +132,12 @@ describe('Button', () => {
 
 	test('unstyled drops the padding and typography classes', () => {
 		render(<Button unstyled>Submit</Button>);
-		expect(screen.getByRole('button')).not.toHaveClass('px-4');
+		expect(screen.getByRole('button')).not.toHaveClass('ms-px-4');
 	});
 
 	test('unstyled keeps the icon layout classes', () => {
 		render(<Button unstyled>Submit</Button>);
-		expect(screen.getByRole('button')).toHaveClass('inline-flex');
+		expect(screen.getByRole('button')).toHaveClass('ms-inline-flex');
 	});
 
 	test('should include the loading label in the accessible name when loading', () => {
@@ -175,13 +175,16 @@ describe('Button', () => {
 		test('should darken a pressed solid button', () => {
 			render(<Button pressed>Bold</Button>);
 			const button = screen.getByRole('button');
-			expect(button).toHaveClass('bg-blue-800');
-			expect(button).not.toHaveClass('bg-blue-600');
+			expect(button).toHaveClass('ms-bg-primary-active');
+			expect(button).not.toHaveClass('ms-bg-primary');
 		});
 
 		test('should add an inset ring cue, not only a darker shade', () => {
 			render(<Button pressed>Bold</Button>);
-			expect(screen.getByRole('button')).toHaveClass('ring-2', 'ring-inset');
+			expect(screen.getByRole('button')).toHaveClass(
+				'ms-ring-2',
+				'ms-ring-inset'
+			);
 		});
 
 		test('should fill a pressed outline button with the pressed fill', () => {
@@ -191,8 +194,8 @@ describe('Button', () => {
 				</Button>
 			);
 			const button = screen.getByRole('button');
-			expect(button).toHaveClass('bg-blue-800', 'text-white');
-			expect(button).not.toHaveClass('bg-transparent');
+			expect(button).toHaveClass('ms-bg-primary-active', 'ms-text-on-primary');
+			expect(button).not.toHaveClass('ms-bg-transparent');
 		});
 
 		test('should keep the unpressed look when pressed is false', () => {
@@ -201,7 +204,7 @@ describe('Button', () => {
 					Bold
 				</Button>
 			);
-			expect(screen.getByRole('button')).toHaveClass('bg-transparent');
+			expect(screen.getByRole('button')).toHaveClass('ms-bg-transparent');
 		});
 	});
 
@@ -273,8 +276,8 @@ describe('Button', () => {
 				</a>
 			);
 			expect(screen.getByRole('link')).toHaveClass(
-				'focus-visible:outline-red-500',
-				'inline-flex'
+				'focus-visible:ms-outline-focus',
+				'ms-inline-flex'
 			);
 		});
 	});
@@ -373,7 +376,7 @@ describe('Button', () => {
 			const button = screen.getByRole('button');
 			expect(button).toHaveAttribute('aria-busy', 'true');
 			expect(button).toHaveAttribute('aria-disabled', 'true');
-			expect(container.querySelector('.i-mdi-loading')).not.toBeNull();
+			expect(container.querySelector('.ms-i-mdi-loading')).not.toBeNull();
 			expect(screen.getByText(REASON)).toBeInTheDocument();
 		});
 
@@ -383,7 +386,7 @@ describe('Button', () => {
 					Save
 				</Button>
 			);
-			expect(container.firstElementChild).toHaveClass('flex', 'w-full');
+			expect(container.firstElementChild).toHaveClass('ms-flex', 'ms-w-full');
 		});
 
 		test('should have no axe violations when blocked', async () => {

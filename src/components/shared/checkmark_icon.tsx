@@ -2,7 +2,7 @@
 export function CheckmarkIcon() {
 	return (
 		<svg
-			className="h-3 w-3 text-white"
+			className="ms-h-3 ms-w-3 ms-text-on-selected"
 			viewBox="0 0 12 12"
 			fill="none"
 			stroke="currentColor"

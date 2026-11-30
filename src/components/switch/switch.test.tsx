@@ -104,19 +104,19 @@ describe('Switch', () => {
 	test('unstyled drops the default track styling', () => {
 		render(<Switch label="Enable notifications" unstyled />);
 		const track = screen.getByRole('switch').parentElement;
-		expect(track).not.toHaveClass('rounded-full');
+		expect(track).not.toHaveClass('ms-rounded-full');
 	});
 
 	test('shrinks to content width by default', () => {
 		const { container } = render(<Switch label="Enable notifications" />);
-		expect(container.firstChild).toHaveClass('w-fit');
+		expect(container.firstChild).toHaveClass('ms-w-fit');
 	});
 
 	test('spans the full width when fullWidth is set', () => {
 		const { container } = render(
 			<Switch label="Enable notifications" fullWidth />
 		);
-		expect(container.firstChild).toHaveClass('w-full');
+		expect(container.firstChild).toHaveClass('ms-w-full');
 	});
 
 	test('uses the caller id verbatim so external labels can target it', () => {

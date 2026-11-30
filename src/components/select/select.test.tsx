@@ -114,7 +114,9 @@ describe('Select', () => {
 
 	test('unstyled variant drops the default select styling', () => {
 		render(<Select label="Country" options={OPTIONS} unstyled />);
-		expect(screen.getByLabelText('Country')).not.toHaveClass('border-gray-300');
+		expect(screen.getByLabelText('Country')).not.toHaveClass(
+			'ms-border-border-strong'
+		);
 	});
 
 	test('uses the caller id verbatim so external labels can target it', () => {

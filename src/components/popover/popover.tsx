@@ -279,7 +279,7 @@ export function Popover({
 	return (
 		<span
 			ref={setWrapperRef}
-			className={clsx('inline-flex', className)}
+			className={clsx('ms-inline-flex', className)}
 			onKeyDown={handleKeyDown}
 			onBlur={handleBlur}
 		>

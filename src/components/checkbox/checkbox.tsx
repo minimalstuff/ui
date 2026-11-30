@@ -59,7 +59,8 @@ function renderLabelContent(
 	);
 }
 
-const UNLABELLED_INPUT_BASE_CLASSES = 'absolute m-0 appearance-none opacity-0';
+const UNLABELLED_INPUT_BASE_CLASSES =
+	'ms-absolute ms-m-0 ms-appearance-none ms-opacity-0';
 
 /**
  * Input classes: visually hidden next to a label, otherwise transparent and
@@ -72,12 +73,14 @@ function getInputClassName(options: {
 }): string {
 	const { hasLabel, isCardVariant, isDisabled } = options;
 
-	if (hasLabel) return 'sr-only';
+	if (hasLabel) return 'ms-sr-only';
 
 	return clsx(
 		UNLABELLED_INPUT_BASE_CLASSES,
-		isCardVariant ? 'inset-0 h-full w-full' : '-inset-0.5 h-6 w-6',
-		isDisabled ? 'cursor-not-allowed' : 'cursor-pointer'
+		isCardVariant
+			? 'ms-inset-0 ms-h-full ms-w-full'
+			: '-ms-inset-0.5 ms-h-6 ms-w-6',
+		isDisabled ? 'ms-cursor-not-allowed' : 'ms-cursor-pointer'
 	);
 }
 
@@ -180,24 +183,24 @@ export function Checkbox({
 				unstyled,
 			})
 		: clsx(
-				'flex items-start gap-3 cursor-pointer',
-				props.disabled && 'cursor-not-allowed opacity-50'
+				'ms-flex ms-items-start ms-gap-3 ms-cursor-pointer',
+				props.disabled && 'ms-cursor-not-allowed ms-opacity-50'
 			);
 
 	const labelTextClassName = isCardVariant
 		? clsx(
-				'select-none text-sm font-medium',
+				'ms-select-none ms-text-sm ms-font-medium',
 				isFilled
 					? error
-						? 'text-red-700 dark:text-red-300'
-						: 'text-blue-700 dark:text-blue-300'
-					: 'text-gray-700 dark:text-gray-300'
+						? 'ms-text-danger-ink'
+						: 'ms-text-selected-ink'
+					: 'ms-text-ink-muted'
 			)
-		: clsx(FIELD_LABEL_TEXT, 'select-none');
+		: clsx(FIELD_LABEL_TEXT, 'ms-select-none');
 
 	const checkboxWrapperClassName = clsx(
-		'shrink-0',
-		(hasLabel || !isCardVariant) && 'relative',
+		'ms-shrink-0',
+		(hasLabel || !isCardVariant) && 'ms-relative',
 		RADIUS_CLASSES[radius],
 		!isCardVariant && [
 			CONTROL_FOCUS_RING,
@@ -212,7 +215,13 @@ export function Checkbox({
 	);
 
 	return (
-		<div className={clsx(fullWidth ? 'w-full' : 'w-fit', wrapperClassName)}>
+		<div
+			className={clsx(
+				!unstyled && 'ms-scheme',
+				fullWidth ? 'ms-w-full' : 'ms-w-fit',
+				wrapperClassName
+			)}
+		>
 			<ControlRow
 				htmlFor={hasLabel ? checkboxId : undefined}
 				className={labelClassName}
@@ -237,12 +246,12 @@ export function Checkbox({
 					/>
 					<span
 						className={clsx(
-							'flex h-5 w-5 items-center justify-center transition-all duration-200',
+							'ms-flex ms-h-5 ms-w-5 ms-items-center ms-justify-center ms-transition-all ms-duration-200',
 							!unstyled && [
 								RADIUS_CLASSES[radius],
-								'border-2',
+								'ms-border-2',
 								isFilled
-									? clsx('border-blue-600 dark:border-blue-500', SELECTED_FILL)
+									? clsx('ms-border-selected', SELECTED_FILL)
 									: clsx(CONTROL_BORDER, CONTROL_BG),
 								error && FIELD_ERROR_BORDER,
 							],
@@ -254,12 +263,12 @@ export function Checkbox({
 					</span>
 				</span>
 				{isCardVariant ? (
-					<span className="flex min-w-0 flex-col">
+					<span className="ms-flex ms-min-w-0 ms-flex-col">
 						{labelContent}
 						{description && (
 							<span
 								id={descriptionId}
-								className={clsx(FIELD_DESCRIPTION_TEXT, 'mt-0.5')}
+								className={clsx(FIELD_DESCRIPTION_TEXT, 'ms-mt-0.5')}
 								aria-hidden="true"
 							>
 								{description}
@@ -274,13 +283,13 @@ export function Checkbox({
 				<FieldDescription
 					id={descriptionId}
 					description={description}
-					className="mt-1 ml-8"
+					className="ms-mt-1 ms-ml-8"
 				/>
 			)}
 			<FieldError
 				id={errorId}
 				error={error}
-				className={isCardVariant ? 'mt-1' : 'mt-1 ml-8'}
+				className={isCardVariant ? 'ms-mt-1' : 'ms-mt-1 ms-ml-8'}
 			/>
 		</div>
 	);

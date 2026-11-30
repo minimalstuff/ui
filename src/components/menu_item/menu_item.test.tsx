@@ -36,7 +36,7 @@ describe('MenuItem', () => {
 				Delete
 			</MenuItem>
 		);
-		expect(screen.getByText('Delete')).toHaveClass('text-red-700');
+		expect(screen.getByText('Delete')).toHaveClass('ms-text-danger-ink');
 	});
 
 	test('mutes the icon of a regular row', () => {
@@ -45,7 +45,9 @@ describe('MenuItem', () => {
 				Settings
 			</MenuItem>
 		);
-		expect(container.querySelector('.i-mdi-cog')).toHaveClass('text-gray-500');
+		expect(container.querySelector('.i-mdi-cog')).toHaveClass(
+			'ms-text-ink-subtle'
+		);
 	});
 
 	test('lets the icon of a danger row inherit the red text', () => {
@@ -55,7 +57,7 @@ describe('MenuItem', () => {
 			</MenuItem>
 		);
 		expect(container.querySelector('.i-mdi-delete')).not.toHaveClass(
-			'text-gray-500'
+			'ms-text-ink-subtle'
 		);
 	});
 
@@ -94,7 +96,7 @@ describe('MenuItem', () => {
 		);
 		const item = screen.getByRole('menuitem');
 		expect(item).toHaveClass('custom');
-		expect(item).toHaveClass('flex');
+		expect(item).toHaveClass('ms-flex');
 	});
 
 	test('forwards a ref to the underlying button', () => {
@@ -123,7 +125,7 @@ describe('MenuItem', () => {
 					Theme
 				</MenuItem>
 			);
-			expect(screen.getByText('Dark')).toHaveClass('text-gray-500');
+			expect(screen.getByText('Dark')).toHaveClass('ms-text-ink-subtle');
 		});
 
 		test('announces itself as part of the row', () => {
@@ -141,7 +143,7 @@ describe('MenuItem', () => {
 			const { container } = render(
 				<MenuItem onClick={vi.fn<() => void>()}>Shortcuts</MenuItem>
 			);
-			expect(container.querySelector('.ml-auto')).not.toBeInTheDocument();
+			expect(container.querySelector('.ms-ml-auto')).not.toBeInTheDocument();
 		});
 
 		test('leaves the row as the only control', () => {
@@ -173,7 +175,7 @@ describe('MenuItem', () => {
 			);
 
 			expect(screen.getByText('⌘D')).toBeInTheDocument();
-			expect(container.querySelector('.i-mdi-check')).toBeInTheDocument();
+			expect(container.querySelector('.ms-i-mdi-check')).toBeInTheDocument();
 		});
 
 		test('groups with the check mark behind a single auto margin', () => {
@@ -186,7 +188,7 @@ describe('MenuItem', () => {
 			// Flexbox splits free space evenly across every auto margin on the
 			// axis, so a second one would scatter the end content instead of
 			// pinning it as one block.
-			expect(container.querySelectorAll('.ml-auto')).toHaveLength(1);
+			expect(container.querySelectorAll('.ms-ml-auto')).toHaveLength(1);
 		});
 
 		test('pins the check mark on its own when there is no trailing content', () => {
@@ -195,7 +197,7 @@ describe('MenuItem', () => {
 					Dark
 				</MenuItem>
 			);
-			expect(container.querySelectorAll('.ml-auto')).toHaveLength(1);
+			expect(container.querySelectorAll('.ms-ml-auto')).toHaveLength(1);
 		});
 	});
 
@@ -239,8 +241,8 @@ describe('MenuItem', () => {
 					Light
 				</MenuItem>
 			);
-			expect(container.querySelector('.i-mdi-check')).not.toHaveClass(
-				'invisible'
+			expect(container.querySelector('.ms-i-mdi-check')).not.toHaveClass(
+				'ms-invisible'
 			);
 		});
 
@@ -250,14 +252,18 @@ describe('MenuItem', () => {
 					Light
 				</MenuItem>
 			);
-			expect(container.querySelector('.i-mdi-check')).toHaveClass('invisible');
+			expect(container.querySelector('.ms-i-mdi-check')).toHaveClass(
+				'ms-invisible'
+			);
 		});
 
 		test('renders no check mark for a plain action', () => {
 			const { container } = render(
 				<MenuItem onClick={vi.fn<() => void>()}>Move up</MenuItem>
 			);
-			expect(container.querySelector('.i-mdi-check')).not.toBeInTheDocument();
+			expect(
+				container.querySelector('.ms-i-mdi-check')
+			).not.toBeInTheDocument();
 		});
 
 		test('still calls onClick and closes the menu', () => {
@@ -361,7 +367,7 @@ describe('MenuItem', () => {
 					Settings
 				</MenuItem>
 			);
-			expect(screen.getByRole('menuitem')).toHaveClass('text-red-700');
+			expect(screen.getByRole('menuitem')).toHaveClass('ms-text-danger-ink');
 		});
 
 		test('renders the icon', () => {
@@ -397,14 +403,14 @@ describe('MenuItem', () => {
 				'px-3',
 				'py-2',
 				'text-sm',
-				'text-gray-900',
+				'ms-text-ink',
 				'gap-2',
 				'transition-colors',
-				'focus-visible:bg-blue-50',
+				'focus-visible:ms-bg-item-active',
 				'outline-hidden',
 				'focus-visible:outline-2',
-				'focus-visible:outline-blue-500',
-				'hover:enabled:bg-gray-50',
+				'focus-visible:ms-outline-focus',
+				'hover:enabled:ms-bg-neutral-soft',
 			]) {
 				expect(item).not.toHaveClass(token);
 			}
@@ -418,13 +424,13 @@ describe('MenuItem', () => {
 			);
 
 			expect(screen.getByRole('menuitem')).toHaveClass(
-				'flex',
-				'w-full',
-				'items-center',
-				'cursor-pointer',
-				'whitespace-nowrap',
-				'text-left',
-				'disabled:cursor-not-allowed'
+				'ms-flex',
+				'ms-w-full',
+				'ms-items-center',
+				'ms-cursor-pointer',
+				'ms-whitespace-nowrap',
+				'ms-text-left',
+				'disabled:ms-cursor-not-allowed'
 			);
 			expect(screen.getByRole('menuitem')).toBeDisabled();
 		});
@@ -437,8 +443,12 @@ describe('MenuItem', () => {
 			);
 
 			const item = screen.getByRole('menuitem');
-			expect(item).not.toHaveClass('px-3', 'text-red-700', 'hover:bg-red-50');
-			expect(item).toHaveClass('flex', 'w-full');
+			expect(item).not.toHaveClass(
+				'ms-px-3',
+				'ms-text-danger-ink',
+				'hover:ms-bg-danger-soft'
+			);
+			expect(item).toHaveClass('ms-flex', 'ms-w-full');
 		});
 
 		test('should drop the icon and trailing colours', () => {
@@ -455,11 +465,11 @@ describe('MenuItem', () => {
 			);
 
 			expect(container.querySelector('.i-mdi-cog')).not.toHaveClass(
-				'text-gray-500'
+				'ms-text-ink-subtle'
 			);
-			expect(screen.getByText('Dark')).not.toHaveClass('text-xs');
-			expect(container.querySelector('.i-mdi-check')).not.toHaveClass(
-				'text-blue-600'
+			expect(screen.getByText('Dark')).not.toHaveClass('ms-text-xs');
+			expect(container.querySelector('.ms-i-mdi-check')).not.toHaveClass(
+				'ms-text-selected'
 			);
 		});
 
@@ -469,7 +479,7 @@ describe('MenuItem', () => {
 					Move up
 				</MenuItem>
 			);
-			expect(screen.getByRole('menuitem')).not.toHaveClass('rounded-lg');
+			expect(screen.getByRole('menuitem')).not.toHaveClass('ms-rounded-lg');
 		});
 	});
 
@@ -494,7 +504,7 @@ describe('MenuItem', () => {
 					Settings
 				</MenuItem>
 			);
-			expect(screen.getByRole('menuitem')).toHaveClass('rounded-md');
+			expect(screen.getByRole('menuitem')).toHaveClass('ms-rounded-md');
 		});
 
 		test('should add no radius class by default', () => {

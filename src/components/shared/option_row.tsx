@@ -53,25 +53,25 @@ export function OptionRow({
 					radius,
 					unstyled,
 				}),
-				orientation === 'horizontal' && 'flex-1',
+				orientation === 'horizontal' && 'ms-flex-1',
 				className
 			)}
 		>
 			{control}
 			{indicator}
 
-			<span className="flex min-w-0 flex-col">
-				<span className="flex items-center gap-1.5">
+			<span className="ms-flex ms-min-w-0 ms-flex-col">
+				<span className="ms-flex ms-items-center ms-gap-1.5">
 					{item.icon && (
 						<span
 							className={clsx(
 								item.icon,
-								'h-4 w-4 shrink-0',
+								'ms-h-4 ms-w-4 ms-shrink-0',
 								isSelected
 									? isError
-										? 'text-red-600 dark:text-red-400'
-										: 'text-blue-600 dark:text-blue-400'
-									: 'text-gray-500 dark:text-gray-400'
+										? 'ms-text-danger-ink'
+										: 'ms-text-selected-ink'
+									: 'ms-text-ink-subtle'
 							)}
 							aria-hidden
 						/>
@@ -79,12 +79,12 @@ export function OptionRow({
 					<span
 						lang={item.lang}
 						className={clsx(
-							'select-none text-sm font-medium',
+							'ms-select-none ms-text-sm ms-font-medium',
 							isSelected
 								? isError
-									? 'text-red-700 dark:text-red-300'
-									: 'text-blue-700 dark:text-blue-300'
-								: 'text-gray-700 dark:text-gray-300'
+									? 'ms-text-danger-ink'
+									: 'ms-text-selected-ink'
+								: 'ms-text-ink-muted'
 						)}
 					>
 						{item.label}
@@ -94,7 +94,7 @@ export function OptionRow({
 					<span
 						id={descriptionId}
 						lang={item.lang}
-						className={clsx(FIELD_DESCRIPTION_TEXT, 'mt-0.5')}
+						className={clsx(FIELD_DESCRIPTION_TEXT, 'ms-mt-0.5')}
 						aria-hidden="true"
 					>
 						{item.description}

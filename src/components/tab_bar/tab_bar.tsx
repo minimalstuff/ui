@@ -4,8 +4,8 @@ import type { ComponentPropsWithRef, ReactNode } from 'react';
 import { OVERLAY_BG, SURFACE_BORDER } from '#components/shared/surface_tokens';
 
 const BAR_CLASSES = clsx(
-	'border-t pt-1.5 pb-[env(safe-area-inset-bottom)]',
-	'pl-[max(0.5rem,env(safe-area-inset-left))] pr-[max(0.5rem,env(safe-area-inset-right))]',
+	'ms-scheme ms-border-t ms-pt-1.5 ms-pb-[env(safe-area-inset-bottom)]',
+	'ms-pl-[max(0.5rem,env(safe-area-inset-left))] ms-pr-[max(0.5rem,env(safe-area-inset-right))]',
 	OVERLAY_BG,
 	SURFACE_BORDER
 );
@@ -38,7 +38,7 @@ export function TabBar(tabBarProps: Readonly<TabBarProps>) {
 	return (
 		<nav {...rest} className={clsx(!unstyled && BAR_CLASSES, className)}>
 			{/* oxlint-disable-next-line jsx-a11y/no-redundant-roles -- Safari with VoiceOver drops list semantics from a list styled with `list-style: none` unless the role is explicit */}
-			<ul role="list" className="grid grid-flow-col auto-cols-fr">
+			<ul role="list" className="ms-grid ms-grid-flow-col ms-auto-cols-fr">
 				{children}
 			</ul>
 		</nav>

@@ -19,8 +19,8 @@ export const MenuItemContent = ({
 			<span
 				className={clsx(
 					icon,
-					'h-4 w-4 flex-shrink-0',
-					!danger && !unstyled && 'text-gray-500 dark:text-gray-400'
+					'ms-h-4 ms-w-4 ms-flex-shrink-0',
+					!danger && !unstyled && 'ms-text-ink-subtle'
 				)}
 				aria-hidden="true"
 			/>

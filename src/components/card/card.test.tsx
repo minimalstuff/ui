@@ -93,23 +93,23 @@ describe('Card', () => {
 
 	test('applies the default padding', () => {
 		const { container } = render(<Card>Section body</Card>);
-		expect(container.firstChild).toHaveClass('p-6');
+		expect(container.firstChild).toHaveClass('ms-p-6');
 	});
 
 	test('applies the requested padding', () => {
 		const { container } = render(<Card padding="sm">Section body</Card>);
-		expect(container.firstChild).toHaveClass('p-4');
+		expect(container.firstChild).toHaveClass('ms-p-4');
 	});
 
 	test('applies the requested radius', () => {
 		const { container } = render(<Card radius="none">Section body</Card>);
-		expect(container.firstChild).toHaveClass('rounded-none');
+		expect(container.firstChild).toHaveClass('ms-rounded-none');
 	});
 
 	test('drops surface classes when unstyled', () => {
 		const { container } = render(<Card unstyled>Section body</Card>);
-		expect(container.firstChild).not.toHaveClass('border');
-		expect(container.firstChild).not.toHaveClass('p-6');
+		expect(container.firstChild).not.toHaveClass('ms-border');
+		expect(container.firstChild).not.toHaveClass('ms-p-6');
 	});
 
 	test('keeps the header when unstyled', () => {

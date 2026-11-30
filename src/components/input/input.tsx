@@ -73,11 +73,11 @@ export function Input({
 			<input
 				id={fieldId}
 				className={clsx(
-					'w-full disabled:opacity-50 disabled:cursor-not-allowed',
+					'ms-w-full disabled:ms-opacity-50 disabled:ms-cursor-not-allowed',
 					!unstyled && [
 						BASE_INPUT_STYLES,
 						RADIUS_CLASSES[radius],
-						'px-3 py-2 text-sm',
+						'ms-px-3 ms-py-2 ms-text-sm',
 						CONTROL_MIN_HEIGHT,
 					],
 					!unstyled &&

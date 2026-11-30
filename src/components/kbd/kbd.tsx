@@ -7,10 +7,10 @@ import { type ControlSize } from '#components/shared/sizes';
 export type KbdSize = ControlSize;
 
 const SIZE_CLASSES: Record<KbdSize, string> = {
-	xs: 'px-1.5 py-0.5 text-xs',
-	sm: 'px-2 py-0.5 text-xs',
-	md: 'px-2.5 py-1 text-sm',
-	lg: 'px-3 py-1 text-base',
+	xs: 'ms-px-1.5 ms-py-0.5 ms-text-xs',
+	sm: 'ms-px-2 ms-py-0.5 ms-text-xs',
+	md: 'ms-px-2.5 ms-py-1 ms-text-sm',
+	lg: 'ms-px-3 ms-py-1 ms-text-base',
 };
 
 export interface KbdProps {
@@ -30,13 +30,13 @@ export const Kbd = ({
 }: Readonly<KbdProps>) => (
 	<kbd
 		className={clsx(
-			'inline-flex items-center',
+			'ms-inline-flex ms-items-center',
 			SIZE_CLASSES[size],
 			!unstyled && [
-				'border font-semibold uppercase',
-				'text-gray-600 dark:text-gray-300',
-				'bg-gray-100 dark:bg-gray-700',
-				'border-gray-200 dark:border-gray-600',
+				'ms-scheme ms-border ms-font-semibold ms-uppercase',
+				'ms-text-ink-muted',
+				'ms-bg-neutral-soft',
+				'ms-border-border',
 				RADIUS_CLASSES[radius],
 			],
 			className

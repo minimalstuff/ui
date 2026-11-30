@@ -19,8 +19,8 @@ export function ModalFooterSlot({
 		<div
 			ref={onSlotChange}
 			className={clsx(
-				'flex items-center justify-end flex-shrink-0 empty:hidden',
-				!unstyled && ['gap-3 px-6 py-4 border-t', OVERLAY_BORDER]
+				'ms-flex ms-items-center ms-justify-end ms-flex-shrink-0 empty:ms-hidden',
+				!unstyled && ['ms-gap-3 ms-px-6 ms-py-4 ms-border-t', OVERLAY_BORDER]
 			)}
 		>
 			{children}

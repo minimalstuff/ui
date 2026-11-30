@@ -10,10 +10,10 @@ import { FRENCH_UI_LABELS } from '#components/ui_provider/french_ui_labels';
 import { UIProvider } from '#components/ui_provider/ui_provider';
 
 const DEFAULT_ICONS: Record<AlertTone, string> = {
-	info: 'i-mdi-information-outline',
-	success: 'i-mdi-check-circle-outline',
-	warning: 'i-mdi-alert-outline',
-	danger: 'i-mdi-alert-circle-outline',
+	info: 'ms-i-mdi-information-outline',
+	success: 'ms-i-mdi-check-circle-outline',
+	warning: 'ms-i-mdi-alert-outline',
+	danger: 'ms-i-mdi-alert-circle-outline',
 };
 
 function getRoot(container: HTMLElement): HTMLElement {
@@ -79,8 +79,8 @@ describe('Alert', () => {
 			</Alert>
 		);
 		const icon = getIcon(container);
-		expect(icon).toHaveClass('i-mdi-bell', 'text-red-600');
-		expect(icon).not.toHaveClass('i-mdi-alert-circle-outline');
+		expect(icon).toHaveClass('i-mdi-bell', 'ms-text-danger-ink');
+		expect(icon).not.toHaveClass('ms-i-mdi-alert-circle-outline');
 	});
 
 	test('should render no close button when onDismiss is missing', () => {
@@ -132,8 +132,13 @@ describe('Alert', () => {
 			</Alert>
 		);
 		const root = getRoot(container);
-		expect(root).not.toHaveClass('border', 'bg-red-50', 'px-4', 'rounded-lg');
-		expect(root).toHaveClass('flex', 'gap-3');
+		expect(root).not.toHaveClass(
+			'ms-border',
+			'ms-bg-danger-soft',
+			'ms-px-4',
+			'ms-rounded-lg'
+		);
+		expect(root).toHaveClass('ms-flex', 'ms-gap-3');
 		expect(getIcon(container)).not.toBeInTheDocument();
 	});
 
@@ -145,7 +150,7 @@ describe('Alert', () => {
 		);
 		const icon = getIcon(container);
 		expect(icon).toHaveClass('i-mdi-bell');
-		expect(icon).not.toHaveClass('text-red-600');
+		expect(icon).not.toHaveClass('ms-text-danger-ink');
 	});
 
 	test('should keep a 24px close button when unstyled', () => {
@@ -155,25 +160,25 @@ describe('Alert', () => {
 			</Alert>
 		);
 		expect(screen.getByRole('button', { name: 'Close' })).toHaveClass(
-			'min-h-6',
-			'min-w-6'
+			'ms-min-h-6',
+			'ms-min-w-6'
 		);
 	});
 
 	test('should apply the lg radius when none is given', () => {
 		const { container } = render(<Alert>Body</Alert>);
-		expect(getRoot(container)).toHaveClass('rounded-lg');
+		expect(getRoot(container)).toHaveClass('ms-rounded-lg');
 	});
 
 	test('should cap the radius at rounded-lg when radius is full', () => {
 		const { container } = render(<Alert radius="full">Body</Alert>);
-		expect(getRoot(container)).toHaveClass('rounded-lg');
-		expect(getRoot(container)).not.toHaveClass('rounded-full');
+		expect(getRoot(container)).toHaveClass('ms-rounded-lg');
+		expect(getRoot(container)).not.toHaveClass('ms-rounded-full');
 	});
 
 	test('should apply the radius class when radius is none', () => {
 		const { container } = render(<Alert radius="none">Body</Alert>);
-		expect(getRoot(container)).toHaveClass('rounded-none');
+		expect(getRoot(container)).toHaveClass('ms-rounded-none');
 	});
 
 	test('should forward the ref to the root', () => {
@@ -191,6 +196,6 @@ describe('Alert', () => {
 		const root = getRoot(container);
 		expect(root).toHaveAttribute('id', 'banner');
 		expect(root).toHaveAttribute('data-testid', 'alert');
-		expect(root).toHaveClass('custom', 'flex');
+		expect(root).toHaveClass('custom', 'ms-flex');
 	});
 });

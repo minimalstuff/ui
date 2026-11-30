@@ -6,20 +6,20 @@ import { useLabels } from '#components/ui_provider/use_labels';
 
 const ANNOUNCEMENT_DELAY = 0;
 
-const ROOT_CLASSES = 'inline-flex items-center gap-2';
+const ROOT_CLASSES = 'ms-scheme ms-inline-flex ms-items-center ms-gap-2';
 
 const SIZE_CLASSES: Record<ControlSize, string> = {
-	xs: 'text-xs',
-	sm: 'text-sm',
-	md: 'text-sm',
-	lg: 'text-base',
+	xs: 'ms-text-xs',
+	sm: 'ms-text-sm',
+	md: 'ms-text-sm',
+	lg: 'ms-text-base',
 };
 
 const ICON_SIZE_CLASSES: Record<ControlSize, string> = {
-	xs: 'w-3.5 h-3.5',
-	sm: 'w-4 h-4',
-	md: 'w-5 h-5',
-	lg: 'w-6 h-6',
+	xs: 'ms-w-3.5 ms-h-3.5',
+	sm: 'ms-w-4 ms-h-4',
+	md: 'ms-w-5 ms-h-5',
+	lg: 'ms-w-6 ms-h-6',
 };
 
 export type SpinnerProps = Omit<ComponentPropsWithRef<'span'>, 'children'> & {
@@ -77,17 +77,17 @@ export function Spinner(spinnerProps: Readonly<SpinnerProps>) {
 		>
 			<span
 				className={clsx(
-					'i-svg-spinners-3-dots-fade ms-spinner-animated',
+					'ms-i-svg-spinners-3-dots-fade ms-spinner-animated',
 					iconClasses
 				)}
 				aria-hidden="true"
 			/>
 			<span
-				className={clsx('i-mdi-loading ms-spinner-static', iconClasses)}
+				className={clsx('ms-i-mdi-loading ms-spinner-static', iconClasses)}
 				aria-hidden="true"
 			/>
 			{isAnnounced && (
-				<span className={label === undefined ? 'sr-only' : labelClassName}>
+				<span className={label === undefined ? 'ms-sr-only' : labelClassName}>
 					{text}
 				</span>
 			)}

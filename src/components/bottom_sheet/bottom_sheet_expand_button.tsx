@@ -18,7 +18,7 @@ export function BottomSheetExpandButton({
 	unstyled,
 }: Readonly<BottomSheetExpandButtonProps>) {
 	const labels = useLabels();
-	const icon = isExpanded ? 'i-mdi-fullscreen-exit' : 'i-mdi-fullscreen';
+	const icon = isExpanded ? 'ms-i-mdi-fullscreen-exit' : 'ms-i-mdi-fullscreen';
 	const ariaLabel = isExpanded
 		? (labels.exitFullScreen ?? DEFAULT_EXIT_FULL_SCREEN_LABEL)
 		: (labels.enterFullScreen ?? DEFAULT_ENTER_FULL_SCREEN_LABEL);
@@ -29,7 +29,7 @@ export function BottomSheetExpandButton({
 				icon={icon}
 				onClick={onToggle}
 				aria-label={ariaLabel}
-				className="min-h-6 min-w-6"
+				className="ms-min-h-6 ms-min-w-6"
 				unstyled
 			/>
 		);

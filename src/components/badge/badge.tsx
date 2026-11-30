@@ -14,10 +14,10 @@ export type BadgeVariant = 'solid' | 'outline' | 'subtle';
 export type BadgeSize = ControlSize;
 
 const SIZE_CLASSES: Record<BadgeSize, string> = {
-	xs: 'px-1.5 py-0.5 text-xs',
-	sm: 'px-2.5 py-1 text-sm',
-	md: 'px-3 py-1 text-base',
-	lg: 'px-3.5 py-1.5 text-lg',
+	xs: 'ms-px-1.5 ms-py-0.5 ms-text-xs',
+	sm: 'ms-px-2.5 ms-py-1 ms-text-sm',
+	md: 'ms-px-3 ms-py-1 ms-text-base',
+	lg: 'ms-px-3.5 ms-py-1.5 ms-text-lg',
 };
 
 export interface BadgeProps extends ComponentPropsWithRef<'span'> {
@@ -45,9 +45,9 @@ export const Badge = ({
 }: Readonly<BadgeProps>) => (
 	<span
 		className={clsx(
-			'inline-flex items-center',
+			'ms-inline-flex ms-items-center',
 			!unstyled && [
-				'gap-1 border',
+				'ms-scheme ms-gap-1 ms-border',
 				RADIUS_CLASSES[radius],
 				SIZE_CLASSES[size],
 				BUTTON_COLOR_TOKENS[color][variant],

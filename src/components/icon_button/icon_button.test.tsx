@@ -21,29 +21,29 @@ describe('IconButton', () => {
 
 	test('applies the default outline/neutral color classes', () => {
 		render(<IconButton icon="i-mdi-close" aria-label="Close" />);
-		expect(screen.getByRole('button')).toHaveClass('border-gray-300');
+		expect(screen.getByRole('button')).toHaveClass('ms-border-neutral-border');
 	});
 
 	test('applies color class', () => {
 		render(
 			<IconButton icon="i-mdi-delete" aria-label="Delete" color="danger" />
 		);
-		expect(screen.getByRole('button')).toHaveClass('border-red-300');
+		expect(screen.getByRole('button')).toHaveClass('ms-border-danger-border');
 	});
 
 	test('applies size class', () => {
 		render(<IconButton icon="i-mdi-cog" aria-label="Settings" size="lg" />);
-		expect(screen.getByRole('button')).toHaveClass('p-3');
+		expect(screen.getByRole('button')).toHaveClass('ms-p-3');
 	});
 
 	test('applies the xs size class', () => {
 		render(<IconButton icon="i-mdi-cog" aria-label="Settings" size="xs" />);
-		expect(screen.getByRole('button')).toHaveClass('p-1');
+		expect(screen.getByRole('button')).toHaveClass('ms-p-1');
 	});
 
 	test('applies the sm size class', () => {
 		render(<IconButton icon="i-mdi-cog" aria-label="Settings" size="sm" />);
-		expect(screen.getByRole('button')).toHaveClass('p-2');
+		expect(screen.getByRole('button')).toHaveClass('ms-p-2');
 	});
 
 	test('renders children next to the icon', () => {
@@ -74,7 +74,9 @@ describe('IconButton', () => {
 
 	test('unstyled drops the default button styling', () => {
 		render(<IconButton icon="i-mdi-close" aria-label="Close" unstyled />);
-		expect(screen.getByRole('button')).not.toHaveClass('border-gray-300');
+		expect(screen.getByRole('button')).not.toHaveClass(
+			'ms-border-border-strong'
+		);
 	});
 
 	describe('tooltip', () => {
@@ -190,7 +192,7 @@ describe('IconButton', () => {
 	test('should set aria-pressed and the pressed look when pressed', () => {
 		render(<IconButton icon="i-mdi-heart" aria-label="Like" pressed />);
 		const button = screen.getByRole('button', { pressed: true });
-		expect(button).toHaveClass('bg-gray-400');
+		expect(button).toHaveClass('ms-bg-neutral-active');
 	});
 
 	test('should expose a false pressed state when not pressed', () => {

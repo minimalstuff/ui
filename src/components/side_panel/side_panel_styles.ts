@@ -7,12 +7,12 @@ export type SidePanelOverlayBelow = 'lg' | 'xl' | 'never';
 
 /** Same widths as `Drawer`. */
 export const SIZE_CLASSES: Record<SidePanelSize, string> = {
-	sm: 'w-[22.5rem] max-w-full',
-	md: 'w-[26.25rem] max-w-full',
-	lg: 'w-[32.5rem] max-w-full',
+	sm: 'ms-w-[22.5rem] ms-max-w-full',
+	md: 'ms-w-[26.25rem] ms-max-w-full',
+	lg: 'ms-w-[32.5rem] ms-max-w-full',
 };
 
-const IN_FLOW_LAYOUT = 'sticky top-0 h-dvh flex-none';
+const IN_FLOW_LAYOUT = 'ms-sticky ms-top-0 ms-h-dvh ms-flex-none';
 
 export const LAYOUT_CLASSES: Record<SidePanelOverlayBelow, string> = {
 	lg: 'ms-side-panel-layout-lg',
@@ -55,11 +55,11 @@ export const OFFSCREEN_CLASSES: Record<
 export const CLOSED_CLASSES: Record<SidePanelOverlayBelow, string> = {
 	lg: 'ms-side-panel-closed-lg',
 	xl: 'ms-side-panel-closed-xl',
-	never: 'data-[state=closed]:hidden',
+	never: 'data-[state=closed]:ms-hidden',
 };
 
 /** The border sits on the edge facing the page. */
 export const PAGE_FACING_BORDER_CLASSES: Record<SidePanelSide, string> = {
-	right: 'border-l',
-	left: 'border-r',
+	right: 'ms-border-l',
+	left: 'ms-border-r',
 };

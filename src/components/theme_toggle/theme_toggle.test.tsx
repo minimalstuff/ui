@@ -93,12 +93,14 @@ describe('ThemeToggle', () => {
 
 	test('forwards size to the underlying icon button', () => {
 		render(<ThemeToggle size="lg" />);
-		expect(screen.getByRole('button')).toHaveClass('p-3');
+		expect(screen.getByRole('button')).toHaveClass('ms-p-3');
 	});
 
 	test('forwards variant to the underlying icon button', () => {
 		render(<ThemeToggle variant="ghost" />);
-		expect(screen.getByRole('button')).not.toHaveClass('border-gray-300');
+		expect(screen.getByRole('button')).not.toHaveClass(
+			'ms-border-border-strong'
+		);
 	});
 
 	test('should keep its accessible name and drop visual classes when unstyled', () => {
@@ -106,15 +108,15 @@ describe('ThemeToggle', () => {
 		const button = screen.getByRole('button', {
 			name: 'Current theme: system',
 		});
-		expect(button).not.toHaveClass('border', 'p-2', 'rounded-md');
-		expect(button.querySelector('.text-blue-500')).toBeNull();
+		expect(button).not.toHaveClass('ms-border', 'ms-p-2', 'ms-rounded-md');
+		expect(button.querySelector('.ms-text-primary-ink')).toBeNull();
 	});
 
 	test('should ignore radius and variant when unstyled', () => {
 		render(<ThemeToggle unstyled radius="full" variant="solid" />);
 		expect(screen.getByRole('button')).not.toHaveClass(
-			'rounded-full',
-			'border'
+			'ms-rounded-full',
+			'ms-border'
 		);
 	});
 

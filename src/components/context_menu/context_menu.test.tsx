@@ -303,7 +303,7 @@ describe('ContextMenu', () => {
 			for (const token of ['border', 'py-1', 'shadow-lg', 'min-w-40']) {
 				expect(menu).not.toHaveClass(token);
 			}
-			expect(menu).toHaveClass('w-max');
+			expect(menu).toHaveClass('ms-w-max');
 			await waitFor(() => expect(menu).toHaveAttribute('data-state', 'open'));
 		});
 

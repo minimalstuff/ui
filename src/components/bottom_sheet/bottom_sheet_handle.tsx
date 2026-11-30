@@ -22,13 +22,13 @@ export function BottomSheetHandle({
 		<div
 			aria-hidden="true"
 			data-sheet-handle=""
-			className="flex flex-shrink-0 items-center justify-center h-6 touch-none"
+			className="ms-flex ms-flex-shrink-0 ms-items-center ms-justify-center ms-h-6 ms-touch-none"
 			{...getSheetHandleDragHandlers(core)}
 		>
 			<span
 				className={clsx(
-					'block w-9 h-1 rounded-full',
-					!unstyled && 'bg-gray-300 dark:bg-gray-600'
+					'ms-block ms-w-9 ms-h-1 ms-rounded-full',
+					!unstyled && 'ms-bg-border-strong'
 				)}
 			/>
 		</div>

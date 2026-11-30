@@ -54,8 +54,8 @@ type ListboxOptionsProps = {
 };
 
 const STATUS_ANNOUNCE_DELAY_MS = 50;
-const LISTBOX_CLASSES = 'max-h-60 overflow-auto py-1';
-const TRUNCATING_LISTBOX_CLASSES = 'w-0 min-w-full';
+const LISTBOX_CLASSES = 'ms-max-h-60 ms-overflow-auto ms-py-1';
+const TRUNCATING_LISTBOX_CLASSES = 'ms-w-0 ms-min-w-full';
 
 function getRowsHeight(rowCount: number, rowHeight: number): string {
 	return `${rowCount * rowHeight}px`;
@@ -183,7 +183,7 @@ export function ListboxOptions({
 				className={clsx(
 					LISTBOX_CLASSES,
 					labelOverflow !== 'wrap' && TRUNCATING_LISTBOX_CLASSES,
-					isWindowed && 'relative',
+					isWindowed && 'ms-relative',
 					THIN_SCROLLBAR
 				)}
 				onScroll={isWindowed ? refreshWindow : undefined}
@@ -192,9 +192,7 @@ export function ListboxOptions({
 			</ul>
 			<div
 				role="status"
-				className={
-					isEmpty ? 'px-3 py-2 text-gray-500 dark:text-gray-400' : undefined
-				}
+				className={isEmpty ? 'ms-px-3 ms-py-2 ms-text-ink-subtle' : undefined}
 			>
 				{isEmpty && isStatusReady ? noResultsText : ''}
 			</div>

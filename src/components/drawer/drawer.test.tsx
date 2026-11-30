@@ -385,7 +385,7 @@ describe('Drawer', () => {
 
 	test('should anchor to the left edge when side is left', () => {
 		renderDrawer({ side: 'left' });
-		expect(screen.getByRole('dialog')).toHaveClass('left-0');
+		expect(screen.getByRole('dialog')).toHaveClass('ms-left-0');
 	});
 
 	test.each([
@@ -401,7 +401,7 @@ describe('Drawer', () => {
 
 	test('should round only the inner edge corners', () => {
 		renderDrawer({ radius: 'lg' });
-		expect(screen.getByRole('dialog')).toHaveClass('rounded-l-lg');
+		expect(screen.getByRole('dialog')).toHaveClass('ms-rounded-l-lg');
 	});
 
 	test.each([
@@ -418,7 +418,7 @@ describe('Drawer', () => {
 
 	test('should keep the width out of plain utilities a consumer stylesheet could override', () => {
 		renderDrawer();
-		expect(screen.getByRole('dialog')).not.toHaveClass('w-full');
+		expect(screen.getByRole('dialog')).not.toHaveClass('ms-w-full');
 	});
 
 	test('should use the transition shortcut', () => {
@@ -441,63 +441,67 @@ describe('Drawer', () => {
 			renderDrawer({ unstyled: true });
 			const { dialog, backdrop, content, heading } = getParts();
 			expect(dialog).not.toHaveClass(
-				'bg-white',
-				'shadow-2xl',
+				'ms-bg-surface',
+				'ms-shadow-2xl',
 				'ms-drawer-transition'
 			);
-			expect(backdrop).not.toHaveClass('bg-black/60', 'backdrop-blur-md');
-			expect(content).not.toHaveClass('px-6', 'text-sm');
-			expect(heading).not.toHaveClass('text-base');
-			expect(heading.parentElement).not.toHaveClass('px-6');
+			expect(backdrop).not.toHaveClass('ms-bg-backdrop', 'ms-backdrop-blur-md');
+			expect(content).not.toHaveClass('ms-px-6', 'ms-text-sm');
+			expect(heading).not.toHaveClass('ms-text-base');
+			expect(heading.parentElement).not.toHaveClass('ms-px-6');
 		});
 
 		test('should keep the layout classes when unstyled', () => {
 			renderDrawer({ unstyled: true, side: 'left', size: 'lg' });
 			const { dialog, backdrop, content } = getParts();
 			expect(dialog).toHaveClass(
-				'fixed',
-				'inset-y-0',
-				'h-full',
-				'flex',
-				'flex-col',
-				'overflow-hidden',
-				'left-0',
+				'ms-fixed',
+				'ms-inset-y-0',
+				'ms-h-full',
+				'ms-flex',
+				'ms-flex-col',
+				'ms-overflow-hidden',
+				'ms-left-0',
 				'ms-drawer-width-lg',
-				'focus:outline-none'
+				'focus:ms-outline-none'
 			);
-			expect(backdrop).toHaveClass('fixed', 'inset-0');
-			expect(content).toHaveClass('flex-1', 'overflow-y-auto', 'min-h-0');
+			expect(backdrop).toHaveClass('ms-fixed', 'ms-inset-0');
+			expect(content).toHaveClass(
+				'ms-flex-1',
+				'ms-overflow-y-auto',
+				'ms-min-h-0'
+			);
 		});
 
 		test('should pad the right drawer panel by the safe-area insets', () => {
 			renderDrawer({ side: 'right' });
 			expect(getParts().dialog).toHaveClass(
-				'pt-[env(safe-area-inset-top)]',
-				'pb-[env(safe-area-inset-bottom)]',
-				'pr-[env(safe-area-inset-right)]'
+				'ms-pt-[env(safe-area-inset-top)]',
+				'ms-pb-[env(safe-area-inset-bottom)]',
+				'ms-pr-[env(safe-area-inset-right)]'
 			);
 		});
 
 		test('should pad the left drawer panel by the safe-area insets', () => {
 			renderDrawer({ side: 'left' });
 			expect(getParts().dialog).toHaveClass(
-				'pt-[env(safe-area-inset-top)]',
-				'pb-[env(safe-area-inset-bottom)]',
-				'pl-[env(safe-area-inset-left)]'
+				'ms-pt-[env(safe-area-inset-top)]',
+				'ms-pb-[env(safe-area-inset-bottom)]',
+				'ms-pl-[env(safe-area-inset-left)]'
 			);
 		});
 
 		test('should keep the safe-area padding when unstyled', () => {
 			renderDrawer({ unstyled: true, side: 'right' });
-			expect(getParts().dialog).toHaveClass('pt-[env(safe-area-inset-top)]');
+			expect(getParts().dialog).toHaveClass('ms-pt-[env(safe-area-inset-top)]');
 		});
 
 		test('should keep the visual classes by default', () => {
 			renderDrawer();
 			const { dialog, backdrop, content } = getParts();
-			expect(dialog).toHaveClass('bg-white', 'shadow-2xl');
-			expect(backdrop).toHaveClass('bg-black/60');
-			expect(content).toHaveClass('px-6');
+			expect(dialog).toHaveClass('ms-bg-surface-overlay', 'ms-shadow-2xl');
+			expect(backdrop).toHaveClass('ms-bg-backdrop');
+			expect(content).toHaveClass('ms-px-6');
 		});
 
 		test('should drop the wrapper transition and strip the footer slot when unstyled', () => {
@@ -505,10 +509,15 @@ describe('Drawer', () => {
 			const slot = screen.getByRole('button', { name: 'Save' })
 				.parentElement as HTMLElement;
 			expect(getParts().dialog.parentElement).not.toHaveClass(
-				'transition-opacity'
+				'ms-transition-opacity'
 			);
-			expect(slot).not.toHaveClass('px-6', 'py-4', 'border-t', 'gap-3');
-			expect(slot).toHaveClass('flex', 'items-center', 'justify-end');
+			expect(slot).not.toHaveClass(
+				'ms-px-6',
+				'ms-py-4',
+				'ms-border-t',
+				'ms-gap-3'
+			);
+			expect(slot).toHaveClass('ms-flex', 'ms-items-center', 'ms-justify-end');
 		});
 
 		test('should set data-state to open then closed', () => {

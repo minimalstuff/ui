@@ -23,14 +23,10 @@ export function MenuItemEnd({
 	if (!trailing && !isOption) return null;
 
 	return (
-		<span className="ml-auto flex flex-shrink-0 items-center gap-2 pl-2">
+		<span className="ms-ml-auto ms-flex ms-flex-shrink-0 ms-items-center ms-gap-2 ms-pl-2">
 			{trailing && (
 				// Dimmed, but not below AA: gray-400 sits at 2.5:1 on white.
-				<span
-					className={clsx(
-						!unstyled && 'text-xs text-gray-500 dark:text-gray-400'
-					)}
-				>
+				<span className={clsx(!unstyled && 'ms-text-xs ms-text-ink-subtle')}>
 					{trailing}
 				</span>
 			)}
@@ -39,9 +35,9 @@ export function MenuItemEnd({
 				// row it left behind.
 				<span
 					className={clsx(
-						'i-mdi-check h-4 w-4',
-						!unstyled && 'text-blue-600 dark:text-blue-400',
-						!selected && 'invisible'
+						'ms-i-mdi-check ms-h-4 ms-w-4',
+						!unstyled && 'ms-text-selected',
+						!selected && 'ms-invisible'
 					)}
 					aria-hidden="true"
 				/>

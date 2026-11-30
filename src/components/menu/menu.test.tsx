@@ -226,8 +226,8 @@ describe('Menu', () => {
 			</Menu>
 		);
 		const wrapper = screen.getByText('Options').parentElement;
-		expect(wrapper).toHaveClass('inline-flex');
-		expect(wrapper).not.toHaveClass('inline-block');
+		expect(wrapper).toHaveClass('ms-inline-flex');
+		expect(wrapper).not.toHaveClass('ms-inline-block');
 	});
 
 	test('forwards a ref to the wrapper alongside its own', () => {
@@ -442,10 +442,10 @@ describe('Menu', () => {
 		test('should keep the layout and behaviour of the panel', async () => {
 			const menu = await openUnstyledMenu();
 
-			expect(menu).toHaveClass('w-max');
+			expect(menu).toHaveClass('ms-w-max');
 			await waitFor(() => expect(menu).toHaveAttribute('data-state', 'open'));
 			expect(menu).toHaveAttribute('tabindex', '-1');
-			expect(menu.parentElement).toHaveClass('z-50');
+			expect(menu.parentElement).toHaveClass('ms-z-50');
 		});
 
 		test('should apply panelClassName to the menu element', async () => {
@@ -462,7 +462,7 @@ describe('Menu', () => {
 			fireEvent.click(screen.getByText('Options'));
 			await waitFor(() => expect(screen.getByRole('menu')).toBeInTheDocument());
 
-			expect(screen.getByRole('menu')).toHaveClass('custom-panel', 'border');
+			expect(screen.getByRole('menu')).toHaveClass('custom-panel', 'ms-border');
 		});
 
 		test('should navigate with the arrow keys and close on Escape', async () => {

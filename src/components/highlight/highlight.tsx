@@ -26,8 +26,7 @@ export interface HighlightProps {
 	markClassName?: string;
 }
 
-const MARK_CLASSES =
-	'bg-yellow-200 text-yellow-900 dark:bg-yellow-800 dark:text-yellow-100';
+const MARK_CLASSES = 'ms-scheme ms-bg-highlight ms-text-on-highlight';
 
 type PositionedHighlightSegment = HighlightSegment & { start: number };
 

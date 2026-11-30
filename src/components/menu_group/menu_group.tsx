@@ -40,7 +40,7 @@ export function MenuGroup({
 				role="presentation"
 				className={clsx(
 					!unstyled &&
-						'px-3 pt-2 pb-1 text-xs font-medium text-gray-500 dark:text-gray-400',
+						'ms-px-3 ms-pt-2 ms-pb-1 ms-text-xs ms-font-medium ms-text-ink-subtle',
 					className
 				)}
 			>

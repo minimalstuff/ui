@@ -78,7 +78,7 @@ export function SidePanelAside({
 			data-state={isOpen ? 'open' : 'closed'}
 			inert={!isOpen}
 			className={clsx(
-				'flex flex-col overflow-hidden',
+				'ms-flex ms-flex-col ms-overflow-hidden',
 				LAYOUT_CLASSES[overlayBelow],
 				EDGE_CLASSES[overlayBelow][side],
 				SIZE_CLASSES[size],
@@ -86,6 +86,7 @@ export function SidePanelAside({
 				CLOSED_CLASSES[overlayBelow],
 				isOffscreen && OFFSCREEN_CLASSES[overlayBelow][side],
 				!unstyled && [
+					'ms-scheme',
 					OVERLAY_BG,
 					SURFACE_BORDER,
 					PAGE_FACING_BORDER_CLASSES[side],
@@ -110,9 +111,9 @@ export function SidePanelAside({
 				ref={scrollRegionRef}
 				{...scrollableProps}
 				className={clsx(
-					'flex-1 overflow-y-auto min-h-0',
+					'ms-flex-1 ms-overflow-y-auto ms-min-h-0',
 					!unstyled &&
-						'px-6 pb-6 text-sm leading-relaxed text-gray-600 dark:text-gray-400',
+						'ms-px-6 ms-pb-6 ms-text-sm ms-leading-relaxed ms-text-ink-subtle',
 					focusClassName,
 					className
 				)}
@@ -122,8 +123,8 @@ export function SidePanelAside({
 			{footer && (
 				<div
 					className={clsx(
-						'flex-shrink-0',
-						!unstyled && ['px-6 py-4 border-t', OVERLAY_BORDER]
+						'ms-flex-shrink-0',
+						!unstyled && ['ms-px-6 ms-py-4 ms-border-t', OVERLAY_BORDER]
 					)}
 				>
 					{footer}

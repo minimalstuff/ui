@@ -21,12 +21,12 @@ describe('MenuSeparator', () => {
 
 	test('applies its own border classes by default', () => {
 		render(<MenuSeparator />);
-		expect(screen.getByRole('separator')).toHaveClass('border-t');
+		expect(screen.getByRole('separator')).toHaveClass('ms-border-t');
 	});
 
 	test('drops its border classes when unstyled', () => {
 		render(<MenuSeparator unstyled />);
-		expect(screen.getByRole('separator')).not.toHaveClass('border-t');
+		expect(screen.getByRole('separator')).not.toHaveClass('ms-border-t');
 	});
 
 	test('forwards a custom className', () => {

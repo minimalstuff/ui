@@ -91,22 +91,25 @@ describe('Toolbar', () => {
 
 	test('should apply horizontal layout classes by default', () => {
 		renderToolbar();
-		expect(screen.getByRole('toolbar')).toHaveClass('flex', 'items-center');
+		expect(screen.getByRole('toolbar')).toHaveClass(
+			'ms-flex',
+			'ms-items-center'
+		);
 	});
 
 	test('should apply vertical layout classes when orientation is vertical', () => {
 		renderToolbar({ orientation: 'vertical' });
-		expect(screen.getByRole('toolbar')).toHaveClass('flex-col');
+		expect(screen.getByRole('toolbar')).toHaveClass('ms-flex-col');
 	});
 
 	test('should strip layout classes when unstyled', () => {
 		renderToolbar({ unstyled: true, className: 'custom' });
-		expect(screen.getByRole('toolbar')).not.toHaveClass('flex');
+		expect(screen.getByRole('toolbar')).not.toHaveClass('ms-flex');
 	});
 
 	test('should append className when provided', () => {
 		renderToolbar({ className: 'custom' });
-		expect(screen.getByRole('toolbar')).toHaveClass('flex', 'custom');
+		expect(screen.getByRole('toolbar')).toHaveClass('ms-flex', 'custom');
 	});
 
 	test('should move focus to the next item when ArrowRight is pressed', async () => {

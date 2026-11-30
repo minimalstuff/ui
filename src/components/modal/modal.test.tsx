@@ -217,7 +217,7 @@ describe('Modal', () => {
 		expect(footer).toBeInTheDocument();
 		expect(body.closest('[role="dialog"]')).toContainElement(footer);
 		// The footer's own container must not be the scrollable body region.
-		expect(footer.closest('.overflow-y-auto')).not.toBeInTheDocument();
+		expect(footer.closest('.ms-overflow-y-auto')).not.toBeInTheDocument();
 	});
 
 	test('renders a ModalFooter declared inside a nested content component', async () => {
@@ -236,7 +236,7 @@ describe('Modal', () => {
 
 		expect(await screen.findByText('Body text')).toBeInTheDocument();
 		const footer = screen.getByText('Footer text');
-		expect(footer.closest('.overflow-y-auto')).not.toBeInTheDocument();
+		expect(footer.closest('.ms-overflow-y-auto')).not.toBeInTheDocument();
 	});
 
 	test('should not loop when a render-prop child declares a ModalFooter with fresh children', async () => {
@@ -297,7 +297,7 @@ describe('Modal', () => {
 
 		const footerSlot = body.nextElementSibling as HTMLElement;
 		expect(footerSlot).toBeEmptyDOMElement();
-		expect(footerSlot).toHaveClass('empty:hidden');
+		expect(footerSlot).toHaveClass('empty:ms-hidden');
 	});
 
 	test('should expose role alertdialog when role is alertdialog', async () => {
@@ -502,7 +502,7 @@ describe('Modal', () => {
 
 		const dialog = await screen.findByRole('dialog', { name: 'Hello' });
 		expect(dialog).toHaveClass('my-panel');
-		expect(dialog).not.toHaveClass('shadow-2xl');
+		expect(dialog).not.toHaveClass('ms-shadow-2xl');
 		expect(dialog.previousElementSibling).toHaveClass('my-backdrop');
 	});
 

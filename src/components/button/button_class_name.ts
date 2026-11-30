@@ -13,10 +13,10 @@ import { RADIUS_CLASSES, type Radius } from '#components/shared/radius';
 import { type ControlSize } from '#components/shared/sizes';
 
 const SIZE_CLASSES: Record<ControlSize, string> = {
-	xs: 'px-2 py-1 text-xs',
-	sm: 'px-3 py-1.5 text-sm',
-	md: 'px-4 py-2 text-sm',
-	lg: 'px-4 py-3 text-base',
+	xs: 'ms-px-2 ms-py-1 ms-text-xs',
+	sm: 'ms-px-3 ms-py-1.5 ms-text-sm',
+	md: 'ms-px-4 ms-py-2 ms-text-sm',
+	lg: 'ms-px-4 ms-py-3 ms-text-base',
 };
 
 export type ButtonClassNameOptions = {
@@ -59,15 +59,16 @@ export function buttonClassName(
 	return clsx(
 		BUTTON_LAYOUT_CLASSES,
 		!unstyled && [
+			'ms-scheme',
 			BUTTON_INTERACTIVE_CLASSES,
-			'gap-2 font-medium border',
+			'ms-gap-2 ms-font-medium ms-border',
 			CONTROL_MIN_HEIGHT,
 			RADIUS_CLASSES[radius],
 			SIZE_CLASSES[size],
 			getButtonToneClasses(color, variant, pressed),
 			BUTTON_COLOR_TOKENS[color].focusOutline,
 		],
-		fullWidth && 'w-full',
+		fullWidth && 'ms-w-full',
 		className
 	);
 }

@@ -19,21 +19,21 @@ describe('Kbd', () => {
 
 	test('applies default size', () => {
 		render(<Kbd>Ctrl</Kbd>);
-		expect(screen.getByText('Ctrl')).toHaveClass('text-xs', 'px-2');
+		expect(screen.getByText('Ctrl')).toHaveClass('ms-text-xs', 'ms-px-2');
 	});
 
 	test('applies size classes', () => {
 		render(<Kbd size="lg">Ctrl</Kbd>);
-		expect(screen.getByText('Ctrl')).toHaveClass('text-base', 'px-3');
+		expect(screen.getByText('Ctrl')).toHaveClass('ms-text-base', 'ms-px-3');
 	});
 
 	test('unstyled drops the default box styling', () => {
 		render(<Kbd unstyled>Ctrl</Kbd>);
-		expect(screen.getByText('Ctrl')).not.toHaveClass('bg-gray-100');
+		expect(screen.getByText('Ctrl')).not.toHaveClass('ms-bg-neutral-soft');
 	});
 
 	test('applies radius class', () => {
 		render(<Kbd radius="full">Ctrl</Kbd>);
-		expect(screen.getByText('Ctrl')).toHaveClass('rounded-full');
+		expect(screen.getByText('Ctrl')).toHaveClass('ms-rounded-full');
 	});
 });

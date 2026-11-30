@@ -62,17 +62,16 @@ export function CheckboxOptionRow({
 					disabled={isDisabled}
 					aria-invalid={error ? true : undefined}
 					aria-describedby={option.description ? descriptionId : undefined}
-					className="sr-only"
+					className="ms-sr-only"
 				/>
 			}
 			indicator={
 				<span
 					className={clsx(
-						'mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center border-2 transition-colors duration-150',
+						'ms-mt-0.5 ms-flex ms-h-4 ms-w-4 ms-shrink-0 ms-items-center ms-justify-center ms-border-2 ms-transition-colors ms-duration-150',
 						RADIUS_CLASSES.sm,
 						optionIndicatorBorderClasses({ isSelected, isError }),
-						isSelected &&
-							(isError ? 'bg-red-500 dark:bg-red-400' : SELECTED_FILL)
+						isSelected && (isError ? 'ms-bg-danger' : SELECTED_FILL)
 					)}
 					aria-hidden
 				>

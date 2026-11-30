@@ -272,7 +272,7 @@ export function Combobox({
 
 	const getOptionState = (option: ListboxOptionData): ListboxOptionState => {
 		const isSelected = option.value === selectedValue;
-		return { isSelected, className: isSelected ? 'font-medium' : undefined };
+		return { isSelected, className: isSelected ? 'ms-font-medium' : undefined };
 	};
 
 	const handleOptionClick = useStableCallback(selectOption);
@@ -301,10 +301,10 @@ export function Combobox({
 			required={required}
 			wrapperClassName={wrapperClassName}
 		>
-			<div className="relative">
+			<div className="ms-relative">
 				{!unstyled && (
 					<span
-						className="i-mdi-magnify absolute left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-gray-500 pointer-events-none"
+						className="ms-i-mdi-magnify ms-absolute ms-left-2.5 ms-top-1/2 -ms-translate-y-1/2 ms-w-4 ms-h-4 ms-text-ink-subtle ms-pointer-events-none"
 						aria-hidden
 					/>
 				)}
@@ -334,11 +334,11 @@ export function Combobox({
 						error && errorId
 					)}
 					className={clsx(
-						'w-full disabled:opacity-50 disabled:cursor-not-allowed',
+						'ms-w-full disabled:ms-opacity-50 disabled:ms-cursor-not-allowed',
 						!unstyled && [
 							BASE_INPUT_STYLES,
 							RADIUS_CLASSES[radius],
-							'pl-9 pr-8 py-2 text-sm',
+							'ms-pl-9 ms-pr-8 ms-py-2 ms-text-sm',
 							CONTROL_MIN_HEIGHT,
 						],
 						!unstyled &&
@@ -354,23 +354,27 @@ export function Combobox({
 						onMouseDown={handleClearMouseDown}
 						onClick={clearSelection}
 						className={clsx(
-							"absolute right-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300 before:content-[''] before:absolute before:-inset-[4px]",
+							"ms-absolute ms-right-2.5 ms-top-1/2 -ms-translate-y-1/2 ms-w-4 ms-h-4 ms-text-ink-subtle hover:ms-text-ink-muted before:ms-content-[''] before:ms-absolute before:-ms-inset-[4px]",
 							BUTTON_FOCUS_OUTLINE,
 							BUTTON_COLOR_TOKENS.primary.focusOutline
 						)}
 					>
-						<span className="i-mdi-close block w-4 h-4" aria-hidden />
+						<span
+							className="ms-i-mdi-close ms-block ms-w-4 ms-h-4"
+							aria-hidden
+						/>
 					</button>
 				)}
 				{isOpen && (
 					<div
 						ref={dropdownRef}
 						className={clsx(
-							'absolute z-10 mt-1',
-							dropdownClassName ? 'min-w-full' : 'w-full',
-							'text-sm shadow-lg',
+							'ms-absolute ms-z-10 ms-mt-1',
+							dropdownClassName ? 'ms-min-w-full' : 'ms-w-full',
+							'ms-text-sm ms-shadow-lg',
 							!unstyled && [
-								'border',
+								'ms-border',
+								'ms-scheme',
 								OVERLAY_BG,
 								OVERLAY_BORDER,
 								RADIUS_CLASSES[radius],

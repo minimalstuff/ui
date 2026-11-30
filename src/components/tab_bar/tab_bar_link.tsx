@@ -5,21 +5,22 @@ import { ACTIVE_ITEM_FOCUS_OUTLINE } from '#components/shared/focus_styles';
 import { RADIUS_CLASSES, type Radius } from '#components/shared/radius';
 
 const LINK_LAYOUT_CLASSES =
-	'group flex min-w-0 flex-1 flex-col items-center justify-center gap-1 text-center';
+	'ms-group ms-flex ms-min-w-0 ms-flex-1 ms-flex-col ms-items-center ms-justify-center ms-gap-1 ms-text-center';
 
 const LINK_STYLE_CLASSES = clsx(
-	'min-h-14 text-xs text-gray-600 dark:text-gray-400',
-	'[&:not([aria-current=page]):hover]:text-gray-900 dark:[&:not([aria-current=page]):hover]:text-gray-100',
-	'aria-[current=page]:font-semibold aria-[current=page]:text-blue-700 dark:aria-[current=page]:text-blue-300',
+	'ms-min-h-14 ms-text-xs ms-text-ink-subtle',
+	'[&:not([aria-current=page]):hover]:ms-text-ink',
+	'aria-[current=page]:ms-font-semibold aria-[current=page]:ms-text-selected-ink',
 	ACTIVE_ITEM_FOCUS_OUTLINE
 );
 
-const PILL_LAYOUT_CLASSES = 'flex max-w-full items-center justify-center';
+const PILL_LAYOUT_CLASSES =
+	'ms-flex ms-max-w-full ms-items-center ms-justify-center';
 
 const PILL_STYLE_CLASSES = clsx(
-	'h-7 w-14 transition-colors duration-200',
-	'group-[:not([aria-current=page]):hover]:bg-gray-100 dark:group-[:not([aria-current=page]):hover]:bg-gray-800',
-	'group-aria-[current=page]:bg-blue-100 dark:group-aria-[current=page]:bg-blue-500/20'
+	'ms-h-7 ms-w-14 ms-transition-colors ms-duration-200',
+	'group-[:not([aria-current=page]):hover]:ms-bg-neutral-soft',
+	'group-[[aria-current=page]]:ms-bg-selected-soft'
 );
 
 export type TabBarLinkProps = Omit<ComponentPropsWithRef<'a'>, 'children'> & {
@@ -51,7 +52,7 @@ export function TabBarLink(tabBarLinkProps: Readonly<TabBarLinkProps>) {
 	} = tabBarLinkProps;
 
 	return (
-		<li className="flex min-w-0">
+		<li className="ms-flex ms-min-w-0">
 			<a
 				{...rest}
 				className={clsx(
@@ -66,9 +67,11 @@ export function TabBarLink(tabBarLinkProps: Readonly<TabBarLinkProps>) {
 						!unstyled && [PILL_STYLE_CLASSES, RADIUS_CLASSES[radius]]
 					)}
 				>
-					<span className={clsx(icon, 'h-6 w-6')} aria-hidden="true" />
+					<span className={clsx(icon, 'ms-h-6 ms-w-6')} aria-hidden="true" />
 				</span>
-				<span className="min-w-0 [overflow-wrap:anywhere]">{children}</span>
+				<span className="ms-min-w-0 ms-[overflow-wrap:anywhere]">
+					{children}
+				</span>
 			</a>
 		</li>
 	);

@@ -61,10 +61,10 @@ interface ModalShellProps {
 }
 
 const SIZE_CLASSES = {
-	sm: 'max-w-md',
-	md: 'max-w-lg',
-	lg: 'max-w-2xl',
-	xl: 'max-w-4xl',
+	sm: 'ms-max-w-md',
+	md: 'ms-max-w-lg',
+	lg: 'ms-max-w-2xl',
+	xl: 'ms-max-w-4xl',
 } as const;
 
 const HEIGHT_CLASSES = {
@@ -73,8 +73,8 @@ const HEIGHT_CLASSES = {
 } as const;
 
 const CONTENT_OVERFLOW_CLASSES = {
-	auto: 'overflow-y-auto',
-	fixed: 'overflow-hidden flex flex-col',
+	auto: 'ms-overflow-y-auto',
+	fixed: 'ms-overflow-hidden ms-flex ms-flex-col',
 } as const;
 
 export function ModalShell({
@@ -134,23 +134,23 @@ export function ModalShell({
 	return createPortal(
 		<div
 			className={clsx(
-				'fixed inset-0 z-50 flex justify-center',
+				'ms-fixed ms-inset-0 ms-z-50 ms-flex ms-justify-center',
 				isSheet
 					? 'ms-modal-sheet-backdrop'
-					: 'items-start ms-modal-backdrop-padding',
-				!unstyled && 'transition-opacity duration-200 ease-out',
-				isVisible ? 'opacity-100' : 'opacity-0'
+					: 'ms-items-start ms-modal-backdrop-padding',
+				!unstyled && 'ms-transition-opacity ms-duration-200 ms-ease-out',
+				isVisible ? 'ms-opacity-100' : 'ms-opacity-0'
 			)}
 			onClick={handleBackdropClick}
 			onMouseDown={handleBackdropMouseDown}
 		>
 			<div
 				className={clsx(
-					'fixed inset-0',
+					'ms-fixed ms-inset-0',
 					!unstyled && [
-						'bg-black/60 backdrop-blur-md',
-						'transition-opacity duration-200 ease-out',
-						isVisible ? 'opacity-100' : 'opacity-0',
+						'ms-bg-backdrop ms-backdrop-blur-md',
+						'ms-transition-opacity ms-duration-200 ms-ease-out',
+						isVisible ? 'ms-opacity-100' : 'ms-opacity-0',
 					],
 					backdropClassName
 				)}
@@ -167,23 +167,24 @@ export function ModalShell({
 				data-state={isVisible ? 'open' : 'closed'}
 				data-phone-layout={isSheet ? 'sheet' : undefined}
 				className={clsx(
-					'relative w-full',
+					'ms-relative ms-w-full',
 					isSheet ? MODAL_SHEET_SIZE_CLASSES[size] : SIZE_CLASSES[size],
 					HEIGHT_CLASSES[height],
 					isSheet && 'ms-modal-sheet-panel',
 					isSheet && height === 'fixed' && 'ms-modal-sheet-height-fixed',
-					'ms-modal-max-height overflow-hidden flex flex-col',
-					'focus:outline-none',
+					'ms-modal-max-height ms-overflow-hidden ms-flex ms-flex-col',
+					'focus:ms-outline-none',
 					!unstyled && [
+						'ms-scheme',
 						OVERLAY_BG,
 						THIN_SCROLLBAR_SCOPE,
-						'shadow-2xl',
+						'ms-shadow-2xl',
 						isSheet
 							? MODAL_SHEET_RADIUS_CLASSES[radius]
 							: RADIUS_CLASSES[radius],
-						'transition-all duration-200 ease-out',
+						'ms-transition-all ms-duration-200 ms-ease-out',
 						isVisible
-							? 'opacity-100'
+							? 'ms-opacity-100'
 							: isSheet
 								? 'ms-modal-sheet-closed'
 								: 'ms-modal-panel-closed',
@@ -208,11 +209,11 @@ export function ModalShell({
 					id={hasDescribedByContent ? contentId : undefined}
 					{...(isAutoHeight ? scrollableProps : undefined)}
 					className={clsx(
-						'flex-1 min-h-0',
+						'ms-flex-1 ms-min-h-0',
 						!unstyled &&
-							'px-6 pb-6 text-sm leading-relaxed text-gray-600 dark:text-gray-400',
+							'ms-px-6 ms-pb-6 ms-text-sm ms-leading-relaxed ms-text-ink-subtle',
 						CONTENT_OVERFLOW_CLASSES[height],
-						!unstyled && !title && 'pt-6',
+						!unstyled && !title && 'ms-pt-6',
 						isAutoHeight && focusClassName,
 						className
 					)}

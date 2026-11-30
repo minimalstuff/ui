@@ -52,9 +52,9 @@ describe('TabBar', () => {
 	test('should lay the links out as equal columns', () => {
 		renderTabBar();
 		expect(screen.getByRole('list')).toHaveClass(
-			'grid',
-			'grid-flow-col',
-			'auto-cols-fr'
+			'ms-grid',
+			'ms-grid-flow-col',
+			'ms-auto-cols-fr'
 		);
 	});
 
@@ -69,7 +69,7 @@ describe('TabBar', () => {
 		expect(screen.getByRole('navigation')).toHaveClass(
 			'fixed',
 			'bottom-0',
-			'border-t'
+			'ms-border-t'
 		);
 	});
 
@@ -81,8 +81,8 @@ describe('TabBar', () => {
 				</TabBarLink>
 			</TabBar>
 		);
-		expect(screen.getByRole('navigation')).not.toHaveClass('border-t');
-		expect(screen.getByRole('list')).toHaveClass('grid');
+		expect(screen.getByRole('navigation')).not.toHaveClass('ms-border-t');
+		expect(screen.getByRole('list')).toHaveClass('ms-grid');
 	});
 
 	test('should have no accessibility violations', async () => {
@@ -102,7 +102,7 @@ describe('TabBarLink', () => {
 		);
 		expect(screen.getByRole('link', { name: 'Home' })).toHaveClass(
 			'custom-link',
-			'min-h-14'
+			'ms-min-h-14'
 		);
 	});
 
@@ -134,7 +134,7 @@ describe('TabBarLink', () => {
 				</TabBarLink>
 			</TabBar>
 		);
-		expect(container.querySelector('.rounded-md')).toBeInTheDocument();
+		expect(container.querySelector('.ms-rounded-md')).toBeInTheDocument();
 	});
 
 	test('should keep layout and drop colours when unstyled', () => {
@@ -146,8 +146,8 @@ describe('TabBarLink', () => {
 			</TabBar>
 		);
 		const link = screen.getByRole('link', { name: 'Home' });
-		expect(link).toHaveClass('flex', 'flex-col');
-		expect(link).not.toHaveClass('min-h-14', 'text-xs');
+		expect(link).toHaveClass('ms-flex', 'ms-flex-col');
+		expect(link).not.toHaveClass('ms-min-h-14', 'ms-text-xs');
 	});
 
 	test('should work through a wrapper that spreads its props', () => {

@@ -379,7 +379,7 @@ describe('Popover', () => {
 
 		const panel = screen.getByRole('dialog');
 		expect(panel).toHaveClass('custom-panel');
-		expect(panel).not.toHaveClass('border');
+		expect(panel).not.toHaveClass('ms-border');
 	});
 
 	test('forwards ref to the wrapper span', () => {

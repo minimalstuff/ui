@@ -50,34 +50,34 @@ describe('Avatar', () => {
 
 	test('applies the requested size', () => {
 		render(<Avatar name="Sonny" size="lg" />);
-		expect(screen.getByRole('img')).toHaveClass('h-12');
+		expect(screen.getByRole('img')).toHaveClass('ms-h-12');
 	});
 
 	test('applies the requested color', () => {
 		render(<Avatar name="Sonny" color="danger" />);
-		expect(screen.getByRole('img')).toHaveClass('bg-red-600');
+		expect(screen.getByRole('img')).toHaveClass('ms-bg-danger');
 	});
 
 	test('is round by default', () => {
 		render(<Avatar name="Sonny" />);
-		expect(screen.getByRole('img')).toHaveClass('rounded-full');
+		expect(screen.getByRole('img')).toHaveClass('ms-rounded-full');
 	});
 
 	test('applies the requested radius', () => {
 		render(<Avatar name="Sonny" radius="md" />);
-		expect(screen.getByRole('img')).toHaveClass('rounded-md');
+		expect(screen.getByRole('img')).toHaveClass('ms-rounded-md');
 	});
 
 	test('drops color and radius classes when unstyled', () => {
 		render(<Avatar name="Sonny" unstyled />);
 		const avatar = screen.getByRole('img');
-		expect(avatar).not.toHaveClass('bg-blue-600');
-		expect(avatar).not.toHaveClass('rounded-full');
+		expect(avatar).not.toHaveClass('ms-bg-primary');
+		expect(avatar).not.toHaveClass('ms-rounded-full');
 	});
 
 	test('keeps its size when unstyled', () => {
 		render(<Avatar name="Sonny" unstyled size="lg" />);
-		expect(screen.getByRole('img')).toHaveClass('h-12');
+		expect(screen.getByRole('img')).toHaveClass('ms-h-12');
 	});
 
 	test('forwards a custom className', () => {
@@ -97,12 +97,12 @@ describe('Avatar', () => {
 
 		test('drops the fill so it cannot ring the picture', () => {
 			render(<Avatar name="Sonny" src={SOURCE} />);
-			expect(screen.getByRole('img')).not.toHaveClass('bg-blue-600');
+			expect(screen.getByRole('img')).not.toHaveClass('ms-bg-primary');
 		});
 
 		test('stays clipped to its radius', () => {
 			render(<Avatar name="Sonny" src={SOURCE} />);
-			expect(screen.getByRole('img')).toHaveClass('rounded-full');
+			expect(screen.getByRole('img')).toHaveClass('ms-rounded-full');
 		});
 
 		test('restores the fill when it falls back to the initial', () => {
@@ -112,7 +112,7 @@ describe('Avatar', () => {
 
 			fireEvent.error(image);
 
-			expect(screen.getByRole('img')).toHaveClass('bg-blue-600');
+			expect(screen.getByRole('img')).toHaveClass('ms-bg-primary');
 		});
 
 		test('keeps the name as the accessible label', () => {

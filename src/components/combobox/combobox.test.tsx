@@ -227,7 +227,9 @@ describe('Combobox', () => {
 
 	test('unstyled variant drops the default input styling', () => {
 		render(<Combobox label="Country" options={OPTIONS} unstyled />);
-		expect(screen.getByLabelText('Country')).not.toHaveClass('border-gray-300');
+		expect(screen.getByLabelText('Country')).not.toHaveClass(
+			'ms-border-border-strong'
+		);
 	});
 
 	test('uses the caller id verbatim so external labels can target it', () => {
@@ -472,7 +474,7 @@ describe('Combobox windowing threshold', () => {
 		const renderedOptions = openWith(100, 'wrap-active');
 
 		expect(renderedOptions).toHaveLength(100);
-		expect(renderedOptions[0]).toHaveClass('truncate');
+		expect(renderedOptions[0]).toHaveClass('ms-truncate');
 	});
 
 	test('should window the options with 101 options when wrap-active', () => {
@@ -487,7 +489,7 @@ describe('Combobox windowing threshold', () => {
 		const renderedOptions = openWith(150);
 
 		expect(renderedOptions).toHaveLength(150);
-		expect(renderedOptions[0]).not.toHaveClass('truncate');
+		expect(renderedOptions[0]).not.toHaveClass('ms-truncate');
 	});
 });
 
@@ -498,8 +500,8 @@ describe('Combobox dropdownClassName', () => {
 		render(<Combobox label="City" options={OPTIONS} />);
 		fireEvent.click(screen.getByLabelText('City'));
 
-		expect(getPanel()).toHaveClass('w-full');
-		expect(getPanel()).not.toHaveClass('min-w-full');
+		expect(getPanel()).toHaveClass('ms-w-full');
+		expect(getPanel()).not.toHaveClass('ms-min-w-full');
 	});
 
 	test('should use min-w-full instead of w-full with dropdownClassName', () => {
@@ -508,8 +510,8 @@ describe('Combobox dropdownClassName', () => {
 		);
 		fireEvent.click(screen.getByLabelText('City'));
 
-		expect(getPanel()).toHaveClass('min-w-full', 'w-96');
-		expect(getPanel()).not.toHaveClass('w-full');
+		expect(getPanel()).toHaveClass('ms-min-w-full', 'w-96');
+		expect(getPanel()).not.toHaveClass('ms-w-full');
 	});
 
 	test('should apply the class to the dropdown panel when styled', () => {
@@ -518,7 +520,7 @@ describe('Combobox dropdownClassName', () => {
 		);
 		fireEvent.click(screen.getByLabelText('City'));
 
-		expect(getPanel()).toHaveClass('min-w-80', 'border');
+		expect(getPanel()).toHaveClass('min-w-80', 'ms-border');
 	});
 
 	test('should apply the class to the dropdown panel when unstyled', () => {

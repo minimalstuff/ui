@@ -34,7 +34,7 @@ describe('Spinner', () => {
 
 	test('should announce the loading label when no label is given', async () => {
 		render(<Spinner />);
-		expect(await screen.findByText('Loading')).toHaveClass('sr-only');
+		expect(await screen.findByText('Loading')).toHaveClass('ms-sr-only');
 	});
 
 	test('should announce the translated loading label from UIProvider', async () => {
@@ -48,7 +48,7 @@ describe('Spinner', () => {
 
 	test('should show a custom label visibly instead of the loading label', async () => {
 		render(<Spinner label="Saving" />);
-		expect(await screen.findByText('Saving')).not.toHaveClass('sr-only');
+		expect(await screen.findByText('Saving')).not.toHaveClass('ms-sr-only');
 		expect(screen.queryByText('Loading')).not.toBeInTheDocument();
 	});
 
@@ -60,17 +60,20 @@ describe('Spinner', () => {
 
 	test('should animate the Button loading icon and keep a static icon for reduced motion', () => {
 		const { container } = render(<Spinner />);
-		expect(container.querySelector('.i-svg-spinners-3-dots-fade')).toHaveClass(
-			'ms-spinner-animated'
-		);
-		expect(container.querySelector('.i-mdi-loading')).toHaveClass(
+		expect(
+			container.querySelector('.ms-i-svg-spinners-3-dots-fade')
+		).toHaveClass('ms-spinner-animated');
+		expect(container.querySelector('.ms-i-mdi-loading')).toHaveClass(
 			'ms-spinner-static'
 		);
 	});
 
 	test('should size the icon from the size prop', () => {
 		const { container } = render(<Spinner size="lg" />);
-		expect(container.querySelector('.i-mdi-loading')).toHaveClass('w-6', 'h-6');
+		expect(container.querySelector('.ms-i-mdi-loading')).toHaveClass(
+			'ms-w-6',
+			'ms-h-6'
+		);
 	});
 
 	test('should strip built-in styling when unstyled but keep the icon switch', () => {
@@ -79,15 +82,17 @@ describe('Spinner', () => {
 		);
 		const status = screen.getByRole('status');
 		expect(status).toHaveClass('mine');
-		expect(status).not.toHaveClass('inline-flex');
-		const animatedIcon = container.querySelector('.i-svg-spinners-3-dots-fade');
+		expect(status).not.toHaveClass('ms-inline-flex');
+		const animatedIcon = container.querySelector(
+			'.ms-i-svg-spinners-3-dots-fade'
+		);
 		expect(animatedIcon).toHaveClass('icon-mine', 'ms-spinner-animated');
-		expect(animatedIcon).not.toHaveClass('w-5');
+		expect(animatedIcon).not.toHaveClass('ms-w-5');
 	});
 
 	test('should merge className onto the root', () => {
 		render(<Spinner className="custom" />);
-		expect(screen.getByRole('status')).toHaveClass('custom', 'inline-flex');
+		expect(screen.getByRole('status')).toHaveClass('custom', 'ms-inline-flex');
 	});
 
 	test('should have no accessibility violations', async () => {

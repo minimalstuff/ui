@@ -74,7 +74,7 @@ export function CopyButton({
 		customContent ??
 		(children ? null : (
 			<IconButtonBase
-				icon={copied ? 'i-mdi-check' : 'i-mdi-content-copy'}
+				icon={copied ? 'ms-i-mdi-check' : 'ms-i-mdi-content-copy'}
 				aria-label={label ?? labels.copy ?? DEFAULT_COPY_LABEL}
 				onClick={() => void copy()}
 			/>
@@ -83,7 +83,7 @@ export function CopyButton({
 	return (
 		<>
 			{content}
-			<span role="status" className="sr-only">
+			<span role="status" className="ms-sr-only">
 				{announcement}
 			</span>
 		</>

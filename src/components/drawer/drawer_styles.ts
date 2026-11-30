@@ -11,15 +11,15 @@ export const SIZE_CLASSES: Record<DrawerSize, string> = {
 };
 
 export const SIDE_CLASSES: Record<DrawerSide, string> = {
-	right: 'right-0',
-	left: 'left-0',
+	right: 'ms-right-0',
+	left: 'ms-left-0',
 };
 
 /** Padding on the panel keeps its background under the system bars while the header and footer stay clear of them. */
 export const SAFE_AREA_CLASSES: Record<DrawerSide, string> = {
 	right:
-		'pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pr-[env(safe-area-inset-right)]',
-	left: 'pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]',
+		'ms-pt-[env(safe-area-inset-top)] ms-pb-[env(safe-area-inset-bottom)] ms-pr-[env(safe-area-inset-right)]',
+	left: 'ms-pt-[env(safe-area-inset-top)] ms-pb-[env(safe-area-inset-bottom)] ms-pl-[env(safe-area-inset-left)]',
 };
 
 /** Reduced motion keeps the panel in place so it only fades with its wrapper. */
@@ -34,19 +34,19 @@ export const INNER_EDGE_RADIUS_CLASSES: Record<
 	Record<Radius, string>
 > = {
 	right: {
-		none: 'rounded-l-none',
-		sm: 'rounded-l-sm',
-		md: 'rounded-l-md',
-		lg: 'rounded-l-lg',
-		xl: 'rounded-l-xl',
-		full: 'rounded-l-lg',
+		none: 'ms-rounded-l-none',
+		sm: 'ms-rounded-l-sm',
+		md: 'ms-rounded-l-md',
+		lg: 'ms-rounded-l-lg',
+		xl: 'ms-rounded-l-xl',
+		full: 'ms-rounded-l-lg',
 	},
 	left: {
-		none: 'rounded-r-none',
-		sm: 'rounded-r-sm',
-		md: 'rounded-r-md',
-		lg: 'rounded-r-lg',
-		xl: 'rounded-r-xl',
-		full: 'rounded-r-lg',
+		none: 'ms-rounded-r-none',
+		sm: 'ms-rounded-r-sm',
+		md: 'ms-rounded-r-md',
+		lg: 'ms-rounded-r-lg',
+		xl: 'ms-rounded-r-xl',
+		full: 'ms-rounded-r-lg',
 	},
 };

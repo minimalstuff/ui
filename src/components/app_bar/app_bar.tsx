@@ -4,9 +4,9 @@ import type { ComponentPropsWithRef, ReactNode } from 'react';
 import { OVERLAY_BG, SURFACE_BORDER } from '#components/shared/surface_tokens';
 
 const BAR_CLASSES = clsx(
-	'grid min-h-8 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 border-b text-xs',
-	'pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))]',
-	'text-gray-700 dark:text-gray-300',
+	'ms-scheme ms-grid ms-min-h-8 ms-grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] ms-items-center ms-gap-3 ms-border-b ms-text-xs',
+	'ms-pl-[max(0.75rem,env(safe-area-inset-left))] ms-pr-[max(0.75rem,env(safe-area-inset-right))]',
+	'ms-text-ink-muted',
 	OVERLAY_BG,
 	SURFACE_BORDER
 );
@@ -47,17 +47,25 @@ export function AppBar(appBarProps: Readonly<AppBarProps>) {
 		<header {...rest} className={clsx(!unstyled && BAR_CLASSES, className)}>
 			<div
 				className={clsx(
-					'flex min-w-0 items-center justify-start',
+					'ms-flex ms-min-w-0 ms-items-center ms-justify-start',
 					startClassName
 				)}
 			>
 				{start}
 			</div>
-			<div className={clsx('min-w-0 truncate text-center', titleClassName)}>
+			<div
+				className={clsx(
+					'ms-min-w-0 ms-truncate ms-text-center',
+					titleClassName
+				)}
+			>
 				{title}
 			</div>
 			<div
-				className={clsx('flex min-w-0 items-center justify-end', endClassName)}
+				className={clsx(
+					'ms-flex ms-min-w-0 ms-items-center ms-justify-end',
+					endClassName
+				)}
 			>
 				{end}
 			</div>

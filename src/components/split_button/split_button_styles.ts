@@ -4,7 +4,7 @@ import {
 } from '#components/shared/button_styles';
 
 /** Raises the focused half so its focus ring is not covered by its sibling. */
-export const SPLIT_HALF_FOCUS_CLASSES = 'relative focus-visible:z-10';
+export const SPLIT_HALF_FOCUS_CLASSES = 'ms-relative focus-visible:ms-z-10';
 
 /**
  * The join overrides are `!important`: each competes with a `Button` class
@@ -13,19 +13,23 @@ export const SPLIT_HALF_FOCUS_CLASSES = 'relative focus-visible:z-10';
  * otherwise win by source order and round the joined corners.
  * `border-l` is not overridden: it only restates the 1px width `Button` already sets.
  */
-export const MAIN_HALF_CLASSES = '!rounded-r-none';
+export const MAIN_HALF_CLASSES = '!ms-rounded-r-none';
 
-const TRIGGER_HALF_CLASSES = '!rounded-l-none border-l';
+const TRIGGER_HALF_CLASSES = '!ms-rounded-l-none ms-border-l';
 
 /** Outline halves already draw a border, so the main button's right border is the divider. */
 const TRIGGER_DIVIDER_CLASSES: Record<ButtonVariant, string> = {
-	solid: '!border-l-white/40',
-	outline: '!border-l-0',
-	ghost: '!border-l-current/25',
-	subtle: '!border-l-current/25',
+	solid:
+		'!ms-[border-left-color:color-mix(in_oklab,var(--ms-color-on-primary)_40%,transparent)]',
+	outline: '!ms-border-l-0',
+	ghost:
+		'!ms-[border-left-color:color-mix(in_oklab,currentColor_25%,transparent)]',
+	subtle:
+		'!ms-[border-left-color:color-mix(in_oklab,currentColor_25%,transparent)]',
 };
 
-const NEUTRAL_SOLID_DIVIDER_CLASSES = '!border-l-gray-400';
+const NEUTRAL_SOLID_DIVIDER_CLASSES =
+	'!ms-[border-left-color:color-mix(in_oklab,var(--ms-color-on-neutral)_40%,transparent)]';
 
 export function getTriggerHalfClasses(
 	variant: ButtonVariant,

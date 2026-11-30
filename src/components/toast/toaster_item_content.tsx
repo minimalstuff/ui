@@ -47,9 +47,9 @@ export function ToasterItemContent({
 	return (
 		<div
 			className={clsx(
-				'flex items-start gap-3',
+				'ms-flex ms-items-start ms-gap-3',
 				!unstyled && [
-					'relative overflow-hidden px-4 py-3 border text-sm',
+					'ms-relative ms-overflow-hidden ms-px-4 ms-py-3 ms-border ms-text-sm',
 					PANEL_RADIUS_CLASSES[radius],
 					ALERT_TONE_CLASSES[tone],
 				]
@@ -59,19 +59,21 @@ export function ToasterItemContent({
 				<span
 					aria-hidden="true"
 					className={clsx(
-						'h-5 w-5 shrink-0',
+						'ms-h-5 ms-w-5 ms-shrink-0',
 						ALERT_DEFAULT_ICONS[tone],
 						ALERT_ICON_COLOR_CLASSES[tone]
 					)}
 				/>
 			)}
-			<div className="min-w-0 flex-1 break-words">
+			<div className="ms-min-w-0 ms-flex-1 ms-break-words">
 				<div data-ms-toast-text="">
-					<div className={clsx(description && 'font-semibold')}>{message}</div>
+					<div className={clsx(description && 'ms-font-semibold')}>
+						{message}
+					</div>
 					{description && <div>{description}</div>}
 				</div>
 				{action && (
-					<div className="mt-2">
+					<div className="ms-mt-2">
 						{unstyled ? (
 							<Button unstyled onClick={onAction}>
 								{action.label}

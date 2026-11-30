@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useLabels } from '#components/ui_provider/use_labels';
 
 const CHARACTER_COUNT_STYLES =
-	'text-xs text-gray-500 dark:text-gray-400 mt-1 text-right';
+	'ms-scheme ms-text-xs ms-text-ink-subtle ms-mt-1 ms-text-right';
 
 const LOW_REMAINING_RATIO = 0.1;
 
@@ -25,8 +25,8 @@ type BoundStatus = 'ok' | 'atLimit' | 'overLimit';
 
 function getBoundStatusClass(status: BoundStatus, unstyled: boolean): string {
 	if (unstyled) return '';
-	if (status === 'overLimit') return 'text-red-600 dark:text-red-400';
-	if (status === 'atLimit') return 'text-amber-700 dark:text-amber-400';
+	if (status === 'overLimit') return 'ms-text-danger-ink';
+	if (status === 'atLimit') return 'ms-text-warning-ink';
 	return '';
 }
 
@@ -107,7 +107,7 @@ export function CharacterCount({
 					</span>
 				)}
 			</div>
-			<span aria-live="polite" className="sr-only">
+			<span aria-live="polite" className="ms-sr-only">
 				{announcement.message}
 			</span>
 		</>

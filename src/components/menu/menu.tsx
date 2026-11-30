@@ -217,7 +217,7 @@ export function Menu({
 		: trigger;
 
 	return (
-		<span ref={setWrapperRef} className={clsx('inline-flex', className)}>
+		<span ref={setWrapperRef} className={clsx('ms-inline-flex', className)}>
 			{clonedTrigger}
 			{isMounted && (
 				<MenuSurface

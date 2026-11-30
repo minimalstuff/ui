@@ -28,7 +28,7 @@ export function ToastTimerBar({
 			className={clsx(
 				'ms-toast-timer-bar',
 				isStyled &&
-					'absolute inset-x-0 bottom-0 h-0.5 origin-left bg-current opacity-40'
+					'ms-absolute ms-inset-x-0 ms-bottom-0 ms-h-0.5 ms-origin-left ms-bg-current ms-opacity-40'
 			)}
 		/>
 	);

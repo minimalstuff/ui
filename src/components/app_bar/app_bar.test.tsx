@@ -35,30 +35,30 @@ describe('AppBar', () => {
 	test('should apply the three-column grid and minimum height by default', () => {
 		renderAppBar();
 		expect(screen.getByRole('banner')).toHaveClass(
-			'grid',
-			'grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]',
-			'min-h-8'
+			'ms-grid',
+			'ms-grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]',
+			'ms-min-h-8'
 		);
 	});
 
 	test('should let the slots shrink and truncate the title instead of overflowing', () => {
 		renderAppBar();
 		const titleSlot = screen.getByText('Dashboard');
-		expect(titleSlot).toHaveClass('min-w-0', 'truncate');
+		expect(titleSlot).toHaveClass('ms-min-w-0', 'ms-truncate');
 		expect(
 			screen.getByRole('link', { name: 'Home' }).parentElement
-		).toHaveClass('min-w-0');
+		).toHaveClass('ms-min-w-0');
 		expect(
 			screen.getByRole('button', { name: 'Settings' }).parentElement
-		).toHaveClass('min-w-0');
+		).toHaveClass('ms-min-w-0');
 	});
 
 	test('should drop the default classes when unstyled', () => {
 		renderAppBar({ unstyled: true, className: 'custom' });
 		const banner = screen.getByRole('banner');
 		expect(banner).toHaveClass('custom');
-		expect(banner).not.toHaveClass('grid');
-		expect(banner).not.toHaveClass('border-b');
+		expect(banner).not.toHaveClass('ms-grid');
+		expect(banner).not.toHaveClass('ms-border-b');
 	});
 
 	test('should apply the slot class hooks', () => {
