@@ -64,7 +64,7 @@
 		"style:snapshot": "node scripts/style_snapshot.ts",
 		"style:diff": "node scripts/style_snapshot_diff.ts",
 		"verify": "pnpm check && pnpm test && pnpm test:stories && pnpm build",
-		"check": "pnpm run lint && pnpm run format:check && pnpm run typecheck && pnpm run knip && node scripts/verify_media_variants.ts"
+		"check": "pnpm run lint && pnpm run format:check && pnpm run typecheck && pnpm run knip && node scripts/verify_media_variants.ts && node scripts/verify_class_names.ts"
 	},
 	"dependencies": {
 		"@floating-ui/react-dom": "^2.1.9",
