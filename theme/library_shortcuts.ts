@@ -1,0 +1,132 @@
+const TOAST_OFFSET_TOP =
+	'var(--ms-toast-offset-top,calc(1rem_+_env(safe-area-inset-top)))';
+const TOAST_OFFSET_BOTTOM =
+	'var(--ms-toast-offset-bottom,calc(1rem_+_env(safe-area-inset-bottom)))';
+const SHEET_AVAILABLE_HEIGHT =
+	'calc(100dvh_-_var(--ms-keyboard-inset,0px)_-_env(safe-area-inset-top))';
+const TOASTER_ITEM_CLOSED = 'data-[state=closed]:ms-opacity-0';
+const TOASTER_ITEM_SLIDE_LEFT =
+	'sm:motion-safe:data-[state=closed]:-ms-translate-x-4';
+const TOASTER_ITEM_SLIDE_RIGHT =
+	'sm:motion-safe:data-[state=closed]:ms-translate-x-4';
+const TOASTER_ITEM_SLIDE_UP =
+	'sm:motion-safe:data-[state=closed]:-ms-translate-y-2';
+const TOASTER_ITEM_SLIDE_DOWN =
+	'sm:motion-safe:data-[state=closed]:ms-translate-y-2';
+const TOASTER_ITEM_PHONE_TOP =
+	'max-sm:motion-safe:data-[state=closed]:-ms-translate-y-2';
+const TOASTER_ITEM_PHONE_BOTTOM =
+	'max-sm:motion-safe:data-[state=closed]:ms-translate-y-2';
+
+/**
+ * `SidePanel` shortcuts for one breakpoint: below it the panel is fixed over
+ * the page and slides, from it up the panel is a sticky column in the page
+ * flow and appears and disappears instantly.
+ */
+function buildSidePanelShortcuts(breakpoint: string): Record<string, string> {
+	return {
+		[`ms-side-panel-layout-${breakpoint}`]: `ms-fixed ms-inset-y-0 ms-z-40 ms-shadow-2xl ${breakpoint}:ms-sticky ${breakpoint}:ms-top-0 ${breakpoint}:ms-bottom-auto ${breakpoint}:ms-z-auto ${breakpoint}:ms-h-dvh ${breakpoint}:ms-flex-none ${breakpoint}:ms-shadow-none`,
+		[`ms-side-panel-edge-right-${breakpoint}`]: `ms-right-0 ${breakpoint}:ms-right-auto`,
+		[`ms-side-panel-edge-left-${breakpoint}`]: `ms-left-0 ${breakpoint}:ms-left-auto`,
+		[`ms-side-panel-offscreen-right-${breakpoint}`]: `ms-translate-x-full ${breakpoint}:ms-translate-x-0 motion-reduce:ms-translate-x-0`,
+		[`ms-side-panel-offscreen-left-${breakpoint}`]: `-ms-translate-x-full ${breakpoint}:ms-translate-x-0 motion-reduce:ms-translate-x-0`,
+		[`ms-side-panel-closed-${breakpoint}`]: `${breakpoint}:data-[state=closed]:ms-hidden motion-reduce:data-[state=closed]:ms-invisible`,
+	};
+}
+
+/**
+ * Library-namespaced `ms-*` shortcuts hold every base + media-variant
+ * combination. A consumer stylesheet loaded after `style.css` never generates
+ * `ms-*` classes, so it cannot override the media rule at equal specificity.
+ */
+export const LIBRARY_SHORTCUTS: Readonly<Record<string, string>> = {
+	'ms-scheme': 'ms-[color-scheme:var(--ms-color-scheme)]',
+	'ms-drawer-width-sm': 'ms-w-full sm:ms-w-[22.5rem]',
+	'ms-drawer-width-md': 'ms-w-full sm:ms-w-[26.25rem]',
+	'ms-drawer-width-lg': 'ms-w-full sm:ms-w-[32.5rem]',
+	'ms-drawer-offscreen-right':
+		'ms-translate-x-full motion-reduce:ms-translate-x-0',
+	'ms-drawer-offscreen-left':
+		'-ms-translate-x-full motion-reduce:ms-translate-x-0',
+	'ms-drawer-transition':
+		'ms-transition-transform ms-duration-200 ms-ease-out motion-reduce:ms-transition-none',
+	'ms-bottom-sheet-height-auto': `ms-max-h-[min(var(--ms-sheet-height,85svh),${SHEET_AVAILABLE_HEIGHT})]`,
+	'ms-bottom-sheet-height-fixed': `ms-h-[var(--ms-sheet-height,85svh)] ms-max-h-[${SHEET_AVAILABLE_HEIGHT}]`,
+	'ms-bottom-sheet-expanded':
+		'ms-h-[calc(100dvh_-_var(--ms-keyboard-inset,0px))] ms-max-h-none ms-pt-[env(safe-area-inset-top)]',
+	'ms-bottom-sheet-offscreen':
+		'ms-translate-y-full motion-reduce:ms-translate-y-0',
+	'ms-bottom-sheet-transition':
+		'ms-[interpolate-size:allow-keywords] ms-[transition-property:translate,height] ms-duration-200 ms-ease-out motion-reduce:ms-transition-none',
+	'ms-modal-backdrop-padding':
+		'ms-pt-[calc(0.5rem_+_env(safe-area-inset-top))] ms-pr-[calc(0.5rem_+_env(safe-area-inset-right))] ms-pb-[calc(0.5rem_+_env(safe-area-inset-bottom))] ms-pl-[calc(0.5rem_+_env(safe-area-inset-left))] sm:ms-pt-[calc(3rem_+_env(safe-area-inset-top))] sm:ms-pb-[calc(3rem_+_env(safe-area-inset-bottom))] lg:ms-pt-[calc(5rem_+_env(safe-area-inset-top))] lg:ms-pb-[calc(5rem_+_env(safe-area-inset-bottom))]',
+	'ms-button-press':
+		'interactive:active:ms-scale-[0.95] motion-reduce:interactive:active:ms-scale-100',
+	'ms-spinner-animated': 'motion-reduce:ms-hidden',
+	'ms-spinner-static': 'ms-hidden motion-reduce:ms-inline-block',
+	'ms-modal-panel-closed':
+		'ms-opacity-0 ms-scale-95 ms-translate-y-1 motion-reduce:ms-scale-100 motion-reduce:ms-translate-y-0',
+	'ms-floating-panel-scroll':
+		'ms-max-h-[var(--ms-floating-max-height)] ms-overflow-y-auto ms-overscroll-contain',
+	'ms-menu-surface-closed':
+		'ms-scale-95 ms-opacity-0 motion-reduce:ms-scale-100',
+	'ms-tooltip-enter-top':
+		'data-[state=closed]:ms-translate-y-1 motion-reduce:data-[state=closed]:ms-translate-y-0',
+	'ms-tooltip-enter-bottom':
+		'data-[state=closed]:-ms-translate-y-1 motion-reduce:data-[state=closed]:ms-translate-y-0',
+	'ms-tooltip-enter-left':
+		'data-[state=closed]:ms-translate-x-1 motion-reduce:data-[state=closed]:ms-translate-x-0',
+	'ms-tooltip-enter-right':
+		'data-[state=closed]:-ms-translate-x-1 motion-reduce:data-[state=closed]:ms-translate-x-0',
+	'ms-switch-thumb-transition':
+		'ms-transition ms-duration-200 ms-ease-in-out motion-reduce:ms-transition-none',
+	'ms-toaster':
+		'ms-fixed ms-z-[60] ms-pointer-events-none max-sm:ms-inset-x-0 max-sm:ms-px-4',
+	'ms-toaster-bottom': `ms-bottom-[${TOAST_OFFSET_BOTTOM}] max-sm:[body:has([data-phone-layout=sheet][data-state=open])_&]:ms-bottom-auto max-sm:[body:has([data-phone-layout=sheet][data-state=open])_&]:ms-top-[${TOAST_OFFSET_TOP}] [body:has([data-bottom-sheet][data-state=open])_&]:ms-bottom-auto [body:has([data-bottom-sheet][data-state=open])_&]:ms-top-[${TOAST_OFFSET_TOP}]`,
+	'ms-toaster-top': `ms-top-[${TOAST_OFFSET_TOP}]`,
+	'ms-toaster-region-height': `ms-max-h-[calc(100dvh_-_${TOAST_OFFSET_TOP}_-_${TOAST_OFFSET_BOTTOM})]`,
+	'ms-toaster-left':
+		'sm:ms-left-[calc(1rem_+_env(safe-area-inset-left))] sm:ms-w-[22rem]',
+	'ms-toaster-right':
+		'sm:ms-right-[calc(1rem_+_env(safe-area-inset-right))] sm:ms-w-[22rem]',
+	'ms-toaster-center': 'sm:ms-left-1/2 sm:-ms-translate-x-1/2 sm:ms-w-[22rem]',
+	'ms-toaster-item-transition':
+		'ms-transition ms-duration-150 ms-ease-out motion-reduce:ms-transition-opacity',
+	'ms-toaster-item-top-left': `${TOASTER_ITEM_CLOSED} ${TOASTER_ITEM_SLIDE_LEFT} ${TOASTER_ITEM_PHONE_TOP}`,
+	'ms-toaster-item-top-center': `${TOASTER_ITEM_CLOSED} ${TOASTER_ITEM_SLIDE_UP} ${TOASTER_ITEM_PHONE_TOP}`,
+	'ms-toaster-item-top-right': `${TOASTER_ITEM_CLOSED} ${TOASTER_ITEM_SLIDE_RIGHT} ${TOASTER_ITEM_PHONE_TOP}`,
+	'ms-toaster-item-bottom-left': `${TOASTER_ITEM_CLOSED} ${TOASTER_ITEM_SLIDE_LEFT} ${TOASTER_ITEM_PHONE_BOTTOM}`,
+	'ms-toaster-item-bottom-center': `${TOASTER_ITEM_CLOSED} ${TOASTER_ITEM_SLIDE_DOWN} ${TOASTER_ITEM_PHONE_BOTTOM}`,
+	'ms-toaster-item-bottom-right': `${TOASTER_ITEM_CLOSED} ${TOASTER_ITEM_SLIDE_RIGHT} ${TOASTER_ITEM_PHONE_BOTTOM}`,
+	'ms-toast-timer-bar': 'ms-animate-ms-toast-timer motion-reduce:ms-hidden',
+	'ms-modal-height-fixed':
+		'ms-h-[calc(100vh_-_4rem_-_env(safe-area-inset-top)_-_env(safe-area-inset-bottom))] sm:ms-h-[min(40rem,calc(100vh_-_10rem_-_env(safe-area-inset-top)_-_env(safe-area-inset-bottom)))]',
+	'ms-modal-sheet-backdrop':
+		'ms-items-end ms-p-0 sm:ms-items-start sm:ms-pl-[calc(0.5rem_+_env(safe-area-inset-left))] sm:ms-pr-[calc(0.5rem_+_env(safe-area-inset-right))] sm:ms-pt-[calc(3rem_+_env(safe-area-inset-top))] sm:ms-pb-[calc(3rem_+_env(safe-area-inset-bottom))] lg:ms-pt-[calc(5rem_+_env(safe-area-inset-top))] lg:ms-pb-[calc(5rem_+_env(safe-area-inset-bottom))]',
+	'ms-modal-sheet-size-sm': 'ms-max-w-none sm:ms-max-w-md',
+	'ms-modal-sheet-size-md': 'ms-max-w-none sm:ms-max-w-lg',
+	'ms-modal-sheet-size-lg': 'ms-max-w-none sm:ms-max-w-2xl',
+	'ms-modal-sheet-size-xl': 'ms-max-w-none sm:ms-max-w-4xl',
+	'ms-modal-sheet-radius-none': 'ms-rounded-none',
+	'ms-modal-sheet-radius-sm':
+		'ms-rounded-t-sm ms-rounded-b-none sm:ms-rounded-sm',
+	'ms-modal-sheet-radius-md':
+		'ms-rounded-t-md ms-rounded-b-none sm:ms-rounded-md',
+	'ms-modal-sheet-radius-lg':
+		'ms-rounded-t-lg ms-rounded-b-none sm:ms-rounded-lg',
+	'ms-modal-sheet-radius-xl':
+		'ms-rounded-t-xl ms-rounded-b-none sm:ms-rounded-xl',
+	'ms-modal-sheet-radius-full':
+		'ms-rounded-t-full ms-rounded-b-none sm:ms-rounded-full',
+	'ms-modal-sheet-panel':
+		'max-sm:ms-max-h-[85svh] max-sm:ms-pb-[env(safe-area-inset-bottom)]',
+	'ms-modal-sheet-height-fixed': 'max-sm:ms-h-[85svh]',
+	'ms-modal-sheet-closed':
+		'ms-opacity-0 ms-scale-95 ms-translate-y-1 max-sm:ms-scale-100 max-sm:motion-safe:ms-translate-y-full motion-reduce:ms-scale-100 motion-reduce:ms-translate-y-0',
+	'ms-modal-max-height':
+		'ms-max-h-[calc(100vh_-_4rem_-_env(safe-area-inset-top)_-_env(safe-area-inset-bottom))] sm:ms-max-h-[calc(100vh_-_10rem_-_env(safe-area-inset-top)_-_env(safe-area-inset-bottom))]',
+	'ms-side-panel-transition':
+		'ms-transition-transform ms-duration-200 ms-ease-out motion-reduce:ms-transition-none',
+	...buildSidePanelShortcuts('lg'),
+	...buildSidePanelShortcuts('xl'),
+};
