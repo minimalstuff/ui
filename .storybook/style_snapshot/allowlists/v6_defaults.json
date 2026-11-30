@@ -84,6 +84,30 @@
 		"reason": "Section 5 / Q3: one focus colour for every tone and mode [light and dark, before: blue-400]"
 	},
 	{
+		"property": "color",
+		"before": "oklab(0.707 -0.0437502 -0.159094)",
+		"after": "oklch(0.809 0.105 251.813)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Text colour: section 5 rows \"Texte de ton\" and \"Texte secondaire\", and the ink roles of the judgement calls [dark, before: blue-400]"
+	},
+	{
+		"property": "text-decoration-color",
+		"before": "oklab(0.707 -0.0437502 -0.159094)",
+		"after": "oklch(0.809 0.105 251.813)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: blue-400]"
+	},
+	{
+		"property": "caret-color",
+		"before": "oklab(0.707 -0.0437502 -0.159094)",
+		"after": "oklch(0.809 0.105 251.813)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: blue-400]"
+	},
+	{
+		"property": "outline-color",
+		"before": "oklab(0.707 -0.0437502 -0.159094)",
+		"after": "oklch(0.809 0.105 251.813)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: blue-400]"
+	},
+	{
 		"storyFile": "src/overview/overview.stories.tsx",
 		"property": "width",
 		"before": "1070px",
@@ -121,30 +145,6 @@
 		"reason": "Section 5 / Q3: one focus colour for every tone and mode [light and dark, before: gray-400]"
 	},
 	{
-		"property": "color",
-		"before": "oklab(0.809 -0.0327725 -0.0997545)",
-		"after": "oklch(0.707 0.165 254.624)",
-		"reason": "Text colour: section 5 rows \"Texte de ton\" and \"Texte secondaire\", and the ink roles of the judgement calls [dark, before: blue-300]"
-	},
-	{
-		"property": "outline-color",
-		"before": "oklab(0.809 -0.0327725 -0.0997545)",
-		"after": "oklch(0.707 0.165 254.624)",
-		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: blue-300]"
-	},
-	{
-		"property": "text-decoration-color",
-		"before": "oklab(0.809 -0.0327725 -0.0997545)",
-		"after": "oklch(0.707 0.165 254.624)",
-		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: blue-300]"
-	},
-	{
-		"property": "caret-color",
-		"before": "oklab(0.809 -0.0327725 -0.0997545)",
-		"after": "oklch(0.707 0.165 254.624)",
-		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: blue-300]"
-	},
-	{
 		"property": "outline-color",
 		"before": "oklab(0.637 0.214213 0.1014)",
 		"after": "oklch(0.623 0.214 259.815)",
@@ -155,30 +155,6 @@
 		"before": "oklab(0.278 -0.00750867 -0.0321344 / 0.5)",
 		"after": "oklab(0.373 -0.00605999 -0.0334556 / 0.5)",
 		"reason": "Section 5: soft fills for outline, ghost and subtle hover and press, menu items and chips (judgement calls: neutral-soft) [dark, before: gray-800@50%]"
-	},
-	{
-		"property": "border-top-color",
-		"before": "oklab(0.809 -0.0327725 -0.0997545)",
-		"after": "oklch(0.707 0.165 254.624)",
-		"reason": "Section 5 / judgement calls: surface borders (border, border-strong, border-overlay) and selected borders [dark, before: blue-300]"
-	},
-	{
-		"property": "border-right-color",
-		"before": "oklab(0.809 -0.0327725 -0.0997545)",
-		"after": "oklch(0.707 0.165 254.624)",
-		"reason": "Section 5 / judgement calls: surface borders (border, border-strong, border-overlay) and selected borders [dark, before: blue-300]"
-	},
-	{
-		"property": "border-bottom-color",
-		"before": "oklab(0.809 -0.0327725 -0.0997545)",
-		"after": "oklch(0.707 0.165 254.624)",
-		"reason": "Section 5 / judgement calls: surface borders (border, border-strong, border-overlay) and selected borders [dark, before: blue-300]"
-	},
-	{
-		"property": "border-left-color",
-		"before": "oklab(0.809 -0.0327725 -0.0997545)",
-		"after": "oklch(0.707 0.165 254.624)",
-		"reason": "Section 5 / judgement calls: surface borders (border, border-strong, border-overlay) and selected borders [dark, before: blue-300]"
 	},
 	{
 		"storyFile": "src/overview/overview.stories.tsx",
@@ -267,6 +243,30 @@
 		"reason": "IconColorSlot: the element at this path is now the display: contents wrapper, the icon itself moved one level down (Fixed line: library icon colours hold on app icon classes)"
 	},
 	{
+		"property": "color",
+		"before": "oklab(0.704 0.176821 0.072217)",
+		"after": "oklch(0.808 0.114 19.571)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Text colour: section 5 rows \"Texte de ton\" and \"Texte secondaire\", and the ink roles of the judgement calls [dark, before: red-400]"
+	},
+	{
+		"property": "text-decoration-color",
+		"before": "oklab(0.704 0.176821 0.072217)",
+		"after": "oklch(0.808 0.114 19.571)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: red-400]"
+	},
+	{
+		"property": "caret-color",
+		"before": "oklab(0.704 0.176821 0.072217)",
+		"after": "oklch(0.808 0.114 19.571)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: red-400]"
+	},
+	{
+		"property": "outline-color",
+		"before": "oklab(0.704 0.176821 0.072217)",
+		"after": "oklch(0.808 0.114 19.571)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: red-400]"
+	},
+	{
 		"property": "background-color",
 		"before": "oklab(0.551 -0.00265162 -0.0268695)",
 		"after": null,
@@ -283,6 +283,30 @@
 		"before": "oklab(0.554 0.0539564 0.123749)",
 		"after": "oklch(0.623 0.214 259.815)",
 		"reason": "Section 5 / Q3: one focus colour for every tone and mode [light, before: yellow-700]"
+	},
+	{
+		"property": "border-top-color",
+		"before": "oklab(0.707 -0.0437502 -0.159094)",
+		"after": "oklch(0.809 0.105 251.813)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Section 5 / judgement calls: surface borders (border, border-strong, border-overlay) and selected borders [dark, before: blue-400]"
+	},
+	{
+		"property": "border-right-color",
+		"before": "oklab(0.707 -0.0437502 -0.159094)",
+		"after": "oklch(0.809 0.105 251.813)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Section 5 / judgement calls: surface borders (border, border-strong, border-overlay) and selected borders [dark, before: blue-400]"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": "oklab(0.707 -0.0437502 -0.159094)",
+		"after": "oklch(0.809 0.105 251.813)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Section 5 / judgement calls: surface borders (border, border-strong, border-overlay) and selected borders [dark, before: blue-400]"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.707 -0.0437502 -0.159094)",
+		"after": "oklch(0.809 0.105 251.813)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Section 5 / judgement calls: surface borders (border, border-strong, border-overlay) and selected borders [dark, before: blue-400]"
 	},
 	{
 		"property": "color",
@@ -333,10 +357,40 @@
 		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [light, before: blue-600]"
 	},
 	{
+		"property": "border-top-color",
+		"before": "oklab(0.704 0.176821 0.072217)",
+		"after": "oklch(0.808 0.114 19.571)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Section 5: the border of an invalid field is danger-ink [dark, before: red-400]"
+	},
+	{
+		"property": "border-right-color",
+		"before": "oklab(0.704 0.176821 0.072217)",
+		"after": "oklch(0.808 0.114 19.571)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Section 5: the border of an invalid field is danger-ink [dark, before: red-400]"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": "oklab(0.704 0.176821 0.072217)",
+		"after": "oklch(0.808 0.114 19.571)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Section 5: the border of an invalid field is danger-ink [dark, before: red-400]"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.704 0.176821 0.072217)",
+		"after": "oklch(0.808 0.114 19.571)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Section 5: the border of an invalid field is danger-ink [dark, before: red-400]"
+	},
+	{
 		"property": "outline-color",
 		"before": "oklab(0.627 -0.166662 0.0992956)",
 		"after": "oklch(0.623 0.214 259.815)",
 		"reason": "Section 5 / Q3: one focus colour for every tone and mode [light and dark, before: green-600]"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.707 -0.0437502 -0.159094)",
+		"after": "oklch(0.809 0.105 251.813)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Judgement calls: selected, item-active and surface fills [dark, before: blue-400]"
 	},
 	{
 		"property": "color",
@@ -644,6 +698,30 @@
 		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: gray-500]"
 	},
 	{
+		"property": "color",
+		"before": "oklab(0.792 -0.184039 0.0990491)",
+		"after": "oklch(0.871 0.15 154.449)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Text colour: section 5 rows \"Texte de ton\" and \"Texte secondaire\", and the ink roles of the judgement calls [dark, before: green-400]"
+	},
+	{
+		"property": "outline-color",
+		"before": "oklab(0.792 -0.184039 0.0990491)",
+		"after": "oklch(0.871 0.15 154.449)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: green-400]"
+	},
+	{
+		"property": "text-decoration-color",
+		"before": "oklab(0.792 -0.184039 0.0990491)",
+		"after": "oklch(0.871 0.15 154.449)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: green-400]"
+	},
+	{
+		"property": "caret-color",
+		"before": "oklab(0.792 -0.184039 0.0990491)",
+		"after": "oklch(0.871 0.15 154.449)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: green-400]"
+	},
+	{
 		"storyFile": "src/overview/overview.stories.tsx",
 		"property": "height",
 		"before": "117px",
@@ -673,6 +751,30 @@
 		"before": "url(\"data:image/svg+xml;utf8,%3Csvg viewBox='0 0 24 24' width='1em' height='1em' xmlns='http://www.w3.org/2000/svg' %3E%3Cpath fill='currentColor' d='M11 9h2V7h-2m1 13c-4.41 0-8-3.59-8-8s3.59-8 8-8s8 3.59 8 8s-3.59 8-8 8m0-18A10 10 0 0 0 2 12a10 10 0 0 0 10 10a10 10 0 0 0 10-10A10 10 0 0 0 12 2m-1 15h2v-6h-2z'/%3E%3C/svg%3E\")",
 		"after": null,
 		"reason": "IconColorSlot: the element at this path is now the display: contents wrapper, the icon itself moved one level down (Fixed line: library icon colours hold on app icon classes)"
+	},
+	{
+		"property": "color",
+		"before": "oklab(0.852 -0.00672284 0.198886)",
+		"after": "oklch(0.905 0.182 98.111)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Text colour: section 5 rows \"Texte de ton\" and \"Texte secondaire\", and the ink roles of the judgement calls [dark, before: yellow-400]"
+	},
+	{
+		"property": "outline-color",
+		"before": "oklab(0.852 -0.00672284 0.198886)",
+		"after": "oklch(0.905 0.182 98.111)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: yellow-400]"
+	},
+	{
+		"property": "text-decoration-color",
+		"before": "oklab(0.852 -0.00672284 0.198886)",
+		"after": "oklch(0.905 0.182 98.111)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: yellow-400]"
+	},
+	{
+		"property": "caret-color",
+		"before": "oklab(0.852 -0.00672284 0.198886)",
+		"after": "oklch(0.905 0.182 98.111)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: yellow-400]"
 	},
 	{
 		"storyFile": "src/overview/overview.stories.tsx",
@@ -767,33 +869,21 @@
 	},
 	{
 		"property": "background-color",
+		"before": "oklab(0.266 -0.0578814 0.0295761)",
+		"after": "oklch(0.393 0.095 152.535)",
+		"reason": "Section 5: pressed and hover fills follow T-hover and T-active [light and dark, before: green-950]"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.286 0.0389679 0.0532682)",
+		"after": "oklch(0.421 0.095 57.708)",
+		"reason": "Section 5: pressed and hover fills follow T-hover and T-active [light and dark, before: yellow-950]"
+	},
+	{
+		"property": "background-color",
 		"before": "oklab(0.258 0.0826595 0.0403907 / 0.4)",
 		"after": "oklab(0.637 0.214213 0.1014 / 0.1)",
 		"reason": "Section 5: soft fills for outline, ghost and subtle hover and press, menu items and chips (judgement calls: neutral-soft) [dark, before: red-950@40%]"
-	},
-	{
-		"property": "color",
-		"before": "oklab(0.808 0.107414 0.0381871)",
-		"after": "oklch(0.704 0.191 22.216)",
-		"reason": "Text colour: section 5 rows \"Texte de ton\" and \"Texte secondaire\", and the ink roles of the judgement calls [dark, before: red-300]"
-	},
-	{
-		"property": "outline-color",
-		"before": "oklab(0.808 0.107414 0.0381871)",
-		"after": "oklch(0.704 0.191 22.216)",
-		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: red-300]"
-	},
-	{
-		"property": "text-decoration-color",
-		"before": "oklab(0.808 0.107414 0.0381871)",
-		"after": "oklch(0.704 0.191 22.216)",
-		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: red-300]"
-	},
-	{
-		"property": "caret-color",
-		"before": "oklab(0.808 0.107414 0.0381871)",
-		"after": "oklch(0.704 0.191 22.216)",
-		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: red-300]"
 	},
 	{
 		"property": "mask-image",
@@ -831,6 +921,30 @@
 	},
 	{
 		"property": "border-top-color",
+		"before": "oklab(0.852 -0.00672284 0.198886)",
+		"after": "oklch(0.905 0.182 98.111)",
+		"reason": "Section 5: the border of a tone is T-border (dark: T-800) [light and dark, before: yellow-400]"
+	},
+	{
+		"property": "border-right-color",
+		"before": "oklab(0.852 -0.00672284 0.198886)",
+		"after": "oklch(0.905 0.182 98.111)",
+		"reason": "Section 5: the border of a tone is T-border (dark: T-800) [light and dark, before: yellow-400]"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": "oklab(0.852 -0.00672284 0.198886)",
+		"after": "oklch(0.905 0.182 98.111)",
+		"reason": "Section 5: the border of a tone is T-border (dark: T-800) [light and dark, before: yellow-400]"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.852 -0.00672284 0.198886)",
+		"after": "oklch(0.905 0.182 98.111)",
+		"reason": "Section 5: the border of a tone is T-border (dark: T-800) [light and dark, before: yellow-400]"
+	},
+	{
+		"property": "border-top-color",
 		"before": "oklab(0.623 -0.0378409 -0.210628)",
 		"after": "oklch(0.546 0.245 262.881)",
 		"reason": "Section 5 / judgement calls: surface borders (border, border-strong, border-overlay) and selected borders [light, before: blue-500]"
@@ -860,28 +974,10 @@
 		"reason": "IconColorSlot: the element at this path is now the display: contents wrapper, the icon itself moved one level down (Fixed line: library icon colours hold on app icon classes) [light, before: blue-600]"
 	},
 	{
-		"property": "color",
-		"before": "oklab(0.871 -0.13533 0.0646971)",
-		"after": "oklch(0.792 0.209 151.711)",
-		"reason": "Text colour: section 5 rows \"Texte de ton\" and \"Texte secondaire\", and the ink roles of the judgement calls [dark, before: green-300]"
-	},
-	{
-		"property": "outline-color",
-		"before": "oklab(0.871 -0.13533 0.0646971)",
-		"after": "oklch(0.792 0.209 151.711)",
-		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: green-300]"
-	},
-	{
-		"property": "text-decoration-color",
-		"before": "oklab(0.871 -0.13533 0.0646971)",
-		"after": "oklch(0.792 0.209 151.711)",
-		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: green-300]"
-	},
-	{
-		"property": "caret-color",
-		"before": "oklab(0.871 -0.13533 0.0646971)",
-		"after": "oklch(0.792 0.209 151.711)",
-		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: green-300]"
+		"property": "background-color",
+		"before": "oklab(0.704 0.176821 0.072217)",
+		"after": "oklch(0.808 0.114 19.571)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: red-400]"
 	},
 	{
 		"storyFile": "src/overview/overview.stories.tsx",
@@ -972,26 +1068,26 @@
 	{
 		"property": "border-top-color",
 		"before": "oklab(0.446 -0.00684951 -0.0292076)",
-		"after": "oklch(0.704 0.191 22.216)",
-		"reason": "Section 5: the border of an invalid field is danger-ink [dark, before: gray-600]"
+		"after": "oklch(0.808 0.114 19.571)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Section 5: the border of an invalid field is danger-ink [dark, before: gray-600]"
 	},
 	{
 		"property": "border-right-color",
 		"before": "oklab(0.446 -0.00684951 -0.0292076)",
-		"after": "oklch(0.704 0.191 22.216)",
-		"reason": "Section 5: the border of an invalid field is danger-ink [dark, before: gray-600]"
+		"after": "oklch(0.808 0.114 19.571)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Section 5: the border of an invalid field is danger-ink [dark, before: gray-600]"
 	},
 	{
 		"property": "border-bottom-color",
 		"before": "oklab(0.446 -0.00684951 -0.0292076)",
-		"after": "oklch(0.704 0.191 22.216)",
-		"reason": "Section 5: the border of an invalid field is danger-ink [dark, before: gray-600]"
+		"after": "oklch(0.808 0.114 19.571)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Section 5: the border of an invalid field is danger-ink [dark, before: gray-600]"
 	},
 	{
 		"property": "border-left-color",
 		"before": "oklab(0.446 -0.00684951 -0.0292076)",
-		"after": "oklch(0.704 0.191 22.216)",
-		"reason": "Section 5: the border of an invalid field is danger-ink [dark, before: gray-600]"
+		"after": "oklch(0.808 0.114 19.571)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Section 5: the border of an invalid field is danger-ink [dark, before: gray-600]"
 	},
 	{
 		"storyFile": "src/overview/overview.stories.tsx",
@@ -1036,27 +1132,27 @@
 	},
 	{
 		"property": "border-top-color",
-		"before": "oklab(0.808 0.107414 0.0381871)",
-		"after": "oklch(0.704 0.191 22.216)",
-		"reason": "Section 5: the border of an invalid field is danger-ink [dark, before: red-300]"
+		"before": "oklab(0.792 -0.184039 0.0990491)",
+		"after": "oklch(0.871 0.15 154.449)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: green-400]"
 	},
 	{
 		"property": "border-right-color",
-		"before": "oklab(0.808 0.107414 0.0381871)",
-		"after": "oklch(0.704 0.191 22.216)",
-		"reason": "Section 5: the border of an invalid field is danger-ink [dark, before: red-300]"
+		"before": "oklab(0.792 -0.184039 0.0990491)",
+		"after": "oklch(0.871 0.15 154.449)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: green-400]"
 	},
 	{
 		"property": "border-bottom-color",
-		"before": "oklab(0.808 0.107414 0.0381871)",
-		"after": "oklch(0.704 0.191 22.216)",
-		"reason": "Section 5: the border of an invalid field is danger-ink [dark, before: red-300]"
+		"before": "oklab(0.792 -0.184039 0.0990491)",
+		"after": "oklch(0.871 0.15 154.449)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: green-400]"
 	},
 	{
 		"property": "border-left-color",
-		"before": "oklab(0.808 0.107414 0.0381871)",
-		"after": "oklch(0.704 0.191 22.216)",
-		"reason": "Section 5: the border of an invalid field is danger-ink [dark, before: red-300]"
+		"before": "oklab(0.792 -0.184039 0.0990491)",
+		"after": "oklch(0.871 0.15 154.449)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: green-400]"
 	},
 	{
 		"property": "mask-image",
@@ -1072,33 +1168,21 @@
 	},
 	{
 		"property": "background-color",
+		"before": "oklab(0.872 -0.00202138 -0.00979357)",
+		"after": "oklch(0.707 0.022 261.325)",
+		"reason": "Decision 2 of 30/11: a pressed solid button keeps T-active on hover and press; Section 5: pressed and hover fills follow T-hover and T-active [light and dark, before: gray-300]"
+	},
+	{
+		"property": "background-color",
 		"before": "oklab(0.928 -0.000571842 -0.00597269)",
 		"after": "oklch(0.707 0.022 261.325)",
 		"reason": "Section 5: pressed and hover fills follow T-hover and T-active [light and dark, before: gray-200]"
 	},
 	{
-		"property": "border-top-color",
-		"before": "oklab(0.871 -0.13533 0.0646971)",
-		"after": "oklch(0.792 0.209 151.711)",
-		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: green-300]"
-	},
-	{
-		"property": "border-right-color",
-		"before": "oklab(0.871 -0.13533 0.0646971)",
-		"after": "oklch(0.792 0.209 151.711)",
-		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: green-300]"
-	},
-	{
-		"property": "border-bottom-color",
-		"before": "oklab(0.871 -0.13533 0.0646971)",
-		"after": "oklch(0.792 0.209 151.711)",
-		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: green-300]"
-	},
-	{
-		"property": "border-left-color",
-		"before": "oklab(0.871 -0.13533 0.0646971)",
-		"after": "oklch(0.792 0.209 151.711)",
-		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: green-300]"
+		"property": "background-color",
+		"before": "oklab(0.792 -0.184039 0.0990491)",
+		"after": "oklch(0.871 0.15 154.449)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: green-400]"
 	},
 	{
 		"property": "color",
@@ -1216,6 +1300,12 @@
 		"reason": "Section 5: soft fills for outline, ghost and subtle hover and press, menu items and chips (judgement calls: neutral-soft) [dark, before: red-950@60%]"
 	},
 	{
+		"property": "background-color",
+		"before": "oklab(0.852 -0.00672284 0.198886)",
+		"after": "oklch(0.905 0.182 98.111)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: yellow-400]"
+	},
+	{
 		"property": "border-top-color",
 		"before": "oklab(0.704 0.176821 0.072217)",
 		"after": "oklch(0.505 0.213 27.518)",
@@ -1265,8 +1355,8 @@
 	{
 		"property": "background-color",
 		"before": "oklab(0.379 -0.0113992 -0.145554)",
-		"after": "oklch(0.488 0.243 264.376)",
-		"reason": "Section 5: pressed and hover fills follow T-hover and T-active [light and dark, before: blue-900]"
+		"after": "oklch(0.424 0.199 265.638)",
+		"reason": "Decision 2 of 30/11: a pressed solid button keeps T-active on hover and press; Section 5: pressed and hover fills follow T-hover and T-active [light and dark, before: blue-900]"
 	},
 	{
 		"property": "background-color",
@@ -1277,8 +1367,8 @@
 	{
 		"property": "background-color",
 		"before": "oklab(0.396 0.127027 0.0611969)",
-		"after": "oklch(0.505 0.213 27.518)",
-		"reason": "Section 5: pressed and hover fills follow T-hover and T-active [light and dark, before: red-900]"
+		"after": "oklch(0.444 0.177 26.899)",
+		"reason": "Decision 2 of 30/11: a pressed solid button keeps T-active on hover and press; Section 5: pressed and hover fills follow T-hover and T-active [light and dark, before: red-900]"
 	},
 	{
 		"property": "background-color",
@@ -1288,81 +1378,15 @@
 	},
 	{
 		"property": "background-color",
-		"before": "oklab(0.266 -0.0578814 0.0295761)",
-		"after": "oklch(0.448 0.119 151.328)",
-		"reason": "Section 5: pressed and hover fills follow T-hover and T-active [light and dark, before: green-950]"
-	},
-	{
-		"property": "background-color",
-		"before": "oklab(0.266 -0.0578814 0.0295761)",
-		"after": "oklch(0.393 0.095 152.535)",
-		"reason": "Section 5: pressed and hover fills follow T-hover and T-active [light and dark, before: green-950]"
-	},
-	{
-		"property": "background-color",
-		"before": "oklab(0.286 0.0389679 0.0532682)",
-		"after": "oklch(0.476 0.114 61.907)",
-		"reason": "Section 5: pressed and hover fills follow T-hover and T-active [light and dark, before: yellow-950]"
-	},
-	{
-		"property": "background-color",
-		"before": "oklab(0.286 0.0389679 0.0532682)",
-		"after": "oklch(0.421 0.095 57.708)",
-		"reason": "Section 5: pressed and hover fills follow T-hover and T-active [light and dark, before: yellow-950]"
-	},
-	{
-		"property": "background-color",
-		"before": "oklab(0.623 -0.0378409 -0.210628 / 0.2)",
-		"after": "oklab(0.282 -0.00327904 -0.0909409 / 0.25)",
-		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [light and dark, before: blue-500@20%]"
-	},
-	{
-		"property": "background-color",
-		"before": "oklab(0.707 -0.00331825 -0.0217483)",
-		"after": "oklch(0.446 0.03 256.802)",
-		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [light and dark, before: gray-400]"
-	},
-	{
-		"property": "color",
-		"before": "oklab(0.905 -0.0256786 0.180179)",
-		"after": "oklch(0.852 0.199 91.936)",
-		"reason": "Text colour: section 5 rows \"Texte de ton\" and \"Texte secondaire\", and the ink roles of the judgement calls [dark, before: yellow-300]"
-	},
-	{
-		"property": "outline-color",
-		"before": "oklab(0.905 -0.0256786 0.180179)",
-		"after": "oklch(0.852 0.199 91.936)",
-		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: yellow-300]"
-	},
-	{
-		"property": "text-decoration-color",
-		"before": "oklab(0.905 -0.0256786 0.180179)",
-		"after": "oklch(0.852 0.199 91.936)",
-		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: yellow-300]"
-	},
-	{
-		"property": "caret-color",
-		"before": "oklab(0.905 -0.0256786 0.180179)",
-		"after": "oklch(0.852 0.199 91.936)",
-		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: yellow-300]"
-	},
-	{
-		"property": "background-color",
 		"before": "oklab(0.505 0.188902 0.0984118)",
 		"after": null,
 		"reason": "IconColorSlot: the element at this path is now the display: contents wrapper, the icon itself moved one level down (Fixed line: library icon colours hold on app icon classes) [light, before: red-700]"
 	},
 	{
 		"property": "background-color",
-		"before": "oklab(0.707 -0.00331825 -0.0217483)",
-		"after": "oklch(0.928 0.006 264.531)",
-		"reason": "Section 5: soft fills for outline, ghost and subtle hover and press, menu items and chips (judgement calls: neutral-soft) [light, before: gray-400]"
-	},
-	{
-		"property": "background-color",
-		"before": "oklab(0.809 -0.0327725 -0.0997545)",
-		"after": "oklch(0.707 0.165 254.624)",
-		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: blue-300]"
+		"before": "oklab(0.282 -0.00327904 -0.0909409 / 0.25)",
+		"after": "oklab(0.623 -0.0378409 -0.210628 / 0.2)",
+		"reason": "Decision 4 of 30/11: dark selected-soft is blue-500 at 20 %; Section 5: soft fills for outline, ghost and subtle hover and press, menu items and chips (judgement calls: neutral-soft) [dark, before: blue-950@25%]"
 	},
 	{
 		"property": "background-color",
@@ -1489,30 +1513,6 @@
 		"reason": "Artefact: the Overview gallery borrowed utilities the library no longer leaks (approved with the story-file scope)"
 	},
 	{
-		"property": "border-top-color",
-		"before": "oklab(0.905 -0.0256786 0.180179)",
-		"after": "oklch(0.852 0.199 91.936)",
-		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: yellow-300]"
-	},
-	{
-		"property": "border-right-color",
-		"before": "oklab(0.905 -0.0256786 0.180179)",
-		"after": "oklch(0.852 0.199 91.936)",
-		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: yellow-300]"
-	},
-	{
-		"property": "border-bottom-color",
-		"before": "oklab(0.905 -0.0256786 0.180179)",
-		"after": "oklch(0.852 0.199 91.936)",
-		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: yellow-300]"
-	},
-	{
-		"property": "border-left-color",
-		"before": "oklab(0.905 -0.0256786 0.180179)",
-		"after": "oklch(0.852 0.199 91.936)",
-		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: yellow-300]"
-	},
-	{
 		"property": "background-color",
 		"before": "oklab(0.266 -0.0578814 0.0295761 / 0.4)",
 		"after": "oklab(0.723 -0.18885 0.110891 / 0.1)",
@@ -1543,106 +1543,134 @@
 		"reason": "IconColorSlot: the element at this path is now the display: contents wrapper, the icon itself moved one level down (Fixed line: library icon colours hold on app icon classes) [dark, before: red-400]"
 	},
 	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "color",
+		"before": "oklab(0.707 -0.0437502 -0.159094)",
+		"after": "oklch(0.809 0.105 251.813)",
+		"reason": "Artefact: the Overview gallery borrowed utilities the library no longer leaks (approved with the story-file scope)"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "outline-color",
+		"before": "oklab(0.707 -0.0437502 -0.159094)",
+		"after": "oklch(0.809 0.105 251.813)",
+		"reason": "Artefact: the Overview gallery borrowed utilities the library no longer leaks (approved with the story-file scope)"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "text-decoration-color",
+		"before": "oklab(0.707 -0.0437502 -0.159094)",
+		"after": "oklch(0.809 0.105 251.813)",
+		"reason": "Artefact: the Overview gallery borrowed utilities the library no longer leaks (approved with the story-file scope)"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "caret-color",
+		"before": "oklab(0.707 -0.0437502 -0.159094)",
+		"after": "oklch(0.809 0.105 251.813)",
+		"reason": "Artefact: the Overview gallery borrowed utilities the library no longer leaks (approved with the story-file scope)"
+	},
+	{
 		"property": "color",
 		"before": "oklab(0.623 -0.0378409 -0.210628)",
-		"after": "oklch(0.707 0.165 254.624)",
-		"reason": "Text colour: section 5 rows \"Texte de ton\" and \"Texte secondaire\", and the ink roles of the judgement calls [dark, before: blue-500]"
+		"after": "oklch(0.809 0.105 251.813)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Text colour: section 5 rows \"Texte de ton\" and \"Texte secondaire\", and the ink roles of the judgement calls [dark, before: blue-500]"
 	},
 	{
 		"property": "background-color",
 		"before": "oklab(0.623 -0.0378409 -0.210628)",
-		"after": "oklch(0.707 0.165 254.624)",
-		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: blue-500]"
+		"after": "oklch(0.809 0.105 251.813)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Judgement calls: selected, item-active and surface fills [dark, before: blue-500]"
 	},
 	{
 		"property": "border-top-color",
 		"before": "oklab(0.623 -0.0378409 -0.210628)",
-		"after": "oklch(0.707 0.165 254.624)",
-		"reason": "Section 5 / judgement calls: surface borders (border, border-strong, border-overlay) and selected borders [dark, before: blue-500]"
+		"after": "oklch(0.809 0.105 251.813)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Section 5 / judgement calls: surface borders (border, border-strong, border-overlay) and selected borders [dark, before: blue-500]"
 	},
 	{
 		"property": "border-right-color",
 		"before": "oklab(0.623 -0.0378409 -0.210628)",
-		"after": "oklch(0.707 0.165 254.624)",
-		"reason": "Section 5 / judgement calls: surface borders (border, border-strong, border-overlay) and selected borders [dark, before: blue-500]"
+		"after": "oklch(0.809 0.105 251.813)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Section 5 / judgement calls: surface borders (border, border-strong, border-overlay) and selected borders [dark, before: blue-500]"
 	},
 	{
 		"property": "border-bottom-color",
 		"before": "oklab(0.623 -0.0378409 -0.210628)",
-		"after": "oklch(0.707 0.165 254.624)",
-		"reason": "Section 5 / judgement calls: surface borders (border, border-strong, border-overlay) and selected borders [dark, before: blue-500]"
+		"after": "oklch(0.809 0.105 251.813)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Section 5 / judgement calls: surface borders (border, border-strong, border-overlay) and selected borders [dark, before: blue-500]"
 	},
 	{
 		"property": "border-left-color",
 		"before": "oklab(0.623 -0.0378409 -0.210628)",
-		"after": "oklch(0.707 0.165 254.624)",
-		"reason": "Section 5 / judgement calls: surface borders (border, border-strong, border-overlay) and selected borders [dark, before: blue-500]"
+		"after": "oklch(0.809 0.105 251.813)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Section 5 / judgement calls: surface borders (border, border-strong, border-overlay) and selected borders [dark, before: blue-500]"
 	},
 	{
 		"property": "outline-color",
 		"before": "oklab(0.623 -0.0378409 -0.210628)",
-		"after": "oklch(0.707 0.165 254.624)",
-		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: blue-500]"
+		"after": "oklch(0.809 0.105 251.813)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: blue-500]"
 	},
 	{
 		"property": "text-decoration-color",
 		"before": "oklab(0.623 -0.0378409 -0.210628)",
-		"after": "oklch(0.707 0.165 254.624)",
-		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: blue-500]"
+		"after": "oklch(0.809 0.105 251.813)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: blue-500]"
 	},
 	{
 		"property": "caret-color",
 		"before": "oklab(0.623 -0.0378409 -0.210628)",
-		"after": "oklch(0.707 0.165 254.624)",
-		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: blue-500]"
+		"after": "oklch(0.809 0.105 251.813)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: blue-500]"
 	},
 	{
 		"property": "color",
 		"before": "oklab(0.828 0.018348 0.188107)",
-		"after": "oklch(0.852 0.199 91.936)",
-		"reason": "Text colour: section 5 rows \"Texte de ton\" and \"Texte secondaire\", and the ink roles of the judgement calls [dark, before: amber-400]"
+		"after": "oklch(0.905 0.182 98.111)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Text colour: section 5 rows \"Texte de ton\" and \"Texte secondaire\", and the ink roles of the judgement calls [dark, before: amber-400]"
 	},
 	{
 		"property": "border-top-color",
 		"before": "oklab(0.828 0.018348 0.188107)",
-		"after": "oklch(0.852 0.199 91.936)",
-		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: amber-400]"
+		"after": "oklch(0.905 0.182 98.111)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: amber-400]"
 	},
 	{
 		"property": "border-right-color",
 		"before": "oklab(0.828 0.018348 0.188107)",
-		"after": "oklch(0.852 0.199 91.936)",
-		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: amber-400]"
+		"after": "oklch(0.905 0.182 98.111)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: amber-400]"
 	},
 	{
 		"property": "border-bottom-color",
 		"before": "oklab(0.828 0.018348 0.188107)",
-		"after": "oklch(0.852 0.199 91.936)",
-		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: amber-400]"
+		"after": "oklch(0.905 0.182 98.111)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: amber-400]"
 	},
 	{
 		"property": "border-left-color",
 		"before": "oklab(0.828 0.018348 0.188107)",
-		"after": "oklch(0.852 0.199 91.936)",
-		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: amber-400]"
+		"after": "oklch(0.905 0.182 98.111)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: amber-400]"
 	},
 	{
 		"property": "outline-color",
 		"before": "oklab(0.828 0.018348 0.188107)",
-		"after": "oklch(0.852 0.199 91.936)",
-		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: amber-400]"
+		"after": "oklch(0.905 0.182 98.111)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: amber-400]"
 	},
 	{
 		"property": "text-decoration-color",
 		"before": "oklab(0.828 0.018348 0.188107)",
-		"after": "oklch(0.852 0.199 91.936)",
-		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: amber-400]"
+		"after": "oklch(0.905 0.182 98.111)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: amber-400]"
 	},
 	{
 		"property": "caret-color",
 		"before": "oklab(0.828 0.018348 0.188107)",
-		"after": "oklch(0.852 0.199 91.936)",
-		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: amber-400]"
+		"after": "oklch(0.905 0.182 98.111)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: amber-400]"
 	},
 	{
 		"property": "background-color",
@@ -1755,30 +1783,6 @@
 		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [light, before: green-600]"
 	},
 	{
-		"property": "border-top-color",
-		"before": "oklab(0.852 -0.00672284 0.198886)",
-		"after": "oklch(0.905 0.182 98.111)",
-		"reason": "Section 5: the border of a tone is T-border (dark: T-800) [light, before: yellow-400]"
-	},
-	{
-		"property": "border-right-color",
-		"before": "oklab(0.852 -0.00672284 0.198886)",
-		"after": "oklch(0.905 0.182 98.111)",
-		"reason": "Section 5: the border of a tone is T-border (dark: T-800) [light, before: yellow-400]"
-	},
-	{
-		"property": "border-bottom-color",
-		"before": "oklab(0.852 -0.00672284 0.198886)",
-		"after": "oklch(0.905 0.182 98.111)",
-		"reason": "Section 5: the border of a tone is T-border (dark: T-800) [light, before: yellow-400]"
-	},
-	{
-		"property": "border-left-color",
-		"before": "oklab(0.852 -0.00672284 0.198886)",
-		"after": "oklch(0.905 0.182 98.111)",
-		"reason": "Section 5: the border of a tone is T-border (dark: T-800) [light, before: yellow-400]"
-	},
-	{
 		"property": "color",
 		"before": "oklab(0.681 0.0396466 0.157074)",
 		"after": "oklch(0.554 0.135 66.442)",
@@ -1882,6 +1886,12 @@
 	},
 	{
 		"property": "background-color",
+		"before": "oklab(0.707 -0.00331825 -0.0217483)",
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [light, before: gray-400]"
+	},
+	{
+		"property": "background-color",
 		"before": "oklab(0.446 -0.00684951 -0.0292076)",
 		"after": "oklch(0.373 0.034 259.733)",
 		"reason": "Judgement calls: selected, item-active and surface fills [light, before: gray-600]"
@@ -1932,26 +1942,26 @@
 	{
 		"property": "border-top-color",
 		"before": "oklab(0.577 0.217662 0.112464)",
-		"after": "oklch(0.704 0.191 22.216)",
-		"reason": "Section 5: the border of an invalid field is danger-ink [dark, before: red-600]"
+		"after": "oklch(0.808 0.114 19.571)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Section 5: the border of an invalid field is danger-ink [dark, before: red-600]"
 	},
 	{
 		"property": "border-right-color",
 		"before": "oklab(0.577 0.217662 0.112464)",
-		"after": "oklch(0.704 0.191 22.216)",
-		"reason": "Section 5: the border of an invalid field is danger-ink [dark, before: red-600]"
+		"after": "oklch(0.808 0.114 19.571)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Section 5: the border of an invalid field is danger-ink [dark, before: red-600]"
 	},
 	{
 		"property": "border-bottom-color",
 		"before": "oklab(0.577 0.217662 0.112464)",
-		"after": "oklch(0.704 0.191 22.216)",
-		"reason": "Section 5: the border of an invalid field is danger-ink [dark, before: red-600]"
+		"after": "oklch(0.808 0.114 19.571)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Section 5: the border of an invalid field is danger-ink [dark, before: red-600]"
 	},
 	{
 		"property": "border-left-color",
 		"before": "oklab(0.577 0.217662 0.112464)",
-		"after": "oklch(0.704 0.191 22.216)",
-		"reason": "Section 5: the border of an invalid field is danger-ink [dark, before: red-600]"
+		"after": "oklch(0.808 0.114 19.571)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade; Section 5: the border of an invalid field is danger-ink [dark, before: red-600]"
 	},
 	{
 		"property": "color",
@@ -2038,42 +2048,6 @@
 		"reason": "Artefact: the Overview gallery borrowed utilities the library no longer leaks (approved with the story-file scope)"
 	},
 	{
-		"property": "color",
-		"before": "oklab(0.21 -0.00316128 -0.0338527)",
-		"after": "oklch(0.967 0.003 264.542)",
-		"reason": "Text colour: section 5 rows \"Texte de ton\" and \"Texte secondaire\", and the ink roles of the judgement calls [dark, before: gray-900]"
-	},
-	{
-		"property": "outline-color",
-		"before": "oklab(0.21 -0.00316128 -0.0338527)",
-		"after": "oklch(0.967 0.003 264.542)",
-		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: gray-900]"
-	},
-	{
-		"property": "text-decoration-color",
-		"before": "oklab(0.21 -0.00316128 -0.0338527)",
-		"after": "oklch(0.967 0.003 264.542)",
-		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: gray-900]"
-	},
-	{
-		"property": "caret-color",
-		"before": "oklab(0.21 -0.00316128 -0.0338527)",
-		"after": "oklch(0.967 0.003 264.542)",
-		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: gray-900]"
-	},
-	{
-		"property": "box-shadow",
-		"before": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.21 -0.00316128 -0.0338527) 0px 0px 0px 2px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
-		"after": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0.967 0.003 264.542) 0px 0px 0px 2px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
-		"reason": "Fixed line: the focus ring of an invalid Switch is the focus-invalid colour (one ring colour per state); colours written differently are not listed"
-	},
-	{
-		"property": "background-color",
-		"before": "oklab(0.872 -0.00202138 -0.00979357)",
-		"after": "oklch(0.551 0.027 264.364)",
-		"reason": "Section 5: pressed and hover fills follow T-hover and T-active [dark, before: gray-300]"
-	},
-	{
 		"storyFile": "src/overview/overview.stories.tsx",
 		"property": "color",
 		"before": "oklab(0.623 -0.0378409 -0.210628)",
@@ -2143,12 +2117,6 @@
 		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [light, before: yellow-600]"
 	},
 	{
-		"property": "box-shadow",
-		"before": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.999994 0.0000455678 0.0000200868) 0px 0px 0px 2px, oklab(0.623 -0.0378409 -0.210628) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
-		"after": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 2px, oklch(0.637 0.237 25.331) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
-		"reason": "Fixed line: the focus ring of an invalid Switch is the focus-invalid colour (one ring colour per state); colours written differently are not listed"
-	},
-	{
 		"property": "border-top-color",
 		"before": "rgb(147, 197, 253)",
 		"after": "oklch(0.809 0.105 251.813)",
@@ -2202,6 +2170,12 @@
 		"before": "oklab(0.723 -0.18885 0.110891 / 0.3)",
 		"after": "oklch(0.448 0.119 151.328)",
 		"reason": "Section 5: the border of a tone is T-border (dark: T-800) [dark, before: green-500@30%]"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.707 -0.0437502 -0.159094 / 0.25)",
+		"after": "oklab(0.809 -0.0327725 -0.0997545 / 0.25)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade (SplitButton divider mixes the text colour); Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: blue-400]"
 	},
 	{
 		"property": "background-color",
@@ -2693,40 +2667,6 @@
 		"reason": "IconColorSlot: the element at this path is now the display: contents wrapper, the icon itself moved one level down (Fixed line: library icon colours hold on app icon classes)"
 	},
 	{
-		"storyFile": "src/overview/overview.stories.tsx",
-		"property": "color",
-		"before": "oklab(0.809 -0.0327725 -0.0997545)",
-		"after": "oklch(0.707 0.165 254.624)",
-		"reason": "Artefact: the Overview gallery borrowed utilities the library no longer leaks (approved with the story-file scope)"
-	},
-	{
-		"storyFile": "src/overview/overview.stories.tsx",
-		"property": "outline-color",
-		"before": "oklab(0.809 -0.0327725 -0.0997545)",
-		"after": "oklch(0.707 0.165 254.624)",
-		"reason": "Artefact: the Overview gallery borrowed utilities the library no longer leaks (approved with the story-file scope)"
-	},
-	{
-		"storyFile": "src/overview/overview.stories.tsx",
-		"property": "text-decoration-color",
-		"before": "oklab(0.809 -0.0327725 -0.0997545)",
-		"after": "oklch(0.707 0.165 254.624)",
-		"reason": "Artefact: the Overview gallery borrowed utilities the library no longer leaks (approved with the story-file scope)"
-	},
-	{
-		"storyFile": "src/overview/overview.stories.tsx",
-		"property": "caret-color",
-		"before": "oklab(0.809 -0.0327725 -0.0997545)",
-		"after": "oklch(0.707 0.165 254.624)",
-		"reason": "Artefact: the Overview gallery borrowed utilities the library no longer leaks (approved with the story-file scope)"
-	},
-	{
-		"property": "background-color",
-		"before": "oklab(0.871 -0.13533 0.0646971)",
-		"after": "oklch(0.792 0.209 151.711)",
-		"reason": "Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: green-300]"
-	},
-	{
 		"property": "border-top-color",
 		"before": "oklab(0.795 0.0126846 0.183562 / 0.3)",
 		"after": "oklch(0.476 0.114 61.907)",
@@ -2749,6 +2689,16 @@
 		"before": "oklab(0.795 0.0126846 0.183562 / 0.3)",
 		"after": "oklch(0.476 0.114 61.907)",
 		"reason": "Section 5: the border of a tone is T-border (dark: T-800) [dark, before: yellow-500@30%]"
+	},
+	{
+		"storyFile": "src/components/switch/switch.stories.tsx",
+		"kind": "story-only-in-head",
+		"reason": "IconColorSlot: a display: contents wrapper now carries the library colour of the icon, so the icon moves one level down (Fixed line: library icon colours hold on app icon classes)"
+	},
+	{
+		"storyFile": "src/components/button/button.stories.tsx",
+		"kind": "story-only-in-head",
+		"reason": "IconColorSlot: a display: contents wrapper now carries the library colour of the icon, so the icon moves one level down (Fixed line: library icon colours hold on app icon classes)"
 	},
 	{
 		"storyFile": "src/overview/overview.stories.tsx",
@@ -2959,91 +2909,63 @@
 		"storyFile": "src/overview/overview.stories.tsx",
 		"property": "color",
 		"before": "oklab(0.623 -0.0378409 -0.210628)",
-		"after": "oklch(0.707 0.165 254.624)",
+		"after": "oklch(0.809 0.105 251.813)",
 		"reason": "Artefact: the Overview gallery borrowed utilities the library no longer leaks (approved with the story-file scope)"
 	},
 	{
 		"storyFile": "src/overview/overview.stories.tsx",
 		"property": "background-color",
 		"before": "oklab(0.623 -0.0378409 -0.210628)",
-		"after": "oklch(0.707 0.165 254.624)",
+		"after": "oklch(0.809 0.105 251.813)",
 		"reason": "Artefact: the Overview gallery borrowed utilities the library no longer leaks (approved with the story-file scope)"
 	},
 	{
 		"storyFile": "src/overview/overview.stories.tsx",
 		"property": "border-top-color",
 		"before": "oklab(0.623 -0.0378409 -0.210628)",
-		"after": "oklch(0.707 0.165 254.624)",
+		"after": "oklch(0.809 0.105 251.813)",
 		"reason": "Artefact: the Overview gallery borrowed utilities the library no longer leaks (approved with the story-file scope)"
 	},
 	{
 		"storyFile": "src/overview/overview.stories.tsx",
 		"property": "border-right-color",
 		"before": "oklab(0.623 -0.0378409 -0.210628)",
-		"after": "oklch(0.707 0.165 254.624)",
+		"after": "oklch(0.809 0.105 251.813)",
 		"reason": "Artefact: the Overview gallery borrowed utilities the library no longer leaks (approved with the story-file scope)"
 	},
 	{
 		"storyFile": "src/overview/overview.stories.tsx",
 		"property": "border-bottom-color",
 		"before": "oklab(0.623 -0.0378409 -0.210628)",
-		"after": "oklch(0.707 0.165 254.624)",
+		"after": "oklch(0.809 0.105 251.813)",
 		"reason": "Artefact: the Overview gallery borrowed utilities the library no longer leaks (approved with the story-file scope)"
 	},
 	{
 		"storyFile": "src/overview/overview.stories.tsx",
 		"property": "border-left-color",
 		"before": "oklab(0.623 -0.0378409 -0.210628)",
-		"after": "oklch(0.707 0.165 254.624)",
+		"after": "oklch(0.809 0.105 251.813)",
 		"reason": "Artefact: the Overview gallery borrowed utilities the library no longer leaks (approved with the story-file scope)"
 	},
 	{
 		"storyFile": "src/overview/overview.stories.tsx",
 		"property": "outline-color",
 		"before": "oklab(0.623 -0.0378409 -0.210628)",
-		"after": "oklch(0.707 0.165 254.624)",
+		"after": "oklch(0.809 0.105 251.813)",
 		"reason": "Artefact: the Overview gallery borrowed utilities the library no longer leaks (approved with the story-file scope)"
 	},
 	{
 		"storyFile": "src/overview/overview.stories.tsx",
 		"property": "text-decoration-color",
 		"before": "oklab(0.623 -0.0378409 -0.210628)",
-		"after": "oklch(0.707 0.165 254.624)",
+		"after": "oklch(0.809 0.105 251.813)",
 		"reason": "Artefact: the Overview gallery borrowed utilities the library no longer leaks (approved with the story-file scope)"
 	},
 	{
 		"storyFile": "src/overview/overview.stories.tsx",
 		"property": "caret-color",
 		"before": "oklab(0.623 -0.0378409 -0.210628)",
-		"after": "oklch(0.707 0.165 254.624)",
-		"reason": "Artefact: the Overview gallery borrowed utilities the library no longer leaks (approved with the story-file scope)"
-	},
-	{
-		"storyFile": "src/overview/overview.stories.tsx",
-		"property": "border-top-color",
-		"before": "oklab(0.809 -0.0327725 -0.0997545)",
-		"after": "oklch(0.707 0.165 254.624)",
-		"reason": "Artefact: the Overview gallery borrowed utilities the library no longer leaks (approved with the story-file scope)"
-	},
-	{
-		"storyFile": "src/overview/overview.stories.tsx",
-		"property": "border-right-color",
-		"before": "oklab(0.809 -0.0327725 -0.0997545)",
-		"after": "oklch(0.707 0.165 254.624)",
-		"reason": "Artefact: the Overview gallery borrowed utilities the library no longer leaks (approved with the story-file scope)"
-	},
-	{
-		"storyFile": "src/overview/overview.stories.tsx",
-		"property": "border-bottom-color",
-		"before": "oklab(0.809 -0.0327725 -0.0997545)",
-		"after": "oklch(0.707 0.165 254.624)",
-		"reason": "Artefact: the Overview gallery borrowed utilities the library no longer leaks (approved with the story-file scope)"
-	},
-	{
-		"storyFile": "src/overview/overview.stories.tsx",
-		"property": "border-left-color",
-		"before": "oklab(0.809 -0.0327725 -0.0997545)",
-		"after": "oklch(0.707 0.165 254.624)",
+		"after": "oklch(0.809 0.105 251.813)",
 		"reason": "Artefact: the Overview gallery borrowed utilities the library no longer leaks (approved with the story-file scope)"
 	},
 	{
@@ -3053,10 +2975,22 @@
 		"reason": "Fixed line: the focus ring of an invalid Switch is the focus-invalid colour (one ring colour per state); colours written differently are not listed"
 	},
 	{
-		"property": "box-shadow",
-		"before": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.21 -0.00316128 -0.0338527) 0px 0px 0px 2px, oklab(0.623 -0.0378409 -0.210628) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
-		"after": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0.21 0.034 264.665) 0px 0px 0px 2px, oklch(0.637 0.237 25.331) 0px 0px 0px 4px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
-		"reason": "Fixed line: the focus ring of an invalid Switch is the focus-invalid colour (one ring colour per state); colours written differently are not listed"
+		"property": "border-left-color",
+		"before": "oklab(0.704 0.176821 0.072217 / 0.25)",
+		"after": "oklab(0.808 0.107414 0.0381871 / 0.25)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade (SplitButton divider mixes the text colour); Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: red-400]"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.792 -0.184039 0.0990491 / 0.25)",
+		"after": "oklab(0.871 -0.13533 0.0646971 / 0.25)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade (SplitButton divider mixes the text colour); Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: green-400]"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.852 -0.00672284 0.198886 / 0.25)",
+		"after": "oklab(0.905 -0.0256786 0.180179 / 0.25)",
+		"reason": "Decision 5 of 30/11: dark T-ink is the 300 shade (SplitButton divider mixes the text colour); Colour that follows the text colour (currentColor: caret, decoration, outline, icon masks) [dark, before: yellow-400]"
 	},
 	{
 		"storyFile": "src/overview/overview.stories.tsx",
@@ -3158,6 +3092,34 @@
 	},
 	{
 		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-top-color",
+		"before": "oklab(0.707 -0.0437502 -0.159094)",
+		"after": "oklch(0.809 0.105 251.813)",
+		"reason": "Artefact: the Overview gallery borrowed utilities the library no longer leaks (approved with the story-file scope)"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-right-color",
+		"before": "oklab(0.707 -0.0437502 -0.159094)",
+		"after": "oklch(0.809 0.105 251.813)",
+		"reason": "Artefact: the Overview gallery borrowed utilities the library no longer leaks (approved with the story-file scope)"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-bottom-color",
+		"before": "oklab(0.707 -0.0437502 -0.159094)",
+		"after": "oklch(0.809 0.105 251.813)",
+		"reason": "Artefact: the Overview gallery borrowed utilities the library no longer leaks (approved with the story-file scope)"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-left-color",
+		"before": "oklab(0.707 -0.0437502 -0.159094)",
+		"after": "oklch(0.809 0.105 251.813)",
+		"reason": "Artefact: the Overview gallery borrowed utilities the library no longer leaks (approved with the story-file scope)"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
 		"property": "background-color",
 		"before": "oklab(0.373 -0.00606001 -0.0334556)",
 		"after": "oklab(0.373 -0.00605999 -0.0334556 / 0.5)",
@@ -3196,13 +3158,6 @@
 		"property": "background-color",
 		"before": "oklab(0.707 -0.0437502 -0.159094)",
 		"after": "oklch(0.623 0.214 259.815)",
-		"reason": "Artefact: the Overview gallery borrowed utilities the library no longer leaks (approved with the story-file scope)"
-	},
-	{
-		"storyFile": "src/overview/overview.stories.tsx",
-		"property": "background-color",
-		"before": "oklab(0.623 -0.0378409 -0.210628 / 0.2)",
-		"after": "oklab(0.282 -0.00327904 -0.0909409 / 0.25)",
 		"reason": "Artefact: the Overview gallery borrowed utilities the library no longer leaks (approved with the story-file scope)"
 	},
 	{
