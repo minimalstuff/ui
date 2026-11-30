@@ -42,13 +42,13 @@ const VARIANT_TOKENS: Record<TabsVariant, VariantTokens> = {
 		byOrientation: {
 			horizontal: {
 				list: `ms-gap-1 ms-border-b ${SURFACE_BORDER}`,
-				tab: '-ms-mb-px ms-border-b-2',
+				tab: '-ms-mb-[var(--ms-border-width)] ms-border-b-thick',
 				indicator:
 					'ms-absolute ms-inset-x-0 -ms-bottom-0.5 ms-h-0.5 ms-bg-selected',
 			},
 			vertical: {
 				list: `ms-gap-1 ms-border-r ${SURFACE_BORDER}`,
-				tab: 'ms-border-r-2',
+				tab: 'ms-border-r-thick',
 				indicator:
 					'ms-absolute ms-inset-y-0 -ms-right-0.5 ms-w-0.5 ms-bg-selected',
 			},
@@ -79,7 +79,8 @@ export const TAB_ICON_SIZE_CLASSES: Record<ControlSize, string> = {
 	lg: 'ms-w-5 ms-h-5',
 };
 
-const INSET_FOCUS_OUTLINE_OFFSET = 'focus-visible:-ms-outline-offset-2';
+const INSET_FOCUS_OUTLINE_OFFSET =
+	'focus-visible:ms-outline-offset-focus-width-inward';
 
 const FOCUS_OUTLINE_BY_ORIENTATION: Record<TabsOrientation, string> = {
 	horizontal: clsx(
@@ -87,7 +88,7 @@ const FOCUS_OUTLINE_BY_ORIENTATION: Record<TabsOrientation, string> = {
 		BUTTON_COLOR_TOKENS.primary.focusOutline
 	),
 	vertical: clsx(
-		'ms-outline-hidden focus-visible:ms-outline-2',
+		'ms-outline-hidden focus-visible:ms-outline-focus-width',
 		INSET_FOCUS_OUTLINE_OFFSET,
 		BUTTON_COLOR_TOKENS.primary.focusOutline
 	),

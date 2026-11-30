@@ -27,10 +27,10 @@ const STYLESHEET_PATH = 'dist/minimalstuff-ui.css';
 const UN_PROPERTY_SNAPSHOT_PATH = 'scripts/un_property_snapshot.json';
 const DETAILS_FLAG = '--details';
 const UPDATE_SNAPSHOT_FLAG = '--update-snapshot';
-/** The stylesheet size of the token migration (83.4 KB, 12.9 KB gzipped) plus about 5 %. */
+/** The stylesheet size of the token migration (83.4 KB, 12.9 KB gzipped) plus about 5 %, raised for the radius families and the width rules. */
 const STYLESHEET_BUDGET = {
-	maximumRawBytes: 87_600,
-	maximumGzipBytes: 13_600,
+	maximumRawBytes: 88_000,
+	maximumGzipBytes: 13_900,
 };
 
 const RULE_EXPLANATIONS: Readonly<Record<StyleTokenRule, string>> = {

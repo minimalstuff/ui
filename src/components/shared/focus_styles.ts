@@ -8,17 +8,17 @@
 
 /** Pair with a `focus-visible:outline-*` colour from `BUTTON_COLOR_TOKENS`. */
 export const BUTTON_FOCUS_OUTLINE =
-	'ms-outline-hidden focus-visible:ms-outline-2 focus-visible:ms-outline-offset-2';
+	'ms-outline-hidden focus-visible:ms-outline-focus-width focus-visible:ms-outline-offset-focus-width';
 
 /** Pair with exactly one of the two ring colours below: both would compete for `--un-ring-color`. */
 export const FIELD_FOCUS_RING =
-	'focus:ms-outline-hidden focus:ms-ring-2 focus:ms-border-transparent';
+	'focus:ms-outline-hidden focus:ms-ring-focus-width focus:ms-border-transparent';
 export const FIELD_FOCUS_RING_COLOR = 'focus:ms-ring-focus';
 export const FIELD_FOCUS_RING_ERROR = 'focus:ms-ring-focus-invalid';
 
 /** Pair with one of the two colours below, which are mutually exclusive. */
 export const CONTROL_FOCUS_RING =
-	'has-[:focus-visible]:ms-outline-hidden has-[:focus-visible]:ms-ring-2 has-[:focus-visible]:ms-ring-offset-2 has-[:focus-visible]:ms-ring-offset-focus-offset';
+	'has-[:focus-visible]:ms-outline-hidden has-[:focus-visible]:ms-ring-focus-width has-[:focus-visible]:ms-ring-offset-focus-width has-[:focus-visible]:ms-ring-offset-focus-offset';
 export const CONTROL_FOCUS_RING_COLOR = 'has-[:focus-visible]:ms-ring-focus';
 export const CONTROL_FOCUS_RING_ERROR_COLOR =
 	'has-[:focus-visible]:ms-ring-focus-invalid';
@@ -28,11 +28,11 @@ export const CONTROL_FOCUS_RING_ERROR_COLOR =
  * the outline follows `focus-visible`.
  */
 export const ACTIVE_ITEM_FOCUS_OUTLINE =
-	'ms-outline-hidden focus-visible:ms-outline-2 focus-visible:-ms-outline-offset-2 focus-visible:ms-outline-focus';
+	'ms-outline-hidden focus-visible:ms-outline-focus-width focus-visible:ms-outline-offset-focus-width-inward focus-visible:ms-outline-focus';
 
 /**
  * `Combobox`/`MultiCombobox` listbox options. The active option never gets DOM
  * focus (`aria-activedescendant`), so apply this whenever it is active.
  */
 export const ACTIVE_OPTION_OUTLINE =
-	'ms-outline-2 -ms-outline-offset-2 ms-outline-focus';
+	'ms-outline-focus-width ms-outline-offset-focus-width-inward ms-outline-focus';

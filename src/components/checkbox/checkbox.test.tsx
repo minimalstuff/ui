@@ -103,7 +103,7 @@ describe('Checkbox', () => {
 	test('unstyled variant drops the default box styling', () => {
 		render(<Checkbox label="Accept terms" unstyled />);
 		const box = screen.getByRole('checkbox').nextElementSibling;
-		expect(box).not.toHaveClass('ms-border-2');
+		expect(box).not.toHaveClass('ms-border-thick');
 	});
 
 	test('shrinks to content width by default', () => {

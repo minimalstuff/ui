@@ -24,7 +24,7 @@ export function MultiComboboxCheckbox({
 			className={clsx(
 				'ms-flex ms-h-4 ms-w-4 ms-shrink-0 ms-items-center ms-justify-center',
 				!unstyled && [
-					'ms-border-2',
+					'ms-border-thick',
 					getRadiusClass(radius, 'selector'),
 					isSelected
 						? clsx('ms-border-selected', SELECTED_FILL)

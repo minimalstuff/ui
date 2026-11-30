@@ -40,12 +40,34 @@ function isColorValue(value: string): boolean {
 	return COMPOSITION_ONLY.test(remainder);
 }
 
+function stripWidthArithmetic(value: string): string {
+	return value
+		.replace(/\bcalc\b/g, '')
+		.replace(/[+*]/g, '')
+		.replace(/(?<![\w.])-?1(?![\w.])/g, '');
+}
+
+function isWidthExpression(value: string, constant: RegExp): boolean {
+	if (constant.test(value.trim())) return true;
+	return isTokenComposition(stripWidthArithmetic(value));
+}
+
+function isShadowValue(value: string): boolean {
+	if (/^none$/.test(value.trim())) return true;
+	const remainder = stripTokenReads(value)
+		.replace(TRANSPARENT_HEXADECIMAL, '')
+		.replace(/(?<![\w.])0(?:px)?(?![\w.])/g, '');
+	return COMPOSITION_ONLY.test(stripWidthArithmetic(remainder));
+}
+
 function isTokenOrConstant(value: string, constant: RegExp): boolean {
 	return isTokenComposition(value) || constant.test(value.trim());
 }
 
 function isSpacingValue(value: string): boolean {
-	const remainder = stripTokenReads(value.replace(SPACING_STEP, ''));
+	const remainder = stripTokenReads(
+		stripWidthArithmetic(value.replace(SPACING_STEP, ''))
+	);
 	return COMPOSITION_ONLY.test(remainder) || /^(?:0|auto)$/.test(remainder);
 }
 
@@ -67,12 +89,13 @@ export function isStyleValueAllowed(
 				WIDE_RADIUS.test(value.trim())
 			);
 		case 'border-width':
+			return isWidthExpression(value, STRUCTURAL_CONSTANT);
 		case 'typography':
 			return isTokenOrConstant(value, STRUCTURAL_CONSTANT);
 		case 'effect':
 			return isTokenOrConstant(value, EFFECT_CONSTANT);
 		case 'shadow':
-			return isTokenOrConstant(value, /^none$/);
+			return isShadowValue(value);
 		case 'spacing':
 			return isSpacingValue(value);
 		case 'motion':

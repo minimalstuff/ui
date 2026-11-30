@@ -71,7 +71,7 @@ export function RadioOptionRow({
 			indicator={
 				<span
 					className={clsx(
-						'ms-mt-0.5 ms-flex ms-h-4 ms-w-4 ms-shrink-0 ms-items-center ms-justify-center ms-rounded-pill ms-border-2 ms-transition-colors ms-duration-150',
+						'ms-mt-0.5 ms-flex ms-h-4 ms-w-4 ms-shrink-0 ms-items-center ms-justify-center ms-rounded-pill ms-border-thick ms-transition-colors ms-duration-150',
 						optionIndicatorBorderClasses({ isSelected, isError })
 					)}
 					aria-hidden

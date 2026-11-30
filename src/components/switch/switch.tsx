@@ -133,10 +133,10 @@ export function Switch({
 						CONTROL_FOCUS_RING,
 						CONTROL_FOCUS_RING_COLOR,
 						!unstyled && [
-							'ms-rounded-pill ms-border-2 ms-border-transparent',
+							'ms-rounded-pill ms-border-thick ms-border-transparent',
 							isChecked ? SELECTED_FILL : 'ms-bg-neutral',
 							error &&
-								'ms-ring-2 not-[:has(:focus-visible)]:ms-ring-focus-invalid',
+								'ms-ring-focus-width not-[:has(:focus-visible)]:ms-ring-focus-invalid',
 						],
 						className
 					)}

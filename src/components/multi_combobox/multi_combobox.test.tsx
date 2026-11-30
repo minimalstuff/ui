@@ -261,8 +261,8 @@ describe('MultiCombobox', () => {
 
 		expect(screen.getByRole('option', { name: 'Option B' })).toHaveClass(
 			'ms-bg-item-active',
-			'ms-outline-2',
-			'-ms-outline-offset-2',
+			'ms-outline-focus-width',
+			'ms-outline-offset-focus-width-inward',
 			'ms-outline-focus'
 		);
 	});

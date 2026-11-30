@@ -50,6 +50,32 @@ test('should allow border widths from tokens and zero only', () => {
 	);
 	expect(isStyleValueAllowed('border-width', '0')).toBe(true);
 	expect(isStyleValueAllowed('border-width', '1px')).toBe(false);
+	expect(isStyleValueAllowed('border-width', '2px')).toBe(false);
+});
+
+test('should allow a negated border width token for an inward outline offset', () => {
+	expect(
+		isStyleValueAllowed(
+			'border-width',
+			'calc(var(--ms-focus-offset-width) * -1)'
+		)
+	).toBe(true);
+	expect(isStyleValueAllowed('border-width', '-2px')).toBe(false);
+});
+
+test('should allow a focus ring built from the focus width tokens', () => {
+	expect(
+		isStyleValueAllowed(
+			'shadow',
+			'var(--un-ring-inset,) 0 0 0 calc(var(--ms-focus-width) + var(--un-ring-offset-width)) var(--un-ring-color,currentColor)'
+		)
+	).toBe(true);
+	expect(
+		isStyleValueAllowed(
+			'shadow',
+			'var(--un-ring-inset,) 0 0 0 calc(2px + var(--un-ring-offset-width)) var(--un-ring-color,currentColor)'
+		)
+	).toBe(false);
 });
 
 test('should allow a shadow from a token or the --un-* composition, and refuse a literal one', () => {

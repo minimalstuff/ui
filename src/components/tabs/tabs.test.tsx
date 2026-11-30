@@ -185,7 +185,7 @@ describe('Tabs', () => {
 	test('tabs carry a focus-visible outline when styled', () => {
 		render(<Tabs items={ITEMS} />);
 		expect(screen.getByRole('tab', { name: 'First' })).toHaveClass(
-			'focus-visible:ms-outline-2'
+			'focus-visible:ms-outline-focus-width'
 		);
 	});
 
@@ -416,7 +416,7 @@ describe('Tabs vertical orientation', () => {
 
 	test('should use an inset focus outline on vertical tabs and panel', () => {
 		render(<Tabs items={ITEMS} orientation="vertical" />);
-		const insetOffset = 'focus-visible:-ms-outline-offset-2';
+		const insetOffset = 'focus-visible:ms-outline-offset-focus-width-inward';
 		expect(screen.getByRole('tab', { name: 'First' })).toHaveClass(insetOffset);
 		expect(screen.getByRole('tabpanel')).toHaveClass(insetOffset);
 	});
@@ -424,7 +424,7 @@ describe('Tabs vertical orientation', () => {
 	test('should keep the outward focus outline on horizontal tabs', () => {
 		render(<Tabs items={ITEMS} />);
 		expect(screen.getByRole('tab', { name: 'First' })).toHaveClass(
-			'focus-visible:ms-outline-offset-2'
+			'focus-visible:ms-outline-offset-focus-width'
 		);
 	});
 

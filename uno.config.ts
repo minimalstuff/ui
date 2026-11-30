@@ -2,6 +2,7 @@ import presetIcons from '@unocss/preset-icons';
 import type { Theme } from '@unocss/preset-wind4';
 import { defineConfig, presetWind4, type Variant } from 'unocss';
 
+import { BORDER_FOCUS_RULES } from '#theme/border_focus_rules.ts';
 import { buildTokenPreflight } from '#theme/build_token_preflight.ts';
 import { buildUnRegistrations } from '#theme/build_un_registrations.ts';
 import { isolatePresetRules } from '#theme/isolate_preset_rules.ts';
@@ -42,6 +43,7 @@ const interactiveVariant: Variant = (matcher) => {
 export default defineConfig<Theme>({
 	mergeSelectors: false,
 	shortcuts: LIBRARY_SHORTCUTS,
+	rules: [...BORDER_FOCUS_RULES],
 	extendTheme: (theme) => {
 		theme.colors = { ...LIBRARY_COLORS };
 		theme.animation = { ...LIBRARY_ANIMATION };

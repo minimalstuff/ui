@@ -253,7 +253,7 @@ export function Checkbox({
 							'ms-flex ms-h-5 ms-w-5 ms-items-center ms-justify-center ms-transition-all ms-duration-200',
 							!unstyled && [
 								getRadiusClass(radius, 'selector'),
-								'ms-border-2',
+								'ms-border-thick',
 								error
 									? FIELD_ERROR_BORDER
 									: isFilled

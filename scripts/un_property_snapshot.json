@@ -88,12 +88,6 @@
 		"inherits": "false"
 	},
 	{
-		"name": "--un-outline-style",
-		"syntax": "\"*\"",
-		"inherits": "false",
-		"initialValue": "solid"
-	},
-	{
 		"name": "--un-ring-color",
 		"syntax": "\"*\"",
 		"inherits": "false"

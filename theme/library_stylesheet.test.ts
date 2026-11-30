@@ -63,9 +63,31 @@ test('should read a radius family token through the rounded utilities and their 
 	expect(css).toContain('border-top-right-radius:var(--ms-radius-dialog)');
 });
 
+test('should read the border and focus width tokens instead of presetWind4 lengths', async () => {
+	const { css } = await generateCss(
+		'ms-border ms-border-b-thick ms-ring-focus-width ms-outline-focus-width focus-visible:ms-outline-offset-focus-width-inward'
+	);
+
+	expect(css).toContain('border-width:var(--ms-border-width)');
+	expect(css).toContain('border-bottom-width:var(--ms-border-width-thick)');
+	expect(css).toContain(
+		'calc(var(--ms-focus-width) + var(--un-ring-offset-width))'
+	);
+	expect(css).toContain('outline-width:var(--ms-focus-width)');
+	expect(css).toContain('calc(var(--ms-focus-offset-width) * -1)');
+});
+
+test('should keep the forced-colors outline of ms-outline-hidden on the focus tokens', async () => {
+	const { css } = await generateCss('ms-outline-hidden');
+
+	expect(css).toContain('@media (forced-colors: active)');
+	expect(css).toContain('outline-offset:var(--ms-focus-offset-width)');
+	expect(css).not.toContain('2px');
+});
+
 test('should emit no variable outside --ms-* and --un-* for the utilities the library uses', async () => {
 	const { css } = await generateCss(
-		'ms-p-2 ms-bg-primary ms-rounded-lg ms-text-xs ms-transition-colors ms-ring-2 ms-shadow-lg ms-max-w-md ms-leading-relaxed ms-tracking-tight ms-ease-out',
+		'ms-p-2 ms-bg-primary ms-rounded-lg ms-text-xs ms-transition-colors ms-ring-focus-width ms-shadow-lg ms-max-w-md ms-leading-relaxed ms-tracking-tight ms-ease-out',
 		true
 	);
 

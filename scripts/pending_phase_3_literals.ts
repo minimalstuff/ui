@@ -6,8 +6,6 @@ type PendingLiteral = {
 	readonly reason: string;
 };
 
-const BORDER_WIDTHS_REASON =
-	'phase 3: border, outline and ring widths become the --ms-border-width and --ms-focus-width tokens';
 const SHADOWS_REASON =
 	'phase 3: shadows become the --ms-shadow-* tokens, composed through --un-shadow';
 const DIMENSIONS_REASON =
@@ -27,18 +25,6 @@ const TYPOGRAPHY_REASON =
  * value; the phase that migrates a family deletes its entries.
  */
 const PENDING_PHASE_3_LITERALS: readonly PendingLiteral[] = [
-	{
-		propertyClass: 'border-width',
-		value: '-2px',
-		reason: BORDER_WIDTHS_REASON,
-	},
-	{ propertyClass: 'border-width', value: '1px', reason: BORDER_WIDTHS_REASON },
-	{
-		propertyClass: 'border-width',
-		value: '2px solid #0000',
-		reason: BORDER_WIDTHS_REASON,
-	},
-	{ propertyClass: 'border-width', value: '2px', reason: BORDER_WIDTHS_REASON },
 	{ propertyClass: 'dimension', value: '1em', reason: DIMENSIONS_REASON },
 	{ propertyClass: 'dimension', value: '1px', reason: DIMENSIONS_REASON },
 	{ propertyClass: 'dimension', value: '22.5rem', reason: DIMENSIONS_REASON },
@@ -184,24 +170,6 @@ const PENDING_PHASE_3_LITERALS: readonly PendingLiteral[] = [
 	{
 		propertyClass: 'shadow',
 		value: '0 25px 50px -12px var(--un-shadow-color,#00000040)',
-		reason: SHADOWS_REASON,
-	},
-	{
-		propertyClass: 'shadow',
-		value:
-			'var(--un-ring-inset,) 0 0 0 calc(0px + var(--un-ring-offset-width)) var(--un-ring-color,currentColor)',
-		reason: SHADOWS_REASON,
-	},
-	{
-		propertyClass: 'shadow',
-		value:
-			'var(--un-ring-inset,) 0 0 0 calc(2px + var(--un-ring-offset-width)) var(--un-ring-color,currentColor)',
-		reason: SHADOWS_REASON,
-	},
-	{
-		propertyClass: 'shadow',
-		value:
-			'var(--un-ring-inset,) 0 0 0 var(--un-ring-offset-width) var(--un-ring-offset-color)',
 		reason: SHADOWS_REASON,
 	},
 	{ propertyClass: 'spacing', value: '-1px', reason: SAFE_AREA_REASON },

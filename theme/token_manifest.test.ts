@@ -91,6 +91,15 @@ test.each(RADIUS_FAMILY_DEFAULTS)(
 	}
 );
 
+test.each([
+	['--ms-border-width', '1px'],
+	['--ms-border-width-thick', '2px'],
+	['--ms-focus-width', '2px'],
+	['--ms-focus-offset-width', '2px'],
+])('should default %s to the width of today', (name, value) => {
+	expect(findValueToken(name).value).toBe(value);
+});
+
 test('should keep the values presetWind4 emits for scale tokens', () => {
 	expect(findValueToken('--ms-radius-md').value).toBe(theme.radius.md);
 	expect(findValueToken('--ms-radius-xl').value).toBe(theme.radius.xl);

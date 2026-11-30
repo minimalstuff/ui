@@ -182,7 +182,7 @@ describe('Button', () => {
 		test('should add an inset ring cue, not only a darker shade', () => {
 			render(<Button pressed>Bold</Button>);
 			expect(screen.getByRole('button')).toHaveClass(
-				'ms-ring-2',
+				'ms-ring-focus-width',
 				'ms-ring-inset'
 			);
 		});
