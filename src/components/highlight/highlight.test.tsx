@@ -16,10 +16,10 @@ describe('Highlight', () => {
 		expect(screen.getByText('world').tagName).toBe('MARK');
 	});
 
-	test('renders rounded-sm, equivalent to the former rounded, by default', () => {
+	test('reads the mark radius family by default', () => {
 		render(<Highlight text="hello world" ranges={[6, 11]} />);
 		expect(screen.getByText('world')).toHaveClass(
-			'ms-rounded-sm',
+			'ms-rounded-mark',
 			'ms-bg-highlight',
 			'ms-text-on-highlight'
 		);
@@ -34,7 +34,7 @@ describe('Highlight', () => {
 		render(<Highlight unstyled text="hello world" ranges={[6, 11]} />);
 		const mark = screen.getByText('world');
 		expect(mark).not.toHaveClass(
-			'ms-rounded-sm',
+			'ms-rounded-mark',
 			'ms-bg-highlight',
 			'ms-text-on-highlight'
 		);

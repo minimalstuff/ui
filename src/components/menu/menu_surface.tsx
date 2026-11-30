@@ -4,7 +4,7 @@ import { createPortal } from 'react-dom';
 
 import { findTypeaheadIndex } from '#components/menu/find_typeahead_index';
 import { MenuCloseContext } from '#components/menu/menu_context';
-import { RADIUS_CLASSES, type Radius } from '#components/shared/radius';
+import { getRadiusClass, type Radius } from '#components/shared/radius';
 import { OVERLAY_BG, OVERLAY_BORDER } from '#components/shared/surface_tokens';
 
 const ENABLED = ':not(:disabled):not([aria-disabled="true"])';
@@ -17,7 +17,7 @@ interface MenuSurfaceProps {
 	floatingStyles: CSSProperties;
 	isVisible: boolean;
 	isPositioned: boolean;
-	radius: Radius;
+	radius: Radius | undefined;
 	unstyled?: boolean;
 	panelClassName?: string;
 	onClose: () => void;
@@ -202,7 +202,7 @@ export function MenuSurface({
 							'ms-scheme',
 							OVERLAY_BG,
 							OVERLAY_BORDER,
-							RADIUS_CLASSES[radius],
+							getRadiusClass(radius, 'floating'),
 						],
 						panelClassName
 					)}

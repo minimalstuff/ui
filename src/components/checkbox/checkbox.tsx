@@ -17,7 +17,7 @@ import {
 } from '#components/shared/focus_styles';
 import { joinIds } from '#components/shared/join_ids';
 import { optionCardClasses } from '#components/shared/option_card_styles';
-import { RADIUS_CLASSES, type Radius } from '#components/shared/radius';
+import { getRadiusClass, type Radius } from '#components/shared/radius';
 import { RequiredMark } from '#components/shared/required_mark';
 import {
 	CONTROL_BG,
@@ -112,6 +112,7 @@ export interface CheckboxProps extends Omit<
 	indeterminate?: boolean;
 	description?: string | React.ReactNode;
 	error?: string;
+	/** Corner radius. Absent, it reads the `selector` family (`--ms-radius-selector`); a step reads `--ms-radius-<step>`. */
 	radius?: Radius;
 	unstyled?: boolean;
 	fullWidth?: boolean;
@@ -125,7 +126,7 @@ export function Checkbox({
 	indeterminate = false,
 	description,
 	error,
-	radius = 'sm',
+	radius,
 	unstyled = false,
 	fullWidth = false,
 	variant = 'inline',
@@ -180,6 +181,7 @@ export function Checkbox({
 				isError: Boolean(error),
 				isDisabled: props.disabled === true,
 				radius,
+				radiusFamily: 'selector',
 				unstyled,
 			})
 		: clsx(
@@ -203,7 +205,7 @@ export function Checkbox({
 	const checkboxWrapperClassName = clsx(
 		'ms-shrink-0',
 		(hasLabel || !isCardVariant) && 'ms-relative',
-		RADIUS_CLASSES[radius],
+		getRadiusClass(radius, 'selector'),
 		!isCardVariant && [
 			CONTROL_FOCUS_RING,
 			error ? CONTROL_FOCUS_RING_ERROR_COLOR : CONTROL_FOCUS_RING_COLOR,
@@ -250,7 +252,7 @@ export function Checkbox({
 						className={clsx(
 							'ms-flex ms-h-5 ms-w-5 ms-items-center ms-justify-center ms-transition-all ms-duration-200',
 							!unstyled && [
-								RADIUS_CLASSES[radius],
+								getRadiusClass(radius, 'selector'),
 								'ms-border-2',
 								error
 									? FIELD_ERROR_BORDER

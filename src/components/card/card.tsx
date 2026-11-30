@@ -6,7 +6,7 @@ import {
 	type CardHeadingLevel,
 	type CardTitleSize,
 } from '#components/card/card_header';
-import { RADIUS_CLASSES, type Radius } from '#components/shared/radius';
+import { getRadiusClass, type Radius } from '#components/shared/radius';
 import { CONTROL_BG, SURFACE_BORDER } from '#components/shared/surface_tokens';
 
 export type {
@@ -31,6 +31,7 @@ export interface CardProps {
 	headingLevel?: CardHeadingLevel;
 	titleSize?: CardTitleSize;
 	padding?: CardPadding;
+	/** Corner radius. Absent, it reads the `panel` family (`--ms-radius-panel`); a step reads `--ms-radius-<step>`. */
 	radius?: Radius;
 	unstyled?: boolean;
 	className?: string;
@@ -62,7 +63,7 @@ export function Card({
 	headingLevel = 2,
 	titleSize = 'md',
 	padding = 'md',
-	radius = 'lg',
+	radius,
 	unstyled = false,
 	className,
 }: Readonly<CardProps>) {
@@ -78,7 +79,7 @@ export function Card({
 					'ms-scheme ms-border',
 					CONTROL_BG,
 					SURFACE_BORDER,
-					RADIUS_CLASSES[radius],
+					getRadiusClass(radius, 'panel'),
 					PADDING_CLASSES[padding],
 				],
 				className

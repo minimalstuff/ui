@@ -2,7 +2,7 @@ import clsx from 'clsx';
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 
 import { ACTIVE_ITEM_FOCUS_OUTLINE } from '#components/shared/focus_styles';
-import { RADIUS_CLASSES, type Radius } from '#components/shared/radius';
+import { getRadiusClass, type Radius } from '#components/shared/radius';
 
 const LINK_LAYOUT_CLASSES =
 	'ms-group ms-flex ms-min-w-0 ms-flex-1 ms-flex-col ms-items-center ms-justify-center ms-gap-1 ms-text-center';
@@ -28,7 +28,7 @@ export type TabBarLinkProps = Omit<ComponentPropsWithRef<'a'>, 'children'> & {
 	icon: string;
 	/** The short label. It wraps onto a second line instead of being cut off. */
 	children: ReactNode;
-	/** Corners of the pill behind the icon. */
+	/** Corners of the pill behind the icon. Absent, it reads the `pill` family (`--ms-radius-pill`). */
 	radius?: Radius;
 	/** Strips colours, pill and typography, keeping the column layout and the icon size. */
 	unstyled?: boolean;
@@ -45,7 +45,7 @@ export function TabBarLink(tabBarLinkProps: Readonly<TabBarLinkProps>) {
 	const {
 		icon,
 		children,
-		radius = 'full',
+		radius,
 		unstyled = false,
 		className,
 		...rest
@@ -64,7 +64,7 @@ export function TabBarLink(tabBarLinkProps: Readonly<TabBarLinkProps>) {
 				<span
 					className={clsx(
 						PILL_LAYOUT_CLASSES,
-						!unstyled && [PILL_STYLE_CLASSES, RADIUS_CLASSES[radius]]
+						!unstyled && [PILL_STYLE_CLASSES, getRadiusClass(radius, 'pill')]
 					)}
 				>
 					<span className={clsx(icon, 'ms-h-6 ms-w-6')} aria-hidden="true" />

@@ -12,8 +12,7 @@ import {
 } from 'react';
 
 import { TOAST_EXIT_DURATION_MS } from '#components/shared/animation';
-import { type Radius } from '#components/shared/radius';
-import { PANEL_RADIUS_CLASSES } from '#components/shared/radius';
+import { getPanelRadiusClass, type Radius } from '#components/shared/radius';
 import { OVERLAY_BG } from '#components/shared/surface_tokens';
 import { moveFocusOutOfToast } from '#components/toast/toast_focus';
 import { isPersistentDuration } from '#components/toast/toast_styles';
@@ -51,7 +50,7 @@ function ToasterItemView({
 		revision,
 		isClosing,
 	} = entry;
-	const radius = entry.radius ?? toasterRadius ?? 'lg';
+	const radius = entry.radius ?? toasterRadius;
 	const unstyled = entry.unstyled ?? toasterUnstyled ?? false;
 	const dismissToast = useToastStore((state) => state.dismissToast);
 	const removeToast = useToastStore((state) => state.removeToast);
@@ -136,7 +135,7 @@ function ToasterItemView({
 					'ms-shadow-lg',
 					'ms-scheme',
 					OVERLAY_BG,
-					PANEL_RADIUS_CLASSES[radius],
+					getPanelRadiusClass(radius, 'panel'),
 					'ms-toaster-item-transition',
 					TOASTER_ITEM_POSITION_CLASSES[position],
 				]

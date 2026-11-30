@@ -23,7 +23,7 @@ export interface BottomSheetProps {
 	expandable?: boolean;
 	/** Called with the new state when the full-screen button is used, when a drag collapses the sheet, and with `false` when an expanded sheet closes. */
 	onExpandedChange?: (isExpanded: boolean) => void;
-	/** Applied to the top corners only. `full` caps at the panel scale. */
+	/** Applied to the top corners only. `full` caps at the panel scale. Absent, it reads the `dialog` family (`--ms-radius-dialog`). */
 	radius?: Radius;
 	/** Applied to the scrollable body. */
 	className?: string;
@@ -53,7 +53,7 @@ export function BottomSheet({
 	isOpen,
 	onClose,
 	height = 'auto',
-	radius = 'xl',
+	radius,
 	dismissible = true,
 	expandable = false,
 	onExited,

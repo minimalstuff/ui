@@ -95,6 +95,7 @@ interface PopoverBaseProps {
 	align?: PopoverAlign;
 	/** Focused on open instead of the first tabbable element of the panel. */
 	initialFocusRef?: RefObject<HTMLElement | null>;
+	/** Corner radius. Absent, it reads the `floating` family (`--ms-radius-floating`); a step reads `--ms-radius-<step>`. */
 	radius?: Radius;
 	className?: string;
 	/**
@@ -143,7 +144,7 @@ export function Popover({
 	side = 'bottom',
 	align = 'start',
 	initialFocusRef,
-	radius = 'md',
+	radius,
 	unstyled = false,
 	className,
 	panelClassName,

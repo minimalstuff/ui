@@ -6,7 +6,11 @@ import {
 	CONTROL_FOCUS_RING_COLOR,
 	CONTROL_FOCUS_RING_ERROR_COLOR,
 } from '#components/shared/focus_styles';
-import { RADIUS_CLASSES, type Radius } from '#components/shared/radius';
+import {
+	getRadiusClass,
+	type Radius,
+	type RadiusFamily,
+} from '#components/shared/radius';
 import {
 	CONTROL_BORDER,
 	SURFACE_BORDER,
@@ -33,17 +37,19 @@ export function optionCardClasses(options: {
 	isSelected: boolean;
 	isError: boolean;
 	isDisabled: boolean;
-	radius: Radius;
+	radius: Radius | undefined;
+	radiusFamily: RadiusFamily;
 	unstyled: boolean;
 }): string {
-	const { isSelected, isError, isDisabled, radius, unstyled } = options;
+	const { isSelected, isError, isDisabled, radius, radiusFamily, unstyled } =
+		options;
 
 	return clsx(
 		'ms-relative ms-flex ms-items-start ms-gap-3 ms-transition-colors ms-duration-150',
 		CONTROL_FOCUS_RING,
 		isError ? CONTROL_FOCUS_RING_ERROR_COLOR : CONTROL_FOCUS_RING_COLOR,
 		!unstyled && [
-			RADIUS_CLASSES[radius],
+			getRadiusClass(radius, radiusFamily),
 			'ms-border ms-px-3 ms-py-2.5',
 			isSelected
 				? isError

@@ -27,7 +27,7 @@ export function BottomSheetHandle({
 		>
 			<span
 				className={clsx(
-					'ms-block ms-w-9 ms-h-1 ms-rounded-full',
+					'ms-block ms-w-9 ms-h-1 ms-rounded-pill',
 					!unstyled && 'ms-bg-border-strong'
 				)}
 			/>

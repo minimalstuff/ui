@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 
 import { ACTIVE_ITEM_FOCUS_OUTLINE } from '#components/shared/focus_styles';
-import { RADIUS_CLASSES, type Radius } from '#components/shared/radius';
+import { getRadiusClass, type Radius } from '#components/shared/radius';
 
 type MenuItemVariant = 'default' | 'danger';
 
@@ -50,7 +50,7 @@ export function menuItemClasses({
 			VISUAL_CLASSES,
 			VARIANT_CLASSES[variant],
 			hoverClasses[variant],
-			radius && RADIUS_CLASSES[radius],
+			getRadiusClass(radius, 'item'),
 		],
 		stateClasses,
 		className

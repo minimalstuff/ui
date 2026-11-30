@@ -27,7 +27,7 @@ export function ConfirmModalTitle({
 		<div className="ms-flex ms-items-center ms-gap-3">
 			<span
 				className={clsx(
-					'ms-flex ms-h-9 ms-w-9 ms-shrink-0 ms-items-center ms-justify-center ms-rounded-full',
+					'ms-flex ms-h-9 ms-w-9 ms-shrink-0 ms-items-center ms-justify-center ms-rounded-pill',
 					BADGE_COLOR_CLASSES[color]
 				)}
 				aria-hidden="true"

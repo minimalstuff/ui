@@ -28,6 +28,7 @@ export interface CheckboxOptionsProps extends Omit<
 	error?: string;
 	required?: boolean;
 	requiredLabel?: string;
+	/** Corner radius. Absent, it reads the `panel` family (`--ms-radius-panel`); a step reads `--ms-radius-<step>`. */
 	radius?: Radius;
 	unstyled?: boolean;
 	className?: string;
@@ -66,7 +67,7 @@ export function CheckboxOptions({
 	required,
 	requiredLabel,
 	disabled,
-	radius = 'lg',
+	radius,
 	unstyled = false,
 	className,
 	wrapperClassName,

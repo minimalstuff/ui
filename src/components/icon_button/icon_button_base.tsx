@@ -10,7 +10,7 @@ import {
 	type ButtonVariant,
 } from '#components/shared/button_styles';
 import { CONTROL_MIN_SIZE } from '#components/shared/control_min_size';
-import { RADIUS_CLASSES, type Radius } from '#components/shared/radius';
+import { getRadiusClass, type Radius } from '#components/shared/radius';
 import { type ControlSize } from '#components/shared/sizes';
 
 const SIZE_CLASSES: Record<ControlSize, string> = {
@@ -54,6 +54,7 @@ type FlatIconButtonStyle = {
 	unstyled?: boolean | undefined;
 	variant?: ButtonVariant | undefined;
 	color?: ButtonColor | undefined;
+	/** Corner radius. Absent, it reads the `control` family (`--ms-radius-control`); a step reads `--ms-radius-<step>`. */
 	radius?: Radius | undefined;
 };
 
@@ -66,7 +67,7 @@ export function IconButtonBase(iconButtonProps: Readonly<IconButtonBaseProps>) {
 		variant = 'outline',
 		color = 'neutral',
 		size = 'md',
-		radius = 'md',
+		radius,
 		className,
 		children,
 		pressed,
@@ -88,7 +89,7 @@ export function IconButtonBase(iconButtonProps: Readonly<IconButtonBaseProps>) {
 					BUTTON_INTERACTIVE_CLASSES,
 					'ms-border',
 					CONTROL_MIN_SIZE,
-					RADIUS_CLASSES[radius],
+					getRadiusClass(radius, 'control'),
 					SIZE_CLASSES[size],
 					getButtonToneClasses(color, variant, pressed ?? false),
 					tokens.focusOutline,

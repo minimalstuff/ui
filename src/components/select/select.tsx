@@ -8,7 +8,7 @@ import {
 	getFieldStateClasses,
 } from '#components/shared/field_styles';
 import { joinIds } from '#components/shared/join_ids';
-import { RADIUS_CLASSES, type Radius } from '#components/shared/radius';
+import { getRadiusClass, type Radius } from '#components/shared/radius';
 import { resolveNodeLabelledBy } from '#components/shared/resolve_node_labelled_by';
 import { useFieldIds } from '#components/shared/use_field_ids';
 
@@ -26,6 +26,7 @@ export interface SelectProps extends Omit<
 	description?: string | ReactNode;
 	error?: string;
 	placeholder?: string;
+	/** Corner radius. Absent, it reads the `control` family (`--ms-radius-control`); a step reads `--ms-radius-<step>`. */
 	radius?: Radius;
 	unstyled?: boolean;
 	className?: string;
@@ -38,7 +39,7 @@ export function Select({
 	description,
 	error,
 	placeholder,
-	radius = 'md',
+	radius,
 	unstyled = false,
 	className,
 	wrapperClassName,
@@ -69,7 +70,7 @@ export function Select({
 					'ms-w-full disabled:ms-opacity-50 disabled:ms-cursor-not-allowed',
 					!unstyled && [
 						BASE_INPUT_STYLES,
-						RADIUS_CLASSES[radius],
+						getRadiusClass(radius, 'control'),
 						CONTROL_MIN_HEIGHT,
 						'ms-pl-3 ms-pr-8 ms-py-2 ms-text-sm ms-appearance-none ms-bg-[length:1rem_1rem] ms-bg-[position:right_0.5rem_center] ms-bg-no-repeat',
 						'ms-bg-[url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 fill=%27none%27 viewBox=%270 0 20 20%27%3e%3cpath stroke=%27%236b7280%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27 stroke-width=%271.5%27 d=%27M6 8l4 4 4-4%27/%3e%3c/svg%3e")]',

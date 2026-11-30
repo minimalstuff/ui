@@ -3,7 +3,7 @@ import clsx from 'clsx';
 import { BUTTON_COLOR_TOKENS } from '#components/shared/button_styles';
 import { CONTROL_MIN_HEIGHT } from '#components/shared/control_min_size';
 import { BUTTON_FOCUS_OUTLINE } from '#components/shared/focus_styles';
-import { RADIUS_CLASSES, type Radius } from '#components/shared/radius';
+import { getRadiusClass, type Radius } from '#components/shared/radius';
 import type { ControlSize } from '#components/shared/sizes';
 import {
 	CONTROL_BG,
@@ -146,7 +146,7 @@ export function tabsPanelClasses(
 type TabsListClassesParams = {
 	variant: TabsVariant;
 	orientation: TabsOrientation;
-	radius: Radius;
+	radius: Radius | undefined;
 	unstyled: boolean;
 	isFullWidth: boolean;
 	className?: string;
@@ -165,7 +165,7 @@ export function tabsListClasses(
 		!isVertical && isFullWidth && 'ms-w-full',
 		!unstyled && isVertical && VERTICAL_LIST_WIDTH,
 		!unstyled && VARIANT_TOKENS[variant].byOrientation[orientation].list,
-		!unstyled && variant === 'segmented' && RADIUS_CLASSES[radius],
+		!unstyled && variant === 'segmented' && getRadiusClass(radius, 'tag'),
 		className
 	);
 }
@@ -174,7 +174,7 @@ type TabClassesParams = {
 	variant: TabsVariant;
 	orientation: TabsOrientation;
 	size: ControlSize;
-	radius: Radius;
+	radius: Radius | undefined;
 	unstyled: boolean;
 	isActive: boolean;
 	isDisabled: boolean;
@@ -210,7 +210,7 @@ export function tabClasses(params: Readonly<TabClassesParams>): string {
 			isActive
 				? tokens.activeTab
 				: [tokens.idleTab, !isDisabled && tokens.idleHover],
-			variant === 'segmented' && RADIUS_CLASSES[radius],
+			variant === 'segmented' && getRadiusClass(radius, 'tag'),
 			FOCUS_OUTLINE_BY_ORIENTATION[orientation],
 		],
 		className
@@ -220,7 +220,7 @@ export function tabClasses(params: Readonly<TabClassesParams>): string {
 type TabIndicatorClassesParams = {
 	variant: TabsVariant;
 	orientation: TabsOrientation;
-	radius: Radius;
+	radius: Radius | undefined;
 };
 
 export function tabIndicatorClasses(
@@ -231,6 +231,6 @@ export function tabIndicatorClasses(
 	return clsx(
 		'ms-tabs-indicator ms-pointer-events-none',
 		VARIANT_TOKENS[variant].byOrientation[orientation].indicator,
-		variant === 'segmented' && RADIUS_CLASSES[radius]
+		variant === 'segmented' && getRadiusClass(radius, 'tag')
 	);
 }

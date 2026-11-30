@@ -9,7 +9,7 @@ import {
 	type ButtonVariant,
 } from '#components/shared/button_styles';
 import { CONTROL_MIN_HEIGHT } from '#components/shared/control_min_size';
-import { RADIUS_CLASSES, type Radius } from '#components/shared/radius';
+import { getRadiusClass, type Radius } from '#components/shared/radius';
 import { type ControlSize } from '#components/shared/sizes';
 
 const SIZE_CLASSES: Record<ControlSize, string> = {
@@ -23,6 +23,7 @@ export type ButtonClassNameOptions = {
 	variant?: ButtonVariant;
 	color?: ButtonColor;
 	size?: ControlSize;
+	/** Corner radius. Absent, it reads the `control` family (`--ms-radius-control`); a step reads `--ms-radius-<step>`. */
 	radius?: Radius;
 	fullWidth?: boolean;
 	/**
@@ -49,7 +50,7 @@ export function buttonClassName(
 		variant = 'solid',
 		color = 'primary',
 		size = 'md',
-		radius = 'md',
+		radius,
 		fullWidth = false,
 		pressed = false,
 		unstyled = false,
@@ -63,7 +64,7 @@ export function buttonClassName(
 			BUTTON_INTERACTIVE_CLASSES,
 			'ms-gap-2 ms-font-medium ms-border',
 			CONTROL_MIN_HEIGHT,
-			RADIUS_CLASSES[radius],
+			getRadiusClass(radius, 'control'),
 			SIZE_CLASSES[size],
 			getButtonToneClasses(color, variant, pressed),
 			BUTTON_COLOR_TOKENS[color].focusOutline,

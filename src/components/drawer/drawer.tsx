@@ -50,7 +50,7 @@ export interface DrawerProps {
 	size?: DrawerSize;
 	/** The edge of the viewport the panel is attached to. */
 	side?: DrawerSide;
-	/** Applied to the corners on the edge facing the page only. */
+	/** Applied to the corners on the edge facing the page only. Absent, it reads the `edge` family (`--ms-radius-edge`). */
 	radius?: Radius;
 	/** Applied to the scrollable body. */
 	className?: string;
@@ -70,7 +70,7 @@ export interface DrawerProps {
 }
 
 type DrawerDialogProps = Omit<DrawerProps, 'isOpen' | 'onClose'> &
-	Required<Pick<DrawerProps, 'size' | 'side' | 'radius' | 'dismissible'>> & {
+	Required<Pick<DrawerProps, 'size' | 'side' | 'dismissible'>> & {
 		isEnded: boolean;
 		onDismiss: () => void;
 	};
@@ -164,7 +164,7 @@ function DrawerDialog({
 								OVERLAY_BG,
 								THIN_SCROLLBAR_SCOPE,
 								'ms-shadow-2xl',
-								INNER_EDGE_RADIUS_CLASSES[side][radius],
+								INNER_EDGE_RADIUS_CLASSES[side][radius ?? 'family'],
 								'ms-drawer-transition',
 							],
 							!isVisible && OFFSCREEN_CLASSES[side],
@@ -236,7 +236,6 @@ export function Drawer({
 	onClose,
 	size = 'md',
 	side = 'right',
-	radius = 'none',
 	dismissible = true,
 	onExited,
 	...dialogProps
@@ -252,7 +251,6 @@ export function Drawer({
 			onDismiss={onClose}
 			size={size}
 			side={side}
-			radius={radius}
 			dismissible={dismissible}
 		/>
 	);

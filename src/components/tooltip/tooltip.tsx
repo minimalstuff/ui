@@ -32,7 +32,7 @@ import {
 import { FLOATING_VIEWPORT_PADDING } from '#components/shared/floating';
 import { joinIds } from '#components/shared/join_ids';
 import { findLandmarkPortalTarget } from '#components/shared/portal_target';
-import { RADIUS_CLASSES, type Radius } from '#components/shared/radius';
+import { getRadiusClass, type Radius } from '#components/shared/radius';
 import {
 	useEnterOnPositioned,
 	useOverlayState,
@@ -76,6 +76,7 @@ export interface TooltipProps {
 	temporaryContent?: ReactNode;
 	temporaryDuration?: number;
 	disabled?: boolean;
+	/** Corner radius. Absent, it reads the `floating` family (`--ms-radius-floating`); a step reads `--ms-radius-<step>`. */
 	radius?: Radius;
 	/**
 	 * Strips the bubble's visual styling (background, text colour and size,
@@ -128,7 +129,7 @@ export function Tooltip({
 	temporaryContent,
 	temporaryDuration = 2000,
 	disabled = false,
-	radius = 'lg',
+	radius,
 	unstyled = false,
 	panelClassName,
 	onTemporaryShow,
@@ -400,7 +401,7 @@ export function Tooltip({
 									'ms-transition-[opacity,transform] ms-duration-150 ms-ease-out',
 									isVisible ? 'ms-opacity-100' : 'ms-opacity-0',
 									ENTER_TRANSLATE_CLASSES[resolvedSide],
-									RADIUS_CLASSES[radius],
+									getRadiusClass(radius, 'floating'),
 								],
 								panelClassName
 							)}

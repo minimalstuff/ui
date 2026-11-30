@@ -25,7 +25,7 @@ export type { ToasterPosition } from '#components/toast/toaster_position';
 export interface ToasterProps {
 	/** Where the stack sits from the `sm` breakpoint up; on phones it spans the full width at the top or the bottom. Defaults to `'bottom-right'`. */
 	position?: ToasterPosition;
-	/** Corner radius of every toast that sets none. `full` caps at `lg`. Defaults to `lg`. */
+	/** Corner radius of every toast that sets none. `full` caps at `lg`. Absent, it reads the `panel` family (`--ms-radius-panel`). */
 	radius?: Radius;
 	/** Strips the library's styling (surface, border, shadow, radius, tone colours, animation, timer bar) from every toast that sets none, keeping layout, behaviour and the 24px minimum size of the close button. */
 	unstyled?: boolean;

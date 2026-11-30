@@ -38,8 +38,8 @@ import { readListboxPageSize } from '#components/shared/listbox_page_size';
 import { isWindowedListbox } from '#components/shared/listbox_window';
 import type { OptionLabelOverflow } from '#components/shared/option_label_overflow';
 import {
-	PANEL_RADIUS_CLASSES,
-	RADIUS_CLASSES,
+	getPanelRadiusClass,
+	getRadiusClass,
 	type Radius,
 } from '#components/shared/radius';
 import { OVERLAY_BG, OVERLAY_BORDER } from '#components/shared/surface_tokens';
@@ -85,6 +85,7 @@ export interface MultiComboboxProps {
 	formatOverflowCount?: (hiddenCount: number) => string;
 	formatSelectedCount?: (selectedCount: number) => string;
 	formatMaxSelectedHint?: (maxSelectedValues: number) => string;
+	/** Corner radius. Absent, it reads the `control` family (`--ms-radius-control`); a step reads `--ms-radius-<step>`. */
 	radius?: Radius;
 	unstyled?: boolean;
 	disabled?: boolean;
@@ -182,7 +183,7 @@ function resolveSearchFieldName(
 }
 
 const PILL_CLASSES =
-	'ms-inline-flex ms-items-center ms-rounded-full ms-bg-neutral-soft ms-px-2 ms-py-0.5 ms-text-xs ms-text-ink';
+	'ms-inline-flex ms-items-center ms-rounded-pill ms-bg-neutral-soft ms-px-2 ms-py-0.5 ms-text-xs ms-text-ink';
 
 /**
  * Multi-select combobox: a trigger button showing the selected options as
@@ -207,7 +208,7 @@ export function MultiCombobox({
 	formatOverflowCount,
 	formatSelectedCount,
 	formatMaxSelectedHint,
-	radius = 'sm',
+	radius,
 	unstyled = false,
 	disabled = false,
 	required = false,
@@ -507,7 +508,7 @@ export function MultiCombobox({
 						'ms-w-full ms-flex ms-flex-wrap ms-items-center ms-gap-1 ms-text-left disabled:ms-opacity-50 disabled:ms-cursor-not-allowed',
 						!unstyled && [
 							BASE_INPUT_STYLES,
-							RADIUS_CLASSES[radius],
+							getRadiusClass(radius, 'control'),
 							'ms-pl-3 ms-pr-8 ms-py-2 ms-text-sm',
 							CONTROL_MIN_HEIGHT_FROM_2_5_REM,
 						],
@@ -568,7 +569,7 @@ export function MultiCombobox({
 								'ms-scheme',
 								OVERLAY_BG,
 								OVERLAY_BORDER,
-								PANEL_RADIUS_CLASSES[radius],
+								getPanelRadiusClass(radius, 'floating'),
 							],
 							dropdownClassName
 						)}

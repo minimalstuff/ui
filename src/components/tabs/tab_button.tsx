@@ -21,7 +21,7 @@ type TabButtonProps = {
 	variant: TabsVariant;
 	orientation: TabsOrientation;
 	size: ControlSize;
-	radius: Radius;
+	radius: Radius | undefined;
 	unstyled: boolean;
 	tabId: string;
 	panelId: string;

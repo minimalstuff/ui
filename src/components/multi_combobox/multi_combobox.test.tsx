@@ -220,11 +220,11 @@ describe('MultiCombobox', () => {
 		).not.toHaveTextContent('Option B');
 	});
 
-	test('should use a small radius by default', () => {
+	test('should read the control radius family by default', () => {
 		render(<MultiCombobox label="Fruits" options={OPTIONS} />);
 
 		expect(screen.getByRole('combobox', { name: 'Fruits' })).toHaveClass(
-			'ms-rounded-sm'
+			'ms-rounded-control'
 		);
 	});
 

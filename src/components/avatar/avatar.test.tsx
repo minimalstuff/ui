@@ -58,9 +58,9 @@ describe('Avatar', () => {
 		expect(screen.getByRole('img')).toHaveClass('ms-bg-danger');
 	});
 
-	test('is round by default', () => {
+	test('reads the pill radius family by default', () => {
 		render(<Avatar name="Sonny" />);
-		expect(screen.getByRole('img')).toHaveClass('ms-rounded-full');
+		expect(screen.getByRole('img')).toHaveClass('ms-rounded-pill');
 	});
 
 	test('applies the requested radius', () => {
@@ -102,7 +102,7 @@ describe('Avatar', () => {
 
 		test('stays clipped to its radius', () => {
 			render(<Avatar name="Sonny" src={SOURCE} />);
-			expect(screen.getByRole('img')).toHaveClass('ms-rounded-full');
+			expect(screen.getByRole('img')).toHaveClass('ms-rounded-pill');
 		});
 
 		test('restores the fill when it falls back to the initial', () => {

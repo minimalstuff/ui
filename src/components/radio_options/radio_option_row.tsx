@@ -17,7 +17,7 @@ interface RadioOptionRowProps {
 	isFirstOption: boolean;
 	required: boolean | undefined;
 	error: string | undefined;
-	radius: Radius;
+	radius: Radius | undefined;
 	unstyled: boolean;
 	className: string | undefined;
 	onSelect: (value: string) => void;
@@ -71,7 +71,7 @@ export function RadioOptionRow({
 			indicator={
 				<span
 					className={clsx(
-						'ms-mt-0.5 ms-flex ms-h-4 ms-w-4 ms-shrink-0 ms-items-center ms-justify-center ms-rounded-full ms-border-2 ms-transition-colors ms-duration-150',
+						'ms-mt-0.5 ms-flex ms-h-4 ms-w-4 ms-shrink-0 ms-items-center ms-justify-center ms-rounded-pill ms-border-2 ms-transition-colors ms-duration-150',
 						optionIndicatorBorderClasses({ isSelected, isError })
 					)}
 					aria-hidden
@@ -79,7 +79,7 @@ export function RadioOptionRow({
 					{isSelected && (
 						<span
 							className={clsx(
-								'ms-h-2 ms-w-2 ms-rounded-full',
+								'ms-h-2 ms-w-2 ms-rounded-pill',
 								error ? 'ms-bg-danger' : SELECTED_FILL
 							)}
 						/>

@@ -28,10 +28,10 @@ export const OFFSCREEN_CLASSES: Record<DrawerSide, string> = {
 	left: 'ms-drawer-offscreen-left',
 };
 
-/** Only the corners on the edge facing the page are rounded; the other edge sits flush against the viewport. */
+/** Only the corners on the edge facing the page are rounded; the other edge sits flush against the viewport. `family` is the radius of an absent `radius` prop. */
 export const INNER_EDGE_RADIUS_CLASSES: Record<
 	DrawerSide,
-	Record<Radius, string>
+	Record<Radius | 'family', string>
 > = {
 	right: {
 		none: 'ms-rounded-l-none',
@@ -40,6 +40,7 @@ export const INNER_EDGE_RADIUS_CLASSES: Record<
 		lg: 'ms-rounded-l-lg',
 		xl: 'ms-rounded-l-xl',
 		full: 'ms-rounded-l-lg',
+		family: 'ms-rounded-l-edge',
 	},
 	left: {
 		none: 'ms-rounded-r-none',
@@ -48,5 +49,6 @@ export const INNER_EDGE_RADIUS_CLASSES: Record<
 		lg: 'ms-rounded-r-lg',
 		xl: 'ms-rounded-r-xl',
 		full: 'ms-rounded-r-lg',
+		family: 'ms-rounded-r-edge',
 	},
 };

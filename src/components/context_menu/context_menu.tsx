@@ -33,6 +33,7 @@ export interface ContextMenuProps {
 	children: ReactNode;
 	/** `MenuItem` elements shown in the menu. */
 	items: ReactNode;
+	/** Corner radius. Absent, it reads the `floating` family (`--ms-radius-floating`); a step reads `--ms-radius-<step>`. */
 	radius?: Radius;
 	className?: string;
 	/**
@@ -99,7 +100,7 @@ function resolveAnchorPoint(event: MouseEvent): { x: number; y: number } {
 export function ContextMenu({
 	children,
 	items,
-	radius = 'md',
+	radius,
 	unstyled = false,
 	panelClassName,
 	className,

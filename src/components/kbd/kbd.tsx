@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import type { ReactNode } from 'react';
 
-import { RADIUS_CLASSES, type Radius } from '#components/shared/radius';
+import { getRadiusClass, type Radius } from '#components/shared/radius';
 import { type ControlSize } from '#components/shared/sizes';
 
 export type KbdSize = ControlSize;
@@ -16,6 +16,7 @@ const SIZE_CLASSES: Record<KbdSize, string> = {
 export interface KbdProps {
 	children: ReactNode;
 	size?: KbdSize;
+	/** Corner radius. Absent, it reads the `selector` family (`--ms-radius-selector`); a step reads `--ms-radius-<step>`. */
 	radius?: Radius;
 	unstyled?: boolean;
 	className?: string;
@@ -24,7 +25,7 @@ export interface KbdProps {
 export const Kbd = ({
 	children,
 	size = 'sm',
-	radius = 'sm',
+	radius,
 	unstyled = false,
 	className,
 }: Readonly<KbdProps>) => (
@@ -37,7 +38,7 @@ export const Kbd = ({
 				'ms-text-ink-muted',
 				'ms-bg-neutral-soft',
 				'ms-border-border',
-				RADIUS_CLASSES[radius],
+				getRadiusClass(radius, 'selector'),
 			],
 			className
 		)}

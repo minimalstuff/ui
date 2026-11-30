@@ -8,6 +8,7 @@ import { isolatePresetRules } from '#theme/isolate_preset_rules.ts';
 import { LIBRARY_ANIMATION } from '#theme/library_animation.ts';
 import { LIBRARY_COLORS } from '#theme/library_colors.ts';
 import { libraryPostprocess } from '#theme/library_postprocess.ts';
+import { LIBRARY_RADIUS_FAMILIES } from '#theme/library_radius_families.ts';
 import { LIBRARY_SHORTCUTS } from '#theme/library_shortcuts.ts';
 import { TOKEN_MANIFEST } from '#theme/token_manifest.ts';
 import { withLibraryPreflights } from '#theme/with_library_preflights.ts';
@@ -44,6 +45,7 @@ export default defineConfig<Theme>({
 	extendTheme: (theme) => {
 		theme.colors = { ...LIBRARY_COLORS };
 		theme.animation = { ...LIBRARY_ANIMATION };
+		theme.radius = { ...theme.radius, ...LIBRARY_RADIUS_FAMILIES };
 	},
 	variants: [interactiveVariant],
 	postprocess: [libraryPostprocess],

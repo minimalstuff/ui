@@ -12,7 +12,9 @@ function listGenericNames(token: Token): readonly [string, string][] {
 	if (token.type === 'color') {
 		return [[toGenericColorName(token.name), token.name]];
 	}
-	if (token.type === 'value') return [[token.genericName, token.name]];
+	if (token.type === 'value' && token.genericName !== undefined) {
+		return [[token.genericName, token.name]];
+	}
 	return [];
 }
 

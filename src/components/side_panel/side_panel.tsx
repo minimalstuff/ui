@@ -24,7 +24,6 @@ export function SidePanel({
 	side = 'right',
 	size = 'md',
 	overlayBelow = 'xl',
-	radius = 'none',
 	...panelProps
 }: Readonly<SidePanelProps>) {
 	const isMounted = useSidePanelMounted(isOpen);
@@ -38,7 +37,6 @@ export function SidePanel({
 			side={side}
 			size={size}
 			overlayBelow={overlayBelow}
-			radius={radius}
 		/>
 	);
 }

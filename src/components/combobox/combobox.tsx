@@ -27,7 +27,7 @@ import {
 import { readListboxPageSize } from '#components/shared/listbox_page_size';
 import { isWindowedListbox } from '#components/shared/listbox_window';
 import type { OptionLabelOverflow } from '#components/shared/option_label_overflow';
-import { RADIUS_CLASSES, type Radius } from '#components/shared/radius';
+import { getRadiusClass, type Radius } from '#components/shared/radius';
 import { resolveNodeLabelledBy } from '#components/shared/resolve_node_labelled_by';
 import { OVERLAY_BG, OVERLAY_BORDER } from '#components/shared/surface_tokens';
 import { useActiveOption } from '#components/shared/use_active_option';
@@ -60,6 +60,7 @@ export interface ComboboxProps {
 	placeholder?: string;
 	noResultsText?: string;
 	clearLabel?: string;
+	/** Corner radius. Absent, it reads the `control` family (`--ms-radius-control`); a step reads `--ms-radius-<step>`. */
 	radius?: Radius;
 	unstyled?: boolean;
 	disabled?: boolean;
@@ -99,7 +100,7 @@ export function Combobox({
 	placeholder,
 	noResultsText,
 	clearLabel,
-	radius = 'md',
+	radius,
 	unstyled = false,
 	disabled = false,
 	required = false,
@@ -334,7 +335,7 @@ export function Combobox({
 						'ms-w-full disabled:ms-opacity-50 disabled:ms-cursor-not-allowed',
 						!unstyled && [
 							BASE_INPUT_STYLES,
-							RADIUS_CLASSES[radius],
+							getRadiusClass(radius, 'control'),
 							'ms-pl-9 ms-pr-8 ms-py-2 ms-text-sm',
 							CONTROL_MIN_HEIGHT,
 						],
@@ -372,7 +373,7 @@ export function Combobox({
 								'ms-scheme',
 								OVERLAY_BG,
 								OVERLAY_BORDER,
-								RADIUS_CLASSES[radius],
+								getRadiusClass(radius, 'floating'),
 							],
 							dropdownClassName
 						)}

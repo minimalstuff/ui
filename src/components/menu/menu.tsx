@@ -57,6 +57,7 @@ export interface MenuProps {
 	children: ReactNode;
 	side?: MenuSide;
 	align?: MenuAlign;
+	/** Corner radius. Absent, it reads the `floating` family (`--ms-radius-floating`); a step reads `--ms-radius-<step>`. */
 	radius?: Radius;
 	className?: string;
 	/**
@@ -110,7 +111,7 @@ export function Menu({
 	children,
 	side = 'bottom',
 	align = 'start',
-	radius = 'md',
+	radius,
 	unstyled = false,
 	panelClassName,
 	className,

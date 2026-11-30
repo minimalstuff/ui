@@ -23,6 +23,7 @@ export interface ToastOptions {
 	 */
 	duration?: number;
 	action?: ToastAction;
+	/** Corner radius. Absent, it reads the `panel` family (`--ms-radius-panel`); a step reads `--ms-radius-<step>`. */
 	radius?: Radius;
 	/** Strips the library's visual styling (surface, border, shadow, radius, typography, tone colours, animation), keeping layout, behaviour and the 24px minimum size of the close button. `radius` is ignored. */
 	unstyled?: boolean;

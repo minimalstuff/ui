@@ -53,6 +53,16 @@ test('should read the contract names for spacing, radius and typography', async 
 	expect(css).toContain('font-weight:var(--ms-font-weight-medium)');
 });
 
+test('should read a radius family token through the rounded utilities and their corners', async () => {
+	const { css } = await generateCss(
+		'ms-rounded-control ms-rounded-l-edge ms-rounded-t-dialog'
+	);
+
+	expect(css).toContain('border-radius:var(--ms-radius-control)');
+	expect(css).toContain('border-top-left-radius:var(--ms-radius-edge)');
+	expect(css).toContain('border-top-right-radius:var(--ms-radius-dialog)');
+});
+
 test('should emit no variable outside --ms-* and --un-* for the utilities the library uses', async () => {
 	const { css } = await generateCss(
 		'ms-p-2 ms-bg-primary ms-rounded-lg ms-text-xs ms-transition-colors ms-ring-2 ms-shadow-lg ms-max-w-md ms-leading-relaxed ms-tracking-tight ms-ease-out',

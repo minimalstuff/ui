@@ -3,6 +3,7 @@ import { getModeSourceName, type ColorMode } from '#theme/token_names.ts';
 import type {
 	ColorReference,
 	ColorToken,
+	ModeValueToken,
 	SchemeToken,
 	Token,
 	ValueToken,
@@ -60,6 +61,19 @@ function buildValueBlocks(token: ValueToken): DeclarationBlocks {
 	};
 }
 
+function buildModeValueBlocks(token: ModeValueToken): DeclarationBlocks {
+	const lightSource = getModeSourceName(token.name, 'light');
+	const darkSource = getModeSourceName(token.name, 'dark');
+	return {
+		rootDeclarations: [
+			declare(lightSource, token.light),
+			declare(darkSource, token.dark),
+			declare(token.name, `var(${lightSource})`),
+		],
+		darkDeclarations: [declare(token.name, `var(${darkSource})`)],
+	};
+}
+
 function buildBlocks(token: Token): DeclarationBlocks {
 	switch (token.type) {
 		case 'color':
@@ -68,6 +82,8 @@ function buildBlocks(token: Token): DeclarationBlocks {
 			return buildSchemeBlocks(token);
 		case 'value':
 			return buildValueBlocks(token);
+		case 'mode-value':
+			return buildModeValueBlocks(token);
 		case 'listed':
 			return { rootDeclarations: [], darkDeclarations: [] };
 	}

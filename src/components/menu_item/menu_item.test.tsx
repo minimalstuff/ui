@@ -5,7 +5,7 @@ import { describe, expect, test, vi } from 'vitest';
 
 import { MenuCloseContext } from '#components/menu/menu_context';
 import { MenuItem } from '#components/menu_item/menu_item';
-import { RADIUS_CLASSES, type Radius } from '#components/shared/radius';
+import { type Radius } from '#components/shared/radius';
 
 const RADII: readonly Radius[] = ['none', 'sm', 'md', 'lg', 'xl', 'full'];
 
@@ -493,7 +493,7 @@ describe('MenuItem', () => {
 					</MenuItem>
 				);
 				expect(screen.getByRole('menuitem')).toHaveClass(
-					RADIUS_CLASSES[radius]
+					`ms-rounded-${radius}`
 				);
 			}
 		);
@@ -507,9 +507,9 @@ describe('MenuItem', () => {
 			expect(screen.getByRole('menuitem')).toHaveClass('ms-rounded-md');
 		});
 
-		test('should add no radius class by default', () => {
+		test('should read the item radius family by default', () => {
 			render(<MenuItem onClick={vi.fn<() => void>()}>Move up</MenuItem>);
-			expect(screen.getByRole('menuitem').className).not.toMatch(/rounded/);
+			expect(screen.getByRole('menuitem')).toHaveClass('ms-rounded-item');
 		});
 	});
 });

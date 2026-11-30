@@ -24,8 +24,9 @@ export type MenuItemBaseProps = {
 	disabled?: boolean;
 	children: ReactNode;
 	/**
-	 * Rounds the row, which shows on its hover and focus background. Unset by
-	 * default (square corners). Ignored when `unstyled`.
+	 * Rounds the row, which shows on its hover and focus background. Absent, it
+	 * reads the `item` family (`--ms-radius-item`, square corners by default).
+	 * Ignored when `unstyled`.
 	 */
 	radius?: Radius;
 	/**

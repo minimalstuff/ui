@@ -5,7 +5,7 @@ import {
 	BUTTON_COLOR_TOKENS,
 	type ButtonColor,
 } from '#components/shared/button_styles';
-import { RADIUS_CLASSES, type Radius } from '#components/shared/radius';
+import { getRadiusClass, type Radius } from '#components/shared/radius';
 import { type ControlSize } from '#components/shared/sizes';
 
 export type { ButtonColor as AvatarColor } from '#components/shared/button_styles';
@@ -26,6 +26,7 @@ export interface AvatarProps {
 	src?: string;
 	size?: AvatarSize;
 	color?: ButtonColor;
+	/** Corner radius. Absent, it reads the `pill` family (`--ms-radius-pill`); a step reads `--ms-radius-<step>`. */
 	radius?: Radius;
 	unstyled?: boolean;
 	className?: string;
@@ -65,7 +66,7 @@ export function Avatar({
 	src,
 	size = 'sm',
 	color = 'primary',
-	radius = 'full',
+	radius,
 	unstyled = false,
 	className,
 }: Readonly<AvatarProps>) {
@@ -97,7 +98,7 @@ export function Avatar({
 			className={clsx(
 				'ms-inline-flex ms-flex-shrink-0 ms-items-center ms-justify-center ms-overflow-hidden',
 				SIZE_CLASSES[size],
-				!unstyled && ['ms-scheme', RADIUS_CLASSES[radius]],
+				!unstyled && ['ms-scheme', getRadiusClass(radius, 'pill')],
 				// The filled circle is the backdrop for the initial. A picture
 				// covers it, and its `border-transparent` would only let the fill
 				// bleed out as a ring around the image.

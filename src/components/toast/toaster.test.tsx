@@ -351,12 +351,12 @@ describe('Toaster radius and unstyled', () => {
 		return within(getRegion()).getByRole('listitem');
 	}
 
-	test('should use lg and the styled look by default', () => {
+	test('should read the panel radius family and the styled look by default', () => {
 		render(<Toaster />);
 
 		const item = showEntry({});
 
-		expect(item).toHaveClass('ms-rounded-lg', 'ms-shadow-lg');
+		expect(item).toHaveClass('ms-rounded-panel', 'ms-shadow-lg');
 	});
 
 	test('should prefer the Toaster radius over the default', () => {

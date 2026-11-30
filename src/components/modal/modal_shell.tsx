@@ -11,7 +11,7 @@ import {
 } from '#components/modal/modal_sheet_classes';
 import { useKeyboardScrollRegion } from '#components/modal/use_keyboard_scroll_region';
 import { useModalDialog } from '#components/modal/use_modal_dialog';
-import { RADIUS_CLASSES, type Radius } from '#components/shared/radius';
+import { getRadiusClass, type Radius } from '#components/shared/radius';
 import {
 	OVERLAY_BG,
 	THIN_SCROLLBAR_SCOPE,
@@ -86,7 +86,7 @@ export function ModalShell({
 	size = 'md',
 	height = 'auto',
 	phoneLayout = 'center',
-	radius = 'xl',
+	radius,
 	className,
 	panelClassName,
 	backdropClassName,
@@ -180,8 +180,8 @@ export function ModalShell({
 						THIN_SCROLLBAR_SCOPE,
 						'ms-shadow-2xl',
 						isSheet
-							? MODAL_SHEET_RADIUS_CLASSES[radius]
-							: RADIUS_CLASSES[radius],
+							? MODAL_SHEET_RADIUS_CLASSES[radius ?? 'family']
+							: getRadiusClass(radius, 'dialog'),
 						'ms-transition-all ms-duration-200 ms-ease-out',
 						isVisible
 							? 'ms-opacity-100'

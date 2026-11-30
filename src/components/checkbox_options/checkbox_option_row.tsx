@@ -4,7 +4,7 @@ import { type CheckboxOption } from '#components/checkbox_options/checkbox_optio
 import { CheckmarkIcon } from '#components/shared/checkmark_icon';
 import { optionIndicatorBorderClasses } from '#components/shared/option_card_styles';
 import { OptionRow } from '#components/shared/option_row';
-import { RADIUS_CLASSES, type Radius } from '#components/shared/radius';
+import { type Radius } from '#components/shared/radius';
 import { SELECTED_FILL } from '#components/shared/surface_tokens';
 
 interface CheckboxOptionRowProps {
@@ -16,7 +16,7 @@ interface CheckboxOptionRowProps {
 	isSelected: boolean;
 	isDisabled: boolean;
 	error: string | undefined;
-	radius: Radius;
+	radius: Radius | undefined;
 	unstyled: boolean;
 	className: string | undefined;
 	onToggle: (value: string) => void;
@@ -69,7 +69,7 @@ export function CheckboxOptionRow({
 				<span
 					className={clsx(
 						'ms-mt-0.5 ms-flex ms-h-4 ms-w-4 ms-shrink-0 ms-items-center ms-justify-center ms-border-2 ms-transition-colors ms-duration-150',
-						RADIUS_CLASSES.sm,
+						'ms-rounded-selector',
 						optionIndicatorBorderClasses({ isSelected, isError }),
 						isSelected && (isError ? 'ms-bg-danger' : SELECTED_FILL)
 					)}

@@ -26,8 +26,8 @@ import { useSidePanelEntered } from '#components/side_panel/use_side_panel_enter
 import { useSidePanelEscape } from '#components/side_panel/use_side_panel_escape';
 import { useSidePanelFocus } from '#components/side_panel/use_side_panel_focus';
 
-type SidePanelAsideProps = Omit<SidePanelProps, 'radius'> &
-	Required<Pick<SidePanelProps, 'side' | 'size' | 'overlayBelow' | 'radius'>>;
+type SidePanelAsideProps = SidePanelProps &
+	Required<Pick<SidePanelProps, 'side' | 'size' | 'overlayBelow'>>;
 
 /** @internal the mounted `<aside>` of `SidePanel`, which unmounts after its exit: not part of the public API. */
 export function SidePanelAside({
@@ -91,7 +91,7 @@ export function SidePanelAside({
 					SURFACE_BORDER,
 					PAGE_FACING_BORDER_CLASSES[side],
 					THIN_SCROLLBAR_SCOPE,
-					INNER_EDGE_RADIUS_CLASSES[side][radius],
+					INNER_EDGE_RADIUS_CLASSES[side][radius ?? 'family'],
 					'ms-side-panel-transition',
 				],
 				panelClassName

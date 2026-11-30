@@ -133,7 +133,7 @@ export function Switch({
 						CONTROL_FOCUS_RING,
 						CONTROL_FOCUS_RING_COLOR,
 						!unstyled && [
-							'ms-rounded-full ms-border-2 ms-border-transparent',
+							'ms-rounded-pill ms-border-2 ms-border-transparent',
 							isChecked ? SELECTED_FILL : 'ms-bg-neutral',
 							error &&
 								'ms-ring-2 not-[:has(:focus-visible)]:ms-ring-focus-invalid',
@@ -157,7 +157,7 @@ export function Switch({
 					/>
 					<span
 						className={clsx(
-							'ms-pointer-events-none ms-inline-block ms-h-5 ms-w-5 ms-transform ms-rounded-full ms-bg-on-selected ms-shadow ms-ring-0',
+							'ms-pointer-events-none ms-inline-block ms-h-5 ms-w-5 ms-transform ms-rounded-pill ms-bg-on-selected ms-shadow ms-ring-0',
 							'ms-switch-thumb-transition',
 							isChecked ? 'ms-translate-x-5.25' : 'ms-translate-x-0'
 						)}

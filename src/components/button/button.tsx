@@ -76,6 +76,7 @@ type FlatButtonStyle = {
 	unstyled?: boolean | undefined;
 	variant?: ButtonVariant | undefined;
 	color?: ButtonColor | undefined;
+	/** Corner radius. Absent, it reads the `control` family (`--ms-radius-control`); a step reads `--ms-radius-<step>`. */
 	radius?: Radius | undefined;
 };
 
@@ -85,7 +86,7 @@ export function Button(buttonProps: Readonly<ButtonProps>) {
 		variant = 'solid',
 		color = 'primary',
 		size = 'md',
-		radius = 'md',
+		radius,
 		children,
 		className,
 		fullWidth = false,

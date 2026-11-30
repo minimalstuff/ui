@@ -8,7 +8,7 @@ import {
 	getFieldStateClasses,
 } from '#components/shared/field_styles';
 import { joinIds } from '#components/shared/join_ids';
-import { RADIUS_CLASSES, type Radius } from '#components/shared/radius';
+import { getRadiusClass, type Radius } from '#components/shared/radius';
 import { resolveNodeLabelledBy } from '#components/shared/resolve_node_labelled_by';
 import { useControlledLength } from '#components/shared/use_controlled_length';
 import { useFieldIds } from '#components/shared/use_field_ids';
@@ -20,6 +20,7 @@ export interface TextareaProps extends ComponentPropsWithRef<'textarea'> {
 	showCharCount?: boolean;
 	minLength?: number;
 	maxLength?: number;
+	/** Corner radius. Absent, it reads the `control` family (`--ms-radius-control`); a step reads `--ms-radius-<step>`. */
 	radius?: Radius;
 	unstyled?: boolean;
 	className?: string;
@@ -33,7 +34,7 @@ export function Textarea({
 	showCharCount = false,
 	minLength,
 	maxLength,
-	radius = 'md',
+	radius,
 	unstyled = false,
 	className,
 	wrapperClassName,
@@ -74,7 +75,7 @@ export function Textarea({
 					'ms-w-full ms-min-h-[80px] ms-resize-y disabled:ms-opacity-50 disabled:ms-cursor-not-allowed',
 					!unstyled && [
 						BASE_INPUT_STYLES,
-						RADIUS_CLASSES[radius],
+						getRadiusClass(radius, 'control'),
 						'ms-px-3 ms-py-2 ms-text-sm',
 					],
 					!unstyled && getFieldStateClasses(Boolean(error)),

@@ -26,6 +26,7 @@ export interface RadioOptionsProps extends Omit<
 	label?: string | React.ReactNode;
 	error?: string;
 	required?: boolean;
+	/** Corner radius. Absent, it reads the `panel` family (`--ms-radius-panel`); a step reads `--ms-radius-<step>`. */
 	radius?: Radius;
 	unstyled?: boolean;
 	className?: string;
@@ -44,7 +45,7 @@ export function RadioOptions({
 	error,
 	required,
 	disabled,
-	radius = 'lg',
+	radius,
 	unstyled = false,
 	className,
 	wrapperClassName,

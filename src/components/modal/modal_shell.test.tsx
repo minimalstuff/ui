@@ -917,7 +917,7 @@ describe('ModalShell phoneLayout', () => {
 		expect(dialog).toHaveClass(
 			'ms-modal-sheet-panel',
 			'ms-modal-sheet-size-md',
-			'ms-modal-sheet-radius-xl'
+			'ms-modal-sheet-radius-dialog'
 		);
 	});
 

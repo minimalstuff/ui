@@ -1,11 +1,13 @@
+import clsx from 'clsx';
+
 import { IconButtonBase } from '#components/icon_button/icon_button_base';
 import { type ButtonColor } from '#components/shared/button_styles';
-import { type Radius } from '#components/shared/radius';
+import { getPanelFollowerClass, type Radius } from '#components/shared/radius';
 
 interface AlertDismissButtonProps {
 	label: string;
 	color: ButtonColor;
-	radius: Radius;
+	radius: Radius | undefined;
 	unstyled: boolean;
 	onClick: () => void;
 }
@@ -34,7 +36,7 @@ export function AlertDismissButton({
 		<IconButtonBase
 			icon="ms-i-mdi-close"
 			aria-label={label}
-			className="-ms-my-0.5 -ms-mr-1.5"
+			className={clsx('-ms-my-0.5 -ms-mr-1.5', getPanelFollowerClass(radius))}
 			variant="subtle"
 			size="xs"
 			color={color}

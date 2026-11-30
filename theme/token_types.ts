@@ -11,6 +11,13 @@ export type TokenFamily =
 	| 'color-scheme'
 	| 'spacing'
 	| 'radius'
+	| 'border'
+	| 'focus'
+	| 'shadow'
+	| 'font-family'
+	| 'heading'
+	| 'effect'
+	| 'press'
 	| 'font-size'
 	| 'line-height'
 	| 'font-weight'
@@ -58,13 +65,26 @@ export type SchemeToken = TokenIdentity & {
 
 /**
  * `genericName` is the variable presetWind4 66.13 emits for the same value;
- * utilities reading it are renamed to `name` after generation.
+ * utilities reading it are renamed to `name` after generation. A token that
+ * only the library's own rules read has none.
  */
 export type ValueToken = TokenIdentity & {
 	readonly type: 'value';
 	readonly family: TokenFamily;
 	readonly value: string;
-	readonly genericName: string;
+	readonly genericName?: string;
+};
+
+/**
+ * A token whose value depends on the colour mode, other than a colour: like a
+ * colour token it has a light and a dark source, and the resolved token reads
+ * the source of the current mode.
+ */
+export type ModeValueToken = TokenIdentity & {
+	readonly type: 'mode-value';
+	readonly family: 'shadow';
+	readonly light: string;
+	readonly dark: string;
 };
 
 export type ListedToken = TokenIdentity & {
@@ -72,4 +92,9 @@ export type ListedToken = TokenIdentity & {
 	readonly family: 'component';
 };
 
-export type Token = ColorToken | SchemeToken | ValueToken | ListedToken;
+export type Token =
+	| ColorToken
+	| SchemeToken
+	| ValueToken
+	| ModeValueToken
+	| ListedToken;

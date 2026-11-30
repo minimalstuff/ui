@@ -37,9 +37,7 @@ export type BottomSheetDialogProps = Omit<
 	BottomSheetProps,
 	'isOpen' | 'onClose'
 > &
-	Required<
-		Pick<BottomSheetProps, 'height' | 'radius' | 'dismissible' | 'expandable'>
-	> & {
+	Required<Pick<BottomSheetProps, 'height' | 'dismissible' | 'expandable'>> & {
 		isEnded: boolean;
 		onDismiss: () => void;
 	};
@@ -133,7 +131,7 @@ export function BottomSheetDialog({
 	);
 	const topRadiusClasses = isExpanded
 		? 'ms-rounded-t-none'
-		: TOP_RADIUS_CLASSES[radius];
+		: TOP_RADIUS_CLASSES[radius ?? 'family'];
 
 	return (
 		<DismissGuardContext.Provider value={registry}>

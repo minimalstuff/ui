@@ -10,7 +10,11 @@ import {
 } from '#components/alert/alert_styles';
 import { type AlertTone } from '#components/alert/alert_tone';
 import { Button } from '#components/button/button';
-import { PANEL_RADIUS_CLASSES, type Radius } from '#components/shared/radius';
+import {
+	getPanelFollowerClass,
+	getPanelRadiusClass,
+	type Radius,
+} from '#components/shared/radius';
 import { ToastTimerBar } from '#components/toast/toast_timer_bar';
 import { type ToastAction } from '#components/toast/toast_types';
 
@@ -19,7 +23,7 @@ interface ToasterItemContentProps {
 	message: ReactNode;
 	description?: string;
 	action?: ToastAction;
-	radius: Radius;
+	radius: Radius | undefined;
 	unstyled: boolean;
 	closeLabel: string;
 	timerDuration: number | null;
@@ -50,7 +54,7 @@ export function ToasterItemContent({
 				'ms-flex ms-items-start ms-gap-3',
 				!unstyled && [
 					'ms-relative ms-overflow-hidden ms-px-4 ms-py-3 ms-border ms-text-sm',
-					PANEL_RADIUS_CLASSES[radius],
+					getPanelRadiusClass(radius, 'panel'),
 					ALERT_TONE_CLASSES[tone],
 				]
 			)}
@@ -84,6 +88,7 @@ export function ToasterItemContent({
 								variant="solid"
 								color={ALERT_BUTTON_COLORS[tone]}
 								radius={radius}
+								className={getPanelFollowerClass(radius)}
 								onClick={onAction}
 							>
 								{action.label}

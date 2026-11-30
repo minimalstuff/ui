@@ -116,6 +116,8 @@ export const LIBRARY_SHORTCUTS: Readonly<Record<string, string>> = {
 		'ms-rounded-t-lg ms-rounded-b-none sm:ms-rounded-lg',
 	'ms-modal-sheet-radius-xl':
 		'ms-rounded-t-xl ms-rounded-b-none sm:ms-rounded-xl',
+	'ms-modal-sheet-radius-dialog':
+		'ms-rounded-t-dialog ms-rounded-b-none sm:ms-rounded-dialog',
 	'ms-modal-sheet-radius-full':
 		'ms-rounded-t-full ms-rounded-b-none sm:ms-rounded-full',
 	'ms-modal-sheet-panel':

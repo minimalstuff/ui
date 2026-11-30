@@ -8,7 +8,7 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 
-import { RADIUS_CLASSES, type Radius } from '#components/shared/radius';
+import { getRadiusClass, type Radius } from '#components/shared/radius';
 import { OVERLAY_BG, OVERLAY_BORDER } from '#components/shared/surface_tokens';
 import { getTabbableElements } from '#components/shared/tabbable';
 
@@ -18,7 +18,7 @@ interface PopoverSurfaceProps {
 	floatingStyles: CSSProperties;
 	isVisible: boolean;
 	isPositioned: boolean;
-	radius: Radius;
+	radius: Radius | undefined;
 	unstyled: boolean;
 	panelClassName?: string;
 	id: string;
@@ -95,7 +95,7 @@ export function PopoverSurface({
 						'ms-scheme',
 						OVERLAY_BG,
 						OVERLAY_BORDER,
-						RADIUS_CLASSES[radius],
+						getRadiusClass(radius, 'floating'),
 					],
 					panelClassName
 				)}

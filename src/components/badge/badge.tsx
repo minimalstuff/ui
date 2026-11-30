@@ -5,7 +5,7 @@ import {
 	BUTTON_COLOR_TOKENS,
 	type ButtonColor,
 } from '#components/shared/button_styles';
-import { RADIUS_CLASSES, type Radius } from '#components/shared/radius';
+import { getRadiusClass, type Radius } from '#components/shared/radius';
 import { type ControlSize } from '#components/shared/sizes';
 
 export type { ButtonColor as BadgeColor } from '#components/shared/button_styles';
@@ -25,6 +25,7 @@ export interface BadgeProps extends ComponentPropsWithRef<'span'> {
 	color?: ButtonColor;
 	variant?: BadgeVariant;
 	size?: BadgeSize;
+	/** Corner radius. Absent, it reads the `tag` family (`--ms-radius-tag`); a step reads `--ms-radius-<step>`. */
 	radius?: Radius;
 	/**
 	 * Strips the library's styling and keeps only `inline-flex items-center`.
@@ -38,7 +39,7 @@ export const Badge = ({
 	color = 'primary',
 	variant = 'subtle',
 	size = 'sm',
-	radius = 'md',
+	radius,
 	unstyled = false,
 	className,
 	...props
@@ -48,7 +49,7 @@ export const Badge = ({
 			'ms-inline-flex ms-items-center',
 			!unstyled && [
 				'ms-scheme ms-gap-1 ms-border',
-				RADIUS_CLASSES[radius],
+				getRadiusClass(radius, 'tag'),
 				SIZE_CLASSES[size],
 				BUTTON_COLOR_TOKENS[color][variant],
 			],

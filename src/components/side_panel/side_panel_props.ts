@@ -33,7 +33,7 @@ export type SidePanelProps = {
 	returnFocusRef?: RefObject<HTMLElement | null>;
 	/** Accessible name of the collapse button. */
 	collapseLabel?: string;
-	/** Applied to the corners on the edge facing the page only. */
+	/** Applied to the corners on the edge facing the page only. Absent, it reads the `edge` family (`--ms-radius-edge`). */
 	radius?: Radius;
 	/** Applied to the scrollable body. */
 	className?: string;

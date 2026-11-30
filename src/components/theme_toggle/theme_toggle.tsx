@@ -52,6 +52,7 @@ export interface ThemeToggleProps {
 	transitionDuration?: number;
 	transitionEasing?: string;
 	size?: 'sm' | 'md' | 'lg';
+	/** Corner radius. Absent, it reads the `control` family (`--ms-radius-control`); a step reads `--ms-radius-<step>`. */
 	radius?: Radius;
 	variant?: ButtonVariant;
 	/**

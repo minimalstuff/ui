@@ -17,7 +17,7 @@ interface OptionRowProps {
 	isSelected: boolean;
 	isDisabled: boolean;
 	isError: boolean;
-	radius: Radius;
+	radius: Radius | undefined;
 	unstyled: boolean;
 	className: string | undefined;
 	control: ReactNode;
@@ -58,6 +58,7 @@ export function OptionRow({
 					isError,
 					isDisabled,
 					radius,
+					radiusFamily: 'panel',
 					unstyled,
 				}),
 				orientation === 'horizontal' && 'ms-flex-1',

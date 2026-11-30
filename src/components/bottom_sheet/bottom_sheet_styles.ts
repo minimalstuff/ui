@@ -29,12 +29,13 @@ export const OFFSCREEN_CLASSES = 'ms-bottom-sheet-offscreen';
 
 export const TRANSITION_CLASSES = 'ms-bottom-sheet-transition';
 
-/** Only the top corners are rounded; the panel sits flush with the bottom edge. */
-export const TOP_RADIUS_CLASSES: Record<Radius, string> = {
+/** Only the top corners are rounded; the panel sits flush with the bottom edge. `family` is the radius of an absent `radius` prop. */
+export const TOP_RADIUS_CLASSES: Record<Radius | 'family', string> = {
 	none: 'ms-rounded-t-none',
 	sm: 'ms-rounded-t-sm',
 	md: 'ms-rounded-t-md',
 	lg: 'ms-rounded-t-lg',
 	xl: 'ms-rounded-t-xl',
 	full: 'ms-rounded-t-lg',
+	family: 'ms-rounded-t-dialog',
 };

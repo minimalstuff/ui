@@ -1,6 +1,6 @@
 import clsx from 'clsx';
 
-import { RADIUS_CLASSES, type Radius } from '#components/shared/radius';
+import { getRadiusClass, type Radius } from '#components/shared/radius';
 import {
 	type HighlightSegment,
 	splitIntoHighlightSegments,
@@ -10,9 +10,8 @@ export interface HighlightProps {
 	text: string;
 	ranges: readonly number[];
 	/**
-	 * Corner radius of each `<mark>`. The default (`sm`) renders the same
-	 * `border-radius` as the previous hard-coded `rounded`. Ignored when
-	 * `unstyled` is set.
+	 * Corner radius of each `<mark>`. Absent, it reads the `mark` family
+	 * (`--ms-radius-mark`). Ignored when `unstyled` is set.
 	 */
 	radius?: Radius;
 	/**
@@ -51,7 +50,7 @@ function positionHighlightSegments(
 export function Highlight({
 	text,
 	ranges,
-	radius = 'sm',
+	radius,
 	unstyled = false,
 	markClassName,
 }: Readonly<HighlightProps>) {
@@ -65,7 +64,7 @@ export function Highlight({
 					<mark
 						key={segment.start}
 						className={clsx(
-							!unstyled && [RADIUS_CLASSES[radius], MARK_CLASSES],
+							!unstyled && [getRadiusClass(radius, 'mark'), MARK_CLASSES],
 							markClassName
 						)}
 					>

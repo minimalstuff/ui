@@ -51,6 +51,7 @@ export interface TabsProps {
 	/**
 	 * Only visibly rounds the `segmented` variant's track and tabs. The `line`
 	 * variant has no filled surface to round, so radius is a no-op there.
+	 * Absent, it reads the `tag` family (`--ms-radius-tag`).
 	 */
 	radius?: Radius;
 	/** Stretches the tabs across the tablist. A no-op when `orientation` is `vertical`. */
@@ -84,7 +85,7 @@ export function Tabs({
 	variant = 'line',
 	orientation = 'horizontal',
 	size = 'md',
-	radius = 'md',
+	radius,
 	fullWidth = false,
 	unstyled = false,
 	animated = true,

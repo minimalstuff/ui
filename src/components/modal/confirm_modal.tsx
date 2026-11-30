@@ -21,6 +21,7 @@ export interface ConfirmModalProps {
 	confirmLabel?: ReactNode;
 	cancelLabel?: ReactNode;
 	confirmColor?: ConfirmModalColor;
+	/** Corner radius. Absent, it reads the `dialog` family (`--ms-radius-dialog`); a step reads `--ms-radius-<step>`. */
 	radius?: Radius;
 	closeLabel?: string;
 	onConfirm?: () => void | Promise<void>;

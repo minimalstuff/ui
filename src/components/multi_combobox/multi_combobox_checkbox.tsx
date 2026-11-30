@@ -1,6 +1,6 @@
 import clsx from 'clsx';
 
-import { RADIUS_CLASSES, type Radius } from '#components/shared/radius';
+import { getRadiusClass, type Radius } from '#components/shared/radius';
 import {
 	CONTROL_BG,
 	CONTROL_BORDER,
@@ -10,7 +10,7 @@ import {
 type MultiComboboxCheckboxProps = {
 	isSelected: boolean;
 	unstyled: boolean;
-	radius: Radius;
+	radius: Radius | undefined;
 };
 
 export function MultiComboboxCheckbox({
@@ -25,7 +25,7 @@ export function MultiComboboxCheckbox({
 				'ms-flex ms-h-4 ms-w-4 ms-shrink-0 ms-items-center ms-justify-center',
 				!unstyled && [
 					'ms-border-2',
-					RADIUS_CLASSES[radius],
+					getRadiusClass(radius, 'selector'),
 					isSelected
 						? clsx('ms-border-selected', SELECTED_FILL)
 						: clsx(CONTROL_BORDER, CONTROL_BG),

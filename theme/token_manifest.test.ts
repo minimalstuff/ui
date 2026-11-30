@@ -71,6 +71,26 @@ test('should render a translucent palette colour as an oklab mix over transparen
 	);
 });
 
+const RADIUS_FAMILY_DEFAULTS: readonly (readonly [string, string])[] = [
+	['control', 'var(--ms-radius-md)'],
+	['selector', 'var(--ms-radius-sm)'],
+	['item', 'var(--ms-radius-none)'],
+	['floating', 'var(--ms-radius-md)'],
+	['panel', 'var(--ms-radius-lg)'],
+	['dialog', 'var(--ms-radius-xl)'],
+	['tag', 'var(--ms-radius-md)'],
+	['mark', 'var(--ms-radius-sm)'],
+	['pill', 'calc(infinity * 1px)'],
+	['edge', 'var(--ms-radius-none)'],
+];
+
+test.each(RADIUS_FAMILY_DEFAULTS)(
+	'should point the %s radius family at the rendering of today',
+	(family, value) => {
+		expect(findValueToken(`--ms-radius-${family}`).value).toBe(value);
+	}
+);
+
 test('should keep the values presetWind4 emits for scale tokens', () => {
 	expect(findValueToken('--ms-radius-md').value).toBe(theme.radius.md);
 	expect(findValueToken('--ms-radius-xl').value).toBe(theme.radius.xl);

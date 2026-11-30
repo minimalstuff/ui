@@ -167,9 +167,9 @@ describe('Alert', () => {
 		);
 	});
 
-	test('should apply the lg radius when none is given', () => {
+	test('should read the panel radius family when none is given', () => {
 		const { container } = render(<Alert>Body</Alert>);
-		expect(getRoot(container)).toHaveClass('ms-rounded-lg');
+		expect(getRoot(container)).toHaveClass('ms-rounded-panel');
 	});
 
 	test('should cap the radius at rounded-lg when radius is full', () => {

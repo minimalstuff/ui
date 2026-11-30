@@ -10,7 +10,7 @@ import {
 } from '#components/alert/alert_styles';
 import { type AlertTone } from '#components/alert/alert_tone';
 import { IconColorSlot } from '#components/shared/icon_color_slot';
-import { PANEL_RADIUS_CLASSES, type Radius } from '#components/shared/radius';
+import { getPanelRadiusClass, type Radius } from '#components/shared/radius';
 import { useLabels } from '#components/ui_provider/use_labels';
 
 export type { AlertTone } from '#components/alert/alert_tone';
@@ -56,7 +56,7 @@ export interface AlertProps extends Omit<
 	 * through a toast or a live region of your own.
 	 */
 	role?: 'alert' | 'note';
-	/** Corner radius. `full` caps at `lg`. Defaults to `lg`. */
+	/** Corner radius. `full` caps at `lg`. Absent, it reads the `panel` family (`--ms-radius-panel`). */
 	radius?: Radius;
 	/**
 	 * Strips surface, border, padding, radius, font size, tone colours and the
@@ -87,7 +87,7 @@ export function Alert({
 	actions,
 	onDismiss,
 	dismissLabel,
-	radius = 'lg',
+	radius,
 	unstyled = false,
 	className,
 	...props
@@ -101,7 +101,7 @@ export function Alert({
 				'ms-flex ms-items-start ms-gap-3',
 				!unstyled && [
 					'ms-scheme ms-px-4 ms-py-3 ms-border ms-text-sm',
-					PANEL_RADIUS_CLASSES[radius],
+					getPanelRadiusClass(radius, 'panel'),
 					ALERT_TONE_CLASSES[tone],
 				],
 				className
