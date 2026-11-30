@@ -1,8 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useEffect, useState } from 'react';
+import { expect, userEvent, within } from 'storybook/test';
 
 import { Button } from '#components/button/button';
 import { buttonClassName } from '#components/button/button_class_name';
+import { resolveColorToken } from '#storybook/play_helpers';
 
 const meta = {
 	title: 'Components/Button',
@@ -246,6 +248,29 @@ export const PressedMatrix: Story = {
 	),
 	args: {
 		children: '',
+	},
+};
+
+export const PressedNeutralKeepsItsFill: Story = {
+	args: {
+		children: 'Pressed neutral',
+		color: 'neutral',
+		pressed: true,
+	},
+	play: async ({ canvasElement }) => {
+		const button = within(canvasElement).getByRole('button', {
+			pressed: true,
+		});
+		const expectedFill = resolveColorToken('neutral-active', canvasElement);
+
+		await expect(getComputedStyle(button).backgroundColor).toBe(expectedFill);
+		await expect(getComputedStyle(button).color).toBe(
+			resolveColorToken('on-neutral-active', canvasElement)
+		);
+
+		await userEvent.hover(button);
+
+		await expect(getComputedStyle(button).backgroundColor).toBe(expectedFill);
 	},
 };
 

@@ -29,7 +29,7 @@ export const BUTTON_COLOR_TOKENS: Record<ButtonColor, ButtonColorTokens> = {
 		subtle:
 			'ms-border-transparent ms-bg-primary-soft ms-text-primary-ink interactive:hover:ms-bg-primary-soft-hover interactive:active:ms-bg-primary-soft-active',
 		pressedSolid:
-			'ms-border-transparent ms-bg-primary-active ms-text-on-primary ms-ring-2 ms-ring-inset ms-ring-on-primary interactive:hover:ms-bg-primary-hover interactive:active:ms-bg-primary-active',
+			'ms-border-transparent ms-bg-primary-active ms-text-on-primary ms-ring-2 ms-ring-inset ms-ring-on-primary',
 		focusOutline: 'focus-visible:ms-outline-focus',
 	},
 	neutral: {
@@ -42,7 +42,7 @@ export const BUTTON_COLOR_TOKENS: Record<ButtonColor, ButtonColorTokens> = {
 		subtle:
 			'ms-border-transparent ms-bg-neutral-soft ms-text-neutral-ink interactive:hover:ms-bg-neutral-soft-hover interactive:active:ms-bg-neutral-soft-active',
 		pressedSolid:
-			'ms-border-transparent ms-bg-neutral ms-text-on-neutral ms-ring-2 ms-ring-inset ms-ring-on-neutral interactive:hover:ms-bg-neutral-hover interactive:active:ms-bg-neutral-active',
+			'ms-border-transparent ms-bg-neutral-active ms-text-on-neutral-active ms-ring-2 ms-ring-inset ms-ring-on-neutral-active',
 		focusOutline: 'focus-visible:ms-outline-focus',
 	},
 	danger: {
@@ -55,7 +55,7 @@ export const BUTTON_COLOR_TOKENS: Record<ButtonColor, ButtonColorTokens> = {
 		subtle:
 			'ms-border-transparent ms-bg-danger-soft ms-text-danger-ink interactive:hover:ms-bg-danger-soft-hover interactive:active:ms-bg-danger-soft-active',
 		pressedSolid:
-			'ms-border-transparent ms-bg-danger-active ms-text-on-danger ms-ring-2 ms-ring-inset ms-ring-on-danger interactive:hover:ms-bg-danger-hover interactive:active:ms-bg-danger-active',
+			'ms-border-transparent ms-bg-danger-active ms-text-on-danger ms-ring-2 ms-ring-inset ms-ring-on-danger',
 		focusOutline: 'focus-visible:ms-outline-focus',
 	},
 	success: {
@@ -68,7 +68,7 @@ export const BUTTON_COLOR_TOKENS: Record<ButtonColor, ButtonColorTokens> = {
 		subtle:
 			'ms-border-transparent ms-bg-success-soft ms-text-success-ink interactive:hover:ms-bg-success-soft-hover interactive:active:ms-bg-success-soft-active',
 		pressedSolid:
-			'ms-border-transparent ms-bg-success-active ms-text-on-success ms-ring-2 ms-ring-inset ms-ring-on-success interactive:hover:ms-bg-success-hover interactive:active:ms-bg-success-active',
+			'ms-border-transparent ms-bg-success-active ms-text-on-success ms-ring-2 ms-ring-inset ms-ring-on-success',
 		focusOutline: 'focus-visible:ms-outline-focus',
 	},
 	warning: {
@@ -81,7 +81,7 @@ export const BUTTON_COLOR_TOKENS: Record<ButtonColor, ButtonColorTokens> = {
 		subtle:
 			'ms-border-transparent ms-bg-warning-soft ms-text-warning-ink interactive:hover:ms-bg-warning-soft-hover interactive:active:ms-bg-warning-soft-active',
 		pressedSolid:
-			'ms-border-transparent ms-bg-warning-active ms-text-on-warning ms-ring-2 ms-ring-inset ms-ring-on-warning interactive:hover:ms-bg-warning-hover interactive:active:ms-bg-warning-active',
+			'ms-border-transparent ms-bg-warning-active ms-text-on-warning ms-ring-2 ms-ring-inset ms-ring-on-warning',
 		focusOutline: 'focus-visible:ms-outline-focus',
 	},
 };

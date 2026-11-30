@@ -5,7 +5,7 @@ import { resolvePaletteColor } from '#theme/resolve_palette_color.ts';
 import { TOKEN_MANIFEST } from '#theme/token_manifest.ts';
 import type { ColorToken, Token, ValueToken } from '#theme/token_types.ts';
 
-const EXPECTED_COLOR_TOKEN_COUNT = 77;
+const EXPECTED_COLOR_TOKEN_COUNT = 78;
 const EXPECTED_BASE_COLOR_TOKEN_COUNT = 24;
 
 function listColorTokens(): readonly ColorToken[] {
@@ -24,7 +24,7 @@ function isNamespaced(token: Token): boolean {
 	return token.name.startsWith('--ms-');
 }
 
-test('should declare the 77 colour tokens of the contract, 24 of them base', () => {
+test('should declare the 78 colour tokens of the contract, 24 of them base', () => {
 	const colorTokens = listColorTokens();
 
 	expect(colorTokens).toHaveLength(EXPECTED_COLOR_TOKEN_COUNT);

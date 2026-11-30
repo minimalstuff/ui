@@ -192,7 +192,7 @@ describe('IconButton', () => {
 	test('should set aria-pressed and the pressed look when pressed', () => {
 		render(<IconButton icon="i-mdi-heart" aria-label="Like" pressed />);
 		const button = screen.getByRole('button', { pressed: true });
-		expect(button).toHaveClass('ms-ring-on-neutral');
+		expect(button).toHaveClass('ms-ring-on-neutral-active');
 	});
 
 	test('should expose a false pressed state when not pressed', () => {

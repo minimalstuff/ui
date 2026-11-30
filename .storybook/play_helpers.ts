@@ -248,3 +248,16 @@ export async function expectWithinViewport(
 	await expect(top).toBeGreaterThanOrEqual(0);
 	await expect(bottom).toBeLessThanOrEqual(window.innerHeight);
 }
+
+/** Computed value of a colour token, as the browser serialises a `color` (the form a computed `box-shadow` or `background-color` uses too). */
+export function resolveColorToken(
+	token: string,
+	scope: HTMLElement = document.body
+): string {
+	const probe = scope.ownerDocument.createElement('span');
+	probe.style.color = `var(--ms-color-${token})`;
+	scope.append(probe);
+	const resolved = getComputedStyle(probe).color;
+	probe.remove();
+	return resolved;
+}

@@ -72,7 +72,7 @@ function buildAccentTone(
 				suffix: 'ink',
 				origin: 'derived',
 				description: descriptions.ink,
-				defaults: [shade(palette, 700), shade(palette, 400)],
+				defaults: [shade(palette, 700), shade(palette, 300)],
 			},
 			{
 				suffix: 'border',
@@ -206,12 +206,20 @@ function buildToneTokens(
 
 const WHITE_ON_BOTH_MODES: ModePair = [plain('white'), plain('white')];
 
+const ON_NEUTRAL_ACTIVE_TOKEN: ColorToken = toColorToken('on-neutral-active', {
+	origin: 'derived',
+	description:
+		'Text, icons and pressed ring placed on the pressed solid neutral fill.',
+	defaults: [shade('gray', 900), shade('gray', 900)],
+});
+
 export const TONE_COLOR_TOKENS: readonly ColorToken[] = [
 	...buildToneTokens(
 		buildAccentTone('primary', 'blue', 600),
 		WHITE_ON_BOTH_MODES
 	),
 	...buildToneTokens(NEUTRAL_TONE, [shade('gray', 900), shade('gray', 100)]),
+	ON_NEUTRAL_ACTIVE_TOKEN,
 	...buildToneTokens(buildAccentTone('info', 'blue', 600), WHITE_ON_BOTH_MODES),
 	...buildToneTokens(
 		buildAccentTone('danger', 'red', 600),
