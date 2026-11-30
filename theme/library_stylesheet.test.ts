@@ -1,0 +1,94 @@
+import { createGenerator, type UnoGenerator } from 'unocss';
+import { beforeAll, expect, test } from 'vitest';
+
+import libraryConfig from '#library-config';
+
+const FOREIGN_VARIABLE_PATTERN = /--(?!ms-|un-)[A-Za-z][\w-]*/;
+
+let generator: UnoGenerator;
+
+beforeAll(async () => {
+	generator = await createGenerator(libraryConfig);
+});
+
+async function generateCss(classNames: string, withPreflights = false) {
+	const { css, matched } = await generator.generate(classNames, {
+		preflights: withPreflights,
+	});
+	return { css, matched };
+}
+
+test('should read a colour token directly, without an opacity mix or an oklab duplicate', async () => {
+	const { css } = await generateCss('ms-bg-primary hover:ms-bg-primary-hover');
+
+	expect(css).toContain('background-color:var(--ms-color-primary)');
+	expect(css).toContain('background-color:var(--ms-color-primary-hover)');
+	expect(css).not.toContain('color-mix');
+	expect(css).not.toContain('@supports (color: color-mix');
+	expect(css).not.toContain('-opacity');
+});
+
+test('should generate no utility for a palette colour', async () => {
+	const { matched } = await generateCss(
+		'ms-bg-blue-500 ms-text-gray-900 ms-bg-black'
+	);
+
+	expect([...matched]).toEqual([]);
+});
+
+test('should not generate a class without the ms- prefix', async () => {
+	const { matched } = await generateCss('p-2 rounded-md flex');
+
+	expect([...matched]).toEqual([]);
+});
+
+test('should read the contract names for spacing, radius and typography', async () => {
+	const { css } = await generateCss(
+		'ms-p-2 ms-rounded-md ms-text-sm ms-font-medium'
+	);
+
+	expect(css).toContain('padding:calc(var(--ms-spacing) * 2)');
+	expect(css).toContain('border-radius:var(--ms-radius-md)');
+	expect(css).toContain('font-size:var(--ms-font-size-sm)');
+	expect(css).toContain('font-weight:var(--ms-font-weight-medium)');
+});
+
+test('should emit no variable outside --ms-* and --un-* for the utilities the library uses', async () => {
+	const { css } = await generateCss(
+		'ms-p-2 ms-bg-primary ms-rounded-lg ms-text-xs ms-transition-colors ms-ring-2 ms-shadow-lg ms-max-w-md ms-leading-relaxed ms-tracking-tight ms-ease-out',
+		true
+	);
+
+	expect(css).not.toMatch(FOREIGN_VARIABLE_PATTERN);
+});
+
+test('should name the animation ms-spin and leave presetWind4 animations out', async () => {
+	const { css, matched } = await generateCss(
+		'ms-animate-ms-spin ms-animate-spin'
+	);
+
+	expect(css).toContain('@keyframes ms-spin');
+	expect(css).toContain('animation:ms-spin 1s linear infinite');
+	expect([...matched]).toEqual(['ms-animate-ms-spin']);
+});
+
+test('should declare the tokens and point the reset at the reset tokens', async () => {
+	const { css } = await generateCss('ms-p-2', true);
+
+	expect(css).toContain(':where(:root){');
+	expect(css).toContain(':where(.dark){');
+	expect(css).toContain('--ms-reset-font-family');
+	expect(css).not.toContain('--default-font-family');
+});
+
+test('should set color-scheme from the scheme token with ms-scheme', async () => {
+	const { css } = await generateCss('ms-scheme');
+
+	expect(css).toContain('color-scheme:var(--ms-color-scheme)');
+});
+
+test('should honour group markers through group-[...] with the ms-group marker', async () => {
+	const { css } = await generateCss('group-[:hover]:ms-p-2');
+
+	expect(css).toContain('.ms-group:hover');
+});

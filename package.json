@@ -30,6 +30,7 @@
 		"#storybook/*": "./.storybook/*.js",
 		"#node-scripts/*": "./scripts/*",
 		"#theme/*": "./theme/*",
+		"#library-config": "./uno.config.ts",
 		"#scripts/*": "./scripts/*.js"
 	},
 	"exports": {

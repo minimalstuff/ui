@@ -361,7 +361,7 @@ describe('Tabs', () => {
 	test('animated={false} drops the panel animation', () => {
 		const { container } = render(<Tabs items={ITEMS} animated={false} />);
 		expect(
-			container.querySelector('.tabs-panel-inner')
+			container.querySelector('.ms-tabs-panel-inner')
 		).not.toBeInTheDocument();
 	});
 

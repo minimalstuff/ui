@@ -30,7 +30,10 @@ export function TabPanel({
 			hidden={isHidden}
 			className={className}
 		>
-			<div key={contentKey} className={clsx(isAnimated && 'tabs-panel-inner')}>
+			<div
+				key={contentKey}
+				className={clsx(isAnimated && 'ms-tabs-panel-inner')}
+			>
 				{children}
 			</div>
 		</div>

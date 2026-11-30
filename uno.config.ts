@@ -1,5 +1,15 @@
 import presetIcons from '@unocss/preset-icons';
+import type { Theme } from '@unocss/preset-wind4';
 import { defineConfig, presetWind4, type Variant } from 'unocss';
+
+import { buildTokenPreflight } from '#theme/build_token_preflight.ts';
+import { LIBRARY_ANIMATION } from '#theme/library_animation.ts';
+import { LIBRARY_COLORS } from '#theme/library_colors.ts';
+import { libraryPostprocess } from '#theme/library_postprocess.ts';
+import { TOKEN_MANIFEST } from '#theme/token_manifest.ts';
+import { withLibraryPreflights } from '#theme/with_library_preflights.ts';
+
+const LIBRARY_CLASS_PREFIX = 'ms-';
 
 const isLibraryBuild = process.env.VITE_BUILD_LIB === '1';
 const isBuiltStylesheetMode = process.env.MS_STORY_CSS === 'dist';
@@ -73,6 +83,7 @@ function buildSidePanelShortcuts(breakpoint: string): Record<string, string> {
  * `ms-*` classes, so it cannot override the media rule at equal specificity.
  */
 const LIBRARY_SHORTCUTS: Record<string, string> = {
+	'ms-scheme': 'ms-[color-scheme:var(--ms-color-scheme)]',
 	'ms-drawer-width-sm': 'w-full sm:w-[22.5rem]',
 	'ms-drawer-width-md': 'w-full sm:w-[26.25rem]',
 	'ms-drawer-width-lg': 'w-full sm:w-[32.5rem]',
@@ -154,24 +165,28 @@ const LIBRARY_SHORTCUTS: Record<string, string> = {
 	...buildSidePanelShortcuts('xl'),
 };
 
-export default defineConfig({
+export default defineConfig<Theme>({
 	mergeSelectors: false,
 	shortcuts: LIBRARY_SHORTCUTS,
-	theme: {
-		animation: {
-			keyframes: {
-				'ms-toast-timer': '{from{transform:scaleX(1)}to{transform:scaleX(0)}}',
-			},
-			durations: { 'ms-toast-timer': '1s' },
-			timingFns: { 'ms-toast-timer': 'linear' },
-		},
+	extendTheme: (theme) => {
+		theme.colors = { ...LIBRARY_COLORS };
+		theme.animation = { ...LIBRARY_ANIMATION };
 	},
 	variants: [interactiveVariant],
+	postprocess: [libraryPostprocess],
+	preflights: [
+		{ layer: 'theme', getCSS: () => buildTokenPreflight(TOKEN_MANIFEST) },
+	],
 	presets: [
-		presetWind4({
-			dark: 'class',
-		}),
+		withLibraryPreflights(
+			presetWind4({
+				dark: 'class',
+				prefix: LIBRARY_CLASS_PREFIX,
+				preflights: { theme: false },
+			})
+		),
 		presetIcons({
+			prefix: `${LIBRARY_CLASS_PREFIX}i-`,
 			cdn: 'https://esm.sh/',
 		}),
 	],

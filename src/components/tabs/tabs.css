@@ -1,4 +1,4 @@
-@keyframes tabs-panel-in {
+@keyframes ms-tabs-panel-in {
 	0% {
 		opacity: 0;
 		transform: translateY(6px);
@@ -9,12 +9,12 @@
 	}
 }
 
-.tabs-panel-inner {
-	animation: tabs-panel-in 0.25s ease-out;
+.ms-tabs-panel-inner {
+	animation: ms-tabs-panel-in 0.25s ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.tabs-panel-inner {
+	.ms-tabs-panel-inner {
 		animation: none;
 	}
 }
