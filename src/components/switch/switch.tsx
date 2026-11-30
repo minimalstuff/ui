@@ -12,7 +12,6 @@ import { FIELD_LABEL_TEXT } from '#components/shared/field_styles';
 import {
 	CONTROL_FOCUS_RING,
 	CONTROL_FOCUS_RING_COLOR,
-	CONTROL_FOCUS_RING_ERROR_COLOR,
 } from '#components/shared/focus_styles';
 import { joinIds } from '#components/shared/join_ids';
 import { RequiredMark } from '#components/shared/required_mark';
@@ -132,11 +131,12 @@ export function Switch({
 						'ms-relative ms-inline-flex ms-w-11 ms-shrink-0',
 						'ms-transition-colors ms-duration-200 ms-ease-in-out',
 						CONTROL_FOCUS_RING,
-						error ? CONTROL_FOCUS_RING_ERROR_COLOR : CONTROL_FOCUS_RING_COLOR,
+						CONTROL_FOCUS_RING_COLOR,
 						!unstyled && [
 							'ms-rounded-full ms-border-2 ms-border-transparent',
 							isChecked ? SELECTED_FILL : 'ms-bg-neutral',
-							error && 'ms-ring-2 ms-ring-focus-invalid',
+							error &&
+								'ms-ring-2 not-[:has(:focus-visible)]:ms-ring-focus-invalid',
 						],
 						className
 					)}

@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
 
 import { Switch } from '#components/switch/switch';
+import { resolveColorToken } from '#storybook/play_helpers';
 
 const meta = {
 	title: 'Components/Switch',
@@ -78,6 +79,32 @@ export const WithError: Story = {
 	args: {
 		label: 'Enable feature',
 		error: 'This option is required',
+	},
+};
+
+export const WithErrorFocused: Story = {
+	args: {
+		label: 'Enable feature',
+		error: 'This option is required',
+	},
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const track = canvas.getByRole('switch').parentElement;
+		if (!track) throw new Error('The switch has no track.');
+
+		await expect(getComputedStyle(track).boxShadow).toContain(
+			resolveColorToken('focus-invalid', canvasElement)
+		);
+
+		await userEvent.tab();
+
+		const focusedShadow = getComputedStyle(track).boxShadow;
+		await expect(focusedShadow).toContain(
+			resolveColorToken('focus', canvasElement)
+		);
+		await expect(focusedShadow).not.toContain(
+			resolveColorToken('focus-invalid', canvasElement)
+		);
 	},
 };
 
