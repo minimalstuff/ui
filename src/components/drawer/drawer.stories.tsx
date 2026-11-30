@@ -317,6 +317,7 @@ export const WithModalFooter: Story = {
 };
 
 export const NoSlideUnderReducedMotion: Story = {
+	globals: { motion: 'reduced' },
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const body = getPortalScope(canvasElement);

@@ -444,9 +444,9 @@ async function expectToasterAtCorner(
 	await setViewport(DESKTOP_VIEWPORT.width, DESKTOP_VIEWPORT.height);
 	await clickButton(canvasElement, 'Info');
 	await waitFor(() => expect(getToasts(canvasElement)).toHaveLength(1));
-	const rect = getToasts(canvasElement)[0].getBoundingClientRect();
 
 	await waitFor(async () => {
+		const rect = getToasts(canvasElement)[0].getBoundingClientRect();
 		const verticalGap = isTop ? rect.top : window.innerHeight - rect.bottom;
 		await expect(Math.abs(verticalGap - EDGE_OFFSET_PX)).toBeLessThan(
 			EDGE_TOLERANCE_PX
