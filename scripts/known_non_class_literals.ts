@@ -102,7 +102,7 @@ const KNOWN_NON_CLASS_LITERALS: readonly KnownNonClassLiteral[] = [
 		reason: VARIANT_VALUE,
 	},
 	{
-		filePath: 'src/components/icon_button/icon_button_base.tsx',
+		filePath: 'src/components/icon_button/icon_button_root.tsx',
 		value: 'outline',
 		reason: VARIANT_VALUE,
 	},

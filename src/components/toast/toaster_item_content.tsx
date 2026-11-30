@@ -9,12 +9,9 @@ import {
 	ALERT_TONE_CLASSES,
 } from '#components/alert/alert_styles';
 import { type AlertTone } from '#components/alert/alert_tone';
+import { buildButtonClassName } from '#components/button/build_button_class_name';
 import { Button } from '#components/button/button';
-import {
-	getPanelFollowerClass,
-	getPanelRadiusClass,
-	type Radius,
-} from '#components/shared/radius';
+import { getPanelRadiusClass, type Radius } from '#components/shared/radius';
 import { ToastTimerBar } from '#components/toast/toast_timer_bar';
 import { type ToastAction } from '#components/toast/toast_types';
 
@@ -83,16 +80,19 @@ export function ToasterItemContent({
 								{action.label}
 							</Button>
 						) : (
-							<Button
-								size="sm"
-								variant="solid"
-								color={ALERT_BUTTON_COLORS[tone]}
-								radius={radius}
-								className={getPanelFollowerClass(radius)}
+							<button
+								type="button"
+								className={buildButtonClassName({
+									size: 'sm',
+									variant: 'solid',
+									color: ALERT_BUTTON_COLORS[tone],
+									radius,
+									radiusFamily: 'panel',
+								})}
 								onClick={onAction}
 							>
 								{action.label}
-							</Button>
+							</button>
 						)}
 					</div>
 				)}

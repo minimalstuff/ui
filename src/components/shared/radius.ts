@@ -57,19 +57,6 @@ export function getRadiusClass(
 	return RADIUS_CLASSES[radius];
 }
 
-/**
- * A button inside a panel follows the panel's radius: an explicit `radius`
- * reaches it as a prop, and while the panel uses its family the button takes
- * the same family through this important class, which wins over the button's
- * own control family.
- */
-export function getPanelFollowerClass(
-	radius: Radius | undefined
-): string | undefined {
-	if (radius === undefined) return '!ms-rounded-panel';
-	return undefined;
-}
-
 /** Like `getRadiusClass`, for a panel: an explicit `full` caps at `lg`. */
 export function getPanelRadiusClass(
 	radius: Radius | undefined,

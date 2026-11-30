@@ -1,10 +1,6 @@
 import { expect, test } from 'vitest';
 
-import {
-	getPanelFollowerClass,
-	getPanelRadiusClass,
-	getRadiusClass,
-} from '#components/shared/radius';
+import { getPanelRadiusClass, getRadiusClass } from '#components/shared/radius';
 
 test('should read the family class when the radius is absent', () => {
 	expect(getRadiusClass(undefined, 'control')).toBe('ms-rounded-control');
@@ -21,9 +17,4 @@ test('should cap an explicit full radius at lg on a panel and keep the family ot
 	expect(getPanelRadiusClass('full', 'panel')).toBe('ms-rounded-lg');
 	expect(getPanelRadiusClass('md', 'panel')).toBe('ms-rounded-md');
 	expect(getPanelRadiusClass(undefined, 'panel')).toBe('ms-rounded-panel');
-});
-
-test('should make a button follow its panel only while the panel reads its family', () => {
-	expect(getPanelFollowerClass(undefined)).toBe('!ms-rounded-panel');
-	expect(getPanelFollowerClass('md')).toBeUndefined();
 });
