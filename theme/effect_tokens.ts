@@ -24,7 +24,7 @@ const EFFECT_DEFINITIONS: readonly EffectDefinition[] = [
 		'effect',
 		'--ms-disabled-opacity',
 		'.5',
-		'Opacity of a disabled control, tab, option or menu item, and of the toast timer bar.',
+		'Opacity of a disabled control, tab, option or menu item.',
 	],
 	[
 		'effect',

@@ -47,7 +47,6 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 - Default colours: the `ThemeToggle` icons use the warning, neutral text and primary text colours.
 - The `radius` prop of every component has no default written in the component any more: absent, it reads its radius family token, and an explicit value reads the scale, so `radius="md"` follows a `--ms-radius-md` you redefine. The rendering is unchanged, except for the two entries below, and `MenuItem` now reads `--ms-radius-item` (square by default).
 - Default rendering: the `MultiCombobox` field and list use the medium radius instead of the small one, and the `Tooltip` uses the medium radius instead of the large one.
-- Default rendering: the timer bar of a toast is at the disabled opacity (50 %) instead of 40 %.
 - The paddings that clear the safe areas, the heights of `Modal` and its sheet, the offsets of the toasts, the minimum height of the controls and of `Textarea`, and the touch target of the comboboxes are written in `--ms-spacing` steps, so changing `--ms-spacing` scales them with the rest.
 
 ### Fixed

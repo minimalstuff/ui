@@ -17,6 +17,11 @@ const LISTED_TOKEN_DEFINITIONS: readonly (readonly [
 	],
 	['--ms-sheet-height', 'hook', 'Height of a bottom sheet.'],
 	[
+		'--ms-toast-timer-opacity',
+		'hook',
+		'Opacity of the timer bar of a toast (.4 when unset).',
+	],
+	[
 		'--ms-control-min-height',
 		'hook',
 		'Minimum height of a control (touch target).',
