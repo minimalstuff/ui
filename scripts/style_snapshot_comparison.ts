@@ -1,5 +1,6 @@
 import path from 'node:path';
 
+import { areEquivalentStyleValues } from '#node-scripts/are_equivalent_colors.ts';
 import {
 	FORCED_STATES,
 	STYLE_TARGETS,
@@ -35,12 +36,15 @@ type PropertyDifference = StoryLocation & {
 
 export type Difference = PresenceDifference | PropertyDifference;
 
-/** An expected difference. `reason` is mandatory; every other field narrows the match. */
+/**
+ * An expected difference. `reason` is mandatory; every other field narrows the
+ * match. `null` for `before` or `after` means the property is absent there.
+ */
 export type AllowlistEntry = {
 	readonly storyFile?: string;
 	readonly property?: string;
-	readonly before?: string;
-	readonly after?: string;
+	readonly before?: string | null;
+	readonly after?: string | null;
 	readonly reason: string;
 };
 
@@ -110,6 +114,13 @@ function comparePropertiesOfTarget(
 		const before = readValue(pair.base, state, elementPath, target, property);
 		const after = readValue(pair.head, state, elementPath, target, property);
 		if (before === after) return [];
+		if (
+			before !== undefined &&
+			after !== undefined &&
+			areEquivalentStyleValues(before, after)
+		) {
+			return [];
+		}
 		return [
 			{
 				...pair.location,
@@ -220,6 +231,15 @@ function matchesStoryFile(
 	return path.matchesGlob(difference.storyFile, entry.storyFile);
 }
 
+function matchesValue(
+	expected: string | null | undefined,
+	actual: string | undefined
+): boolean {
+	if (expected === undefined) return true;
+	if (expected === null) return actual === undefined;
+	return expected === actual;
+}
+
 function matchesPropertyFields(
 	entry: AllowlistEntry,
 	difference: PropertyDifference
@@ -227,10 +247,8 @@ function matchesPropertyFields(
 	if (entry.property !== undefined && entry.property !== difference.property) {
 		return false;
 	}
-	if (entry.before !== undefined && entry.before !== difference.before) {
-		return false;
-	}
-	return entry.after === undefined || entry.after === difference.after;
+	if (!matchesValue(entry.before, difference.before)) return false;
+	return matchesValue(entry.after, difference.after);
 }
 
 function hasPropertyFields(entry: AllowlistEntry): boolean {

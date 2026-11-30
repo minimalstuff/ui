@@ -22,10 +22,34 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 - The `zustand` dependency now requires `^5.1.0` (was `^5.0.16`); consumers that pin their own `zustand` below 5.1.0 get it upgraded.
 - The package now ships one ES module per component, with `sideEffects` limited to CSS files, so bundlers drop the components an app does not import (in a Vite 8.4 production build, an app that imports only `Button` now adds 2.6 kB of gzipped JavaScript instead of 19.5 kB, and one that imports only `Badge` adds 1.2 kB instead of 19.6 kB). **Breaking:** deep imports of `@minimalstuff/ui/dist/minimalstuff-ui.js` no longer work; import from `@minimalstuff/ui` instead.
 - `Modal`, `Drawer`, `BottomSheet`, `Alert`, `SidePanel` and `CopyButton` no longer bring the tooltip positioning code (`@floating-ui/react-dom`) into your bundle through their internal buttons: an app that imports only `Modal` now adds 7.8 kB of gzipped JavaScript instead of 16.4 kB, with no visual or behaviour change.
+- **Breaking:** every class the library puts on its elements now starts with `ms-` (and its icons with `ms-i-`). A class you pass through `className` now beats the library's base styles, and your own utilities (`rounded-md`, `w-full`...) no longer restyle library elements. Selectors that targeted a library class by name must use the new name.
+- **Breaking:** the stylesheet no longer declares or reads `--colors-*`, `--radius-*`, `--spacing`, `--text-*`, `--fontWeight-*`, `--ease-*`, `--container-*`, `--default-*` or `--font-*`; the library's own values live under `--ms-*`. An app that redefined those variables to rebrand the library must set the `--ms-light-*` / `--ms-dark-*` colour tokens instead (the full mapping comes with the migration guide).
+- **Breaking:** the library has no `dark:` classes any more: dark mode switches colour tokens under the `dark` class of `<html>`. Dark mode rules are now as specific as light mode ones, so overrides of yours that used to lose in dark mode now win.
+- `color-scheme` follows the theme on every library component and surface (menus, popovers, modals, drawers, tooltips, toasts), so native controls and scrollbars match the mode.
+- `.tabs-panel-inner` is now `.ms-tabs-panel-inner`, and its `tabs-panel-in` animation `ms-tabs-panel-in`.
+- Default colours: outline and ghost buttons are tinted with the soft tone on hover and press in dark mode, and neutral ones use `neutral-soft` in light mode.
+- Default colours: a pressed button's fill follows the tone's hover and active colours instead of darker shades.
+- Default colours: every button, in every tone, now has the same blue focus outline.
+- Default colours: the outline of the active option in a list is the focus colour in dark mode.
+- Default colours: tone text (Button, Badge, Alert, ConfirmModal, character count) uses one shade per mode instead of 600 or 700 in light mode and 300 or 400 in dark mode.
+- Default colours: the border of an invalid field, checkbox or option card is the danger text colour.
+- Default colours: secondary text (descriptions, placeholders, helper text) is one grey in light mode instead of gray-500 and gray-600.
+- Default colours: hovered menu items and list options use the soft neutral fill.
+- Default colours: the border of an `Alert` in dark mode is the tone's border colour (a dark shade) instead of the tone at 30 %.
+- Default colours: the current `TabBarLink` fill is the selected-soft colour.
+- Default colours: `MultiCombobox` chips, the segmented `Tabs` background and `Kbd` use the soft neutral fill.
+- Default colours: the SplitButton divider of a neutral solid button is the text colour at 40 % instead of gray-400.
+- Default colours: the `ThemeToggle` icons use the warning, neutral text and primary text colours.
+- Icon classes of your own UnoCSS icon preset (`icon="i-mdi-home"`) set `color: inherit`, and as app classes they now beat the colour the library gives an icon slot (option icons, for example): the icon takes the colour of its parent text.
 
 ### Fixed
 
 - Keyboard focus outline missing in production builds on `Button`, `IconButton`, `MenuItem`, `Tabs` and the other components that hide the browser outline: the minified stylesheet let `outline-hidden` override the `focus-visible` outline (`Checkbox`, `RadioOptions` and `Switch` focus rings were affected the same way). The `Switch` error ring also stayed red-500 in dark mode.
+- `MenuSeparator` line was invisible unless your own stylesheet generated `border-t`: it now draws its top border by itself.
+- A disabled `Switch`, `Checkbox`, `CheckboxOptions` and `RadioOptions` shows the not-allowed cursor instead of the pointer.
+- The border of an invalid field is red in light mode again (a neutral border rule used to win over it).
+- The close icon of `Alert` and toasts is 16 px (was 14 px) and the icon of a medium `IconButton` or `CopyButton` is 20 px (was 16 px), the sizes the components always declared: a story stylesheet used to override them.
+- A pressed neutral solid `Button` is told apart by its inset ring only: its darker fill gave dark mode text a 2.4:1 contrast.
 
 ## [5.10.0] - 2026-11-29
 

@@ -142,6 +142,11 @@ const KNOWN_NON_CLASS_LITERALS: readonly KnownNonClassLiteral[] = [
 		reason: HTML_ELEMENT,
 	},
 	{
+		filePath: 'src/components/tabs/use_tab_indicator_transition.ts',
+		value: 'ease-out',
+		reason: 'easing of a Web Animations API call',
+	},
+	{
 		filePath: 'src/lib/theme_transition.ts',
 		value: 'ease-in-out',
 		reason: 'easing of a Web Animations API call',

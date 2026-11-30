@@ -1,0 +1,3068 @@
+[
+	{
+		"property": "background-color",
+		"before": "oklab(0.985 -0.00075442 -0.00185226)",
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Section 5: outline, ghost and subtle hover/press, menu and chip fills use the soft tones (light: slate-50|gray-50 -> neutral-soft|border-overlay)"
+	},
+	{
+		"property": "color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Section 5: secondary text on ink-subtle (light: gray-500 -> ink-subtle)"
+	},
+	{
+		"property": "text-decoration-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Section 5: secondary text on ink-subtle (light: gray-500 -> ink-subtle)"
+	},
+	{
+		"property": "caret-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Section 5: secondary text on ink-subtle (light: gray-500 -> ink-subtle)"
+	},
+	{
+		"property": "outline-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Section 5: secondary text on ink-subtle (light: gray-500 -> ink-subtle)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.278 -0.00750867 -0.0321344 / 0.6)",
+		"after": "oklab(0.373 -0.00605999 -0.0334556 / 0.5)",
+		"reason": "Section 5: outline, ghost and subtle hover/press, menu and chip fills use the soft tones (dark: gray-800@60% -> neutral-soft)"
+	},
+	{
+		"property": "border-top-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Section 5: secondary text on ink-subtle (light: gray-500 -> ink-subtle)"
+	},
+	{
+		"property": "border-right-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Section 5: secondary text on ink-subtle (light: gray-500 -> ink-subtle)"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Section 5: secondary text on ink-subtle (light: gray-500 -> ink-subtle)"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Section 5: secondary text on ink-subtle (light: gray-500 -> ink-subtle)"
+	},
+	{
+		"property": "width",
+		"before": "256px",
+		"after": "254px",
+		"reason": "Icon size: phase 1 story stylesheet re-emitted .i-*{width:1em;height:1em} after dist and beat w-4/w-5; the library now renders its declared size (14->16, 16->20, 24->26 and the boxes that contain them)"
+	},
+	{
+		"property": "outline-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.623 0.214 259.815)",
+		"reason": "Section 5 / Q3: one focus colour for every tone and mode (light: gray-500 -> focus)"
+	},
+	{
+		"property": "height",
+		"before": "46px",
+		"after": "48px",
+		"reason": "Icon size: phase 1 story stylesheet re-emitted .i-*{width:1em;height:1em} after dist and beat w-4/w-5; the library now renders its declared size (14->16, 16->20, 24->26 and the boxes that contain them)"
+	},
+	{
+		"property": "outline-color",
+		"before": "oklab(0.707 -0.0437502 -0.159094)",
+		"after": "oklch(0.623 0.214 259.815)",
+		"reason": "Section 5 / Q3: one focus colour for every tone and mode (light and dark: blue-400|blue-DEFAULT -> focus)"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "width",
+		"before": "1070px",
+		"after": "254px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"property": "cursor",
+		"before": "pointer",
+		"after": "not-allowed",
+		"reason": "Disabled controls pick one cursor class explicitly (not-allowed) instead of depending on rule order"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.967 -0.000285348 -0.0029864)",
+		"after": "oklch(0.928 0.006 264.531)",
+		"reason": "Section 5: outline, ghost and subtle hover/press, menu and chip fills use the soft tones (light: slate-100|gray-100 -> neutral|neutral-soft-hover|border)"
+	},
+	{
+		"property": "outline-color",
+		"before": "oklab(0.707 -0.00331825 -0.0217483)",
+		"after": "oklch(0.623 0.214 259.815)",
+		"reason": "Section 5 / Q3: one focus colour for every tone and mode (light and dark: gray-400|gray-DEFAULT -> focus)"
+	},
+	{
+		"property": "color",
+		"before": "oklab(0.809 -0.0327725 -0.0997545)",
+		"after": "oklch(0.707 0.165 254.624)",
+		"reason": "Section 5: tone text uses T-ink (dark: blue-300 -> primary-ink|info-ink)"
+	},
+	{
+		"property": "outline-color",
+		"before": "oklab(0.809 -0.0327725 -0.0997545)",
+		"after": "oklch(0.707 0.165 254.624)",
+		"reason": "Section 5: tone text uses T-ink (dark: blue-300 -> primary-ink|info-ink)"
+	},
+	{
+		"property": "text-decoration-color",
+		"before": "oklab(0.809 -0.0327725 -0.0997545)",
+		"after": "oklch(0.707 0.165 254.624)",
+		"reason": "Section 5: tone text uses T-ink (dark: blue-300 -> primary-ink|info-ink)"
+	},
+	{
+		"property": "caret-color",
+		"before": "oklab(0.809 -0.0327725 -0.0997545)",
+		"after": "oklch(0.707 0.165 254.624)",
+		"reason": "Section 5: tone text uses T-ink (dark: blue-300 -> primary-ink|info-ink)"
+	},
+	{
+		"property": "outline-color",
+		"before": "oklab(0.637 0.214213 0.1014)",
+		"after": "oklch(0.623 0.214 259.815)",
+		"reason": "Section 5 / Q3: one focus colour for every tone and mode (light and dark: red-500 -> focus)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.278 -0.00750867 -0.0321344 / 0.5)",
+		"after": "oklab(0.373 -0.00605999 -0.0334556 / 0.5)",
+		"reason": "Section 5: outline, ghost and subtle hover/press, menu and chip fills use the soft tones (dark: gray-800@50% -> neutral-soft)"
+	},
+	{
+		"property": "border-top-color",
+		"before": "oklab(0.809 -0.0327725 -0.0997545)",
+		"after": "oklch(0.707 0.165 254.624)",
+		"reason": "Judgement call: selected/checked controls use the selected role (dark: blue-300 -> primary-ink|info-ink)"
+	},
+	{
+		"property": "border-right-color",
+		"before": "oklab(0.809 -0.0327725 -0.0997545)",
+		"after": "oklch(0.707 0.165 254.624)",
+		"reason": "Judgement call: selected/checked controls use the selected role (dark: blue-300 -> primary-ink|info-ink)"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": "oklab(0.809 -0.0327725 -0.0997545)",
+		"after": "oklch(0.707 0.165 254.624)",
+		"reason": "Judgement call: selected/checked controls use the selected role (dark: blue-300 -> primary-ink|info-ink)"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.809 -0.0327725 -0.0997545)",
+		"after": "oklch(0.707 0.165 254.624)",
+		"reason": "Judgement call: selected/checked controls use the selected role (dark: blue-300 -> primary-ink|info-ink)"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "min-height",
+		"before": "auto",
+		"after": "128px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"property": "width",
+		"before": "14px",
+		"after": "16px",
+		"reason": "Icon size: phase 1 story stylesheet re-emitted .i-*{width:1em;height:1em} after dist and beat w-4/w-5; the library now renders its declared size (14->16, 16->20, 24->26 and the boxes that contain them)"
+	},
+	{
+		"property": "height",
+		"before": "14px",
+		"after": "16px",
+		"reason": "Icon size: phase 1 story stylesheet re-emitted .i-*{width:1em;height:1em} after dist and beat w-4/w-5; the library now renders its declared size (14->16, 16->20, 24->26 and the boxes that contain them)"
+	},
+	{
+		"property": "width",
+		"before": "24px",
+		"after": "26px",
+		"reason": "Icon size: phase 1 story stylesheet re-emitted .i-*{width:1em;height:1em} after dist and beat w-4/w-5; the library now renders its declared size (14->16, 16->20, 24->26 and the boxes that contain them)"
+	},
+	{
+		"property": "height",
+		"before": "24px",
+		"after": "26px",
+		"reason": "Icon size: phase 1 story stylesheet re-emitted .i-*{width:1em;height:1em} after dist and beat w-4/w-5; the library now renders its declared size (14->16, 16->20, 24->26 and the boxes that contain them)"
+	},
+	{
+		"property": "border-top-color",
+		"before": "oklab(0.446 -0.00684951 -0.0292076)",
+		"after": "rgba(0, 0, 0, 0)",
+		"reason": "Dark variants no longer outrank focus:border-transparent (lower specificity in dark mode) (light and dark: gray-600 -> ?transparent)"
+	},
+	{
+		"property": "border-right-color",
+		"before": "oklab(0.446 -0.00684951 -0.0292076)",
+		"after": "rgba(0, 0, 0, 0)",
+		"reason": "Dark variants no longer outrank focus:border-transparent (lower specificity in dark mode) (light and dark: gray-600 -> ?transparent)"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": "oklab(0.446 -0.00684951 -0.0292076)",
+		"after": "rgba(0, 0, 0, 0)",
+		"reason": "Dark variants no longer outrank focus:border-transparent (lower specificity in dark mode) (light and dark: gray-600 -> ?transparent)"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.446 -0.00684951 -0.0292076)",
+		"after": "rgba(0, 0, 0, 0)",
+		"reason": "Dark variants no longer outrank focus:border-transparent (lower specificity in dark mode) (light and dark: gray-600 -> ?transparent)"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "width",
+		"before": "1072px",
+		"after": "256px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.282 -0.00327904 -0.0909409 / 0.4)",
+		"after": "oklab(0.623 -0.0378409 -0.210628 / 0.1)",
+		"reason": "Section 5: outline, ghost and subtle hover/press, menu and chip fills use the soft tones (dark: blue-950@40% -> primary-soft|info-soft)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.282 -0.00327904 -0.0909409 / 0.6)",
+		"after": "oklab(0.623 -0.0378409 -0.210628 / 0.2)",
+		"reason": "Section 5: outline, ghost and subtle hover/press, menu and chip fills use the soft tones (dark: blue-950@60% -> primary-soft-hover|info-soft-hover)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.278 -0.00750867 -0.0321344 / 0.8)",
+		"after": "oklab(0.446 -0.00684949 -0.0292076 / 0.5)",
+		"reason": "Section 5: outline, ghost and subtle hover/press, menu and chip fills use the soft tones (dark: gray-800@80% -> neutral-soft-hover)"
+	},
+	{
+		"property": "outline-color",
+		"before": "oklab(0.554 0.0539564 0.123749)",
+		"after": "oklch(0.623 0.214 259.815)",
+		"reason": "Section 5 / Q3: one focus colour for every tone and mode (light: yellow-700 -> focus)"
+	},
+	{
+		"property": "color",
+		"before": "oklab(0.546 -0.030363 -0.243111)",
+		"after": "oklch(0.488 0.243 264.376)",
+		"reason": "Section 5: tone text uses T-ink (light: blue-600 -> primary-hover|primary-ink|info-hover|info-ink|selected-ink)"
+	},
+	{
+		"property": "border-top-color",
+		"before": "oklab(0.546 -0.030363 -0.243111)",
+		"after": "oklch(0.488 0.243 264.376)",
+		"reason": "Judgement call: selected/checked controls use the selected role (light: blue-600 -> primary-hover|primary-ink|info-hover|info-ink|selected-ink)"
+	},
+	{
+		"property": "border-right-color",
+		"before": "oklab(0.546 -0.030363 -0.243111)",
+		"after": "oklch(0.488 0.243 264.376)",
+		"reason": "Judgement call: selected/checked controls use the selected role (light: blue-600 -> primary-hover|primary-ink|info-hover|info-ink|selected-ink)"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": "oklab(0.546 -0.030363 -0.243111)",
+		"after": "oklch(0.488 0.243 264.376)",
+		"reason": "Judgement call: selected/checked controls use the selected role (light: blue-600 -> primary-hover|primary-ink|info-hover|info-ink|selected-ink)"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.546 -0.030363 -0.243111)",
+		"after": "oklch(0.488 0.243 264.376)",
+		"reason": "Judgement call: selected/checked controls use the selected role (light: blue-600 -> primary-hover|primary-ink|info-hover|info-ink|selected-ink)"
+	},
+	{
+		"property": "outline-color",
+		"before": "oklab(0.546 -0.030363 -0.243111)",
+		"after": "oklch(0.488 0.243 264.376)",
+		"reason": "Section 5 / Q3: one focus colour for every tone and mode (light: blue-600 -> primary-hover|primary-ink|info-hover|info-ink|selected-ink)"
+	},
+	{
+		"property": "text-decoration-color",
+		"before": "oklab(0.546 -0.030363 -0.243111)",
+		"after": "oklch(0.488 0.243 264.376)",
+		"reason": "Section 5: tone text uses T-ink (light: blue-600 -> primary-hover|primary-ink|info-hover|info-ink|selected-ink)"
+	},
+	{
+		"property": "caret-color",
+		"before": "oklab(0.546 -0.030363 -0.243111)",
+		"after": "oklch(0.488 0.243 264.376)",
+		"reason": "Section 5: tone text uses T-ink (light: blue-600 -> primary-hover|primary-ink|info-hover|info-ink|selected-ink)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.546 -0.030363 -0.243111)",
+		"after": "oklch(0.488 0.243 264.376)",
+		"reason": "Section 5: tone text uses T-ink (light: blue-600 -> primary-hover|primary-ink|info-hover|info-ink|selected-ink)"
+	},
+	{
+		"property": "outline-color",
+		"before": "oklab(0.627 -0.166662 0.0992956)",
+		"after": "oklch(0.623 0.214 259.815)",
+		"reason": "Section 5 / Q3: one focus colour for every tone and mode (light and dark: green-600 -> focus)"
+	},
+	{
+		"property": "color",
+		"before": "oklab(0.577 0.217662 0.112464)",
+		"after": "oklch(0.505 0.213 27.518)",
+		"reason": "Section 5: tone text uses T-ink (light: red-600 -> danger-hover|danger-ink)"
+	},
+	{
+		"property": "border-top-color",
+		"before": "oklab(0.577 0.217662 0.112464)",
+		"after": "oklch(0.505 0.213 27.518)",
+		"reason": "Section 5: invalid field border is danger-ink (light: red-600 -> danger-hover|danger-ink)"
+	},
+	{
+		"property": "border-right-color",
+		"before": "oklab(0.577 0.217662 0.112464)",
+		"after": "oklch(0.505 0.213 27.518)",
+		"reason": "Section 5: invalid field border is danger-ink (light: red-600 -> danger-hover|danger-ink)"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": "oklab(0.577 0.217662 0.112464)",
+		"after": "oklch(0.505 0.213 27.518)",
+		"reason": "Section 5: invalid field border is danger-ink (light: red-600 -> danger-hover|danger-ink)"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.577 0.217662 0.112464)",
+		"after": "oklch(0.505 0.213 27.518)",
+		"reason": "Section 5: invalid field border is danger-ink (light: red-600 -> danger-hover|danger-ink)"
+	},
+	{
+		"property": "outline-color",
+		"before": "oklab(0.577 0.217662 0.112464)",
+		"after": "oklch(0.505 0.213 27.518)",
+		"reason": "Section 5: tone text uses T-ink (light: red-600 -> danger-hover|danger-ink)"
+	},
+	{
+		"property": "text-decoration-color",
+		"before": "oklab(0.577 0.217662 0.112464)",
+		"after": "oklch(0.505 0.213 27.518)",
+		"reason": "Section 5: tone text uses T-ink (light: red-600 -> danger-hover|danger-ink)"
+	},
+	{
+		"property": "caret-color",
+		"before": "oklab(0.577 0.217662 0.112464)",
+		"after": "oklch(0.505 0.213 27.518)",
+		"reason": "Section 5: tone text uses T-ink (light: red-600 -> danger-hover|danger-ink)"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "width",
+		"before": "320px",
+		"after": "222px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"property": "color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.21 0.034 264.665)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (light: gray-500 -> on-neutral|surface-inverse|ink)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.21 0.034 264.665)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (light: gray-500 -> on-neutral|surface-inverse|ink)"
+	},
+	{
+		"property": "border-top-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.21 0.034 264.665)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (light: gray-500 -> on-neutral|surface-inverse|ink)"
+	},
+	{
+		"property": "border-right-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.21 0.034 264.665)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (light: gray-500 -> on-neutral|surface-inverse|ink)"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.21 0.034 264.665)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (light: gray-500 -> on-neutral|surface-inverse|ink)"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.21 0.034 264.665)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (light: gray-500 -> on-neutral|surface-inverse|ink)"
+	},
+	{
+		"property": "outline-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.21 0.034 264.665)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (light: gray-500 -> on-neutral|surface-inverse|ink)"
+	},
+	{
+		"property": "text-decoration-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.21 0.034 264.665)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (light: gray-500 -> on-neutral|surface-inverse|ink)"
+	},
+	{
+		"property": "caret-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.21 0.034 264.665)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (light: gray-500 -> on-neutral|surface-inverse|ink)"
+	},
+	{
+		"property": "background-color",
+		"before": "rgb(0, 0, 0)",
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Section 5: secondary text on ink-subtle (light: black|transparent -> ink-subtle)"
+	},
+	{
+		"property": "color",
+		"before": null,
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Section 5: secondary text on ink-subtle (light: undefined -> ink-subtle)"
+	},
+	{
+		"property": "border-top-color",
+		"before": null,
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Section 5: secondary text on ink-subtle (light: undefined -> ink-subtle)"
+	},
+	{
+		"property": "border-right-color",
+		"before": null,
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Section 5: secondary text on ink-subtle (light: undefined -> ink-subtle)"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": null,
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Section 5: secondary text on ink-subtle (light: undefined -> ink-subtle)"
+	},
+	{
+		"property": "border-left-color",
+		"before": null,
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Section 5: secondary text on ink-subtle (light: undefined -> ink-subtle)"
+	},
+	{
+		"property": "outline-color",
+		"before": null,
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Section 5: secondary text on ink-subtle (light: undefined -> ink-subtle)"
+	},
+	{
+		"property": "text-decoration-color",
+		"before": null,
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Section 5: secondary text on ink-subtle (light: undefined -> ink-subtle)"
+	},
+	{
+		"property": "caret-color",
+		"before": null,
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Section 5: secondary text on ink-subtle (light: undefined -> ink-subtle)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.278 -0.00750867 -0.0321344)",
+		"after": "oklab(0.373 -0.00605999 -0.0334556 / 0.5)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (light and dark: gray-800 -> ?gray-700@50%)"
+	},
+	{
+		"property": "box-shadow",
+		"before": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.637 0.214213 0.1014) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+		"after": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0.623 0.214 259.815) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+		"reason": "Shadow colour follows the focus/selected/invalid role colours (ring colour changes of section 5 and the judgement calls)"
+	},
+	{
+		"property": "animation-name",
+		"before": "tabs-panel-in",
+		"after": "ms-tabs-panel-in",
+		"reason": "Rename: tabs-panel-in becomes ms-tabs-panel-in"
+	},
+	{
+		"property": "outline-color",
+		"before": "oklab(0.795 0.0126846 0.183562)",
+		"after": "oklch(0.623 0.214 259.815)",
+		"reason": "Section 5 / Q3: one focus colour for every tone and mode (dark: yellow-500 -> focus|selected)"
+	},
+	{
+		"property": "border-top-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628 / 0.3)",
+		"after": "oklch(0.424 0.199 265.638)",
+		"reason": "Section 5: tone border uses T-border (dark: T-800) (dark: blue-500@30% -> primary-active|primary-border|info-active|info-border)"
+	},
+	{
+		"property": "border-right-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628 / 0.3)",
+		"after": "oklch(0.424 0.199 265.638)",
+		"reason": "Section 5: tone border uses T-border (dark: T-800) (dark: blue-500@30% -> primary-active|primary-border|info-active|info-border)"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628 / 0.3)",
+		"after": "oklch(0.424 0.199 265.638)",
+		"reason": "Section 5: tone border uses T-border (dark: T-800) (dark: blue-500@30% -> primary-active|primary-border|info-active|info-border)"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628 / 0.3)",
+		"after": "oklch(0.424 0.199 265.638)",
+		"reason": "Section 5: tone border uses T-border (dark: T-800) (dark: blue-500@30% -> primary-active|primary-border|info-active|info-border)"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "width",
+		"before": "360px",
+		"after": "222px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"property": "border-top-color",
+		"before": "oklab(0.872 -0.00202138 -0.00979357)",
+		"after": "oklch(0.505 0.213 27.518)",
+		"reason": "Section 5: invalid field border is danger-ink (light: gray-300|zinc-300 -> danger-hover|danger-ink)"
+	},
+	{
+		"property": "border-right-color",
+		"before": "oklab(0.872 -0.00202138 -0.00979357)",
+		"after": "oklch(0.505 0.213 27.518)",
+		"reason": "Section 5: invalid field border is danger-ink (light: gray-300|zinc-300 -> danger-hover|danger-ink)"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": "oklab(0.872 -0.00202138 -0.00979357)",
+		"after": "oklch(0.505 0.213 27.518)",
+		"reason": "Section 5: invalid field border is danger-ink (light: gray-300|zinc-300 -> danger-hover|danger-ink)"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.872 -0.00202138 -0.00979357)",
+		"after": "oklch(0.505 0.213 27.518)",
+		"reason": "Section 5: invalid field border is danger-ink (light: gray-300|zinc-300 -> danger-hover|danger-ink)"
+	},
+	{
+		"property": "color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": null,
+		"reason": "Consumer icon class sets color:inherit and now overrides the library colour; phase 1 story stylesheet masked it (light: gray-500 -> undefined)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "rgb(0, 0, 0)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (light: gray-500 -> ?black|transparent)"
+	},
+	{
+		"property": "border-top-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": null,
+		"reason": "Consumer icon class sets color:inherit and now overrides the library colour; phase 1 story stylesheet masked it (light: gray-500 -> undefined)"
+	},
+	{
+		"property": "border-right-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": null,
+		"reason": "Consumer icon class sets color:inherit and now overrides the library colour; phase 1 story stylesheet masked it (light: gray-500 -> undefined)"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": null,
+		"reason": "Consumer icon class sets color:inherit and now overrides the library colour; phase 1 story stylesheet masked it (light: gray-500 -> undefined)"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": null,
+		"reason": "Consumer icon class sets color:inherit and now overrides the library colour; phase 1 story stylesheet masked it (light: gray-500 -> undefined)"
+	},
+	{
+		"property": "outline-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": null,
+		"reason": "Consumer icon class sets color:inherit and now overrides the library colour; phase 1 story stylesheet masked it (light: gray-500 -> undefined)"
+	},
+	{
+		"property": "text-decoration-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": null,
+		"reason": "Consumer icon class sets color:inherit and now overrides the library colour; phase 1 story stylesheet masked it (light: gray-500 -> undefined)"
+	},
+	{
+		"property": "caret-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": null,
+		"reason": "Consumer icon class sets color:inherit and now overrides the library colour; phase 1 story stylesheet masked it (light: gray-500 -> undefined)"
+	},
+	{
+		"property": "color",
+		"before": "oklab(0.446 -0.00684951 -0.0292076)",
+		"after": "oklch(0.373 0.034 259.733)",
+		"reason": "Section 5: tone text uses T-ink (light: gray-600 -> neutral-ink|ink-muted)"
+	},
+	{
+		"property": "outline-color",
+		"before": "oklab(0.446 -0.00684951 -0.0292076)",
+		"after": "oklch(0.373 0.034 259.733)",
+		"reason": "Section 5: tone text uses T-ink (light: gray-600 -> neutral-ink|ink-muted)"
+	},
+	{
+		"property": "text-decoration-color",
+		"before": "oklab(0.446 -0.00684951 -0.0292076)",
+		"after": "oklch(0.373 0.034 259.733)",
+		"reason": "Section 5: tone text uses T-ink (light: gray-600 -> neutral-ink|ink-muted)"
+	},
+	{
+		"property": "caret-color",
+		"before": "oklab(0.446 -0.00684951 -0.0292076)",
+		"after": "oklch(0.373 0.034 259.733)",
+		"reason": "Section 5: tone text uses T-ink (light: gray-600 -> neutral-ink|ink-muted)"
+	},
+	{
+		"property": "color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.707 0.022 261.325)",
+		"reason": "Section 5: secondary text on ink-subtle (dark: gray-500 -> neutral-active|ink-subtle)"
+	},
+	{
+		"property": "border-top-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.707 0.022 261.325)",
+		"reason": "Section 5: secondary text on ink-subtle (dark: gray-500 -> neutral-active|ink-subtle)"
+	},
+	{
+		"property": "border-right-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.707 0.022 261.325)",
+		"reason": "Section 5: secondary text on ink-subtle (dark: gray-500 -> neutral-active|ink-subtle)"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.707 0.022 261.325)",
+		"reason": "Section 5: secondary text on ink-subtle (dark: gray-500 -> neutral-active|ink-subtle)"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.707 0.022 261.325)",
+		"reason": "Section 5: secondary text on ink-subtle (dark: gray-500 -> neutral-active|ink-subtle)"
+	},
+	{
+		"property": "outline-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.707 0.022 261.325)",
+		"reason": "Section 5: secondary text on ink-subtle (dark: gray-500 -> neutral-active|ink-subtle)"
+	},
+	{
+		"property": "text-decoration-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.707 0.022 261.325)",
+		"reason": "Section 5: secondary text on ink-subtle (dark: gray-500 -> neutral-active|ink-subtle)"
+	},
+	{
+		"property": "caret-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.707 0.022 261.325)",
+		"reason": "Section 5: secondary text on ink-subtle (dark: gray-500 -> neutral-active|ink-subtle)"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "117px",
+		"after": "175px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "70px",
+		"after": "128px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"property": "height",
+		"before": "62px",
+		"after": "64px",
+		"reason": "Icon size: phase 1 story stylesheet re-emitted .i-*{width:1em;height:1em} after dist and beat w-4/w-5; the library now renders its declared size (14->16, 16->20, 24->26 and the boxes that contain them)"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "background-color",
+		"before": "oklab(0.985 -0.00075442 -0.00185226)",
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"property": "color",
+		"before": "oklab(0.637 0.214213 0.1014)",
+		"after": "oklch(0.505 0.213 27.518)",
+		"reason": "Section 5: tone text uses T-ink (light: red-500 -> danger-hover|danger-ink)"
+	},
+	{
+		"property": "border-top-color",
+		"before": "oklab(0.637 0.214213 0.1014)",
+		"after": "oklch(0.505 0.213 27.518)",
+		"reason": "Section 5: invalid field border is danger-ink (light: red-500 -> danger-hover|danger-ink)"
+	},
+	{
+		"property": "border-right-color",
+		"before": "oklab(0.637 0.214213 0.1014)",
+		"after": "oklch(0.505 0.213 27.518)",
+		"reason": "Section 5: invalid field border is danger-ink (light: red-500 -> danger-hover|danger-ink)"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": "oklab(0.637 0.214213 0.1014)",
+		"after": "oklch(0.505 0.213 27.518)",
+		"reason": "Section 5: invalid field border is danger-ink (light: red-500 -> danger-hover|danger-ink)"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.637 0.214213 0.1014)",
+		"after": "oklch(0.505 0.213 27.518)",
+		"reason": "Section 5: invalid field border is danger-ink (light: red-500 -> danger-hover|danger-ink)"
+	},
+	{
+		"property": "outline-color",
+		"before": "oklab(0.637 0.214213 0.1014)",
+		"after": "oklch(0.505 0.213 27.518)",
+		"reason": "Section 5: tone text uses T-ink (light: red-500 -> danger-hover|danger-ink)"
+	},
+	{
+		"property": "text-decoration-color",
+		"before": "oklab(0.637 0.214213 0.1014)",
+		"after": "oklch(0.505 0.213 27.518)",
+		"reason": "Section 5: tone text uses T-ink (light: red-500 -> danger-hover|danger-ink)"
+	},
+	{
+		"property": "caret-color",
+		"before": "oklab(0.637 0.214213 0.1014)",
+		"after": "oklch(0.505 0.213 27.518)",
+		"reason": "Section 5: tone text uses T-ink (light: red-500 -> danger-hover|danger-ink)"
+	},
+	{
+		"property": "border-top-color",
+		"before": "oklab(0.446 -0.00684951 -0.0292076)",
+		"after": "oklch(0.373 0.034 259.733)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (light and dark: gray-600 -> neutral-ink|ink-muted)"
+	},
+	{
+		"property": "border-right-color",
+		"before": "oklab(0.446 -0.00684951 -0.0292076)",
+		"after": "oklch(0.373 0.034 259.733)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (light and dark: gray-600 -> neutral-ink|ink-muted)"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": "oklab(0.446 -0.00684951 -0.0292076)",
+		"after": "oklch(0.373 0.034 259.733)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (light and dark: gray-600 -> neutral-ink|ink-muted)"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.446 -0.00684951 -0.0292076)",
+		"after": "oklch(0.373 0.034 259.733)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (light and dark: gray-600 -> neutral-ink|ink-muted)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.707 0.022 261.325)",
+		"reason": "Section 5: secondary text on ink-subtle (dark: gray-500 -> neutral-active|ink-subtle)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.707 -0.0437502 -0.159094)",
+		"after": "oklch(0.623 0.214 259.815)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (dark: blue-400|blue-DEFAULT -> focus|selected)"
+	},
+	{
+		"property": "color",
+		"before": "oklab(0.707 -0.00331825 -0.0217483)",
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (dark: gray-400|gray-DEFAULT -> on-neutral|surface-inverse|ink)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.707 -0.00331825 -0.0217483)",
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (dark: gray-400|gray-DEFAULT -> on-neutral|surface-inverse|ink)"
+	},
+	{
+		"property": "border-top-color",
+		"before": "oklab(0.707 -0.00331825 -0.0217483)",
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (dark: gray-400|gray-DEFAULT -> on-neutral|surface-inverse|ink)"
+	},
+	{
+		"property": "border-right-color",
+		"before": "oklab(0.707 -0.00331825 -0.0217483)",
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (dark: gray-400|gray-DEFAULT -> on-neutral|surface-inverse|ink)"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": "oklab(0.707 -0.00331825 -0.0217483)",
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (dark: gray-400|gray-DEFAULT -> on-neutral|surface-inverse|ink)"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.707 -0.00331825 -0.0217483)",
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (dark: gray-400|gray-DEFAULT -> on-neutral|surface-inverse|ink)"
+	},
+	{
+		"property": "outline-color",
+		"before": "oklab(0.707 -0.00331825 -0.0217483)",
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (dark: gray-400|gray-DEFAULT -> on-neutral|surface-inverse|ink)"
+	},
+	{
+		"property": "text-decoration-color",
+		"before": "oklab(0.707 -0.00331825 -0.0217483)",
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (dark: gray-400|gray-DEFAULT -> on-neutral|surface-inverse|ink)"
+	},
+	{
+		"property": "caret-color",
+		"before": "oklab(0.707 -0.00331825 -0.0217483)",
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (dark: gray-400|gray-DEFAULT -> on-neutral|surface-inverse|ink)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.258 0.0826595 0.0403907 / 0.4)",
+		"after": "oklab(0.637 0.214213 0.1014 / 0.1)",
+		"reason": "Section 5: outline, ghost and subtle hover/press, menu and chip fills use the soft tones (dark: red-950@40% -> danger-soft)"
+	},
+	{
+		"property": "color",
+		"before": "oklab(0.808 0.107414 0.0381871)",
+		"after": "oklch(0.704 0.191 22.216)",
+		"reason": "Section 5: tone text uses T-ink (dark: red-300 -> danger-ink)"
+	},
+	{
+		"property": "outline-color",
+		"before": "oklab(0.808 0.107414 0.0381871)",
+		"after": "oklch(0.704 0.191 22.216)",
+		"reason": "Section 5: tone text uses T-ink (dark: red-300 -> danger-ink)"
+	},
+	{
+		"property": "text-decoration-color",
+		"before": "oklab(0.808 0.107414 0.0381871)",
+		"after": "oklch(0.704 0.191 22.216)",
+		"reason": "Section 5: tone text uses T-ink (dark: red-300 -> danger-ink)"
+	},
+	{
+		"property": "caret-color",
+		"before": "oklab(0.808 0.107414 0.0381871)",
+		"after": "oklch(0.704 0.191 22.216)",
+		"reason": "Section 5: tone text uses T-ink (dark: red-300 -> danger-ink)"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "outline-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "text-decoration-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "caret-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"property": "border-top-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.546 0.245 262.881)",
+		"reason": "Judgement call: selected/checked controls use the selected role (light: blue-500 -> primary|info|selected)"
+	},
+	{
+		"property": "border-right-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.546 0.245 262.881)",
+		"reason": "Judgement call: selected/checked controls use the selected role (light: blue-500 -> primary|info|selected)"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.546 0.245 262.881)",
+		"reason": "Judgement call: selected/checked controls use the selected role (light: blue-500 -> primary|info|selected)"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.546 0.245 262.881)",
+		"reason": "Judgement call: selected/checked controls use the selected role (light: blue-500 -> primary|info|selected)"
+	},
+	{
+		"property": "color",
+		"before": "oklab(0.871 -0.13533 0.0646971)",
+		"after": "oklch(0.792 0.209 151.711)",
+		"reason": "Section 5: tone text uses T-ink (dark: green-300 -> success-ink)"
+	},
+	{
+		"property": "outline-color",
+		"before": "oklab(0.871 -0.13533 0.0646971)",
+		"after": "oklch(0.792 0.209 151.711)",
+		"reason": "Section 5: tone text uses T-ink (dark: green-300 -> success-ink)"
+	},
+	{
+		"property": "text-decoration-color",
+		"before": "oklab(0.871 -0.13533 0.0646971)",
+		"after": "oklch(0.792 0.209 151.711)",
+		"reason": "Section 5: tone text uses T-ink (dark: green-300 -> success-ink)"
+	},
+	{
+		"property": "caret-color",
+		"before": "oklab(0.871 -0.13533 0.0646971)",
+		"after": "oklch(0.792 0.209 151.711)",
+		"reason": "Section 5: tone text uses T-ink (dark: green-300 -> success-ink)"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "outline-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.623 0.214 259.815)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "width",
+		"before": "1070px",
+		"after": "526px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "width",
+		"before": "400px",
+		"after": "222px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"property": "height",
+		"before": "262px",
+		"after": "272px",
+		"reason": "Icon size: phase 1 story stylesheet re-emitted .i-*{width:1em;height:1em} after dist and beat w-4/w-5; the library now renders its declared size (14->16, 16->20, 24->26 and the boxes that contain them)"
+	},
+	{
+		"property": "color",
+		"before": "oklab(0.707 -0.00331825 -0.0217483)",
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Section 5: secondary text on ink-subtle (light: gray-400|gray-DEFAULT -> ink-subtle)"
+	},
+	{
+		"property": "border-top-color",
+		"before": "oklab(0.707 -0.00331825 -0.0217483)",
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Section 5: secondary text on ink-subtle (light: gray-400|gray-DEFAULT -> ink-subtle)"
+	},
+	{
+		"property": "border-right-color",
+		"before": "oklab(0.707 -0.00331825 -0.0217483)",
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Section 5: secondary text on ink-subtle (light: gray-400|gray-DEFAULT -> ink-subtle)"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": "oklab(0.707 -0.00331825 -0.0217483)",
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Section 5: secondary text on ink-subtle (light: gray-400|gray-DEFAULT -> ink-subtle)"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.707 -0.00331825 -0.0217483)",
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Section 5: secondary text on ink-subtle (light: gray-400|gray-DEFAULT -> ink-subtle)"
+	},
+	{
+		"property": "outline-color",
+		"before": "oklab(0.707 -0.00331825 -0.0217483)",
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Section 5: secondary text on ink-subtle (light: gray-400|gray-DEFAULT -> ink-subtle)"
+	},
+	{
+		"property": "text-decoration-color",
+		"before": "oklab(0.707 -0.00331825 -0.0217483)",
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Section 5: secondary text on ink-subtle (light: gray-400|gray-DEFAULT -> ink-subtle)"
+	},
+	{
+		"property": "caret-color",
+		"before": "oklab(0.707 -0.00331825 -0.0217483)",
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Section 5: secondary text on ink-subtle (light: gray-400|gray-DEFAULT -> ink-subtle)"
+	},
+	{
+		"property": "border-top-color",
+		"before": "oklab(0.446 -0.00684951 -0.0292076)",
+		"after": "oklch(0.704 0.191 22.216)",
+		"reason": "Section 5: invalid field border is danger-ink (dark: gray-600 -> danger-ink)"
+	},
+	{
+		"property": "border-right-color",
+		"before": "oklab(0.446 -0.00684951 -0.0292076)",
+		"after": "oklch(0.704 0.191 22.216)",
+		"reason": "Section 5: invalid field border is danger-ink (dark: gray-600 -> danger-ink)"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": "oklab(0.446 -0.00684951 -0.0292076)",
+		"after": "oklch(0.704 0.191 22.216)",
+		"reason": "Section 5: invalid field border is danger-ink (dark: gray-600 -> danger-ink)"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.446 -0.00684951 -0.0292076)",
+		"after": "oklch(0.704 0.191 22.216)",
+		"reason": "Section 5: invalid field border is danger-ink (dark: gray-600 -> danger-ink)"
+	},
+	{
+		"property": "color",
+		"before": "oklab(0.707 -0.00331825 -0.0217483)",
+		"after": "rgb(255, 255, 255)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (dark: gray-400|gray-DEFAULT -> on-primary|on-info|on-danger|on-success|on-warning|on-selected)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.707 -0.00331825 -0.0217483)",
+		"after": "rgb(255, 255, 255)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (dark: gray-400|gray-DEFAULT -> on-primary|on-info|on-danger|on-success|on-warning|on-selected)"
+	},
+	{
+		"property": "border-top-color",
+		"before": "oklab(0.707 -0.00331825 -0.0217483)",
+		"after": "rgb(255, 255, 255)",
+		"reason": "Judgement call: selected/checked controls use the selected role (dark: gray-400|gray-DEFAULT -> on-primary|on-info|on-danger|on-success|on-warning|on-selected)"
+	},
+	{
+		"property": "border-right-color",
+		"before": "oklab(0.707 -0.00331825 -0.0217483)",
+		"after": "rgb(255, 255, 255)",
+		"reason": "Judgement call: selected/checked controls use the selected role (dark: gray-400|gray-DEFAULT -> on-primary|on-info|on-danger|on-success|on-warning|on-selected)"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": "oklab(0.707 -0.00331825 -0.0217483)",
+		"after": "rgb(255, 255, 255)",
+		"reason": "Judgement call: selected/checked controls use the selected role (dark: gray-400|gray-DEFAULT -> on-primary|on-info|on-danger|on-success|on-warning|on-selected)"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.707 -0.00331825 -0.0217483)",
+		"after": "rgb(255, 255, 255)",
+		"reason": "Judgement call: selected/checked controls use the selected role (dark: gray-400|gray-DEFAULT -> on-primary|on-info|on-danger|on-success|on-warning|on-selected)"
+	},
+	{
+		"property": "outline-color",
+		"before": "oklab(0.707 -0.00331825 -0.0217483)",
+		"after": "rgb(255, 255, 255)",
+		"reason": "Section 5 / Q3: one focus colour for every tone and mode (dark: gray-400|gray-DEFAULT -> on-primary|on-info|on-danger|on-success|on-warning|on-selected)"
+	},
+	{
+		"property": "text-decoration-color",
+		"before": "oklab(0.707 -0.00331825 -0.0217483)",
+		"after": "rgb(255, 255, 255)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (dark: gray-400|gray-DEFAULT -> on-primary|on-info|on-danger|on-success|on-warning|on-selected)"
+	},
+	{
+		"property": "caret-color",
+		"before": "oklab(0.707 -0.00331825 -0.0217483)",
+		"after": "rgb(255, 255, 255)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (dark: gray-400|gray-DEFAULT -> on-primary|on-info|on-danger|on-success|on-warning|on-selected)"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "background-color",
+		"before": "oklab(0.967 -0.000285348 -0.0029864)",
+		"after": "oklch(0.928 0.006 264.531)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-top-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-right-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-bottom-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-left-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.932 -0.00796619 -0.0309926)",
+		"after": "oklch(0.97 0.014 254.604)",
+		"reason": "Section 5: outline, ghost and subtle hover/press, menu and chip fills use the soft tones (light: blue-100 -> primary-soft|info-soft|selected-soft|item-active)"
+	},
+	{
+		"property": "border-top-color",
+		"before": "oklab(0.808 0.107414 0.0381871)",
+		"after": "oklch(0.704 0.191 22.216)",
+		"reason": "Section 5: invalid field border is danger-ink (dark: red-300 -> danger-ink)"
+	},
+	{
+		"property": "border-right-color",
+		"before": "oklab(0.808 0.107414 0.0381871)",
+		"after": "oklch(0.704 0.191 22.216)",
+		"reason": "Section 5: invalid field border is danger-ink (dark: red-300 -> danger-ink)"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": "oklab(0.808 0.107414 0.0381871)",
+		"after": "oklch(0.704 0.191 22.216)",
+		"reason": "Section 5: invalid field border is danger-ink (dark: red-300 -> danger-ink)"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.808 0.107414 0.0381871)",
+		"after": "oklch(0.704 0.191 22.216)",
+		"reason": "Section 5: invalid field border is danger-ink (dark: red-300 -> danger-ink)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.928 -0.000571842 -0.00597269)",
+		"after": "oklch(0.707 0.022 261.325)",
+		"reason": "Section 5: pressed fill follows T-hover/T-active; solid hover/active tones (light and dark: gray-200|mist-200 -> neutral-active|scrollbar-hover)"
+	},
+	{
+		"property": "border-top-color",
+		"before": "oklab(0.871 -0.13533 0.0646971)",
+		"after": "oklch(0.792 0.209 151.711)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (dark: green-300 -> success-ink)"
+	},
+	{
+		"property": "border-right-color",
+		"before": "oklab(0.871 -0.13533 0.0646971)",
+		"after": "oklch(0.792 0.209 151.711)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (dark: green-300 -> success-ink)"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": "oklab(0.871 -0.13533 0.0646971)",
+		"after": "oklch(0.792 0.209 151.711)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (dark: green-300 -> success-ink)"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.871 -0.13533 0.0646971)",
+		"after": "oklch(0.792 0.209 151.711)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (dark: green-300 -> success-ink)"
+	},
+	{
+		"property": "color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.488 0.243 264.376)",
+		"reason": "Section 5: tone text uses T-ink (light: blue-500 -> primary-hover|primary-ink|info-hover|info-ink|selected-ink)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.488 0.243 264.376)",
+		"reason": "Section 5: tone text uses T-ink (light: blue-500 -> primary-hover|primary-ink|info-hover|info-ink|selected-ink)"
+	},
+	{
+		"property": "border-top-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.488 0.243 264.376)",
+		"reason": "Judgement call: selected/checked controls use the selected role (light: blue-500 -> primary-hover|primary-ink|info-hover|info-ink|selected-ink)"
+	},
+	{
+		"property": "border-right-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.488 0.243 264.376)",
+		"reason": "Judgement call: selected/checked controls use the selected role (light: blue-500 -> primary-hover|primary-ink|info-hover|info-ink|selected-ink)"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.488 0.243 264.376)",
+		"reason": "Judgement call: selected/checked controls use the selected role (light: blue-500 -> primary-hover|primary-ink|info-hover|info-ink|selected-ink)"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.488 0.243 264.376)",
+		"reason": "Judgement call: selected/checked controls use the selected role (light: blue-500 -> primary-hover|primary-ink|info-hover|info-ink|selected-ink)"
+	},
+	{
+		"property": "outline-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.488 0.243 264.376)",
+		"reason": "Section 5 / Q3: one focus colour for every tone and mode (light: blue-500 -> primary-hover|primary-ink|info-hover|info-ink|selected-ink)"
+	},
+	{
+		"property": "text-decoration-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.488 0.243 264.376)",
+		"reason": "Section 5: tone text uses T-ink (light: blue-500 -> primary-hover|primary-ink|info-hover|info-ink|selected-ink)"
+	},
+	{
+		"property": "caret-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.488 0.243 264.376)",
+		"reason": "Section 5: tone text uses T-ink (light: blue-500 -> primary-hover|primary-ink|info-hover|info-ink|selected-ink)"
+	},
+	{
+		"property": "color",
+		"before": "oklab(0.555 0.106942 0.123014)",
+		"after": "oklch(0.554 0.135 66.442)",
+		"reason": "Section 5: tone text uses T-ink (light: amber-700 -> warning|warning-ink)"
+	},
+	{
+		"property": "border-top-color",
+		"before": "oklab(0.555 0.106942 0.123014)",
+		"after": "oklch(0.554 0.135 66.442)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (light: amber-700 -> warning|warning-ink)"
+	},
+	{
+		"property": "border-right-color",
+		"before": "oklab(0.555 0.106942 0.123014)",
+		"after": "oklch(0.554 0.135 66.442)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (light: amber-700 -> warning|warning-ink)"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": "oklab(0.555 0.106942 0.123014)",
+		"after": "oklch(0.554 0.135 66.442)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (light: amber-700 -> warning|warning-ink)"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.555 0.106942 0.123014)",
+		"after": "oklch(0.554 0.135 66.442)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (light: amber-700 -> warning|warning-ink)"
+	},
+	{
+		"property": "outline-color",
+		"before": "oklab(0.555 0.106942 0.123014)",
+		"after": "oklch(0.554 0.135 66.442)",
+		"reason": "Section 5: tone text uses T-ink (light: amber-700 -> warning|warning-ink)"
+	},
+	{
+		"property": "text-decoration-color",
+		"before": "oklab(0.555 0.106942 0.123014)",
+		"after": "oklch(0.554 0.135 66.442)",
+		"reason": "Section 5: tone text uses T-ink (light: amber-700 -> warning|warning-ink)"
+	},
+	{
+		"property": "caret-color",
+		"before": "oklab(0.555 0.106942 0.123014)",
+		"after": "oklch(0.554 0.135 66.442)",
+		"reason": "Section 5: tone text uses T-ink (light: amber-700 -> warning|warning-ink)"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "background-color",
+		"before": "oklab(0.278 -0.00750867 -0.0321344 / 0.5)",
+		"after": "oklab(0.373 -0.00605999 -0.0334556 / 0.5)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.258 0.0826595 0.0403907 / 0.6)",
+		"after": "oklab(0.637 0.214213 0.1014 / 0.2)",
+		"reason": "Section 5: outline, ghost and subtle hover/press, menu and chip fills use the soft tones (dark: red-950@60% -> danger-soft-hover)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.577 0.217662 0.112464)",
+		"after": "oklch(0.505 0.213 27.518)",
+		"reason": "Section 5: tone text uses T-ink (light: red-600 -> danger-hover|danger-ink)"
+	},
+	{
+		"property": "border-top-color",
+		"before": "oklab(0.704 0.176821 0.072217)",
+		"after": "oklch(0.505 0.213 27.518)",
+		"reason": "Section 5: invalid field border is danger-ink (light: red-400|red-DEFAULT -> danger-hover|danger-ink)"
+	},
+	{
+		"property": "border-right-color",
+		"before": "oklab(0.704 0.176821 0.072217)",
+		"after": "oklch(0.505 0.213 27.518)",
+		"reason": "Section 5: invalid field border is danger-ink (light: red-400|red-DEFAULT -> danger-hover|danger-ink)"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": "oklab(0.704 0.176821 0.072217)",
+		"after": "oklch(0.505 0.213 27.518)",
+		"reason": "Section 5: invalid field border is danger-ink (light: red-400|red-DEFAULT -> danger-hover|danger-ink)"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.704 0.176821 0.072217)",
+		"after": "oklch(0.505 0.213 27.518)",
+		"reason": "Section 5: invalid field border is danger-ink (light: red-400|red-DEFAULT -> danger-hover|danger-ink)"
+	},
+	{
+		"property": "width",
+		"before": "16px",
+		"after": "20px",
+		"reason": "Icon size: phase 1 story stylesheet re-emitted .i-*{width:1em;height:1em} after dist and beat w-4/w-5; the library now renders its declared size (14->16, 16->20, 24->26 and the boxes that contain them)"
+	},
+	{
+		"property": "height",
+		"before": "16px",
+		"after": "20px",
+		"reason": "Icon size: phase 1 story stylesheet re-emitted .i-*{width:1em;height:1em} after dist and beat w-4/w-5; the library now renders its declared size (14->16, 16->20, 24->26 and the boxes that contain them)"
+	},
+	{
+		"property": "height",
+		"before": "34px",
+		"after": "38px",
+		"reason": "Icon size: phase 1 story stylesheet re-emitted .i-*{width:1em;height:1em} after dist and beat w-4/w-5; the library now renders its declared size (14->16, 16->20, 24->26 and the boxes that contain them)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.379 -0.0113992 -0.145554)",
+		"after": "oklch(0.488 0.243 264.376)",
+		"reason": "Section 5: tone text uses T-ink (light and dark: blue-900 -> primary-hover|primary-ink|info-hover|info-ink|selected-ink)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.282 -0.00327904 -0.0909409)",
+		"after": "oklch(0.424 0.199 265.638)",
+		"reason": "Section 5: pressed fill follows T-hover/T-active; solid hover/active tones (light and dark: blue-950 -> primary-active|info-active)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.396 0.127027 0.0611969)",
+		"after": "oklch(0.505 0.213 27.518)",
+		"reason": "Section 5: tone text uses T-ink (light and dark: red-900 -> danger-hover|danger-ink)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.258 0.0826595 0.0403907)",
+		"after": "oklch(0.444 0.177 26.899)",
+		"reason": "Section 5: pressed fill follows T-hover/T-active; solid hover/active tones (light and dark: red-950 -> danger-active)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.266 -0.0578814 0.0295761)",
+		"after": "oklch(0.448 0.119 151.328)",
+		"reason": "Section 5: pressed fill follows T-hover/T-active; solid hover/active tones (light and dark: green-950 -> success-hover)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.266 -0.0578814 0.0295761)",
+		"after": "oklch(0.393 0.095 152.535)",
+		"reason": "Section 5: pressed fill follows T-hover/T-active; solid hover/active tones (light and dark: green-950 -> success-active)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.286 0.0389679 0.0532682)",
+		"after": "oklch(0.476 0.114 61.907)",
+		"reason": "Section 5: pressed fill follows T-hover/T-active; solid hover/active tones (light and dark: yellow-950 -> warning-hover)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.286 0.0389679 0.0532682)",
+		"after": "oklch(0.421 0.095 57.708)",
+		"reason": "Section 5: pressed fill follows T-hover/T-active; solid hover/active tones (light and dark: yellow-950 -> warning-active|on-highlight)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628 / 0.2)",
+		"after": "oklab(0.282 -0.00327904 -0.0909409 / 0.25)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (light and dark: blue-500@20% -> ?blue-950@25%)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.707 -0.00331825 -0.0217483)",
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Section 5: secondary text on ink-subtle (light and dark: gray-400|gray-DEFAULT -> ink-subtle)"
+	},
+	{
+		"property": "color",
+		"before": "oklab(0.905 -0.0256786 0.180179)",
+		"after": "oklch(0.852 0.199 91.936)",
+		"reason": "Section 5: tone text uses T-ink (dark: yellow-300 -> warning-ink)"
+	},
+	{
+		"property": "outline-color",
+		"before": "oklab(0.905 -0.0256786 0.180179)",
+		"after": "oklch(0.852 0.199 91.936)",
+		"reason": "Section 5: tone text uses T-ink (dark: yellow-300 -> warning-ink)"
+	},
+	{
+		"property": "text-decoration-color",
+		"before": "oklab(0.905 -0.0256786 0.180179)",
+		"after": "oklch(0.852 0.199 91.936)",
+		"reason": "Section 5: tone text uses T-ink (dark: yellow-300 -> warning-ink)"
+	},
+	{
+		"property": "caret-color",
+		"before": "oklab(0.905 -0.0256786 0.180179)",
+		"after": "oklch(0.852 0.199 91.936)",
+		"reason": "Section 5: tone text uses T-ink (dark: yellow-300 -> warning-ink)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.707 -0.00331825 -0.0217483)",
+		"after": "oklch(0.928 0.006 264.531)",
+		"reason": "Section 5: outline, ghost and subtle hover/press, menu and chip fills use the soft tones (light: gray-400|gray-DEFAULT -> neutral|neutral-soft-hover|border)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.809 -0.0327725 -0.0997545)",
+		"after": "oklch(0.707 0.165 254.624)",
+		"reason": "Section 5: tone text uses T-ink (dark: blue-300 -> primary-ink|info-ink)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.373 -0.00606001 -0.0334556)",
+		"after": "oklab(0.373 -0.00605999 -0.0334556 / 0.5)",
+		"reason": "Section 5: outline, ghost and subtle hover/press, menu and chip fills use the soft tones (dark: gray-700 -> neutral-soft)"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "5611px",
+		"after": "3084px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "width",
+		"before": "1072px",
+		"after": "528px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "117px",
+		"after": "367px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "70px",
+		"after": "320px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"property": "height",
+		"before": "278px",
+		"after": "288px",
+		"reason": "Icon size: phase 1 story stylesheet re-emitted .i-*{width:1em;height:1em} after dist and beat w-4/w-5; the library now renders its declared size (14->16, 16->20, 24->26 and the boxes that contain them)"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "outline-color",
+		"before": "oklab(0.707 -0.00331825 -0.0217483)",
+		"after": "oklch(0.623 0.214 259.815)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"property": "color",
+		"before": "oklab(0.627 -0.166662 0.0992956)",
+		"after": "oklch(0.527 0.154 150.069)",
+		"reason": "Section 5: tone text uses T-ink (light: green-600 -> success|success-ink)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.627 -0.166662 0.0992956)",
+		"after": "oklch(0.527 0.154 150.069)",
+		"reason": "Section 5: tone text uses T-ink (light: green-600 -> success|success-ink)"
+	},
+	{
+		"property": "border-top-color",
+		"before": "oklab(0.627 -0.166662 0.0992956)",
+		"after": "oklch(0.527 0.154 150.069)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (light: green-600 -> success|success-ink)"
+	},
+	{
+		"property": "border-right-color",
+		"before": "oklab(0.627 -0.166662 0.0992956)",
+		"after": "oklch(0.527 0.154 150.069)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (light: green-600 -> success|success-ink)"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": "oklab(0.627 -0.166662 0.0992956)",
+		"after": "oklch(0.527 0.154 150.069)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (light: green-600 -> success|success-ink)"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.627 -0.166662 0.0992956)",
+		"after": "oklch(0.527 0.154 150.069)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (light: green-600 -> success|success-ink)"
+	},
+	{
+		"property": "outline-color",
+		"before": "oklab(0.627 -0.166662 0.0992956)",
+		"after": "oklch(0.527 0.154 150.069)",
+		"reason": "Section 5: tone text uses T-ink (light: green-600 -> success|success-ink)"
+	},
+	{
+		"property": "text-decoration-color",
+		"before": "oklab(0.627 -0.166662 0.0992956)",
+		"after": "oklch(0.527 0.154 150.069)",
+		"reason": "Section 5: tone text uses T-ink (light: green-600 -> success|success-ink)"
+	},
+	{
+		"property": "caret-color",
+		"before": "oklab(0.627 -0.166662 0.0992956)",
+		"after": "oklch(0.527 0.154 150.069)",
+		"reason": "Section 5: tone text uses T-ink (light: green-600 -> success|success-ink)"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "background-color",
+		"before": "oklab(0.278 -0.00750867 -0.0321344 / 0.8)",
+		"after": "oklab(0.446 -0.00684949 -0.0292076 / 0.5)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"property": "border-top-color",
+		"before": "oklab(0.905 -0.0256786 0.180179)",
+		"after": "oklch(0.852 0.199 91.936)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (dark: yellow-300 -> warning-ink)"
+	},
+	{
+		"property": "border-right-color",
+		"before": "oklab(0.905 -0.0256786 0.180179)",
+		"after": "oklch(0.852 0.199 91.936)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (dark: yellow-300 -> warning-ink)"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": "oklab(0.905 -0.0256786 0.180179)",
+		"after": "oklch(0.852 0.199 91.936)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (dark: yellow-300 -> warning-ink)"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.905 -0.0256786 0.180179)",
+		"after": "oklch(0.852 0.199 91.936)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (dark: yellow-300 -> warning-ink)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.266 -0.0578814 0.0295761 / 0.4)",
+		"after": "oklab(0.723 -0.18885 0.110891 / 0.1)",
+		"reason": "Section 5: outline, ghost and subtle hover/press, menu and chip fills use the soft tones (dark: green-950@40% -> success-soft)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.266 -0.0578814 0.0295761 / 0.6)",
+		"after": "oklab(0.723 -0.18885 0.110891 / 0.2)",
+		"reason": "Section 5: outline, ghost and subtle hover/press, menu and chip fills use the soft tones (dark: green-950@60% -> success-soft-hover)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.286 0.0389679 0.0532682 / 0.4)",
+		"after": "oklab(0.795 0.0126846 0.183562 / 0.1)",
+		"reason": "Section 5: outline, ghost and subtle hover/press, menu and chip fills use the soft tones (dark: yellow-950@40% -> warning-soft)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.286 0.0389679 0.0532682 / 0.6)",
+		"after": "oklab(0.795 0.0126846 0.183562 / 0.2)",
+		"reason": "Section 5: outline, ghost and subtle hover/press, menu and chip fills use the soft tones (dark: yellow-950@60% -> warning-soft-hover)"
+	},
+	{
+		"property": "color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.707 0.165 254.624)",
+		"reason": "Section 5: tone text uses T-ink (dark: blue-500 -> primary-ink|info-ink)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.707 0.165 254.624)",
+		"reason": "Section 5: tone text uses T-ink (dark: blue-500 -> primary-ink|info-ink)"
+	},
+	{
+		"property": "border-top-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.707 0.165 254.624)",
+		"reason": "Judgement call: selected/checked controls use the selected role (dark: blue-500 -> primary-ink|info-ink)"
+	},
+	{
+		"property": "border-right-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.707 0.165 254.624)",
+		"reason": "Judgement call: selected/checked controls use the selected role (dark: blue-500 -> primary-ink|info-ink)"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.707 0.165 254.624)",
+		"reason": "Judgement call: selected/checked controls use the selected role (dark: blue-500 -> primary-ink|info-ink)"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.707 0.165 254.624)",
+		"reason": "Judgement call: selected/checked controls use the selected role (dark: blue-500 -> primary-ink|info-ink)"
+	},
+	{
+		"property": "outline-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.707 0.165 254.624)",
+		"reason": "Section 5: tone text uses T-ink (dark: blue-500 -> primary-ink|info-ink)"
+	},
+	{
+		"property": "text-decoration-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.707 0.165 254.624)",
+		"reason": "Section 5: tone text uses T-ink (dark: blue-500 -> primary-ink|info-ink)"
+	},
+	{
+		"property": "caret-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.707 0.165 254.624)",
+		"reason": "Section 5: tone text uses T-ink (dark: blue-500 -> primary-ink|info-ink)"
+	},
+	{
+		"property": "color",
+		"before": "oklab(0.828 0.018348 0.188107)",
+		"after": "oklch(0.852 0.199 91.936)",
+		"reason": "Section 5: tone text uses T-ink (dark: amber-400|amber-DEFAULT -> warning-ink)"
+	},
+	{
+		"property": "border-top-color",
+		"before": "oklab(0.828 0.018348 0.188107)",
+		"after": "oklch(0.852 0.199 91.936)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (dark: amber-400|amber-DEFAULT -> warning-ink)"
+	},
+	{
+		"property": "border-right-color",
+		"before": "oklab(0.828 0.018348 0.188107)",
+		"after": "oklch(0.852 0.199 91.936)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (dark: amber-400|amber-DEFAULT -> warning-ink)"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": "oklab(0.828 0.018348 0.188107)",
+		"after": "oklch(0.852 0.199 91.936)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (dark: amber-400|amber-DEFAULT -> warning-ink)"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.828 0.018348 0.188107)",
+		"after": "oklch(0.852 0.199 91.936)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (dark: amber-400|amber-DEFAULT -> warning-ink)"
+	},
+	{
+		"property": "outline-color",
+		"before": "oklab(0.828 0.018348 0.188107)",
+		"after": "oklch(0.852 0.199 91.936)",
+		"reason": "Section 5: tone text uses T-ink (dark: amber-400|amber-DEFAULT -> warning-ink)"
+	},
+	{
+		"property": "text-decoration-color",
+		"before": "oklab(0.828 0.018348 0.188107)",
+		"after": "oklch(0.852 0.199 91.936)",
+		"reason": "Section 5: tone text uses T-ink (dark: amber-400|amber-DEFAULT -> warning-ink)"
+	},
+	{
+		"property": "caret-color",
+		"before": "oklab(0.828 0.018348 0.188107)",
+		"after": "oklch(0.852 0.199 91.936)",
+		"reason": "Section 5: tone text uses T-ink (dark: amber-400|amber-DEFAULT -> warning-ink)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.278 -0.00750867 -0.0321344 / 0.5)",
+		"after": "oklch(0.278 0.033 256.848)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (dark: gray-800@50% -> surface|border-overlay)"
+	},
+	{
+		"property": "border-top-color",
+		"before": "oklab(0.444 0.15785 0.0800782 / 0.5)",
+		"after": "oklch(0.444 0.177 26.899)",
+		"reason": "Section 5: tone border uses T-border (dark: T-800) (dark: red-800@50% -> danger-active|danger-border)"
+	},
+	{
+		"property": "border-right-color",
+		"before": "oklab(0.444 0.15785 0.0800782 / 0.5)",
+		"after": "oklch(0.444 0.177 26.899)",
+		"reason": "Section 5: tone border uses T-border (dark: T-800) (dark: red-800@50% -> danger-active|danger-border)"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": "oklab(0.444 0.15785 0.0800782 / 0.5)",
+		"after": "oklch(0.444 0.177 26.899)",
+		"reason": "Section 5: tone border uses T-border (dark: T-800) (dark: red-800@50% -> danger-active|danger-border)"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.444 0.15785 0.0800782 / 0.5)",
+		"after": "oklch(0.444 0.177 26.899)",
+		"reason": "Section 5: tone border uses T-border (dark: T-800) (dark: red-800@50% -> danger-active|danger-border)"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "113px",
+		"after": "175px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "66px",
+		"after": "128px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "width",
+		"before": "294px",
+		"after": "196px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "99px",
+		"after": "175px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "52px",
+		"after": "128px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "width",
+		"before": "384px",
+		"after": "222px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "66px",
+		"after": "86px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "width",
+		"before": "318px",
+		"after": "156px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"property": "height",
+		"before": "100px",
+		"after": "104px",
+		"reason": "Icon size: phase 1 story stylesheet re-emitted .i-*{width:1em;height:1em} after dist and beat w-4/w-5; the library now renders its declared size (14->16, 16->20, 24->26 and the boxes that contain them)"
+	},
+	{
+		"property": "height",
+		"before": "228px",
+		"after": "234px",
+		"reason": "Icon size: phase 1 story stylesheet re-emitted .i-*{width:1em;height:1em} after dist and beat w-4/w-5; the library now renders its declared size (14->16, 16->20, 24->26 and the boxes that contain them)"
+	},
+	{
+		"property": "border-top-color",
+		"before": "oklab(0.852 -0.00672284 0.198886)",
+		"after": "oklch(0.905 0.182 98.111)",
+		"reason": "Section 5: tone border uses T-border (dark: T-800) (light: yellow-400|yellow-DEFAULT -> warning-border)"
+	},
+	{
+		"property": "border-right-color",
+		"before": "oklab(0.852 -0.00672284 0.198886)",
+		"after": "oklch(0.905 0.182 98.111)",
+		"reason": "Section 5: tone border uses T-border (dark: T-800) (light: yellow-400|yellow-DEFAULT -> warning-border)"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": "oklab(0.852 -0.00672284 0.198886)",
+		"after": "oklch(0.905 0.182 98.111)",
+		"reason": "Section 5: tone border uses T-border (dark: T-800) (light: yellow-400|yellow-DEFAULT -> warning-border)"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.852 -0.00672284 0.198886)",
+		"after": "oklch(0.905 0.182 98.111)",
+		"reason": "Section 5: tone border uses T-border (dark: T-800) (light: yellow-400|yellow-DEFAULT -> warning-border)"
+	},
+	{
+		"property": "color",
+		"before": "oklab(0.681 0.0396466 0.157074)",
+		"after": "oklch(0.554 0.135 66.442)",
+		"reason": "Section 5: tone text uses T-ink (light: yellow-600 -> warning|warning-ink)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.681 0.0396466 0.157074)",
+		"after": "oklch(0.554 0.135 66.442)",
+		"reason": "Section 5: tone text uses T-ink (light: yellow-600 -> warning|warning-ink)"
+	},
+	{
+		"property": "border-top-color",
+		"before": "oklab(0.681 0.0396466 0.157074)",
+		"after": "oklch(0.554 0.135 66.442)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (light: yellow-600 -> warning|warning-ink)"
+	},
+	{
+		"property": "border-right-color",
+		"before": "oklab(0.681 0.0396466 0.157074)",
+		"after": "oklch(0.554 0.135 66.442)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (light: yellow-600 -> warning|warning-ink)"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": "oklab(0.681 0.0396466 0.157074)",
+		"after": "oklch(0.554 0.135 66.442)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (light: yellow-600 -> warning|warning-ink)"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.681 0.0396466 0.157074)",
+		"after": "oklch(0.554 0.135 66.442)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (light: yellow-600 -> warning|warning-ink)"
+	},
+	{
+		"property": "outline-color",
+		"before": "oklab(0.681 0.0396466 0.157074)",
+		"after": "oklch(0.554 0.135 66.442)",
+		"reason": "Section 5: tone text uses T-ink (light: yellow-600 -> warning|warning-ink)"
+	},
+	{
+		"property": "text-decoration-color",
+		"before": "oklab(0.681 0.0396466 0.157074)",
+		"after": "oklch(0.554 0.135 66.442)",
+		"reason": "Section 5: tone text uses T-ink (light: yellow-600 -> warning|warning-ink)"
+	},
+	{
+		"property": "caret-color",
+		"before": "oklab(0.681 0.0396466 0.157074)",
+		"after": "oklch(0.554 0.135 66.442)",
+		"reason": "Section 5: tone text uses T-ink (light: yellow-600 -> warning|warning-ink)"
+	},
+	{
+		"property": "height",
+		"before": "154px",
+		"after": "160px",
+		"reason": "Icon size: phase 1 story stylesheet re-emitted .i-*{width:1em;height:1em} after dist and beat w-4/w-5; the library now renders its declared size (14->16, 16->20, 24->26 and the boxes that contain them)"
+	},
+	{
+		"property": "width",
+		"before": "34px",
+		"after": "38px",
+		"reason": "Icon size: phase 1 story stylesheet re-emitted .i-*{width:1em;height:1em} after dist and beat w-4/w-5; the library now renders its declared size (14->16, 16->20, 24->26 and the boxes that contain them)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.446 -0.00684951 -0.0292076)",
+		"after": "oklch(0.373 0.034 259.733)",
+		"reason": "Section 5: tone text uses T-ink (light: gray-600 -> neutral-ink|ink-muted)"
+	},
+	{
+		"property": "width",
+		"before": "288px",
+		"after": "286px",
+		"reason": "Icon size: phase 1 story stylesheet re-emitted .i-*{width:1em;height:1em} after dist and beat w-4/w-5; the library now renders its declared size (14->16, 16->20, 24->26 and the boxes that contain them)"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "outline-color",
+		"before": "oklab(0.707 -0.0437502 -0.159094)",
+		"after": "oklch(0.623 0.214 259.815)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"property": "border-top-color",
+		"before": "oklab(0.637 0.214213 0.1014 / 0.3)",
+		"after": "oklch(0.444 0.177 26.899)",
+		"reason": "Section 5: tone border uses T-border (dark: T-800) (dark: red-500@30% -> danger-active|danger-border)"
+	},
+	{
+		"property": "border-right-color",
+		"before": "oklab(0.637 0.214213 0.1014 / 0.3)",
+		"after": "oklch(0.444 0.177 26.899)",
+		"reason": "Section 5: tone border uses T-border (dark: T-800) (dark: red-500@30% -> danger-active|danger-border)"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": "oklab(0.637 0.214213 0.1014 / 0.3)",
+		"after": "oklch(0.444 0.177 26.899)",
+		"reason": "Section 5: tone border uses T-border (dark: T-800) (dark: red-500@30% -> danger-active|danger-border)"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.637 0.214213 0.1014 / 0.3)",
+		"after": "oklch(0.444 0.177 26.899)",
+		"reason": "Section 5: tone border uses T-border (dark: T-800) (dark: red-500@30% -> danger-active|danger-border)"
+	},
+	{
+		"property": "border-top-color",
+		"before": "oklab(0.577 0.217662 0.112464)",
+		"after": "oklch(0.704 0.191 22.216)",
+		"reason": "Section 5: invalid field border is danger-ink (dark: red-600 -> danger-ink)"
+	},
+	{
+		"property": "border-right-color",
+		"before": "oklab(0.577 0.217662 0.112464)",
+		"after": "oklch(0.704 0.191 22.216)",
+		"reason": "Section 5: invalid field border is danger-ink (dark: red-600 -> danger-ink)"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": "oklab(0.577 0.217662 0.112464)",
+		"after": "oklch(0.704 0.191 22.216)",
+		"reason": "Section 5: invalid field border is danger-ink (dark: red-600 -> danger-ink)"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.577 0.217662 0.112464)",
+		"after": "oklch(0.704 0.191 22.216)",
+		"reason": "Section 5: invalid field border is danger-ink (dark: red-600 -> danger-ink)"
+	},
+	{
+		"property": "color",
+		"before": "oklab(0.707 -0.0437502 -0.159094)",
+		"after": "oklch(0.623 0.214 259.815)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (dark: blue-400|blue-DEFAULT -> focus|selected)"
+	},
+	{
+		"property": "border-top-color",
+		"before": "oklab(0.707 -0.0437502 -0.159094)",
+		"after": "oklch(0.623 0.214 259.815)",
+		"reason": "Judgement call: selected/checked controls use the selected role (dark: blue-400|blue-DEFAULT -> focus|selected)"
+	},
+	{
+		"property": "border-right-color",
+		"before": "oklab(0.707 -0.0437502 -0.159094)",
+		"after": "oklch(0.623 0.214 259.815)",
+		"reason": "Judgement call: selected/checked controls use the selected role (dark: blue-400|blue-DEFAULT -> focus|selected)"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": "oklab(0.707 -0.0437502 -0.159094)",
+		"after": "oklch(0.623 0.214 259.815)",
+		"reason": "Judgement call: selected/checked controls use the selected role (dark: blue-400|blue-DEFAULT -> focus|selected)"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.707 -0.0437502 -0.159094)",
+		"after": "oklch(0.623 0.214 259.815)",
+		"reason": "Judgement call: selected/checked controls use the selected role (dark: blue-400|blue-DEFAULT -> focus|selected)"
+	},
+	{
+		"property": "text-decoration-color",
+		"before": "oklab(0.707 -0.0437502 -0.159094)",
+		"after": "oklch(0.623 0.214 259.815)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (dark: blue-400|blue-DEFAULT -> focus|selected)"
+	},
+	{
+		"property": "caret-color",
+		"before": "oklab(0.707 -0.0437502 -0.159094)",
+		"after": "oklch(0.623 0.214 259.815)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (dark: blue-400|blue-DEFAULT -> focus|selected)"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-top-color",
+		"before": "oklab(0.446 -0.00684951 -0.0292076)",
+		"after": "rgba(0, 0, 0, 0)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-right-color",
+		"before": "oklab(0.446 -0.00684951 -0.0292076)",
+		"after": "rgba(0, 0, 0, 0)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-bottom-color",
+		"before": "oklab(0.446 -0.00684951 -0.0292076)",
+		"after": "rgba(0, 0, 0, 0)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-left-color",
+		"before": "oklab(0.446 -0.00684951 -0.0292076)",
+		"after": "rgba(0, 0, 0, 0)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "background-color",
+		"before": "oklab(0.282 -0.00327904 -0.0909409 / 0.4)",
+		"after": "oklab(0.623 -0.0378409 -0.210628 / 0.1)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "background-color",
+		"before": "oklab(0.282 -0.00327904 -0.0909409 / 0.6)",
+		"after": "oklab(0.623 -0.0378409 -0.210628 / 0.2)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"property": "color",
+		"before": "oklab(0.21 -0.00316128 -0.0338527)",
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (dark: gray-900 -> on-neutral|surface-inverse|ink)"
+	},
+	{
+		"property": "outline-color",
+		"before": "oklab(0.21 -0.00316128 -0.0338527)",
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (dark: gray-900 -> on-neutral|surface-inverse|ink)"
+	},
+	{
+		"property": "text-decoration-color",
+		"before": "oklab(0.21 -0.00316128 -0.0338527)",
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (dark: gray-900 -> on-neutral|surface-inverse|ink)"
+	},
+	{
+		"property": "caret-color",
+		"before": "oklab(0.21 -0.00316128 -0.0338527)",
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (dark: gray-900 -> on-neutral|surface-inverse|ink)"
+	},
+	{
+		"property": "box-shadow",
+		"before": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.21 -0.00316128 -0.0338527) 0px 0px 0px 2px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+		"after": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0.967 0.003 264.542) 0px 0px 0px 2px inset, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+		"reason": "Shadow colour follows the focus/selected/invalid role colours (ring colour changes of section 5 and the judgement calls)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.872 -0.00202138 -0.00979357)",
+		"after": "oklch(0.551 0.027 264.364)",
+		"reason": "Section 5: pressed fill follows T-hover/T-active; solid hover/active tones (dark: gray-300|zinc-300 -> neutral-hover|scrollbar-hover)"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.488 0.243 264.376)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "background-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.488 0.243 264.376)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-top-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.488 0.243 264.376)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-right-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.488 0.243 264.376)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-bottom-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.488 0.243 264.376)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-left-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.488 0.243 264.376)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "outline-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.488 0.243 264.376)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "text-decoration-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.488 0.243 264.376)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "caret-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.488 0.243 264.376)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"property": "border-top-color",
+		"before": "rgb(147, 197, 253)",
+		"after": "oklch(0.809 0.105 251.813)",
+		"reason": "Section 5: tone border uses T-border (dark: T-800) (light: rgb(147, 197, 253) -> primary-border|info-border)"
+	},
+	{
+		"property": "border-right-color",
+		"before": "rgb(147, 197, 253)",
+		"after": "oklch(0.809 0.105 251.813)",
+		"reason": "Section 5: tone border uses T-border (dark: T-800) (light: rgb(147, 197, 253) -> primary-border|info-border)"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": "rgb(147, 197, 253)",
+		"after": "oklch(0.809 0.105 251.813)",
+		"reason": "Section 5: tone border uses T-border (dark: T-800) (light: rgb(147, 197, 253) -> primary-border|info-border)"
+	},
+	{
+		"property": "border-left-color",
+		"before": "rgb(147, 197, 253)",
+		"after": "oklch(0.809 0.105 251.813)",
+		"reason": "Section 5: tone border uses T-border (dark: T-800) (light: rgb(147, 197, 253) -> primary-border|info-border)"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "background-color",
+		"before": "oklab(0.278 -0.00750867 -0.0321344)",
+		"after": "oklab(0.373 -0.00605999 -0.0334556 / 0.5)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"property": "border-top-color",
+		"before": "oklab(0.723 -0.18885 0.110891 / 0.3)",
+		"after": "oklch(0.448 0.119 151.328)",
+		"reason": "Section 5: tone border uses T-border (dark: T-800) (dark: green-500@30% -> success-hover|success-border)"
+	},
+	{
+		"property": "border-right-color",
+		"before": "oklab(0.723 -0.18885 0.110891 / 0.3)",
+		"after": "oklch(0.448 0.119 151.328)",
+		"reason": "Section 5: tone border uses T-border (dark: T-800) (dark: green-500@30% -> success-hover|success-border)"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": "oklab(0.723 -0.18885 0.110891 / 0.3)",
+		"after": "oklch(0.448 0.119 151.328)",
+		"reason": "Section 5: tone border uses T-border (dark: T-800) (dark: green-500@30% -> success-hover|success-border)"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.723 -0.18885 0.110891 / 0.3)",
+		"after": "oklch(0.448 0.119 151.328)",
+		"reason": "Section 5: tone border uses T-border (dark: T-800) (dark: green-500@30% -> success-hover|success-border)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.373 -0.00606001 -0.0334556 / 0.8)",
+		"after": "oklab(0.446 -0.00684949 -0.0292076 / 0.5)",
+		"reason": "Section 5: outline, ghost and subtle hover/press, menu and chip fills use the soft tones (dark: gray-700@80% -> neutral-soft-hover)"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "689px",
+		"after": "410px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "645px",
+		"after": "366px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "1623px",
+		"after": "749px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "1579px",
+		"after": "705px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "166px",
+		"after": "175px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "119px",
+		"after": "128px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "117px",
+		"after": "249px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "70px",
+		"after": "202px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "width",
+		"before": "250px",
+		"after": "152px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "119px",
+		"after": "249px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "72px",
+		"after": "202px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "99px",
+		"after": "249px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "52px",
+		"after": "202px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "103px",
+		"after": "249px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "56px",
+		"after": "202px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "1547px",
+		"after": "792px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "1503px",
+		"after": "748px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "145px",
+		"after": "175px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "98px",
+		"after": "128px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "40px",
+		"after": "60px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "114px",
+		"after": "175px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "67px",
+		"after": "128px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "111px",
+		"after": "175px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "64px",
+		"after": "128px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "109px",
+		"after": "175px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "62px",
+		"after": "128px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "149px",
+		"after": "175px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "102px",
+		"after": "128px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "101px",
+		"after": "175px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "54px",
+		"after": "128px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "103px",
+		"after": "175px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "56px",
+		"after": "128px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "width",
+		"before": "359.891px",
+		"after": "222px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "24px",
+		"after": "48px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "157px",
+		"after": "175px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "110px",
+		"after": "128px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "142px",
+		"after": "175px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "95px",
+		"after": "128px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "1444px",
+		"after": "825px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "1400px",
+		"after": "781px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "width",
+		"before": "945.266px",
+		"after": "222px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "38px",
+		"after": "288px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "outline-color",
+		"before": "oklab(0.637 0.214213 0.1014)",
+		"after": "oklch(0.623 0.214 259.815)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "113px",
+		"after": "367px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "66px",
+		"after": "320px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "117px",
+		"after": "207px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "height",
+		"before": "70px",
+		"after": "160px",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"property": "height",
+		"before": "116px",
+		"after": "120px",
+		"reason": "Icon size: phase 1 story stylesheet re-emitted .i-*{width:1em;height:1em} after dist and beat w-4/w-5; the library now renders its declared size (14->16, 16->20, 24->26 and the boxes that contain them)"
+	},
+	{
+		"property": "height",
+		"before": "244px",
+		"after": "250px",
+		"reason": "Icon size: phase 1 story stylesheet re-emitted .i-*{width:1em;height:1em} after dist and beat w-4/w-5; the library now renders its declared size (14->16, 16->20, 24->26 and the boxes that contain them)"
+	},
+	{
+		"property": "height",
+		"before": "170px",
+		"after": "176px",
+		"reason": "Icon size: phase 1 story stylesheet re-emitted .i-*{width:1em;height:1em} after dist and beat w-4/w-5; the library now renders its declared size (14->16, 16->20, 24->26 and the boxes that contain them)"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "color",
+		"before": "oklab(0.809 -0.0327725 -0.0997545)",
+		"after": "oklch(0.707 0.165 254.624)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "outline-color",
+		"before": "oklab(0.809 -0.0327725 -0.0997545)",
+		"after": "oklch(0.707 0.165 254.624)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "text-decoration-color",
+		"before": "oklab(0.809 -0.0327725 -0.0997545)",
+		"after": "oklch(0.707 0.165 254.624)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "caret-color",
+		"before": "oklab(0.809 -0.0327725 -0.0997545)",
+		"after": "oklch(0.707 0.165 254.624)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.871 -0.13533 0.0646971)",
+		"after": "oklch(0.792 0.209 151.711)",
+		"reason": "Section 5: tone text uses T-ink (dark: green-300 -> success-ink)"
+	},
+	{
+		"property": "border-top-color",
+		"before": "oklab(0.795 0.0126846 0.183562 / 0.3)",
+		"after": "oklch(0.476 0.114 61.907)",
+		"reason": "Section 5: tone border uses T-border (dark: T-800) (dark: yellow-500@30% -> warning-hover|warning-border|highlight)"
+	},
+	{
+		"property": "border-right-color",
+		"before": "oklab(0.795 0.0126846 0.183562 / 0.3)",
+		"after": "oklch(0.476 0.114 61.907)",
+		"reason": "Section 5: tone border uses T-border (dark: T-800) (dark: yellow-500@30% -> warning-hover|warning-border|highlight)"
+	},
+	{
+		"property": "border-bottom-color",
+		"before": "oklab(0.795 0.0126846 0.183562 / 0.3)",
+		"after": "oklch(0.476 0.114 61.907)",
+		"reason": "Section 5: tone border uses T-border (dark: T-800) (dark: yellow-500@30% -> warning-hover|warning-border|highlight)"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.795 0.0126846 0.183562 / 0.3)",
+		"after": "oklch(0.476 0.114 61.907)",
+		"reason": "Section 5: tone border uses T-border (dark: T-800) (dark: yellow-500@30% -> warning-hover|warning-border|highlight)"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "background-color",
+		"before": "rgb(0, 0, 0)",
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "color",
+		"before": null,
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-top-color",
+		"before": null,
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-right-color",
+		"before": null,
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-bottom-color",
+		"before": null,
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-left-color",
+		"before": null,
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "outline-color",
+		"before": null,
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "text-decoration-color",
+		"before": null,
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "caret-color",
+		"before": null,
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "color",
+		"before": "oklab(0.546 -0.030363 -0.243111)",
+		"after": "oklch(0.488 0.243 264.376)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "background-color",
+		"before": "oklab(0.546 -0.030363 -0.243111)",
+		"after": "oklch(0.488 0.243 264.376)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-top-color",
+		"before": "oklab(0.546 -0.030363 -0.243111)",
+		"after": "oklch(0.488 0.243 264.376)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-right-color",
+		"before": "oklab(0.546 -0.030363 -0.243111)",
+		"after": "oklch(0.488 0.243 264.376)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-bottom-color",
+		"before": "oklab(0.546 -0.030363 -0.243111)",
+		"after": "oklch(0.488 0.243 264.376)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-left-color",
+		"before": "oklab(0.546 -0.030363 -0.243111)",
+		"after": "oklch(0.488 0.243 264.376)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "outline-color",
+		"before": "oklab(0.546 -0.030363 -0.243111)",
+		"after": "oklch(0.488 0.243 264.376)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "text-decoration-color",
+		"before": "oklab(0.546 -0.030363 -0.243111)",
+		"after": "oklch(0.488 0.243 264.376)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "caret-color",
+		"before": "oklab(0.546 -0.030363 -0.243111)",
+		"after": "oklch(0.488 0.243 264.376)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "color",
+		"before": "oklab(0.446 -0.00684951 -0.0292076)",
+		"after": "oklch(0.373 0.034 259.733)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "outline-color",
+		"before": "oklab(0.446 -0.00684951 -0.0292076)",
+		"after": "oklch(0.373 0.034 259.733)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "text-decoration-color",
+		"before": "oklab(0.446 -0.00684951 -0.0292076)",
+		"after": "oklch(0.373 0.034 259.733)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "caret-color",
+		"before": "oklab(0.446 -0.00684951 -0.0292076)",
+		"after": "oklch(0.373 0.034 259.733)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "background-color",
+		"before": "oklab(0.932 -0.00796619 -0.0309926)",
+		"after": "oklch(0.97 0.014 254.604)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "outline-color",
+		"before": "oklab(0.554 0.0539564 0.123749)",
+		"after": "oklch(0.623 0.214 259.815)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.446 0.03 256.802)",
+		"reason": "Section 5: secondary text on ink-subtle (light: gray-500 -> ink-subtle)"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.707 -0.00331825 -0.0217483)",
+		"after": "oklab(0.21 -0.00316128 -0.0338527 / 0.4)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (light: gray-400|gray-DEFAULT -> ?gray-900@40%)"
+	},
+	{
+		"property": "background-color",
+		"before": "oklab(0.928 -0.000571842 -0.00597269)",
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Section 5: outline, ghost and subtle hover/press, menu and chip fills use the soft tones (light: gray-200|mist-200 -> neutral-soft|border-overlay)"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "animation-name",
+		"before": "tabs-panel-in",
+		"after": "ms-tabs-panel-in",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.707 0.165 254.624)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "background-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.707 0.165 254.624)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-top-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.707 0.165 254.624)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-right-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.707 0.165 254.624)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-bottom-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.707 0.165 254.624)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-left-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.707 0.165 254.624)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "outline-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.707 0.165 254.624)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "text-decoration-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.707 0.165 254.624)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "caret-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628)",
+		"after": "oklch(0.707 0.165 254.624)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-top-color",
+		"before": "oklab(0.809 -0.0327725 -0.0997545)",
+		"after": "oklch(0.707 0.165 254.624)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-right-color",
+		"before": "oklab(0.809 -0.0327725 -0.0997545)",
+		"after": "oklch(0.707 0.165 254.624)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-bottom-color",
+		"before": "oklab(0.809 -0.0327725 -0.0997545)",
+		"after": "oklch(0.707 0.165 254.624)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-left-color",
+		"before": "oklab(0.809 -0.0327725 -0.0997545)",
+		"after": "oklch(0.707 0.165 254.624)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"property": "box-shadow",
+		"before": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.704 0.176821 0.072217) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+		"after": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklch(0.637 0.237 25.331) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+		"reason": "Shadow colour follows the focus/selected/invalid role colours (ring colour changes of section 5 and the judgement calls)"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.707 0.022 261.325)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "background-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.707 0.022 261.325)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-top-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.707 0.022 261.325)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-right-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.707 0.022 261.325)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-bottom-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.707 0.022 261.325)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-left-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.707 0.022 261.325)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "outline-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.707 0.022 261.325)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "text-decoration-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.707 0.022 261.325)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "caret-color",
+		"before": "oklab(0.551 -0.00265162 -0.0268695)",
+		"after": "oklch(0.707 0.022 261.325)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-top-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628 / 0.3)",
+		"after": "oklch(0.424 0.199 265.638)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-right-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628 / 0.3)",
+		"after": "oklch(0.424 0.199 265.638)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-bottom-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628 / 0.3)",
+		"after": "oklch(0.424 0.199 265.638)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-left-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628 / 0.3)",
+		"after": "oklch(0.424 0.199 265.638)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "background-color",
+		"before": "oklab(0.373 -0.00606001 -0.0334556)",
+		"after": "oklab(0.373 -0.00605999 -0.0334556 / 0.5)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-top-color",
+		"before": "oklab(0.446 -0.00684951 -0.0292076)",
+		"after": "oklch(0.373 0.034 259.733)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-right-color",
+		"before": "oklab(0.446 -0.00684951 -0.0292076)",
+		"after": "oklch(0.373 0.034 259.733)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-bottom-color",
+		"before": "oklab(0.446 -0.00684951 -0.0292076)",
+		"after": "oklch(0.373 0.034 259.733)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "border-left-color",
+		"before": "oklab(0.446 -0.00684951 -0.0292076)",
+		"after": "oklch(0.373 0.034 259.733)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "background-color",
+		"before": "oklab(0.707 -0.0437502 -0.159094)",
+		"after": "oklch(0.623 0.214 259.815)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "background-color",
+		"before": "oklab(0.623 -0.0378409 -0.210628 / 0.2)",
+		"after": "oklab(0.282 -0.00327904 -0.0909409 / 0.25)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "outline-color",
+		"before": "oklab(0.795 0.0126846 0.183562)",
+		"after": "oklch(0.623 0.214 259.815)",
+		"reason": "Overview gallery scaffolding borrowed library utilities (p-4, min-h-32, grid...) that no longer leak; its own classes and library colour changes are listed as separate groups elsewhere"
+	},
+	{
+		"property": "border-left-color",
+		"before": "oklab(0.707 -0.00331825 -0.0217483)",
+		"after": "oklab(0.967 -0.000285348 -0.0029864 / 0.4)",
+		"reason": "Colour role mapping of the migration (judgement-call list) (dark: gray-400|gray-DEFAULT -> ?slate-100|gray-100@40%)"
+	}
+]

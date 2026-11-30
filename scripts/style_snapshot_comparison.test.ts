@@ -163,3 +163,29 @@ test('should group differences by story file and by property', () => {
 		byProperty: { color: 1, 'font-size': 1 },
 	});
 });
+
+test('should match a property that is absent on one side with a null value', () => {
+	const head = buildEntry({
+		rest: { [BUTTON_PATH]: { self: { 'font-size': '14px' } } },
+	});
+	const [difference] = compareSnapshotSets([buildEntry()], [head]);
+	const matching: AllowlistEntry[] = [
+		{
+			property: 'color',
+			before: 'rgb(0, 0, 0)',
+			after: null,
+			reason: 'dropped',
+		},
+	];
+	const notMatching: AllowlistEntry[] = [
+		{
+			property: 'color',
+			before: 'rgb(0, 0, 0)',
+			after: 'rgb(1, 1, 1)',
+			reason: 'other',
+		},
+	];
+
+	expect(difference && isAllowed(difference, matching)).toBe(true);
+	expect(difference && isAllowed(difference, notMatching)).toBe(false);
+});
