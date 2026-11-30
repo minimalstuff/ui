@@ -1,0 +1,75 @@
+/**
+ * `contract` tokens are public and documented. `internal` tokens are
+ * namespaced but undocumented (utilities and the reset read them). `hook`
+ * tokens are public per-component settings the library reads but never
+ * declares. `runtime` tokens are set by the library's own JavaScript.
+ */
+export type TokenKind = 'contract' | 'internal' | 'hook' | 'runtime';
+
+export type TokenFamily =
+	| 'color'
+	| 'color-scheme'
+	| 'spacing'
+	| 'radius'
+	| 'font-size'
+	| 'line-height'
+	| 'font-weight'
+	| 'letter-spacing'
+	| 'ease'
+	| 'transition'
+	| 'container'
+	| 'reset'
+	| 'component';
+
+export type TokenOrigin = 'base' | 'derived';
+
+export type PaletteColorReference = {
+	readonly palette: string;
+	readonly shade?: number;
+	readonly alpha?: number;
+};
+
+export type AliasColorReference = {
+	readonly aliasOf: string;
+};
+
+export type ColorReference = PaletteColorReference | AliasColorReference;
+
+type TokenIdentity = {
+	readonly name: string;
+	readonly kind: TokenKind;
+	readonly description: string;
+};
+
+export type ColorToken = TokenIdentity & {
+	readonly type: 'color';
+	readonly family: 'color';
+	readonly origin: TokenOrigin;
+	readonly light: ColorReference;
+	readonly dark: ColorReference;
+};
+
+export type SchemeToken = TokenIdentity & {
+	readonly type: 'scheme';
+	readonly family: 'color-scheme';
+	readonly light: string;
+	readonly dark: string;
+};
+
+/**
+ * `genericName` is the variable presetWind4 66.13 emits for the same value;
+ * utilities reading it are renamed to `name` after generation.
+ */
+export type ValueToken = TokenIdentity & {
+	readonly type: 'value';
+	readonly family: TokenFamily;
+	readonly value: string;
+	readonly genericName: string;
+};
+
+export type ListedToken = TokenIdentity & {
+	readonly type: 'listed';
+	readonly family: 'component';
+};
+
+export type Token = ColorToken | SchemeToken | ValueToken | ListedToken;

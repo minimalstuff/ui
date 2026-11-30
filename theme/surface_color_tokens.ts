@@ -1,0 +1,192 @@
+import { plain, shade } from '#theme/color_references.ts';
+import { colorTokenName } from '#theme/token_names.ts';
+import type {
+	ColorReference,
+	ColorToken,
+	TokenOrigin,
+} from '#theme/token_types.ts';
+
+type SurfaceTokenDefinition = {
+	readonly role: string;
+	readonly origin: TokenOrigin;
+	readonly light: ColorReference;
+	readonly dark: ColorReference;
+	readonly description: string;
+};
+
+const SURFACE_TOKEN_DEFINITIONS: readonly SurfaceTokenDefinition[] = [
+	{
+		role: 'surface',
+		origin: 'base',
+		light: plain('white'),
+		dark: shade('gray', 800),
+		description: 'Controls, cards, checkboxes and option cards.',
+	},
+	{
+		role: 'surface-overlay',
+		origin: 'base',
+		light: plain('white'),
+		dark: shade('gray', 900),
+		description:
+			'Modal, drawer, bottom sheet, side panel, menus, popovers, listbox and toasts.',
+	},
+	{
+		role: 'surface-inverse',
+		origin: 'base',
+		light: shade('gray', 900),
+		dark: shade('gray', 100),
+		description: 'Tooltip fill.',
+	},
+	{
+		role: 'on-surface-inverse',
+		origin: 'base',
+		light: plain('white'),
+		dark: shade('gray', 900),
+		description: 'Tooltip text.',
+	},
+	{
+		role: 'ink',
+		origin: 'base',
+		light: shade('gray', 900),
+		dark: shade('gray', 100),
+		description: 'Main text, headings and field values.',
+	},
+	{
+		role: 'ink-muted',
+		origin: 'derived',
+		light: shade('gray', 700),
+		dark: shade('gray', 300),
+		description: 'Labels, neutral text and the app bar.',
+	},
+	{
+		role: 'ink-subtle',
+		origin: 'derived',
+		light: shade('gray', 600),
+		dark: shade('gray', 400),
+		description:
+			'Descriptions, placeholders, modal body, inactive tabs and decorative icons.',
+	},
+	{
+		role: 'border',
+		origin: 'base',
+		light: shade('gray', 200),
+		dark: shade('gray', 700),
+		description: 'Surface, card and tab borders.',
+	},
+	{
+		role: 'border-strong',
+		origin: 'derived',
+		light: shade('gray', 300),
+		dark: shade('gray', 600),
+		description: 'Control borders, border hover and the bottom sheet handle.',
+	},
+	{
+		role: 'border-overlay',
+		origin: 'derived',
+		light: shade('gray', 100),
+		dark: shade('gray', 800),
+		description: 'Menu and popover borders, modal footer rule.',
+	},
+	{
+		role: 'focus',
+		origin: 'base',
+		light: shade('blue', 500),
+		dark: shade('blue', 500),
+		description: 'Focus rings and outlines, active option outline.',
+	},
+	{
+		role: 'focus-offset',
+		origin: 'derived',
+		light: plain('white'),
+		dark: shade('gray', 900),
+		description: 'Colour of the focus ring offset.',
+	},
+	{
+		role: 'focus-invalid',
+		origin: 'derived',
+		light: shade('red', 500),
+		dark: shade('red', 500),
+		description:
+			'Focus ring of an invalid field, checkbox or switch (derived from danger).',
+	},
+	{
+		role: 'selected',
+		origin: 'base',
+		light: shade('blue', 600),
+		dark: shade('blue', 500),
+		description:
+			'Checked box, active switch, radio dot, option card border and tab indicator.',
+	},
+	{
+		role: 'on-selected',
+		origin: 'base',
+		light: plain('white'),
+		dark: plain('white'),
+		description: 'Check mark, dash and switch thumb.',
+	},
+	{
+		role: 'selected-ink',
+		origin: 'derived',
+		light: shade('blue', 700),
+		dark: shade('blue', 300),
+		description: 'Label of a checked option and current tab bar link.',
+	},
+	{
+		role: 'selected-soft',
+		origin: 'derived',
+		light: shade('blue', 50),
+		dark: shade('blue', 950, 25),
+		description: 'Selected option card fill and current tab bar link fill.',
+	},
+	{
+		role: 'item-active',
+		origin: 'derived',
+		light: shade('blue', 50),
+		dark: shade('blue', 900, 40),
+		description: 'Focused menu item and active listbox option.',
+	},
+	{
+		role: 'highlight',
+		origin: 'base',
+		light: shade('yellow', 200),
+		dark: shade('yellow', 800),
+		description: 'Highlight fill.',
+	},
+	{
+		role: 'on-highlight',
+		origin: 'base',
+		light: shade('yellow', 900),
+		dark: shade('yellow', 100),
+		description: 'Highlight text.',
+	},
+	{
+		role: 'scrollbar',
+		origin: 'derived',
+		light: shade('gray', 300),
+		dark: shade('gray', 600),
+		description: 'Thin scrollbar thumb.',
+	},
+	{
+		role: 'scrollbar-hover',
+		origin: 'derived',
+		light: shade('gray', 400),
+		dark: shade('gray', 500),
+		description: 'Thin scrollbar thumb on hover.',
+	},
+	{
+		role: 'backdrop',
+		origin: 'base',
+		light: plain('black', 60),
+		dark: plain('black', 60),
+		description: 'Veil behind modal, drawer and bottom sheet.',
+	},
+];
+
+export const SURFACE_COLOR_TOKENS: readonly ColorToken[] =
+	SURFACE_TOKEN_DEFINITIONS.map(({ role, ...details }): ColorToken => ({
+		type: 'color',
+		family: 'color',
+		kind: 'contract',
+		name: colorTokenName(role),
+		...details,
+	}));
