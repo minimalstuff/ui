@@ -44,6 +44,49 @@ test('should allow spacing in steps, hooks and keywords, and refuse a free lengt
 	).toBe(false);
 });
 
+test('should allow a safe-area inset added to spacing steps, and refuse it added to a free length', () => {
+	expect(
+		isStyleValueAllowed(
+			'spacing',
+			'calc(calc(var(--ms-spacing) * 2) + env(safe-area-inset-top))'
+		)
+	).toBe(true);
+	expect(
+		isStyleValueAllowed(
+			'spacing',
+			'max(calc(var(--ms-spacing) * 3), env(safe-area-inset-left))'
+		)
+	).toBe(true);
+	expect(isStyleValueAllowed('spacing', 'env(safe-area-inset-bottom)')).toBe(
+		true
+	);
+	expect(
+		isStyleValueAllowed('spacing', 'max(.75rem, env(safe-area-inset-left))')
+	).toBe(false);
+	expect(
+		isStyleValueAllowed('spacing', 'calc(var(--ms-spacing) * 2 + 4px)')
+	).toBe(false);
+});
+
+test('should allow a dimension made of viewport measures and spacing steps, and refuse a free length', () => {
+	expect(
+		isStyleValueAllowed(
+			'dimension',
+			'calc(100vh - calc(var(--ms-spacing) * 16) - env(safe-area-inset-top))'
+		)
+	).toBe(true);
+	expect(isStyleValueAllowed('dimension', '85svh')).toBe(true);
+	expect(
+		isStyleValueAllowed(
+			'dimension',
+			'max(calc(var(--ms-spacing) * 10), var(--ms-control-min-height,0px))'
+		)
+	).toBe(true);
+	expect(isStyleValueAllowed('dimension', '22.5rem')).toBe(false);
+	expect(isStyleValueAllowed('dimension', '80px')).toBe(false);
+	expect(isStyleValueAllowed('spacing', '85svh')).toBe(false);
+});
+
 test('should allow border widths from tokens and zero only', () => {
 	expect(isStyleValueAllowed('border-width', 'var(--ms-border-width)')).toBe(
 		true

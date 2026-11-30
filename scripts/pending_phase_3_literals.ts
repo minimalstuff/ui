@@ -7,12 +7,10 @@ type PendingLiteral = {
 };
 
 const DIMENSIONS_REASON =
-	'phase 3: component widths and viewport-based heights move to hooks or the written list of component widths';
+	'phase 3b: the 1em box of an icon goes with the --ms-icon-* masks';
 const EFFECTS_REASON = 'phase 3b: icon masks become the --ms-icon-* tokens';
 const MOTION_REASON =
 	'phase 3b: durations, easings and enter offsets become the motion tokens';
-const SAFE_AREA_REASON =
-	'phase 3: spacing written in lengths (safe-area insets, 1px offsets) moves to --ms-spacing steps or hooks';
 const TYPOGRAPHY_REASON =
 	'phase 4: the Kbd text transform becomes the --ms-kbd-text-transform hook';
 
@@ -23,59 +21,6 @@ const TYPOGRAPHY_REASON =
  */
 const PENDING_PHASE_3_LITERALS: readonly PendingLiteral[] = [
 	{ propertyClass: 'dimension', value: '1em', reason: DIMENSIONS_REASON },
-	{ propertyClass: 'dimension', value: '1px', reason: DIMENSIONS_REASON },
-	{ propertyClass: 'dimension', value: '22.5rem', reason: DIMENSIONS_REASON },
-	{ propertyClass: 'dimension', value: '22rem', reason: DIMENSIONS_REASON },
-	{ propertyClass: 'dimension', value: '26.25rem', reason: DIMENSIONS_REASON },
-	{ propertyClass: 'dimension', value: '32.5rem', reason: DIMENSIONS_REASON },
-	{ propertyClass: 'dimension', value: '80px', reason: DIMENSIONS_REASON },
-	{ propertyClass: 'dimension', value: '85svh', reason: DIMENSIONS_REASON },
-	{
-		propertyClass: 'dimension',
-		value:
-			'calc(100dvh - var(--ms-keyboard-inset,0px) - env(safe-area-inset-top))',
-		reason: DIMENSIONS_REASON,
-	},
-	{
-		propertyClass: 'dimension',
-		value: 'calc(100dvh - var(--ms-keyboard-inset,0px))',
-		reason: DIMENSIONS_REASON,
-	},
-	{
-		propertyClass: 'dimension',
-		value:
-			'calc(100dvh - var(--ms-toast-offset-top,calc(1rem + env(safe-area-inset-top))) - var(--ms-toast-offset-bottom,calc(1rem + env(safe-area-inset-bottom))))',
-		reason: DIMENSIONS_REASON,
-	},
-	{
-		propertyClass: 'dimension',
-		value:
-			'calc(100vh - 10rem - env(safe-area-inset-top) - env(safe-area-inset-bottom))',
-		reason: DIMENSIONS_REASON,
-	},
-	{
-		propertyClass: 'dimension',
-		value:
-			'calc(100vh - 4rem - env(safe-area-inset-top) - env(safe-area-inset-bottom))',
-		reason: DIMENSIONS_REASON,
-	},
-	{
-		propertyClass: 'dimension',
-		value: 'max(2.5rem,var(--ms-control-min-height,0px))',
-		reason: DIMENSIONS_REASON,
-	},
-	{
-		propertyClass: 'dimension',
-		value:
-			'min(40rem,calc(100vh - 10rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)))',
-		reason: DIMENSIONS_REASON,
-	},
-	{
-		propertyClass: 'dimension',
-		value:
-			'min(var(--ms-sheet-height,85svh),calc(100dvh - var(--ms-keyboard-inset,0px) - env(safe-area-inset-top)))',
-		reason: DIMENSIONS_REASON,
-	},
 	{ propertyClass: 'effect', value: '100% 100%', reason: EFFECTS_REASON },
 	{
 		propertyClass: 'effect',
@@ -141,93 +86,6 @@ const PENDING_PHASE_3_LITERALS: readonly PendingLiteral[] = [
 		propertyClass: 'motion',
 		value: 'calc(var(--ms-spacing) * 5.25)',
 		reason: MOTION_REASON,
-	},
-	{ propertyClass: 'spacing', value: '-1px', reason: SAFE_AREA_REASON },
-	{
-		propertyClass: 'spacing',
-		value: 'calc(.5rem + env(safe-area-inset-bottom))',
-		reason: SAFE_AREA_REASON,
-	},
-	{
-		propertyClass: 'spacing',
-		value: 'calc(.5rem + env(safe-area-inset-left))',
-		reason: SAFE_AREA_REASON,
-	},
-	{
-		propertyClass: 'spacing',
-		value: 'calc(.5rem + env(safe-area-inset-right))',
-		reason: SAFE_AREA_REASON,
-	},
-	{
-		propertyClass: 'spacing',
-		value: 'calc(.5rem + env(safe-area-inset-top))',
-		reason: SAFE_AREA_REASON,
-	},
-	{
-		propertyClass: 'spacing',
-		value: 'calc(3rem + env(safe-area-inset-bottom))',
-		reason: SAFE_AREA_REASON,
-	},
-	{
-		propertyClass: 'spacing',
-		value: 'calc(3rem + env(safe-area-inset-top))',
-		reason: SAFE_AREA_REASON,
-	},
-	{
-		propertyClass: 'spacing',
-		value: 'calc(5rem + env(safe-area-inset-bottom))',
-		reason: SAFE_AREA_REASON,
-	},
-	{
-		propertyClass: 'spacing',
-		value: 'calc(5rem + env(safe-area-inset-top))',
-		reason: SAFE_AREA_REASON,
-	},
-	{
-		propertyClass: 'spacing',
-		value: 'env(safe-area-inset-bottom)',
-		reason: SAFE_AREA_REASON,
-	},
-	{
-		propertyClass: 'spacing',
-		value: 'env(safe-area-inset-left)',
-		reason: SAFE_AREA_REASON,
-	},
-	{
-		propertyClass: 'spacing',
-		value: 'env(safe-area-inset-right)',
-		reason: SAFE_AREA_REASON,
-	},
-	{
-		propertyClass: 'spacing',
-		value: 'env(safe-area-inset-top)',
-		reason: SAFE_AREA_REASON,
-	},
-	{
-		propertyClass: 'spacing',
-		value: 'max(.5rem,env(safe-area-inset-left))',
-		reason: SAFE_AREA_REASON,
-	},
-	{
-		propertyClass: 'spacing',
-		value: 'max(.5rem,env(safe-area-inset-right))',
-		reason: SAFE_AREA_REASON,
-	},
-	{
-		propertyClass: 'spacing',
-		value: 'max(.75rem,env(safe-area-inset-left))',
-		reason: SAFE_AREA_REASON,
-	},
-	{
-		propertyClass: 'spacing',
-		value: 'max(.75rem,env(safe-area-inset-right))',
-		reason: SAFE_AREA_REASON,
-	},
-	{
-		propertyClass: 'spacing',
-		value:
-			'max(0px,calc(env(safe-area-inset-bottom) - var(--ms-keyboard-inset,0px)))',
-		reason: SAFE_AREA_REASON,
 	},
 	{
 		propertyClass: 'typography',

@@ -1,7 +1,7 @@
+import { isLengthExpression } from '#node-scripts/is_length_expression.ts';
 import type { StylePropertyClass } from '#node-scripts/style_property_classes.ts';
 
 const INNERMOST_TOKEN_READ = /var\(--(?:ms|un)-[\w-]+(?:\s*,\s*[^()]*)?\)/g;
-const SPACING_STEP = /calc\(\s*var\(--ms-spacing\)\s*\*\s*-?[\d.]+\s*\)/g;
 const WIDE_RADIUS = /^(?:calc\(infinity\s*\*\s*1px\)|3\.40282e\+?38px)$/;
 const COLOR_KEYWORDS =
 	/\b(?:transparent|currentColor|inherit|initial|unset|none|inset)\b/g;
@@ -65,10 +65,17 @@ function isTokenOrConstant(value: string, constant: RegExp): boolean {
 }
 
 function isSpacingValue(value: string): boolean {
-	const remainder = stripTokenReads(
-		stripWidthArithmetic(value.replace(SPACING_STEP, ''))
+	return (
+		isLengthExpression(value, { allowsViewportUnits: false }) ||
+		/^(?:0|auto)$/.test(value.trim())
 	);
-	return COMPOSITION_ONLY.test(remainder) || /^(?:0|auto)$/.test(remainder);
+}
+
+function isDimensionValue(value: string): boolean {
+	return (
+		isLengthExpression(value, { allowsViewportUnits: true }) ||
+		DIMENSION_CONSTANT.test(value.trim())
+	);
 }
 
 /**
@@ -101,7 +108,7 @@ export function isStyleValueAllowed(
 		case 'motion':
 			return isTokenOrConstant(value, MOTION_CONSTANT);
 		case 'dimension':
-			return isSpacingValue(value) || DIMENSION_CONSTANT.test(value.trim());
+			return isDimensionValue(value);
 		case 'structure':
 			return true;
 	}

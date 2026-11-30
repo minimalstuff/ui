@@ -125,6 +125,18 @@ test('should scale a pressed button by the press token', async () => {
 	expect(css).toContain('--ms-press-scale');
 });
 
+test('should write the offsets of the shortcuts in spacing steps, so the density scales them', async () => {
+	const { css } = await generateCss(
+		'ms-modal-backdrop-padding ms-modal-height-fixed ms-modal-max-height ms-toaster-top'
+	);
+
+	expect(css).toContain(
+		'calc(calc(var(--ms-spacing) * 12) + env(safe-area-inset-top))'
+	);
+	expect(css).toContain('calc(var(--ms-spacing) * 16)');
+	expect(css.replaceAll(/@media[^{]*/g, '')).not.toMatch(/\d(?:rem|px)/);
+});
+
 test('should emit no variable outside --ms-* and --un-* for the utilities the library uses', async () => {
 	const { css } = await generateCss(
 		'ms-p-2 ms-bg-primary ms-rounded-lg ms-text-xs ms-transition-colors ms-ring-focus-width ms-shadow-floating ms-max-w-md ms-leading-relaxed ms-tracking-tight ms-ease-out',

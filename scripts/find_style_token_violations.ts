@@ -2,6 +2,7 @@ import type {
 	StylesheetDeclaration,
 	StylesheetFacts,
 } from '#node-scripts/collect_stylesheet_facts.ts';
+import { isComponentDimension } from '#node-scripts/component_dimensions.ts';
 import { findStaticClassViolations } from '#node-scripts/find_static_class_violations.ts';
 import { isStyleValueAllowed } from '#node-scripts/is_style_value_allowed.ts';
 import { isPendingPhase3Literal } from '#node-scripts/pending_phase_3_literals.ts';
@@ -157,7 +158,8 @@ function findPropertyViolations(
 			violations.push({ rule: 'unclassified-property', subject: property });
 		} else if (
 			!isStyleValueAllowed(propertyClass, value) &&
-			!isPendingPhase3Literal(propertyClass, value)
+			!isPendingPhase3Literal(propertyClass, value) &&
+			!isComponentDimension(propertyClass, value)
 		) {
 			violations.push({
 				rule: 'style-literal',

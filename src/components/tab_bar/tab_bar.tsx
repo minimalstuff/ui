@@ -5,7 +5,7 @@ import { OVERLAY_BG, SURFACE_BORDER } from '#components/shared/surface_tokens';
 
 const BAR_CLASSES = clsx(
 	'ms-scheme ms-border-t ms-pt-1.5 ms-pb-[env(safe-area-inset-bottom)]',
-	'ms-pl-[max(0.5rem,env(safe-area-inset-left))] ms-pr-[max(0.5rem,env(safe-area-inset-right))]',
+	'ms-pl-[max(calc(var(--ms-spacing)_*_2),env(safe-area-inset-left))] ms-pr-[max(calc(var(--ms-spacing)_*_2),env(safe-area-inset-right))]',
 	OVERLAY_BG,
 	SURFACE_BORDER
 );
