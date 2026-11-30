@@ -50,7 +50,7 @@ function getOptionClassName(
 	isTruncated: boolean
 ): string {
 	return clsx(
-		'ms-px-3 ms-py-2 ms-text-ink',
+		'ms-rounded-item ms-px-3 ms-py-2 ms-text-ink',
 		isDisabled
 			? 'ms-opacity-disabled ms-cursor-not-allowed'
 			: 'ms-cursor-pointer',

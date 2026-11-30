@@ -49,6 +49,12 @@ describe('ListboxOptions', () => {
 		expect(getAllByRole('option')).toHaveLength(OPTION_COUNT);
 	});
 
+	test('should read the item radius family on every option', () => {
+		const { getAllByRole } = renderListbox({ isWindowed: false });
+
+		expect(getAllByRole('option')[0]).toHaveClass('ms-rounded-item');
+	});
+
 	test('should not truncate options when not windowed', () => {
 		const { getAllByRole } = renderListbox({ isWindowed: false });
 

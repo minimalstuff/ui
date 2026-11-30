@@ -25,7 +25,7 @@ const RADIUS_FAMILIES: readonly (readonly [
 	[
 		'item',
 		'var(--ms-radius-none)',
-		'a menu item (`MenuItem` rounds only through its `radius` prop)',
+		'a menu item and a listbox option (a `MenuItem` also takes a `radius` prop)',
 	],
 	[
 		'floating',
