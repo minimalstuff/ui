@@ -148,7 +148,7 @@ export function ModalShell({
 				className={clsx(
 					'ms-fixed ms-inset-0',
 					!unstyled && [
-						'ms-bg-backdrop ms-backdrop-blur-md',
+						'ms-bg-backdrop ms-backdrop-overlay',
 						'ms-transition-opacity ms-duration-200 ms-ease-out',
 						isVisible ? 'ms-opacity-100' : 'ms-opacity-0',
 					],

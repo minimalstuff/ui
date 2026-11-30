@@ -109,6 +109,22 @@ test('should read the heading tokens through the heading utilities', async () =>
 	expect(css).toContain('letter-spacing:var(--ms-heading-letter-spacing)');
 });
 
+test('should read the effect tokens through the effect utilities', async () => {
+	const { css } = await generateCss(
+		'ms-backdrop-overlay ms-backdrop-floating disabled:ms-opacity-disabled'
+	);
+
+	expect(css).toContain('backdrop-filter:var(--ms-backdrop-filter)');
+	expect(css).toContain('backdrop-filter:var(--ms-floating-backdrop-filter)');
+	expect(css).toContain('opacity:var(--ms-disabled-opacity)');
+});
+
+test('should scale a pressed button by the press token', async () => {
+	const { css } = await generateCss('ms-button-press');
+
+	expect(css).toContain('--ms-press-scale');
+});
+
 test('should emit no variable outside --ms-* and --un-* for the utilities the library uses', async () => {
 	const { css } = await generateCss(
 		'ms-p-2 ms-bg-primary ms-rounded-lg ms-text-xs ms-transition-colors ms-ring-focus-width ms-shadow-floating ms-max-w-md ms-leading-relaxed ms-tracking-tight ms-ease-out',

@@ -87,7 +87,7 @@ export function PopoverSurface({
 				className={clsx(
 					'ms-w-max ms-floating-panel-scroll',
 					!unstyled && [
-						'ms-max-w-sm ms-origin-top ms-border ms-p-3 ms-shadow-floating ms-backdrop-blur-sm',
+						'ms-max-w-sm ms-origin-top ms-border ms-p-3 ms-shadow-floating ms-backdrop-floating',
 						'ms-transition-[opacity,transform] ms-duration-150 ms-ease-out',
 						isVisible
 							? 'ms-scale-100 ms-opacity-100'

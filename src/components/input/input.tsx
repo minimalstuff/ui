@@ -73,7 +73,7 @@ export function Input({
 			<input
 				id={fieldId}
 				className={clsx(
-					'ms-w-full disabled:ms-opacity-50 disabled:ms-cursor-not-allowed',
+					'ms-w-full disabled:ms-opacity-disabled disabled:ms-cursor-not-allowed',
 					!unstyled && [
 						BASE_INPUT_STYLES,
 						getRadiusClass(radius, 'control'),

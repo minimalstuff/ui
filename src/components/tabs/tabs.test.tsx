@@ -157,7 +157,7 @@ describe('Tabs', () => {
 	test('disabled tabs stay visually flagged even when unstyled', () => {
 		render(<Tabs items={ITEMS} unstyled />);
 		expect(screen.getByRole('tab', { name: 'Third' })).toHaveClass(
-			'ms-opacity-50',
+			'ms-opacity-disabled',
 			'ms-cursor-not-allowed'
 		);
 	});

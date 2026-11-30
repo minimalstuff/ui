@@ -5,6 +5,7 @@ import { defineConfig, presetWind4, type Variant } from 'unocss';
 import { BORDER_FOCUS_RULES } from '#theme/border_focus_rules.ts';
 import { buildTokenPreflight } from '#theme/build_token_preflight.ts';
 import { buildUnRegistrations } from '#theme/build_un_registrations.ts';
+import { EFFECT_RULES } from '#theme/effect_rules.ts';
 import { isolatePresetRules } from '#theme/isolate_preset_rules.ts';
 import { LIBRARY_ANIMATION } from '#theme/library_animation.ts';
 import { LIBRARY_COLORS } from '#theme/library_colors.ts';
@@ -45,7 +46,12 @@ const interactiveVariant: Variant = (matcher) => {
 export default defineConfig<Theme>({
 	mergeSelectors: false,
 	shortcuts: LIBRARY_SHORTCUTS,
-	rules: [...BORDER_FOCUS_RULES, ...SHADOW_RULES, ...TYPOGRAPHY_RULES],
+	rules: [
+		...BORDER_FOCUS_RULES,
+		...SHADOW_RULES,
+		...TYPOGRAPHY_RULES,
+		...EFFECT_RULES,
+	],
 	extendTheme: (theme) => {
 		theme.colors = { ...LIBRARY_COLORS };
 		theme.animation = { ...LIBRARY_ANIMATION };

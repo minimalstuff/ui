@@ -62,7 +62,9 @@ export function optionCardClasses(options: {
 							'ms-bg-neutral-soft hover:ms-border-border-strong hover:ms-bg-surface'
 						),
 		],
-		isDisabled ? 'ms-cursor-not-allowed ms-opacity-50' : 'ms-cursor-pointer'
+		isDisabled
+			? 'ms-cursor-not-allowed ms-opacity-disabled'
+			: 'ms-cursor-pointer'
 	);
 }
 

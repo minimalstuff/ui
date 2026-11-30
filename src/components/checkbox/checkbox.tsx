@@ -187,7 +187,7 @@ export function Checkbox({
 		: clsx(
 				'ms-flex ms-items-start ms-gap-3',
 				props.disabled
-					? 'ms-cursor-not-allowed ms-opacity-50'
+					? 'ms-cursor-not-allowed ms-opacity-disabled'
 					: 'ms-cursor-pointer'
 			);
 

@@ -88,7 +88,7 @@ export const BUTTON_COLOR_TOKENS: Record<ButtonColor, ButtonColorTokens> = {
 
 /** Kept even when `unstyled`: without these, icon slots and disabled state stop working. */
 export const BUTTON_LAYOUT_CLASSES =
-	'ms-inline-flex ms-items-center ms-justify-center disabled:ms-opacity-50 disabled:ms-cursor-not-allowed aria-disabled:ms-opacity-50 aria-disabled:ms-cursor-not-allowed';
+	'ms-inline-flex ms-items-center ms-justify-center disabled:ms-opacity-disabled disabled:ms-cursor-not-allowed aria-disabled:ms-opacity-disabled aria-disabled:ms-cursor-not-allowed';
 
 /** Visual chrome, dropped entirely when `unstyled`. */
 export const BUTTON_INTERACTIVE_CLASSES = `ms-cursor-pointer ms-transition-[color,background-color,border-color,transform] ms-duration-200 interactive:active:ms-duration-75 ms-button-press ${BUTTON_FOCUS_OUTLINE}`;

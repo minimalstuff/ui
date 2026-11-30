@@ -194,7 +194,7 @@ export function MenuSurface({
 					className={clsx(
 						'ms-w-max ms-floating-panel-scroll',
 						!unstyled && [
-							'ms-min-w-40 ms-max-w-xs ms-origin-top ms-border ms-py-1 ms-shadow-floating ms-backdrop-blur-sm',
+							'ms-min-w-40 ms-max-w-xs ms-origin-top ms-border ms-py-1 ms-shadow-floating ms-backdrop-floating',
 							'ms-transition-[opacity,transform] ms-duration-150 ms-ease-out',
 							isVisible
 								? 'ms-scale-100 ms-opacity-100'

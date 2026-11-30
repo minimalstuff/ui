@@ -144,6 +144,16 @@ test.each([
 });
 
 test.each([
+	['--ms-backdrop-filter', 'blur(12px)'],
+	['--ms-floating-backdrop-filter', 'blur(8px)'],
+	['--ms-disabled-opacity', '.5'],
+	['--ms-divider-opacity', '40%'],
+	['--ms-press-scale', '.95'],
+])('should default %s to the effect of today', (name, value) => {
+	expect(findValueToken(name).value).toBe(value);
+});
+
+test.each([
 	['--ms-border-width', '1px'],
 	['--ms-border-width-thick', '2px'],
 	['--ms-focus-width', '2px'],

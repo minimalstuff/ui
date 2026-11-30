@@ -1,4 +1,5 @@
 import { BORDER_FOCUS_TOKENS } from '#theme/border_focus_tokens.ts';
+import { EFFECT_TOKENS } from '#theme/effect_tokens.ts';
 import { LISTED_TOKENS } from '#theme/listed_tokens.ts';
 import { RADIUS_FAMILY_TOKENS } from '#theme/radius_family_tokens.ts';
 import { SHADOW_TOKENS } from '#theme/shadow_tokens.ts';
@@ -32,5 +33,6 @@ export const TOKEN_MANIFEST: readonly Token[] = [
 	...BORDER_FOCUS_TOKENS,
 	...SHADOW_TOKENS,
 	...TYPOGRAPHY_TOKENS,
+	...EFFECT_TOKENS,
 	...LISTED_TOKENS,
 ];

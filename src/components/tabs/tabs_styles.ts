@@ -202,7 +202,9 @@ export function tabClasses(params: Readonly<TabClassesParams>): string {
 		'ms-relative ms-flex ms-items-center ms-gap-2',
 		isVertical ? VERTICAL_TAB_LAYOUT : HORIZONTAL_TAB_LAYOUT,
 		!isVertical && isFullWidth && 'ms-flex-1 ms-justify-center',
-		isDisabled ? 'ms-opacity-50 ms-cursor-not-allowed' : 'ms-cursor-pointer',
+		isDisabled
+			? 'ms-opacity-disabled ms-cursor-not-allowed'
+			: 'ms-cursor-pointer',
 		!unstyled && [
 			'ms-font-medium ms-transition-colors ms-duration-200',
 			TAB_SIZE_CLASSES[size],

@@ -505,7 +505,7 @@ export function MultiCombobox({
 					onClick={handleTriggerClick}
 					onKeyDown={handleKeyDown}
 					className={clsx(
-						'ms-w-full ms-flex ms-flex-wrap ms-items-center ms-gap-1 ms-text-left disabled:ms-opacity-50 disabled:ms-cursor-not-allowed',
+						'ms-w-full ms-flex ms-flex-wrap ms-items-center ms-gap-1 ms-text-left disabled:ms-opacity-disabled disabled:ms-cursor-not-allowed',
 						!unstyled && [
 							BASE_INPUT_STYLES,
 							getRadiusClass(radius, 'control'),
@@ -655,7 +655,7 @@ export function MultiCombobox({
 									type="button"
 									disabled={selectedValues.length === 0}
 									onClick={handleFooterClearClick}
-									className="ms-text-xs ms-font-medium ms-text-primary-ink disabled:ms-opacity-50 disabled:ms-cursor-not-allowed"
+									className="ms-text-xs ms-font-medium ms-text-primary-ink disabled:ms-opacity-disabled disabled:ms-cursor-not-allowed"
 								>
 									{clearText ?? labels.clear}
 								</button>

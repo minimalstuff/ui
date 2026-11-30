@@ -1,46 +1,6 @@
 [
 	{
-		"name": "--un-backdrop-blur",
-		"syntax": "\"*\"",
-		"inherits": "false"
-	},
-	{
-		"name": "--un-backdrop-brightness",
-		"syntax": "\"*\"",
-		"inherits": "false"
-	},
-	{
-		"name": "--un-backdrop-contrast",
-		"syntax": "\"*\"",
-		"inherits": "false"
-	},
-	{
-		"name": "--un-backdrop-grayscale",
-		"syntax": "\"*\"",
-		"inherits": "false"
-	},
-	{
-		"name": "--un-backdrop-hue-rotate",
-		"syntax": "\"*\"",
-		"inherits": "false"
-	},
-	{
-		"name": "--un-backdrop-invert",
-		"syntax": "\"*\"",
-		"inherits": "false"
-	},
-	{
 		"name": "--un-backdrop-opacity",
-		"syntax": "\"*\"",
-		"inherits": "false"
-	},
-	{
-		"name": "--un-backdrop-saturate",
-		"syntax": "\"*\"",
-		"inherits": "false"
-	},
-	{
-		"name": "--un-backdrop-sepia",
 		"syntax": "\"*\"",
 		"inherits": "false"
 	},

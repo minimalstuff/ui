@@ -21,7 +21,7 @@ const HOVER_CLASSES: MenuItemHoverClasses = {
 // state with `aria-disabled` + `pointer-events-none` instead.
 const STATE_CLASSES = [
 	'ms-no-underline',
-	'aria-disabled:ms-pointer-events-none aria-disabled:ms-cursor-not-allowed aria-disabled:ms-opacity-50',
+	'aria-disabled:ms-pointer-events-none aria-disabled:ms-cursor-not-allowed aria-disabled:ms-opacity-disabled',
 ];
 
 /**

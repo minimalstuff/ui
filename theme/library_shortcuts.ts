@@ -61,7 +61,7 @@ export const LIBRARY_SHORTCUTS: Readonly<Record<string, string>> = {
 	'ms-modal-backdrop-padding':
 		'ms-pt-[calc(0.5rem_+_env(safe-area-inset-top))] ms-pr-[calc(0.5rem_+_env(safe-area-inset-right))] ms-pb-[calc(0.5rem_+_env(safe-area-inset-bottom))] ms-pl-[calc(0.5rem_+_env(safe-area-inset-left))] sm:ms-pt-[calc(3rem_+_env(safe-area-inset-top))] sm:ms-pb-[calc(3rem_+_env(safe-area-inset-bottom))] lg:ms-pt-[calc(5rem_+_env(safe-area-inset-top))] lg:ms-pb-[calc(5rem_+_env(safe-area-inset-bottom))]',
 	'ms-button-press':
-		'interactive:active:ms-scale-[0.95] motion-reduce:interactive:active:ms-scale-100',
+		'interactive:active:ms-scale-[var(--ms-press-scale)] motion-reduce:interactive:active:ms-scale-100',
 	'ms-spinner-animated': 'motion-reduce:ms-hidden',
 	'ms-spinner-static': 'ms-hidden motion-reduce:ms-inline-block',
 	'ms-modal-panel-closed':

@@ -20,7 +20,7 @@ const TRIGGER_HALF_CLASSES = '!ms-rounded-l-none ms-border-l';
 /** Outline halves already draw a border, so the main button's right border is the divider. */
 const TRIGGER_DIVIDER_CLASSES: Record<ButtonVariant, string> = {
 	solid:
-		'!ms-[border-left-color:color-mix(in_oklab,var(--ms-color-on-primary)_40%,transparent)]',
+		'!ms-[border-left-color:color-mix(in_oklab,var(--ms-color-on-primary)_var(--ms-divider-opacity),transparent)]',
 	outline: '!ms-border-l-0',
 	ghost:
 		'!ms-[border-left-color:color-mix(in_oklab,currentColor_25%,transparent)]',
@@ -29,7 +29,7 @@ const TRIGGER_DIVIDER_CLASSES: Record<ButtonVariant, string> = {
 };
 
 const NEUTRAL_SOLID_DIVIDER_CLASSES =
-	'!ms-[border-left-color:color-mix(in_oklab,var(--ms-color-on-neutral)_40%,transparent)]';
+	'!ms-[border-left-color:color-mix(in_oklab,var(--ms-color-on-neutral)_var(--ms-divider-opacity),transparent)]';
 
 export function getTriggerHalfClasses(
 	variant: ButtonVariant,

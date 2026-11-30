@@ -729,7 +729,7 @@ describe('ModalShell unstyled and styling hooks', () => {
 			'ms-rounded-xl',
 			'ms-transition-all'
 		);
-		expect(backdrop).not.toHaveClass('ms-bg-backdrop', 'ms-backdrop-blur-md');
+		expect(backdrop).not.toHaveClass('ms-bg-backdrop', 'ms-backdrop-overlay');
 		expect(content).not.toHaveClass('ms-px-6', 'ms-text-sm');
 		expect(heading).not.toHaveClass('ms-text-base');
 		expect(heading.parentElement).not.toHaveClass('ms-px-6');

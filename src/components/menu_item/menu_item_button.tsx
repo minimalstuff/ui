@@ -14,7 +14,9 @@ const HOVER_CLASSES: MenuItemHoverClasses = {
 	danger: 'hover:enabled:ms-bg-danger-soft',
 };
 
-const STATE_CLASSES = ['disabled:ms-cursor-not-allowed disabled:ms-opacity-50'];
+const STATE_CLASSES = [
+	'disabled:ms-cursor-not-allowed disabled:ms-opacity-disabled',
+];
 
 /**
  * The `<button>` half of `MenuItem`, for rows that run an action rather than

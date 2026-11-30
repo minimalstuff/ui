@@ -8,10 +8,9 @@ type PendingLiteral = {
 
 const DIMENSIONS_REASON =
 	'phase 3: component widths and viewport-based heights move to hooks or the written list of component widths';
-const EFFECTS_REASON =
-	'phase 3: blur, disabled opacity and icon masks become tokens (--ms-backdrop-filter, --ms-disabled-opacity, --ms-icon-*)';
+const EFFECTS_REASON = 'phase 3b: icon masks become the --ms-icon-* tokens';
 const MOTION_REASON =
-	'phase 3: durations, easings, enter offsets and the press scale become the motion tokens';
+	'phase 3b: durations, easings and enter offsets become the motion tokens';
 const SAFE_AREA_REASON =
 	'phase 3: spacing written in lengths (safe-area insets, 1px offsets) moves to --ms-spacing steps or hooks';
 const TYPOGRAPHY_REASON =
@@ -77,11 +76,7 @@ const PENDING_PHASE_3_LITERALS: readonly PendingLiteral[] = [
 			'min(var(--ms-sheet-height,85svh),calc(100dvh - var(--ms-keyboard-inset,0px) - env(safe-area-inset-top)))',
 		reason: DIMENSIONS_REASON,
 	},
-	{ propertyClass: 'effect', value: '.4', reason: EFFECTS_REASON },
-	{ propertyClass: 'effect', value: '.5', reason: EFFECTS_REASON },
 	{ propertyClass: 'effect', value: '100% 100%', reason: EFFECTS_REASON },
-	{ propertyClass: 'effect', value: 'blur(12px)', reason: EFFECTS_REASON },
-	{ propertyClass: 'effect', value: 'blur(8px)', reason: EFFECTS_REASON },
 	{
 		propertyClass: 'effect',
 		value: /^url\("data:image\/svg\+xml/,
@@ -99,7 +94,6 @@ const PENDING_PHASE_3_LITERALS: readonly PendingLiteral[] = [
 		reason: MOTION_REASON,
 	},
 	{ propertyClass: 'motion', value: '.2s', reason: MOTION_REASON },
-	{ propertyClass: 'motion', value: '.95', reason: MOTION_REASON },
 	{
 		propertyClass: 'motion',
 		value: '1s linear ms-toast-timer',

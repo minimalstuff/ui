@@ -51,7 +51,9 @@ function getOptionClassName(
 ): string {
 	return clsx(
 		'ms-px-3 ms-py-2 ms-text-ink',
-		isDisabled ? 'ms-opacity-50 ms-cursor-not-allowed' : 'ms-cursor-pointer',
+		isDisabled
+			? 'ms-opacity-disabled ms-cursor-not-allowed'
+			: 'ms-cursor-pointer',
 		isActive
 			? clsx('ms-bg-item-active', ACTIVE_OPTION_OUTLINE)
 			: !isDisabled && 'hover:ms-bg-neutral-soft',

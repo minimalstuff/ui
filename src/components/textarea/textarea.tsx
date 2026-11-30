@@ -72,7 +72,7 @@ export function Textarea({
 			<textarea
 				id={fieldId}
 				className={clsx(
-					'ms-w-full ms-min-h-[80px] ms-resize-y disabled:ms-opacity-50 disabled:ms-cursor-not-allowed',
+					'ms-w-full ms-min-h-[80px] ms-resize-y disabled:ms-opacity-disabled disabled:ms-cursor-not-allowed',
 					!unstyled && [
 						BASE_INPUT_STYLES,
 						getRadiusClass(radius, 'control'),

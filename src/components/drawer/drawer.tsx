@@ -140,7 +140,7 @@ function DrawerDialog({
 					<div
 						className={clsx(
 							'ms-fixed ms-inset-0',
-							!unstyled && 'ms-bg-backdrop ms-backdrop-blur-md',
+							!unstyled && 'ms-bg-backdrop ms-backdrop-overlay',
 							backdropClassName
 						)}
 						aria-hidden="true"
