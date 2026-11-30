@@ -65,6 +65,7 @@ export const CAPTURED_PROPERTIES: readonly string[] = [
 	'position',
 	'width',
 	'height',
+	'min-width',
 	'min-height',
 	'max-width',
 	'max-height',
