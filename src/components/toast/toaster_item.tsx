@@ -133,7 +133,7 @@ function ToasterItemView({
 				'ms-pointer-events-auto ms-w-full',
 				!unstyled && [
 					'ms-shadow-floating',
-					'ms-scheme',
+					'ms-scheme ms-font-base',
 					OVERLAY_BG,
 					getPanelRadiusClass(radius, 'panel'),
 					'ms-toaster-item-transition',

@@ -117,7 +117,7 @@ export function SplitButton(splitButtonProps: Readonly<SplitButtonProps>) {
 			role="group"
 			aria-label={ariaLabel}
 			aria-labelledby={ariaLabelledby}
-			className={clsx('ms-scheme ms-inline-flex', className)}
+			className={clsx('ms-scheme ms-font-base ms-inline-flex', className)}
 		>
 			<Button
 				ref={ref}

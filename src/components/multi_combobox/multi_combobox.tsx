@@ -566,7 +566,7 @@ export function MultiCombobox({
 							'ms-text-sm ms-shadow-floating',
 							!unstyled && [
 								'ms-border ms-overflow-hidden',
-								'ms-scheme',
+								'ms-scheme ms-font-base',
 								OVERLAY_BG,
 								OVERLAY_BORDER,
 								getPanelRadiusClass(radius, 'floating'),

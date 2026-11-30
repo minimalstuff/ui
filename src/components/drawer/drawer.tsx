@@ -160,7 +160,7 @@ function DrawerDialog({
 							SIZE_CLASSES[size],
 							'focus:ms-outline-none',
 							!unstyled && [
-								'ms-scheme',
+								'ms-scheme ms-font-base',
 								OVERLAY_BG,
 								THIN_SCROLLBAR_SCOPE,
 								'ms-shadow-dialog',

@@ -86,7 +86,7 @@ export function SidePanelAside({
 				CLOSED_CLASSES[overlayBelow],
 				isOffscreen && OFFSCREEN_CLASSES[overlayBelow][side],
 				!unstyled && [
-					'ms-scheme',
+					'ms-scheme ms-font-base',
 					OVERLAY_BG,
 					SURFACE_BORDER,
 					PAGE_FACING_BORDER_CLASSES[side],

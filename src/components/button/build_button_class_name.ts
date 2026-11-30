@@ -66,7 +66,7 @@ export function buildButtonClassName(
 	return clsx(
 		BUTTON_LAYOUT_CLASSES,
 		!unstyled && [
-			'ms-scheme',
+			'ms-scheme ms-font-base',
 			BUTTON_INTERACTIVE_CLASSES,
 			'ms-gap-2 ms-font-medium ms-border',
 			CONTROL_MIN_HEIGHT,

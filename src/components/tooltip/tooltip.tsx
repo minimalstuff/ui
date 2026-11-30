@@ -397,7 +397,7 @@ export function Tooltip({
 								'ms-whitespace-nowrap',
 								!unstyled && [
 									'ms-px-3 ms-py-1.5 ms-text-sm',
-									'ms-scheme ms-text-on-surface-inverse ms-bg-surface-inverse ms-shadow-floating',
+									'ms-scheme ms-font-base ms-text-on-surface-inverse ms-bg-surface-inverse ms-shadow-floating',
 									'ms-transition-[opacity,transform] ms-duration-150 ms-ease-out',
 									isVisible ? 'ms-opacity-100' : 'ms-opacity-0',
 									ENTER_TRANSLATE_CLASSES[resolvedSide],

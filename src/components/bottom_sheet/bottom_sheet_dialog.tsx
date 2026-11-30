@@ -166,7 +166,7 @@ export function BottomSheetDialog({
 							PANEL_LAYOUT_CLASSES,
 							isExpanded ? EXPANDED_CLASSES : HEIGHT_CLASSES[height],
 							!unstyled && [
-								'ms-scheme',
+								'ms-scheme ms-font-base',
 								OVERLAY_BG,
 								THIN_SCROLLBAR_SCOPE,
 								'ms-shadow-dialog',

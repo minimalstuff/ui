@@ -100,7 +100,10 @@ export function CheckboxOptions({
 
 	return (
 		<fieldset
-			className={clsx('ms-scheme ms-m-0 ms-border-0 ms-p-0', wrapperClassName)}
+			className={clsx(
+				'ms-scheme ms-font-base ms-m-0 ms-border-0 ms-p-0',
+				wrapperClassName
+			)}
 			disabled={disabled}
 			aria-describedby={joinIds(callerDescribedBy, error && errorId)}
 			{...props}

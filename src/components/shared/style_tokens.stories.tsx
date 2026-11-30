@@ -1,14 +1,18 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, within } from 'storybook/test';
+import { expect, userEvent, within } from 'storybook/test';
 import { commands } from 'vitest/browser';
 
 import { BottomSheet } from '#components/bottom_sheet/bottom_sheet';
 import { Button } from '#components/button/button';
 import { Checkbox } from '#components/checkbox/checkbox';
 import { Input } from '#components/input/input';
+import { Menu } from '#components/menu/menu';
+import { MenuItem } from '#components/menu_item/menu_item';
 import { Popover } from '#components/popover/popover';
+import { Select } from '#components/select/select';
 import { SplitButton } from '#components/split_button/split_button';
 import { Switch } from '#components/switch/switch';
+import { Tooltip } from '#components/tooltip/tooltip';
 import { getPortalScope, waitForDialogOpen } from '#storybook/play_helpers';
 import {
 	getNextSibling,
@@ -178,5 +182,47 @@ export const DividerOpacity: Story = {
 		await withTokens({ '--ms-divider-opacity': '0%' }, () =>
 			expect(readStyle(trigger, 'border-left-color')).not.toBe(before)
 		);
+	},
+};
+
+const COURIER = 'Courier New';
+
+export const FontFamily: Story = {
+	render: () => (
+		<div className="flex flex-col items-start gap-3">
+			<Button>Plain</Button>
+			<Input label="Field" />
+			<Select label="Choice" options={[{ value: 'a', label: 'Option A' }]} />
+			<Menu trigger={<Button>Menu</Button>}>
+				<MenuItem onClick={noop}>Item</MenuItem>
+			</Menu>
+			<Tooltip content="Hint">
+				<Button>Tip</Button>
+			</Tooltip>
+		</div>
+	),
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const body = getPortalScope(canvasElement);
+		await withTokens({ '--ms-font-family': COURIER }, async () => {
+			await expect(
+				readStyle(canvas.getByRole('button', { name: 'Plain' }), 'font-family')
+			).toContain(COURIER);
+			await expect(
+				readStyle(canvas.getByRole('textbox'), 'font-family')
+			).toContain(COURIER);
+			await expect(
+				readStyle(canvas.getByRole('combobox'), 'font-family')
+			).toContain(COURIER);
+			await userEvent.click(canvas.getByRole('button', { name: 'Menu' }));
+			await expect(
+				readStyle(await body.findByRole('menu'), 'font-family')
+			).toContain(COURIER);
+			await userEvent.keyboard('{Escape}');
+			canvas.getByRole('button', { name: 'Tip' }).focus();
+			await expect(
+				readStyle(await body.findByRole('tooltip'), 'font-family')
+			).toContain(COURIER);
+		});
 	},
 };

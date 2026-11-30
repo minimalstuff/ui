@@ -54,7 +54,7 @@ export function Toolbar(toolbarProps: Readonly<ToolbarProps>) {
 			role="toolbar"
 			aria-orientation={orientation}
 			className={clsx(
-				!unstyled && ['ms-scheme', LAYOUT_CLASSES[orientation]],
+				!unstyled && ['ms-scheme ms-font-base', LAYOUT_CLASSES[orientation]],
 				className
 			)}
 			onFocus={(event) => {

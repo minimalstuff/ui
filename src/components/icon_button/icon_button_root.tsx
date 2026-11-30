@@ -94,7 +94,7 @@ export function IconButtonRoot(iconButtonProps: Readonly<IconButtonRootProps>) {
 			className={clsx(
 				BUTTON_LAYOUT_CLASSES,
 				!unstyled && [
-					'ms-scheme',
+					'ms-scheme ms-font-base',
 					BUTTON_INTERACTIVE_CLASSES,
 					'ms-border',
 					CONTROL_MIN_SIZE,

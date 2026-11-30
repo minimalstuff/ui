@@ -72,7 +72,10 @@ export function RadioOptions({
 
 	return (
 		<fieldset
-			className={clsx('ms-scheme ms-m-0 ms-border-0 ms-p-0', wrapperClassName)}
+			className={clsx(
+				'ms-scheme ms-font-base ms-m-0 ms-border-0 ms-p-0',
+				wrapperClassName
+			)}
 			role="radiogroup"
 			disabled={disabled}
 			aria-invalid={error ? true : undefined}

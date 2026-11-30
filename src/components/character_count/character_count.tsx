@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useLabels } from '#components/ui_provider/use_labels';
 
 const CHARACTER_COUNT_STYLES =
-	'ms-scheme ms-text-xs ms-text-ink-subtle ms-mt-1 ms-text-right';
+	'ms-scheme ms-font-base ms-text-xs ms-text-ink-subtle ms-mt-1 ms-text-right';
 
 const LOW_REMAINING_RATIO = 0.1;
 

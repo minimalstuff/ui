@@ -6,7 +6,8 @@ import { useLabels } from '#components/ui_provider/use_labels';
 
 const ANNOUNCEMENT_DELAY = 0;
 
-const ROOT_CLASSES = 'ms-scheme ms-inline-flex ms-items-center ms-gap-2';
+const ROOT_CLASSES =
+	'ms-scheme ms-font-base ms-inline-flex ms-items-center ms-gap-2';
 
 const SIZE_CLASSES: Record<ControlSize, string> = {
 	xs: 'ms-text-xs',

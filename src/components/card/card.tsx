@@ -76,7 +76,7 @@ export function Card({
 			aria-labelledby={hasTitle ? titleId : undefined}
 			className={clsx(
 				!unstyled && [
-					'ms-scheme ms-border',
+					'ms-scheme ms-font-base ms-border',
 					CONTROL_BG,
 					SURFACE_BORDER,
 					getRadiusClass(radius, 'panel'),

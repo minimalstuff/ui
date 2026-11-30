@@ -370,7 +370,7 @@ export function Combobox({
 							'ms-text-sm ms-shadow-floating',
 							!unstyled && [
 								'ms-border',
-								'ms-scheme',
+								'ms-scheme ms-font-base',
 								OVERLAY_BG,
 								OVERLAY_BORDER,
 								getRadiusClass(radius, 'floating'),

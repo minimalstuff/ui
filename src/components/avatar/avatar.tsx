@@ -98,7 +98,7 @@ export function Avatar({
 			className={clsx(
 				'ms-inline-flex ms-flex-shrink-0 ms-items-center ms-justify-center ms-overflow-hidden',
 				SIZE_CLASSES[size],
-				!unstyled && ['ms-scheme', getRadiusClass(radius, 'pill')],
+				!unstyled && ['ms-scheme ms-font-base', getRadiusClass(radius, 'pill')],
 				// The filled circle is the backdrop for the initial. A picture
 				// covers it, and its `border-transparent` would only let the fill
 				// bleed out as a ring around the image.

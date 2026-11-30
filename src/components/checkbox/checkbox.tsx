@@ -221,7 +221,7 @@ export function Checkbox({
 	return (
 		<div
 			className={clsx(
-				!unstyled && 'ms-scheme',
+				!unstyled && 'ms-scheme ms-font-base',
 				fullWidth ? 'ms-w-full' : 'ms-w-fit',
 				wrapperClassName
 			)}

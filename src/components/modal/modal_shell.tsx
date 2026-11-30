@@ -175,7 +175,7 @@ export function ModalShell({
 					'ms-modal-max-height ms-overflow-hidden ms-flex ms-flex-col',
 					'focus:ms-outline-none',
 					!unstyled && [
-						'ms-scheme',
+						'ms-scheme ms-font-base',
 						OVERLAY_BG,
 						THIN_SCROLLBAR_SCOPE,
 						'ms-shadow-dialog',

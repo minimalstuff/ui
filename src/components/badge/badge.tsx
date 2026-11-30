@@ -48,7 +48,7 @@ export const Badge = ({
 		className={clsx(
 			'ms-inline-flex ms-items-center',
 			!unstyled && [
-				'ms-scheme ms-gap-1 ms-border',
+				'ms-scheme ms-font-base ms-gap-1 ms-border',
 				getRadiusClass(radius, 'tag'),
 				SIZE_CLASSES[size],
 				BUTTON_COLOR_TOKENS[color][variant],

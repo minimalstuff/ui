@@ -100,7 +100,7 @@ export function Alert({
 			className={clsx(
 				'ms-flex ms-items-start ms-gap-3',
 				!unstyled && [
-					'ms-scheme ms-px-4 ms-py-3 ms-border ms-text-sm',
+					'ms-scheme ms-font-base ms-px-4 ms-py-3 ms-border ms-text-sm',
 					getPanelRadiusClass(radius, 'panel'),
 					ALERT_TONE_CLASSES[tone],
 				],

@@ -92,7 +92,7 @@ export function PopoverSurface({
 						isVisible
 							? 'ms-scale-100 ms-opacity-100'
 							: 'ms-menu-surface-closed',
-						'ms-scheme',
+						'ms-scheme ms-font-base',
 						OVERLAY_BG,
 						OVERLAY_BORDER,
 						getRadiusClass(radius, 'floating'),

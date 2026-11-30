@@ -116,7 +116,7 @@ export function tabsRootClasses(
 	className?: string
 ): string {
 	return clsx(
-		'ms-scheme ms-w-full',
+		'ms-scheme ms-font-base ms-w-full',
 		orientation === 'vertical' && VERTICAL_ROOT_LAYOUT,
 		className
 	);
