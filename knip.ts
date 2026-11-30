@@ -3,6 +3,7 @@ import { minimalstuffPreset } from '@minimalstuff/tooling/knip';
 export default minimalstuffPreset({
 	entry: [
 		'.storybook/channel_links/*.mdx',
+		'.storybook/consumer_uno.config.ts',
 		'.storybook/style_snapshot/style_snapshot_setup.ts',
 	],
 	project: [

@@ -13,7 +13,8 @@ function isBuiltStylesheetMode(): boolean {
 
 /**
  * Serves `virtual:ms-library-stylesheet`: the built library stylesheet when
- * `MS_STORY_CSS=dist`, an empty module otherwise.
+ * `MS_STORY_CSS=dist`, the stylesheet the library's UnoCSS config generates
+ * from the component sources otherwise.
  */
 export function libraryStylesheetPlugin(rootDirectory: string): Plugin {
 	const stylesheetPath = path.resolve(rootDirectory, BUILT_STYLESHEET_PATH);
@@ -32,7 +33,7 @@ export function libraryStylesheetPlugin(rootDirectory: string): Plugin {
 		},
 		load(moduleId) {
 			if (moduleId !== RESOLVED_MODULE_ID) return undefined;
-			if (!isBuiltStylesheetMode()) return 'export {};';
+			if (!isBuiltStylesheetMode()) return `import 'virtual:uno.css';`;
 			return `import ${JSON.stringify(stylesheetPath)};`;
 		},
 	};

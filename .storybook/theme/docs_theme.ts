@@ -12,7 +12,10 @@ import {
  */
 const DOCS_THEMES = {
 	light: themes.light,
-	dark: create({ base: 'dark', appContentBg: 'var(--colors-gray-900)' }),
+	dark: create({
+		base: 'dark',
+		appContentBg: 'var(--ms-dark-color-surface-overlay)',
+	}),
 };
 
 export function getDocsTheme(preference: ThemePreference) {

@@ -9,12 +9,18 @@ import { defineConfig } from 'vite';
 import dts from 'vite-plugin-dts';
 
 import { clearStoryPseudoStates } from './scripts/clear_story_pseudo_states.ts';
+import { consumerStylesheetPlugin } from './scripts/consumer_stylesheet_plugin.ts';
 import { forceStoryPseudoState } from './scripts/force_story_pseudo_state.ts';
 import { libraryStylesheetPlugin } from './scripts/library_stylesheet_plugin.ts';
 import { movePointerOutOfStory } from './scripts/move_pointer_out_of_story.ts';
 import { writeStyleSnapshot } from './scripts/write_style_snapshot.ts';
 
 const dirname = import.meta.dirname;
+
+const CONSUMER_UNO_CONFIG_PATH = path.resolve(
+	dirname,
+	'.storybook/consumer_uno.config.ts'
+);
 
 const isLibBuild = process.env.VITE_BUILD_LIB === '1';
 
@@ -105,6 +111,12 @@ export default defineConfig({
 	plugins: [
 		libraryStylesheetPlugin(dirname),
 		UnoCSS(),
+		...(isLibBuild
+			? []
+			: [
+					consumerStylesheetPlugin(),
+					UnoCSS({ configFile: CONSUMER_UNO_CONFIG_PATH }),
+				]),
 		react(),
 		...(isLibBuild
 			? [

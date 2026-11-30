@@ -17,7 +17,7 @@ export function OverviewCard({ entry }: Readonly<{ entry: OverviewEntry }>) {
 		<li
 			className={clsx(
 				'flex min-w-0 flex-col overflow-hidden rounded-xl border',
-				isWide && 'ms-overview-card-wide',
+				isWide && 'overview-card-wide',
 				SURFACE_BORDER,
 				CONTROL_BG
 			)}

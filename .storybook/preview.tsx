@@ -1,5 +1,5 @@
 import 'virtual:ms-library-stylesheet';
-import 'virtual:uno.css';
+import 'virtual:ms-consumer-stylesheet';
 import '#storybook/dark_canvas.css';
 
 import type { Preview } from '@storybook/react-vite';

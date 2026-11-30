@@ -5,9 +5,9 @@
  * for us here, so the Storybook canvas has to paint it itself whenever the
  * `dark` class is on the root element (toggled by `theme/toolbar.tsx`).
  *
- * `--colors-gray-900` is emitted by UnoCSS's presetWind4 theme preflight
- * (`:root, :host { --colors-gray-900: ... }`), so this stays in sync with
- * the same gray-900 every `dark:bg-gray-900` utility class resolves to.
+ * `--ms-dark-color-surface-overlay` is the dark source of the overlay
+ * surface (gray-900), declared on `:root` by the library's token preflight,
+ * so this stays in sync with the same gray-900 the dark overlays resolve to.
  */
 
 :root {
@@ -16,9 +16,9 @@
 
 :root.dark {
 	color-scheme: dark;
-	background-color: var(--colors-gray-900);
+	background-color: var(--ms-dark-color-surface-overlay);
 }
 
 :root.dark body {
-	background-color: var(--colors-gray-900);
+	background-color: var(--ms-dark-color-surface-overlay);
 }

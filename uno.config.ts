@@ -3,6 +3,7 @@ import type { Theme } from '@unocss/preset-wind4';
 import { defineConfig, presetWind4, type Variant } from 'unocss';
 
 import { buildTokenPreflight } from '#theme/build_token_preflight.ts';
+import { isolatePresetRules } from '#theme/isolate_preset_rules.ts';
 import { LIBRARY_ANIMATION } from '#theme/library_animation.ts';
 import { LIBRARY_COLORS } from '#theme/library_colors.ts';
 import { libraryPostprocess } from '#theme/library_postprocess.ts';
@@ -13,19 +14,13 @@ const LIBRARY_CLASS_PREFIX = 'ms-';
 
 const isLibraryBuild = process.env.VITE_BUILD_LIB === '1';
 const isBuiltStylesheetMode = process.env.MS_STORY_CSS === 'dist';
-const STORY_AND_STORYBOOK_SOURCES = [
-	'src/**/*.stories.tsx',
-	'.storybook/**/*.{ts,tsx}',
+const LIBRARY_SOURCES = ['src/**/*.{ts,tsx}'];
+const NON_LIBRARY_SOURCES = [
+	/\.(css|postcss|sass|scss|less|stylus|styl)($|\?)/,
+	/\.stories\.tsx?($|\?)/,
+	/\.test\.tsx?($|\?)/,
+	'src/overview/**',
 ];
-const EAGERLY_SCANNED_SOURCES = isBuiltStylesheetMode
-	? STORY_AND_STORYBOOK_SOURCES
-	: ['src/**/*.{ts,tsx}', '.storybook/**/*.{ts,tsx}'];
-const PIPELINE_INCLUDE = isBuiltStylesheetMode
-	? [/\.stories\.tsx($|\?)/, /\.mdx($|\?)/, '.storybook/**/*.{ts,tsx}']
-	: [
-			/\.(vue|svelte|[jt]sx|mdx?|astro|elm|php|phtml|marko|html)($|\?)/,
-			'src/**/*.{ts,tsx}',
-		];
 
 const INTERACTIVE_VARIANT_PREFIX = 'interactive:';
 
@@ -137,7 +132,6 @@ const LIBRARY_SHORTCUTS: Record<string, string> = {
 	'ms-toaster-item-bottom-center': `${TOASTER_ITEM_CLOSED} ${TOASTER_ITEM_SLIDE_DOWN} ${TOASTER_ITEM_PHONE_BOTTOM}`,
 	'ms-toaster-item-bottom-right': `${TOASTER_ITEM_CLOSED} ${TOASTER_ITEM_SLIDE_RIGHT} ${TOASTER_ITEM_PHONE_BOTTOM}`,
 	'ms-toast-timer-bar': 'animate-ms-toast-timer motion-reduce:hidden',
-	'ms-overview-card-wide': 'sm:col-span-2',
 	'ms-modal-height-fixed':
 		'h-[calc(100vh_-_4rem_-_env(safe-area-inset-top)_-_env(safe-area-inset-bottom))] sm:h-[min(40rem,calc(100vh_-_10rem_-_env(safe-area-inset-top)_-_env(safe-area-inset-bottom)))]',
 	'ms-modal-sheet-backdrop':
@@ -179,21 +173,28 @@ export default defineConfig<Theme>({
 	],
 	presets: [
 		withLibraryPreflights(
-			presetWind4({
-				dark: 'class',
-				prefix: LIBRARY_CLASS_PREFIX,
-				preflights: { theme: false },
-			})
+			isolatePresetRules(
+				presetWind4({
+					dark: 'class',
+					prefix: LIBRARY_CLASS_PREFIX,
+					preflights: { theme: false },
+				})
+			)
 		),
 		presetIcons({
 			prefix: `${LIBRARY_CLASS_PREFIX}i-`,
 			cdn: 'https://esm.sh/',
 		}),
 	],
+	/**
+	 * Only the library's own sources feed this generator: stories and
+	 * Storybook scaffolding use the consumer config (`.storybook/`), and in
+	 * `MS_STORY_CSS=dist` mode the stylesheet comes from `dist` instead.
+	 */
 	content: {
-		filesystem: isLibraryBuild ? [] : EAGERLY_SCANNED_SOURCES,
-		pipeline: {
-			include: PIPELINE_INCLUDE,
-		},
+		filesystem: isLibraryBuild || isBuiltStylesheetMode ? [] : LIBRARY_SOURCES,
+		pipeline: isBuiltStylesheetMode
+			? false
+			: { include: LIBRARY_SOURCES, exclude: NON_LIBRARY_SOURCES },
 	},
 });
