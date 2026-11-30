@@ -97,6 +97,18 @@ test('should compose a shadow token with the ring variables, so a ring and a sha
 	).toHaveLength(3);
 });
 
+test('should read the heading tokens through the heading utilities', async () => {
+	const { css } = await generateCss(
+		'ms-font-heading ms-text-heading ms-tracking-heading'
+	);
+
+	expect(css).toContain('font-family:var(--ms-heading-font-family)');
+	expect(css).toContain('font-weight:var(--ms-heading-font-weight)');
+	expect(css).toContain('font-size:var(--ms-heading-font-size)');
+	expect(css).toContain('line-height:var(--ms-heading-line-height)');
+	expect(css).toContain('letter-spacing:var(--ms-heading-letter-spacing)');
+});
+
 test('should emit no variable outside --ms-* and --un-* for the utilities the library uses', async () => {
 	const { css } = await generateCss(
 		'ms-p-2 ms-bg-primary ms-rounded-lg ms-text-xs ms-transition-colors ms-ring-focus-width ms-shadow-floating ms-max-w-md ms-leading-relaxed ms-tracking-tight ms-ease-out',

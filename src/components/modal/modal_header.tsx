@@ -64,7 +64,7 @@ export function ModalHeader({
 				id={titleId}
 				className={clsx(
 					!unstyled &&
-						'ms-text-base ms-font-medium ms-tracking-tight ms-text-ink'
+						'ms-text-heading ms-font-heading ms-tracking-heading ms-text-ink'
 				)}
 			>
 				{title}

@@ -133,6 +133,17 @@ test('should keep the shadows presetWind4 renders for shadow, shadow-lg and shad
 });
 
 test.each([
+	['--ms-font-family', 'inherit'],
+	['--ms-heading-font-family', 'var(--ms-font-family)'],
+	['--ms-heading-font-weight', 'var(--ms-font-weight-medium)'],
+	['--ms-heading-font-size', 'var(--ms-font-size-base)'],
+	['--ms-heading-line-height', 'var(--ms-line-height-base)'],
+	['--ms-heading-letter-spacing', 'var(--ms-letter-spacing-tight)'],
+])('should default %s to the typography of today', (name, value) => {
+	expect(findValueToken(name).value).toBe(value);
+});
+
+test.each([
 	['--ms-border-width', '1px'],
 	['--ms-border-width-thick', '2px'],
 	['--ms-focus-width', '2px'],

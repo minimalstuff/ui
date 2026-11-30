@@ -53,7 +53,7 @@ export function SidePanelHeader({
 					'ms-min-w-0 ms-flex-1',
 					!unstyled && ACTIVE_ITEM_FOCUS_OUTLINE,
 					!unstyled &&
-						'ms-text-base ms-font-medium ms-tracking-tight ms-text-ink'
+						'ms-text-heading ms-font-heading ms-tracking-heading ms-text-ink'
 				)}
 			>
 				{title}

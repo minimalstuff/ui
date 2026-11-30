@@ -52,7 +52,7 @@ export function CardHeader({
 					id={titleId}
 					className={clsx(
 						TITLE_SIZE_CLASSES[size],
-						'ms-font-medium ms-text-ink'
+						'ms-font-heading ms-text-ink'
 					)}
 				>
 					{title}

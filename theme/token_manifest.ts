@@ -5,6 +5,7 @@ import { SHADOW_TOKENS } from '#theme/shadow_tokens.ts';
 import { SURFACE_COLOR_TOKENS } from '#theme/surface_color_tokens.ts';
 import type { SchemeToken, Token } from '#theme/token_types.ts';
 import { TONE_COLOR_TOKENS } from '#theme/tone_color_tokens.ts';
+import { TYPOGRAPHY_TOKENS } from '#theme/typography_tokens.ts';
 import { VALUE_TOKENS } from '#theme/value_tokens.ts';
 
 const COLOR_SCHEME_TOKEN: SchemeToken = {
@@ -30,5 +31,6 @@ export const TOKEN_MANIFEST: readonly Token[] = [
 	...RADIUS_FAMILY_TOKENS,
 	...BORDER_FOCUS_TOKENS,
 	...SHADOW_TOKENS,
+	...TYPOGRAPHY_TOKENS,
 	...LISTED_TOKENS,
 ];
