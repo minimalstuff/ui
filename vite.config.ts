@@ -8,7 +8,11 @@ import UnoCSS from 'unocss/vite';
 import { defineConfig } from 'vite';
 import dts from 'vite-plugin-dts';
 
+import { clearStoryPseudoStates } from './scripts/clear_story_pseudo_states.ts';
+import { forceStoryPseudoState } from './scripts/force_story_pseudo_state.ts';
+import { libraryStylesheetPlugin } from './scripts/library_stylesheet_plugin.ts';
 import { movePointerOutOfStory } from './scripts/move_pointer_out_of_story.ts';
+import { writeStyleSnapshot } from './scripts/write_style_snapshot.ts';
 
 const dirname = import.meta.dirname;
 
@@ -40,8 +44,66 @@ const STORYBOOK_BROWSER_LAUNCH_OPTIONS = {
 	args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
 };
 
+const isStyleSnapshotRun = process.env.MS_STYLE_SNAPSHOT === '1';
+
+type StyleSnapshotInstance = {
+	name: string;
+	colorScheme: 'light' | 'dark';
+	reducedMotion: 'reduce' | 'no-preference';
+};
+
+const STYLE_SNAPSHOT_INSTANCES: readonly StyleSnapshotInstance[] = [
+	{ name: 'light', colorScheme: 'light', reducedMotion: 'no-preference' },
+	{ name: 'dark', colorScheme: 'dark', reducedMotion: 'no-preference' },
+	{
+		name: 'light-reduced-motion',
+		colorScheme: 'light',
+		reducedMotion: 'reduce',
+	},
+];
+
+const styleSnapshotProject = {
+	extends: true,
+	plugins: [
+		storybookTest({
+			configDir: path.join(dirname, '.storybook'),
+		}),
+	],
+	test: {
+		name: 'style-snapshot',
+		retry: 0,
+		testTimeout: STORYBOOK_TEST_TIMEOUT_MS,
+		setupFiles: [
+			path.join(dirname, '.storybook/vitest.setup.ts'),
+			path.join(dirname, '.storybook/style_snapshot/style_snapshot_setup.ts'),
+		],
+		browser: {
+			enabled: true,
+			headless: true,
+			commands: {
+				movePointerOutOfStory,
+				forceStoryPseudoState,
+				clearStoryPseudoStates,
+				writeStyleSnapshot,
+			},
+			instances: STYLE_SNAPSHOT_INSTANCES.map((instance) => ({
+				browser: 'chromium' as const,
+				name: instance.name,
+				provider: playwright({
+					launchOptions: STORYBOOK_BROWSER_LAUNCH_OPTIONS,
+					contextOptions: {
+						colorScheme: instance.colorScheme,
+						reducedMotion: instance.reducedMotion,
+					},
+				}),
+			})),
+		},
+	},
+};
+
 export default defineConfig({
 	plugins: [
+		libraryStylesheetPlugin(dirname),
 		UnoCSS(),
 		react(),
 		...(isLibBuild
@@ -118,6 +180,7 @@ export default defineConfig({
 					},
 				},
 			},
+			...(isStyleSnapshotRun ? [styleSnapshotProject] : []),
 		],
 	},
 });

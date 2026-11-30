@@ -2,10 +2,20 @@ import presetIcons from '@unocss/preset-icons';
 import { defineConfig, presetWind4, type Variant } from 'unocss';
 
 const isLibraryBuild = process.env.VITE_BUILD_LIB === '1';
-const EAGERLY_SCANNED_SOURCES = [
-	'src/**/*.{ts,tsx}',
+const isBuiltStylesheetMode = process.env.MS_STORY_CSS === 'dist';
+const STORY_AND_STORYBOOK_SOURCES = [
+	'src/**/*.stories.tsx',
 	'.storybook/**/*.{ts,tsx}',
 ];
+const EAGERLY_SCANNED_SOURCES = isBuiltStylesheetMode
+	? STORY_AND_STORYBOOK_SOURCES
+	: ['src/**/*.{ts,tsx}', '.storybook/**/*.{ts,tsx}'];
+const PIPELINE_INCLUDE = isBuiltStylesheetMode
+	? [/\.stories\.tsx($|\?)/, /\.mdx($|\?)/, '.storybook/**/*.{ts,tsx}']
+	: [
+			/\.(vue|svelte|[jt]sx|mdx?|astro|elm|php|phtml|marko|html)($|\?)/,
+			'src/**/*.{ts,tsx}',
+		];
 
 const INTERACTIVE_VARIANT_PREFIX = 'interactive:';
 
@@ -168,10 +178,7 @@ export default defineConfig({
 	content: {
 		filesystem: isLibraryBuild ? [] : EAGERLY_SCANNED_SOURCES,
 		pipeline: {
-			include: [
-				/\.(vue|svelte|[jt]sx|mdx?|astro|elm|php|phtml|marko|html)($|\?)/,
-				'src/**/*.{ts,tsx}',
-			],
+			include: PIPELINE_INCLUDE,
 		},
 	},
 });

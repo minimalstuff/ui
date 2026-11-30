@@ -28,6 +28,7 @@
 		"#storybook/*.css": "./.storybook/*.css",
 		"#storybook/*.ts": "./.storybook/*.ts",
 		"#storybook/*": "./.storybook/*.js",
+		"#node-scripts/*": "./scripts/*",
 		"#scripts/*": "./scripts/*.js"
 	},
 	"exports": {
@@ -58,6 +59,8 @@
 		"format:check": "oxfmt . --check",
 		"typecheck": "tsc --build --force",
 		"knip": "knip",
+		"style:snapshot": "node scripts/style_snapshot.ts",
+		"style:diff": "node scripts/style_snapshot_diff.ts",
 		"verify": "pnpm check && pnpm test && pnpm test:stories && pnpm build",
 		"check": "pnpm run lint && pnpm run format:check && pnpm run typecheck && pnpm run knip && node scripts/verify_media_variants.ts"
 	},
