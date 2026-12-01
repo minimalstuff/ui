@@ -12,6 +12,7 @@ import { type AlertTone } from '#components/alert/alert_tone';
 import { buildButtonClassName } from '#components/button/build_button_class_name';
 import { ButtonBase } from '#components/button/button_base';
 import { getPanelRadiusClass, type Radius } from '#components/shared/radius';
+import { slotAttribute } from '#components/shared/ui_slot';
 import { ToastTimerBar } from '#components/toast/toast_timer_bar';
 import { type ToastAction } from '#components/toast/toast_types';
 
@@ -55,6 +56,7 @@ export function ToasterItemContent({
 					ALERT_TONE_CLASSES[tone],
 				]
 			)}
+			{...slotAttribute('toaster-content')}
 		>
 			{!unstyled && (
 				<span
@@ -64,19 +66,23 @@ export function ToasterItemContent({
 						ALERT_DEFAULT_ICONS[tone],
 						ALERT_ICON_COLOR_CLASSES[tone]
 					)}
+					{...slotAttribute('toaster-icon')}
 				/>
 			)}
 			<div className="ms-min-w-0 ms-flex-1 ms-break-words">
 				<div data-ms-toast-text="">
-					<div className={clsx(description && 'ms-font-semibold')}>
+					<div
+						className={clsx(description && 'ms-font-semibold')}
+						{...slotAttribute('toaster-message')}
+					>
 						{message}
 					</div>
 					{description && <div>{description}</div>}
 				</div>
 				{action && (
-					<div className="ms-mt-2">
+					<div className="ms-mt-2" {...slotAttribute('toaster-actions')}>
 						{unstyled ? (
-							<ButtonBase unstyled onClick={onAction}>
+							<ButtonBase unstyled onClick={onAction} slotName="toaster-action">
 								{action.label}
 							</ButtonBase>
 						) : (
@@ -90,6 +96,7 @@ export function ToasterItemContent({
 									radiusFamily: 'panel',
 								})}
 								onClick={onAction}
+								{...slotAttribute('toaster-action')}
 							>
 								{action.label}
 							</button>
@@ -102,6 +109,7 @@ export function ToasterItemContent({
 				color={ALERT_BUTTON_COLORS[tone]}
 				radius={radius}
 				unstyled={unstyled}
+				slotName="toaster-dismiss"
 				onClick={onDismiss}
 			/>
 			{timerDuration !== null && (

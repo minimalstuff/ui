@@ -43,6 +43,8 @@ import { TabBarLink } from '#components/tab_bar/tab_bar_link';
 import { Tabs } from '#components/tabs/tabs';
 import { Textarea } from '#components/textarea/textarea';
 import { ThemeToggle } from '#components/theme_toggle/theme_toggle';
+import { toast } from '#components/toast/toast';
+import { Toaster } from '#components/toast/toaster';
 import { Toolbar } from '#components/toolbar/toolbar';
 import { Tooltip } from '#components/tooltip/tooltip';
 
@@ -328,6 +330,30 @@ describe('data-ms-slot', () => {
 		await screen.findByText('Wait');
 
 		expect(recordRenderedSlotNames()).toBeGreaterThan(0);
+	});
+
+	test('should name the parts of the toaster and its toasts', async () => {
+		render(<Toaster />);
+		act(() => {
+			toast('Saved', {
+				description: 'All good',
+				action: { label: 'Undo', onClick: noop },
+				duration: 10_000,
+			});
+		});
+		await screen.findByText('Saved');
+
+		expect(recordRenderedSlotNames()).toBeGreaterThan(0);
+	});
+
+	test('should render an unstyled toast action with its slot', async () => {
+		render(<Toaster unstyled />);
+		act(() => {
+			toast('Saved', { action: { label: 'Undo', onClick: noop } });
+		});
+		await screen.findByText('Saved');
+
+		expect(findSlotElement('toaster-action')).toBeInTheDocument();
 	});
 
 	test('should have rendered exactly the slot names of the list', () => {

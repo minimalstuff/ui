@@ -37,6 +37,7 @@ import { type TabBarLinkProps } from '#components/tab_bar/tab_bar_link';
 import { type TabsProps } from '#components/tabs/tabs';
 import { type TextareaProps } from '#components/textarea/textarea';
 import { type ThemeToggleProps } from '#components/theme_toggle/theme_toggle';
+import { type ToasterProps } from '#components/toast/toaster';
 import { type ToolbarProps } from '#components/toolbar/toolbar';
 import { type TooltipProps } from '#components/tooltip/tooltip';
 import { type UIComponentDefaults } from '#components/ui_provider/ui_component_defaults';
@@ -222,6 +223,9 @@ describe('UIComponentDefaults', () => {
 		>();
 		expectTypeOf<SpinnerProps>().toExtend<
 			NonNullable<UIComponentDefaults['Spinner']>
+		>();
+		expectTypeOf<ToasterProps>().toExtend<
+			NonNullable<UIComponentDefaults['Toaster']>
 		>();
 		expectTypeOf<TooltipProps>().toExtend<
 			NonNullable<UIComponentDefaults['Tooltip']>

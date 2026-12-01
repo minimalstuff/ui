@@ -226,6 +226,17 @@ export const UI_SLOT_NAMES = [
 	'spinner',
 	'spinner-icon',
 	'spinner-label',
+	'toaster',
+	'toaster-region',
+	'toaster-list',
+	'toaster-item',
+	'toaster-content',
+	'toaster-icon',
+	'toaster-message',
+	'toaster-actions',
+	'toaster-action',
+	'toaster-dismiss',
+	'toaster-timer',
 ] as const;
 
 export type UISlotName = (typeof UI_SLOT_NAMES)[number];

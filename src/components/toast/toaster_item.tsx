@@ -13,6 +13,7 @@ import {
 
 import { getPanelRadiusClass, type Radius } from '#components/shared/radius';
 import { FLOATING_BG } from '#components/shared/surface_tokens';
+import { slotAttribute } from '#components/shared/ui_slot';
 import { useWatchExit } from '#components/shared/use_watch_exit';
 import { moveFocusOutOfToast } from '#components/toast/toast_focus';
 import { isPersistentDuration } from '#components/toast/toast_styles';
@@ -28,6 +29,7 @@ interface ToasterItemProps {
 	position: ToasterPosition;
 	toasterRadius?: Radius;
 	toasterUnstyled?: boolean;
+	toastClassName?: string;
 	closeLabel: string;
 	previousFocusRef: RefObject<HTMLElement | null>;
 }
@@ -37,6 +39,7 @@ function ToasterItemView({
 	position,
 	toasterRadius,
 	toasterUnstyled,
+	toastClassName,
 	closeLabel,
 	previousFocusRef,
 }: Readonly<ToasterItemProps>) {
@@ -138,8 +141,10 @@ function ToasterItemView({
 					getPanelRadiusClass(radius, 'panel'),
 					'ms-toaster-item-transition',
 					TOASTER_ITEM_POSITION_CLASSES[position],
-				]
+				],
+				toastClassName
 			)}
+			{...slotAttribute('toaster-item')}
 			onPointerEnter={handlePointerEnter}
 			onPointerLeave={handlePointerLeave}
 			onFocus={handleFocus}

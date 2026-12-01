@@ -1,6 +1,8 @@
 import clsx from 'clsx';
 import { type CSSProperties } from 'react';
 
+import { slotAttribute } from '#components/shared/ui_slot';
+
 interface ToastTimerBarProps {
 	duration: number;
 	isRunning: boolean;
@@ -25,6 +27,7 @@ export function ToastTimerBar({
 			data-ms-toast-timer-bar=""
 			data-running={isRunning}
 			style={style}
+			{...slotAttribute('toaster-timer')}
 			className={clsx(
 				'ms-toast-timer-bar',
 				isStyled &&

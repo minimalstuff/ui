@@ -35,6 +35,7 @@ import { type TabBarLinkDefaults } from '#components/tab_bar/tab_bar_link_defaul
 import { type TabsDefaults } from '#components/tabs/tabs_defaults';
 import { type TextareaDefaults } from '#components/textarea/textarea_defaults';
 import { type ThemeToggleDefaults } from '#components/theme_toggle/theme_toggle_defaults';
+import { type ToasterDefaults } from '#components/toast/toaster_defaults';
 import { type ToolbarDefaults } from '#components/toolbar/toolbar_defaults';
 import { type TooltipDefaults } from '#components/tooltip/tooltip_defaults';
 
@@ -46,6 +47,7 @@ import { type TooltipDefaults } from '#components/tooltip/tooltip_defaults';
  * `as const satisfies UIComponentDefaults`.
  */
 export type UIComponentDefaults = {
+	Toaster?: ToasterDefaults;
 	Spinner?: SpinnerDefaults;
 	Kbd?: KbdDefaults;
 	Highlight?: HighlightDefaults;

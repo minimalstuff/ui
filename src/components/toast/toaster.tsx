@@ -3,9 +3,9 @@ import { useMemo, useRef, type FocusEvent } from 'react';
 import { createPortal } from 'react-dom';
 
 import { ACTIVE_ITEM_FOCUS_OUTLINE } from '#components/shared/focus_styles';
-import { type Radius } from '#components/shared/radius';
+import { slotAttribute } from '#components/shared/ui_slot';
+import { type ToasterDefaults } from '#components/toast/toaster_defaults';
 import { ToasterItem } from '#components/toast/toaster_item';
-import { type ToasterPosition } from '#components/toast/toaster_position';
 import { TOASTER_POSITION_CLASSES } from '#components/toast/toaster_styles';
 import { useIsActiveToaster } from '#components/toast/use_is_active_toaster';
 import { useToastAnnouncer } from '#components/toast/use_toast_announcer';
@@ -17,24 +17,22 @@ import {
 	DEFAULT_CLOSE_NOTIFICATION_LABEL,
 	DEFAULT_NOTIFICATIONS_LABEL,
 } from '#components/ui_provider/ui_labels';
+import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 import { useLabels } from '#components/ui_provider/use_labels';
 import { useToastStore } from '#stores/toast_store/toast_store';
 
 export type { ToasterPosition } from '#components/toast/toaster_position';
 
-export interface ToasterProps {
-	/** Where the stack sits from the `sm` breakpoint up; on phones it spans the full width at the top or the bottom. Defaults to `'bottom-right'`. */
-	position?: ToasterPosition;
-	/** Corner radius of every toast that sets none. `full` caps at `lg`. Absent, it reads the `panel` family (`--ms-radius-panel`). */
-	radius?: Radius;
-	/** Strips the library's styling (surface, border, shadow, radius, tone colours, animation, timer bar) from every toast that sets none, keeping layout, behaviour and the 24px minimum size of the close button. */
-	unstyled?: boolean;
-}
+export interface ToasterProps extends ToasterDefaults {}
+
+export type { ToasterDefaults } from '#components/toast/toaster_defaults';
 
 function ToasterView({
 	position = 'bottom-right',
 	radius,
 	unstyled,
+	className,
+	toastClassName,
 }: Readonly<ToasterProps>) {
 	const labels = useLabels();
 	const entries = useToastStore((state) => state.entries);
@@ -59,7 +57,14 @@ function ToasterView({
 	};
 
 	return createPortal(
-		<div className={clsx('ms-toaster', TOASTER_POSITION_CLASSES[position])}>
+		<div
+			className={clsx(
+				'ms-toaster',
+				TOASTER_POSITION_CLASSES[position],
+				className
+			)}
+			{...slotAttribute('toaster')}
+		>
 			<section
 				ref={regionRef}
 				data-ms-toaster-region=""
@@ -71,10 +76,12 @@ function ToasterView({
 					ACTIVE_ITEM_FOCUS_OUTLINE
 				)}
 				onFocus={handleFocus}
+				{...slotAttribute('toaster-region')}
 			>
 				<ol
 					ref={listRef}
 					className="ms-m-0 ms-flex ms-list-none ms-flex-col ms-gap-2 ms-p-0"
+					{...slotAttribute('toaster-list')}
 				>
 					{visualEntries.map((entry) => (
 						<ToasterItem
@@ -83,6 +90,7 @@ function ToasterView({
 							position={position}
 							toasterRadius={radius}
 							toasterUnstyled={unstyled}
+							toastClassName={toastClassName}
 							closeLabel={
 								labels.closeNotification ?? DEFAULT_CLOSE_NOTIFICATION_LABEL
 							}
@@ -118,11 +126,18 @@ function ToasterView({
  * `toast()` called in the same synchronous turn right after unmounting it is
  * dropped.
  *
+ * `UIProvider` can set the position, radius and classes of the Toaster
+ * (`components={{ Toaster: { position: 'top-center' } }}`); mount the Toaster
+ * inside the provider. `toast()` can be called from anywhere, provider or not:
+ * the toasts render in the Toaster, so they follow the defaults of the
+ * provider the Toaster sits in.
+ *
  * Offsets come from two CSS custom properties: `--ms-toast-offset-bottom`
  * and `--ms-toast-offset-top` (default: 1rem plus the safe-area inset).
  */
-export function Toaster(props: Readonly<ToasterProps>) {
+export function Toaster(toasterProps: Readonly<ToasterProps>) {
+	const mergedProps = useComponentDefaults('Toaster', toasterProps);
 	const isActive = useIsActiveToaster();
 	if (!isActive) return null;
-	return <ToasterView {...props} />;
+	return <ToasterView {...mergedProps} />;
 }

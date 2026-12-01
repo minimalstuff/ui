@@ -46,10 +46,13 @@ import { TabBarLink } from '#components/tab_bar/tab_bar_link';
 import { Tabs } from '#components/tabs/tabs';
 import { Textarea } from '#components/textarea/textarea';
 import { ThemeToggle } from '#components/theme_toggle/theme_toggle';
+import { toast } from '#components/toast/toast';
+import { Toaster } from '#components/toast/toaster';
 import { Toolbar } from '#components/toolbar/toolbar';
 import { Tooltip } from '#components/tooltip/tooltip';
 import { type UIComponentDefaults } from '#components/ui_provider/ui_component_defaults';
 import { UIProvider } from '#components/ui_provider/ui_provider';
+import { useToastStore } from '#stores/toast_store/toast_store';
 
 vi.mock('@floating-ui/react-dom', async (importOriginal) => {
 	const actual = await importOriginal<typeof FloatingUiModule>();
@@ -1649,9 +1652,50 @@ const ROWS: readonly ErasedRow[] = [
 			},
 		},
 	}),
+	defineRow({
+		name: 'Toaster',
+		mount: async (defaults) => {
+			mountInProvider(defaults, <Toaster />);
+			act(() => {
+				toast('Saved', {
+					description: 'All good',
+					action: { label: 'Undo', onClick: noop },
+				});
+			});
+			await screen.findByText('Saved');
+		},
+		checks: {
+			position: {
+				defaults: { Toaster: { position: 'top-center' } },
+				slot: 'toaster',
+				hasClasses: ['ms-toaster-top', 'ms-toaster-center'],
+			},
+			radius: {
+				defaults: { Toaster: { radius: 'none' } },
+				slot: 'toaster-content',
+				hasClasses: ['ms-rounded-none'],
+			},
+			unstyled: {
+				defaults: { Toaster: { unstyled: true } },
+				slot: 'toaster-content',
+				lacksClasses: ['ms-border'],
+			},
+			className: {
+				defaults: { Toaster: { className: 'from-provider' } },
+				slot: 'toaster',
+				hasClasses: ['from-provider'],
+			},
+			toastClassName: {
+				defaults: { Toaster: { toastClassName: 'from-provider' } },
+				slot: 'toaster-item',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
 ];
 
 beforeEach(() => {
+	useToastStore.getState().resetToasts();
 	installExitTransition();
 	vi.mocked(useFloating).mockClear();
 });

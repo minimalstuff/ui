@@ -227,6 +227,7 @@ export { toast } from './toast/toast';
 export {
 	Toaster,
 	type ToasterPosition,
+	type ToasterDefaults,
 	type ToasterProps,
 } from './toast/toaster';
 export { useToast } from './toast/use_toast';
