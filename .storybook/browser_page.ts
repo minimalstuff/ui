@@ -34,3 +34,19 @@ export async function hoverElement(element: Element): Promise<void> {
 	}
 	await browserApi.userEvent.hover(element);
 }
+
+/**
+ * Presses a real pointer on the centre of `element`, without Playwright's
+ * actionability wait, so an element the browser makes unreachable (`inert`)
+ * is still aimed at: the click then lands on whatever sits there instead.
+ * Outside Vitest it falls back to Storybook's `userEvent.click`, which only
+ * dispatches events and so ignores `inert`.
+ */
+export async function clickWithPointer(element: Element): Promise<void> {
+	const browserApi = await loadBrowserApi();
+	if (!browserApi) {
+		await userEvent.click(element);
+		return;
+	}
+	await browserApi.userEvent.click(element, { force: true });
+}

@@ -18,7 +18,7 @@ interface PopoverSurfaceProps {
 	floatingStyles: CSSProperties;
 	isVisible: boolean;
 	/** The popover is fading out: it is inert. */
-	isClosing?: boolean;
+	isClosing: boolean;
 	isPositioned: boolean;
 	radius: Radius | undefined;
 	unstyled: boolean;
@@ -43,7 +43,7 @@ export function PopoverSurface({
 	setFloating,
 	floatingStyles,
 	isVisible,
-	isClosing = false,
+	isClosing,
 	isPositioned,
 	radius,
 	unstyled,

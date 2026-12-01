@@ -14,6 +14,7 @@ function renderSurface(
 			setFloating={vi.fn<() => void>()}
 			panelRef={createRef<HTMLDivElement>()}
 			floatingStyles={{}}
+			isClosing={false}
 			isVisible={true}
 			isPositioned={true}
 			radius="md"
@@ -90,6 +91,7 @@ describe('MenuSurface', () => {
 				setFloating={vi.fn<() => void>()}
 				panelRef={createRef<HTMLDivElement>()}
 				floatingStyles={{}}
+				isClosing={false}
 				isVisible={true}
 				isPositioned={true}
 				radius="md"
@@ -113,6 +115,7 @@ describe('MenuSurface', () => {
 				setFloating={vi.fn<() => void>()}
 				panelRef={createRef<HTMLDivElement>()}
 				floatingStyles={{}}
+				isClosing={false}
 				isVisible={true}
 				isPositioned={true}
 				radius="md"
@@ -136,6 +139,7 @@ describe('MenuSurface', () => {
 				setFloating={vi.fn<() => void>()}
 				panelRef={createRef<HTMLDivElement>()}
 				floatingStyles={{}}
+				isClosing={false}
 				isVisible={true}
 				isPositioned={true}
 				radius="md"
@@ -212,6 +216,7 @@ describe('MenuSurface', () => {
 					setFloating={vi.fn<() => void>()}
 					panelRef={createRef<HTMLDivElement>()}
 					floatingStyles={{}}
+					isClosing={false}
 					isVisible={true}
 					isPositioned={true}
 					radius="md"
@@ -241,6 +246,7 @@ describe('MenuSurface', () => {
 				setFloating={vi.fn<() => void>()}
 				panelRef={createRef<HTMLDivElement>()}
 				floatingStyles={{}}
+				isClosing={false}
 				isVisible={true}
 				isPositioned={true}
 				radius="md"

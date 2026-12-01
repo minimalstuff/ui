@@ -9,6 +9,7 @@ import { Menu, type MenuSide } from '#components/menu/menu';
 import { MenuItem } from '#components/menu_item/menu_item';
 import { MenuSeparator } from '#components/menu_separator/menu_separator';
 import { Modal } from '#components/modal/modal';
+import { clickWithPointer } from '#storybook/browser_page';
 import {
 	expectDialogCreatesNoContainingBlock,
 	expectFocusOn,
@@ -21,6 +22,7 @@ import {
 	waitForMenuReady,
 	waitForRemoval,
 } from '#storybook/play_helpers';
+import { withMotionEnabled, withTokens } from '#storybook/play_tokens';
 
 const TAB = '{Tab}';
 const SHIFT_TAB = '{Shift>}{Tab}{/Shift}';
@@ -221,6 +223,46 @@ export const ReducedMotion: Story = {
 		closedObserver.disconnect();
 
 		await expect(['none', '1']).toContain(scalesWhenClosed[0]);
+	},
+};
+
+function CountingMenu() {
+	const [runCount, setRunCount] = useState(0);
+	const handleRun = () => setRunCount((count) => count + 1);
+
+	return (
+		<>
+			<Menu trigger={<Button>Options</Button>}>
+				<MenuItem onClick={handleRun}>Run</MenuItem>
+			</Menu>
+			<output aria-label="Run count">{runCount}</output>
+		</>
+	);
+}
+
+export const FadingMenuRunsAnItemOnce: Story = {
+	globals: { motion: 'full' },
+	render: () => <CountingMenu />,
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const body = getPortalScope(canvasElement);
+
+		await withTokens({ '--ms-duration-fast': '2s' }, () =>
+			withMotionEnabled(async () => {
+				const menu = await openMenu(
+					canvas.getByRole('button', { name: 'Options' }),
+					'Options'
+				);
+				const item = within(menu).getByRole('menuitem', { name: 'Run' });
+
+				await clickWithPointer(item);
+				await clickWithPointer(item);
+
+				await expect(menu).toHaveAttribute('inert');
+				await expect(canvas.getByLabelText('Run count')).toHaveTextContent('1');
+				await waitForRemoval(() => body.queryByRole('menu', { hidden: true }));
+			})
+		);
 	},
 };
 
