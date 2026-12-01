@@ -1,13 +1,16 @@
 import clsx from 'clsx';
 import { useId, type ReactNode } from 'react';
 
-export interface MenuGroupProps {
+import { type MenuGroupDefaults } from '#components/menu_group/menu_group_defaults';
+import { slotAttribute } from '#components/shared/ui_slot';
+import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
+
+export interface MenuGroupProps extends MenuGroupDefaults {
 	label: ReactNode;
 	children: ReactNode;
-	unstyled?: boolean;
-	className?: string;
-	wrapperClassName?: string;
 }
+
+export type { MenuGroupDefaults } from '#components/menu_group/menu_group_defaults';
 
 /**
  * A named group of `MenuItem`s inside a `Menu` or `ContextMenu`. Where
@@ -24,17 +27,23 @@ export interface MenuGroupProps {
  * skin. `wrapperClassName` styles the `role="group"` element around both the
  * label and the items.
  */
-export function MenuGroup({
-	label,
-	children,
-	unstyled = false,
-	className,
-	wrapperClassName,
-}: Readonly<MenuGroupProps>) {
+export function MenuGroup(menuGroupProps: Readonly<MenuGroupProps>) {
+	const {
+		label,
+		children,
+		unstyled = false,
+		className,
+		wrapperClassName,
+	} = useComponentDefaults('MenuGroup', menuGroupProps);
 	const labelId = useId();
 
 	return (
-		<div role="group" aria-labelledby={labelId} className={wrapperClassName}>
+		<div
+			role="group"
+			aria-labelledby={labelId}
+			className={wrapperClassName}
+			{...slotAttribute('menu-group')}
+		>
 			<div
 				id={labelId}
 				role="presentation"
@@ -43,6 +52,7 @@ export function MenuGroup({
 						'ms-px-3 ms-pt-2 ms-pb-1 ms-text-xs ms-font-medium ms-text-ink-subtle',
 					className
 				)}
+				{...slotAttribute('menu-group-label')}
 			>
 				{label}
 			</div>

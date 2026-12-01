@@ -1,8 +1,10 @@
 import '@testing-library/jest-dom/vitest';
 
+import { useFloating } from '@floating-ui/react-dom';
+import type * as FloatingUiModule from '@floating-ui/react-dom';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
-import { beforeEach, describe, expect, test } from 'vitest';
+import { beforeEach, describe, expect, test, vi } from 'vitest';
 
 import { Button } from '#components/button/button';
 import { Card } from '#components/card/card';
@@ -10,14 +12,19 @@ import { CharacterCount } from '#components/character_count/character_count';
 import { Checkbox } from '#components/checkbox/checkbox';
 import { CheckboxOptions } from '#components/checkbox_options/checkbox_options';
 import { Combobox } from '#components/combobox/combobox';
+import { ContextMenu } from '#components/context_menu/context_menu';
 import { CopyButton } from '#components/copy_button/copy_button';
 import { IconButton } from '#components/icon_button/icon_button';
 import { Input } from '#components/input/input';
+import { Menu } from '#components/menu/menu';
+import { MenuGroup } from '#components/menu_group/menu_group';
 import { MenuItem } from '#components/menu_item/menu_item';
+import { MenuSeparator } from '#components/menu_separator/menu_separator';
 import { ConfirmModal } from '#components/modal/confirm_modal';
 import { Modal } from '#components/modal/modal';
 import { ModalProvider } from '#components/modal_provider/modal_provider';
 import { MultiCombobox } from '#components/multi_combobox/multi_combobox';
+import { Popover } from '#components/popover/popover';
 import { RadioOptions } from '#components/radio_options/radio_options';
 import { Select } from '#components/select/select';
 import { installExitTransition } from '#components/shared/exit_test_style';
@@ -29,6 +36,14 @@ import { Textarea } from '#components/textarea/textarea';
 import { Tooltip } from '#components/tooltip/tooltip';
 import { type UIComponentDefaults } from '#components/ui_provider/ui_component_defaults';
 import { UIProvider } from '#components/ui_provider/ui_provider';
+
+vi.mock('@floating-ui/react-dom', async (importOriginal) => {
+	const actual = await importOriginal<typeof FloatingUiModule>();
+	return {
+		...actual,
+		useFloating: vi.fn<typeof actual.useFloating>(actual.useFloating),
+	};
+});
 
 type AllKeys<TUnion> = TUnion extends unknown ? keyof TUnion : never;
 
@@ -42,6 +57,8 @@ type DefaultCheck = {
 	hasAttributes?: Readonly<Record<string, string>>;
 	/** Selectors no descendant of the slot element may match. */
 	lacksDescendants?: readonly string[];
+	/** The placement floating-ui must have been given, for the side and align defaults. */
+	placements?: readonly string[];
 	/** Replaces the mount of the row, for a prop only visible next to another one. */
 	mount?: (defaults: UIComponentDefaults) => Promise<void> | void;
 };
@@ -222,7 +239,7 @@ const ROWS: readonly ErasedRow[] = [
 			menuAlign: {
 				defaults: { SplitButton: { menuAlign: 'start' } },
 				slot: 'split-button-trigger',
-				hasAttributes: { 'aria-haspopup': 'menu' },
+				placements: ['bottom-start'],
 			},
 			className: {
 				defaults: { SplitButton: { className: 'from-provider' } },
@@ -894,9 +911,208 @@ const ROWS: readonly ErasedRow[] = [
 			},
 		},
 	}),
+	defineRow({
+		name: 'Menu',
+		mount: (defaults) => {
+			mountInProvider(
+				defaults,
+				<Menu trigger={<button>Open</button>}>
+					<MenuItem onClick={noop}>One</MenuItem>
+				</Menu>
+			);
+			act(() => {
+				fireEvent.click(screen.getByRole('button', { name: 'Open' }));
+			});
+		},
+		checks: {
+			side: {
+				defaults: { Menu: { side: 'top' } },
+				slot: 'menu-panel',
+				placements: ['top-start'],
+			},
+			align: {
+				defaults: { Menu: { align: 'end' } },
+				slot: 'menu-panel',
+				placements: ['bottom-end'],
+			},
+			radius: {
+				defaults: { Menu: { radius: 'none' } },
+				slot: 'menu-panel',
+				hasClasses: ['ms-rounded-none'],
+			},
+			className: {
+				defaults: { Menu: { className: 'from-provider' } },
+				slot: 'menu',
+				hasClasses: ['from-provider'],
+			},
+			unstyled: {
+				defaults: { Menu: { unstyled: true } },
+				slot: 'menu-panel',
+				lacksClasses: ['ms-border'],
+			},
+			panelClassName: {
+				defaults: { Menu: { panelClassName: 'from-provider' } },
+				slot: 'menu-panel',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'Popover',
+		mount: (defaults) => {
+			mountInProvider(
+				defaults,
+				<Popover trigger={<button>Open</button>} aria-label="Panel">
+					Body
+				</Popover>
+			);
+			act(() => {
+				fireEvent.click(screen.getByRole('button', { name: 'Open' }));
+			});
+		},
+		checks: {
+			side: {
+				defaults: { Popover: { side: 'top' } },
+				slot: 'popover-panel',
+				placements: ['top-start'],
+			},
+			align: {
+				defaults: { Popover: { align: 'end' } },
+				slot: 'popover-panel',
+				placements: ['bottom-end'],
+			},
+			radius: {
+				defaults: { Popover: { radius: 'none' } },
+				slot: 'popover-panel',
+				hasClasses: ['ms-rounded-none'],
+			},
+			className: {
+				defaults: { Popover: { className: 'from-provider' } },
+				slot: 'popover',
+				hasClasses: ['from-provider'],
+			},
+			unstyled: {
+				defaults: { Popover: { unstyled: true } },
+				slot: 'popover-panel',
+				lacksClasses: ['ms-border'],
+			},
+			panelClassName: {
+				defaults: { Popover: { panelClassName: 'from-provider' } },
+				slot: 'popover-panel',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'ContextMenu',
+		mount: (defaults) => {
+			mountInProvider(
+				defaults,
+				<ContextMenu
+					aria-label="Actions"
+					items={<MenuItem onClick={noop}>One</MenuItem>}
+				>
+					<p>Area</p>
+				</ContextMenu>
+			);
+			act(() => {
+				fireEvent.contextMenu(findSlot(document.body, 'context-menu'));
+			});
+		},
+		checks: {
+			radius: {
+				defaults: { ContextMenu: { radius: 'none' } },
+				slot: 'context-menu-panel',
+				hasClasses: ['ms-rounded-none'],
+			},
+			className: {
+				defaults: { ContextMenu: { className: 'from-provider' } },
+				slot: 'context-menu',
+				hasClasses: ['from-provider'],
+			},
+			unstyled: {
+				defaults: { ContextMenu: { unstyled: true } },
+				slot: 'context-menu-panel',
+				lacksClasses: ['ms-border'],
+			},
+			panelClassName: {
+				defaults: { ContextMenu: { panelClassName: 'from-provider' } },
+				slot: 'context-menu-panel',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'MenuItem',
+		mount: (defaults) =>
+			mountInProvider(defaults, <MenuItem onClick={noop}>One</MenuItem>),
+		checks: {
+			radius: {
+				defaults: { MenuItem: { radius: 'full' } },
+				slot: 'menu-item',
+				hasClasses: ['ms-rounded-full'],
+			},
+			unstyled: {
+				defaults: { MenuItem: { unstyled: true } },
+				slot: 'menu-item',
+				lacksClasses: ['ms-px-3'],
+			},
+			className: {
+				defaults: { MenuItem: { className: 'from-provider' } },
+				slot: 'menu-item',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'MenuGroup',
+		mount: (defaults) =>
+			mountInProvider(
+				defaults,
+				<MenuGroup label="Group">
+					<MenuItem onClick={noop}>One</MenuItem>
+				</MenuGroup>
+			),
+		checks: {
+			unstyled: {
+				defaults: { MenuGroup: { unstyled: true } },
+				slot: 'menu-group-label',
+				lacksClasses: ['ms-px-3'],
+			},
+			className: {
+				defaults: { MenuGroup: { className: 'from-provider' } },
+				slot: 'menu-group-label',
+				hasClasses: ['from-provider'],
+			},
+			wrapperClassName: {
+				defaults: { MenuGroup: { wrapperClassName: 'from-provider' } },
+				slot: 'menu-group',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'MenuSeparator',
+		mount: (defaults) => mountInProvider(defaults, <MenuSeparator />),
+		checks: {
+			unstyled: {
+				defaults: { MenuSeparator: { unstyled: true } },
+				slot: 'menu-separator',
+				lacksClasses: ['ms-my-1'],
+			},
+			className: {
+				defaults: { MenuSeparator: { className: 'from-provider' } },
+				slot: 'menu-separator',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
 ];
 
-beforeEach(() => installExitTransition());
+beforeEach(() => {
+	installExitTransition();
+	vi.mocked(useFloating).mockClear();
+});
 
 describe('component defaults reach the component', () => {
 	describe.each(ROWS)('$name', (row) => {
@@ -913,6 +1129,13 @@ describe('component defaults reach the component', () => {
 				}
 				for (const className of check.lacksClasses ?? []) {
 					expect(element).not.toHaveClass(className);
+				}
+				for (const placement of check.placements ?? []) {
+					expect(
+						vi
+							.mocked(useFloating)
+							.mock.calls.map(([options]) => options?.placement)
+					).toContain(placement);
 				}
 				for (const selector of check.lacksDescendants ?? []) {
 					expect(element.querySelector(selector)).toBeNull();

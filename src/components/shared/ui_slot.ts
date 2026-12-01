@@ -159,6 +159,23 @@ export const UI_SLOT_NAMES = [
 	'multi-combobox-footer',
 	'multi-combobox-count',
 	'multi-combobox-clear-all',
+	'menu',
+	'menu-panel',
+	'split-button-menu',
+	'split-button-menu-panel',
+	'context-menu',
+	'context-menu-panel',
+	'menu-item',
+	'menu-item-icon-color',
+	'menu-item-icon',
+	'menu-item-end',
+	'menu-item-trailing',
+	'menu-item-check',
+	'menu-group',
+	'menu-group-label',
+	'menu-separator',
+	'popover',
+	'popover-panel',
 ] as const;
 
 export type UISlotName = (typeof UI_SLOT_NAMES)[number];

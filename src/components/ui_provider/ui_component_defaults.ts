@@ -4,12 +4,18 @@ import { type CharacterCountDefaults } from '#components/character_count/charact
 import { type CheckboxDefaults } from '#components/checkbox/checkbox_defaults';
 import { type CheckboxOptionsDefaults } from '#components/checkbox_options/checkbox_options_defaults';
 import { type ComboboxDefaults } from '#components/combobox/combobox_defaults';
+import { type ContextMenuDefaults } from '#components/context_menu/context_menu_defaults';
 import { type CopyButtonDefaults } from '#components/copy_button/copy_button_defaults';
 import { type IconButtonDefaults } from '#components/icon_button/icon_button_defaults';
 import { type InputDefaults } from '#components/input/input_defaults';
+import { type MenuDefaults } from '#components/menu/menu_defaults';
+import { type MenuGroupDefaults } from '#components/menu_group/menu_group_defaults';
+import { type MenuItemDefaults } from '#components/menu_item/menu_item_defaults';
+import { type MenuSeparatorDefaults } from '#components/menu_separator/menu_separator_defaults';
 import { type ConfirmModalDefaults } from '#components/modal/confirm_modal_defaults';
 import { type ModalDefaults } from '#components/modal/modal_defaults';
 import { type MultiComboboxDefaults } from '#components/multi_combobox/multi_combobox_defaults';
+import { type PopoverDefaults } from '#components/popover/popover_defaults';
 import { type RadioOptionsDefaults } from '#components/radio_options/radio_options_defaults';
 import { type SelectDefaults } from '#components/select/select_defaults';
 import { type SplitButtonDefaults } from '#components/split_button/split_button_defaults';
@@ -26,6 +32,12 @@ import { type TooltipDefaults } from '#components/tooltip/tooltip_defaults';
  * `as const satisfies UIComponentDefaults`.
  */
 export type UIComponentDefaults = {
+	Popover?: PopoverDefaults;
+	MenuSeparator?: MenuSeparatorDefaults;
+	MenuGroup?: MenuGroupDefaults;
+	MenuItem?: MenuItemDefaults;
+	ContextMenu?: ContextMenuDefaults;
+	Menu?: MenuDefaults;
 	MultiCombobox?: MultiComboboxDefaults;
 	Combobox?: ComboboxDefaults;
 	RadioOptions?: RadioOptionsDefaults;

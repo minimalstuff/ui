@@ -9,14 +9,19 @@ import { CharacterCount } from '#components/character_count/character_count';
 import { Checkbox } from '#components/checkbox/checkbox';
 import { CheckboxOptions } from '#components/checkbox_options/checkbox_options';
 import { Combobox } from '#components/combobox/combobox';
+import { ContextMenu } from '#components/context_menu/context_menu';
 import { CopyButton } from '#components/copy_button/copy_button';
 import { IconButton } from '#components/icon_button/icon_button';
 import { Input } from '#components/input/input';
+import { Menu } from '#components/menu/menu';
+import { MenuGroup } from '#components/menu_group/menu_group';
 import { MenuItem } from '#components/menu_item/menu_item';
+import { MenuSeparator } from '#components/menu_separator/menu_separator';
 import { ConfirmModal } from '#components/modal/confirm_modal';
 import { Modal } from '#components/modal/modal';
 import { ModalProvider } from '#components/modal_provider/modal_provider';
 import { MultiCombobox } from '#components/multi_combobox/multi_combobox';
+import { Popover } from '#components/popover/popover';
 import { RadioOptions } from '#components/radio_options/radio_options';
 import { Select } from '#components/select/select';
 import { installExitTransition } from '#components/shared/exit_test_style';
@@ -200,6 +205,45 @@ describe('data-ms-slot', () => {
 		act(() => {
 			fireEvent.click(findSlotElement('combobox-field'));
 			fireEvent.click(findSlotElement('multi-combobox-field'));
+		});
+
+		expect(recordRenderedSlotNames()).toBeGreaterThan(0);
+	});
+
+	test('should name the parts of the menus, the context menu, the popover and the split button menu', () => {
+		render(
+			<>
+				<Menu trigger={<button>Open menu</button>}>
+					<MenuGroup label="Group">
+						<MenuItem onClick={noop} icon="ms-icon-check" trailing="K" selected>
+							One
+						</MenuItem>
+					</MenuGroup>
+					<MenuSeparator />
+					<MenuItem href="/two">Two</MenuItem>
+				</Menu>
+				<ContextMenu
+					aria-label="Actions"
+					items={<MenuItem onClick={noop}>A</MenuItem>}
+				>
+					<p>Area</p>
+				</ContextMenu>
+				<Popover trigger={<button>Open popover</button>} aria-label="Panel">
+					Body
+				</Popover>
+				<SplitButton
+					menu={<MenuItem onClick={noop}>More</MenuItem>}
+					menuLabel="More menu"
+				>
+					Split
+				</SplitButton>
+			</>
+		);
+		act(() => {
+			fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
+			fireEvent.contextMenu(findSlotElement('context-menu'));
+			fireEvent.click(screen.getByRole('button', { name: 'Open popover' }));
+			fireEvent.click(screen.getByRole('button', { name: 'More menu' }));
 		});
 
 		expect(recordRenderedSlotNames()).toBeGreaterThan(0);

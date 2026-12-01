@@ -3,7 +3,7 @@ import type { MouseEventHandler, ReactNode, Ref } from 'react';
 
 import { ButtonBase } from '#components/button/button_base';
 import { IconButtonWithTooltip } from '#components/icon_button/icon_button_with_tooltip';
-import { Menu } from '#components/menu/menu';
+import { MenuBase } from '#components/menu/menu_base';
 import { type ButtonStyle } from '#components/shared/button_style';
 import {
 	type ButtonColor,
@@ -132,14 +132,15 @@ export function SplitButton(splitButtonProps: Readonly<SplitButtonProps>) {
 			>
 				{children}
 			</ButtonBase>
-			<Menu
+			<MenuBase
+				slotPrefix="split-button-menu"
 				trigger={trigger}
 				align={menuAlign}
 				radius={radius}
 				disabled={disabled || loading}
 			>
 				{menu}
-			</Menu>
+			</MenuBase>
 		</div>
 	);
 }

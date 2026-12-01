@@ -14,6 +14,7 @@ import {
 	FLOATING_BORDER,
 } from '#components/shared/surface_tokens';
 import { getTabbableElements } from '#components/shared/tabbable';
+import { slotAttribute } from '#components/shared/ui_slot';
 
 interface PopoverSurfaceProps {
 	panelRef: RefObject<HTMLDivElement | null>;
@@ -106,6 +107,7 @@ export function PopoverSurface({
 					],
 					panelClassName
 				)}
+				{...slotAttribute('popover-panel')}
 			>
 				{children}
 			</div>

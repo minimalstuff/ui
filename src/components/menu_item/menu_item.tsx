@@ -1,12 +1,14 @@
 import { MenuItemButton } from '#components/menu_item/menu_item_button';
 import { MenuItemLink } from '#components/menu_item/menu_item_link';
 import type { MenuItemProps } from '#components/menu_item/menu_item_props';
+import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 
 export type {
 	MenuItemButtonProps,
 	MenuItemLinkProps,
 	MenuItemProps,
 } from '#components/menu_item/menu_item_props';
+export type { MenuItemDefaults } from '#components/menu_item/menu_item_defaults';
 
 /**
  * A row inside a `Menu` or `ContextMenu`, at any depth: the menu collects
@@ -19,15 +21,20 @@ export type {
  * `href`, plus optional `target`/`rel`); the two are mutually exclusive.
  * A disabled link drops its `href` and is marked `aria-disabled`, which
  * keeps it out of the menu's keyboard navigation just like a disabled
- * button.
+ * button. `UIProvider` can set its radius and classes for every item.
  *
  * Works standalone outside a `Menu`/`ContextMenu` too (e.g. in isolation in
  * Storybook): `onClick` still fires, it just won't auto-close anything.
  */
 export function MenuItem(menuItemProps: Readonly<MenuItemProps>) {
-	if (menuItemProps.href !== undefined) {
-		return <MenuItemLink {...menuItemProps} />;
+	const mergedProps = useComponentDefaults<typeof menuItemProps>(
+		'MenuItem',
+		menuItemProps
+	);
+
+	if (mergedProps.href !== undefined) {
+		return <MenuItemLink {...mergedProps} />;
 	}
 
-	return <MenuItemButton {...menuItemProps} />;
+	return <MenuItemButton {...mergedProps} />;
 }

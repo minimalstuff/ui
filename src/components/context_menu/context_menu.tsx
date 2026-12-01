@@ -15,43 +15,32 @@ import {
 	useState,
 } from 'react';
 
+import { type ContextMenuDefaults } from '#components/context_menu/context_menu_defaults';
 import { MenuSurface } from '#components/menu/menu_surface';
 import { findDialogPortalTarget } from '#components/shared/dialog_portal_target';
 import { FLOATING_VIEWPORT_PADDING } from '#components/shared/floating';
 import { limitToAvailableHeight } from '#components/shared/limit_to_available_height';
-import { type Radius } from '#components/shared/radius';
+import { slotAttribute } from '#components/shared/ui_slot';
 import {
 	useEnterOnPositioned,
 	useOverlayState,
 } from '#components/shared/use_overlay_state';
+import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 import { mergeRefs } from '#lib/merge_refs';
 
 const CURSOR_OFFSET = 2;
 
-export interface ContextMenuProps {
+export interface ContextMenuProps extends ContextMenuDefaults {
 	/** The area that opens the menu on right-click. */
 	children: ReactNode;
 	/** `MenuItem` elements shown in the menu. */
 	items: ReactNode;
-	/** Corner radius. Absent, it reads the `floating` family (`--ms-radius-floating`); a step reads `--ms-radius-<step>`. */
-	radius?: Radius;
-	className?: string;
-	/**
-	 * Strips the panel's visual styling (border, background, shadow, blur,
-	 * padding, radius, width bounds and the open/close animation). Positioning,
-	 * the backdrop and the keyboard handling stay. `radius` is ignored.
-	 */
-	unstyled?: boolean;
-	/**
-	 * Styles the floating panel (`role="menu"`), with or without `unstyled`.
-	 * Its position comes from inline floating styles: don't set
-	 * `position`, `top` or `left` on it.
-	 */
-	panelClassName?: string;
 	ref?: Ref<HTMLDivElement>;
 	/** Names the menu for assistive tech, since there is no trigger element to label it from. */
 	'aria-label'?: string;
 }
+
+export type { ContextMenuDefaults } from '#components/context_menu/context_menu_defaults';
 
 function virtualElementAt(x: number, y: number): VirtualElement {
 	return {
@@ -97,16 +86,17 @@ function resolveAnchorPoint(event: MouseEvent): { x: number; y: number } {
  * For a menu anchored to a specific button (e.g. a kebab icon) instead of a
  * right-click, use `Menu`.
  */
-export function ContextMenu({
-	children,
-	items,
-	radius,
-	unstyled = false,
-	panelClassName,
-	className,
-	ref,
-	'aria-label': ariaLabel,
-}: Readonly<ContextMenuProps>) {
+export function ContextMenu(contextMenuProps: Readonly<ContextMenuProps>) {
+	const {
+		children,
+		items,
+		radius,
+		unstyled = false,
+		panelClassName,
+		className,
+		ref,
+		'aria-label': ariaLabel,
+	} = useComponentDefaults('ContextMenu', contextMenuProps);
 	const previouslyFocusedRef = useRef<HTMLElement | null>(null);
 	const [areaElement, setAreaElement] = useState<HTMLDivElement | null>(null);
 	const {
@@ -164,10 +154,12 @@ export function ContextMenu({
 			ref={setAreaRef}
 			className={className}
 			onContextMenu={handleContextMenu}
+			{...slotAttribute('context-menu')}
 		>
 			{children}
 			{isMounted && (
 				<MenuSurface
+					slotPrefix="context-menu"
 					aria-label={ariaLabel}
 					setFloating={refs.setFloating}
 					panelRef={panelRef}

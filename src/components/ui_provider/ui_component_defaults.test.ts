@@ -7,12 +7,17 @@ import { type CharacterCountProps } from '#components/character_count/character_
 import { type CheckboxProps } from '#components/checkbox/checkbox';
 import { type CheckboxOptionsProps } from '#components/checkbox_options/checkbox_options';
 import { type ComboboxProps } from '#components/combobox/combobox';
+import { type ContextMenuProps } from '#components/context_menu/context_menu';
 import { type CopyButtonProps } from '#components/copy_button/copy_button';
 import { type IconButtonProps } from '#components/icon_button/icon_button';
 import { type InputProps } from '#components/input/input';
+import { type MenuProps } from '#components/menu/menu';
+import { type MenuGroupProps } from '#components/menu_group/menu_group';
+import { type MenuSeparatorProps } from '#components/menu_separator/menu_separator';
 import { type ConfirmModalProps } from '#components/modal/confirm_modal';
 import { type ModalProps } from '#components/modal/modal';
 import { type MultiComboboxProps } from '#components/multi_combobox/multi_combobox';
+import { type PopoverProps } from '#components/popover/popover';
 import { type RadioOptionsProps } from '#components/radio_options/radio_options';
 import { type SelectProps } from '#components/select/select';
 import { type SplitButtonProps } from '#components/split_button/split_button';
@@ -146,6 +151,21 @@ describe('UIComponentDefaults', () => {
 		>();
 		expectTypeOf<TextareaProps>().toExtend<
 			NonNullable<UIComponentDefaults['Textarea']>
+		>();
+		expectTypeOf<MenuProps>().toExtend<
+			NonNullable<UIComponentDefaults['Menu']>
+		>();
+		expectTypeOf<ContextMenuProps>().toExtend<
+			NonNullable<UIComponentDefaults['ContextMenu']>
+		>();
+		expectTypeOf<PopoverProps>().toExtend<
+			NonNullable<UIComponentDefaults['Popover']>
+		>();
+		expectTypeOf<MenuGroupProps>().toExtend<
+			NonNullable<UIComponentDefaults['MenuGroup']>
+		>();
+		expectTypeOf<MenuSeparatorProps>().toExtend<
+			NonNullable<UIComponentDefaults['MenuSeparator']>
 		>();
 		expectTypeOf<TooltipProps>().toExtend<
 			NonNullable<UIComponentDefaults['Tooltip']>

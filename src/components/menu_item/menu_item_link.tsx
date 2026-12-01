@@ -8,6 +8,7 @@ import {
 	menuItemClasses,
 	type MenuItemHoverClasses,
 } from '#components/menu_item/menu_item_styles';
+import { slotAttribute } from '#components/shared/ui_slot';
 
 const EXTERNAL_TARGET = '_blank';
 const EXTERNAL_REL = 'noopener noreferrer';
@@ -69,6 +70,7 @@ export function MenuItemLink({
 				radius,
 				className,
 			})}
+			{...slotAttribute('menu-item')}
 		>
 			<MenuItemContent icon={icon} danger={danger} unstyled={unstyled}>
 				{children}

@@ -59,6 +59,7 @@ export {
 export type { ComboboxOption, OptionLabelOverflow } from './combobox/combobox';
 export {
 	ContextMenu,
+	type ContextMenuDefaults,
 	type ContextMenuProps,
 } from './context_menu/context_menu';
 export {
@@ -94,10 +95,15 @@ export { Kbd, type KbdProps, type KbdSize } from './kbd/kbd';
 export {
 	Menu,
 	type MenuAlign,
+	type MenuDefaults,
 	type MenuProps,
 	type MenuSide,
 } from './menu/menu';
-export { MenuGroup, type MenuGroupProps } from './menu_group/menu_group';
+export {
+	MenuGroup,
+	type MenuGroupDefaults,
+	type MenuGroupProps,
+} from './menu_group/menu_group';
 export {
 	MenuItem,
 	type MenuItemButtonProps,
@@ -106,6 +112,7 @@ export {
 } from './menu_item/menu_item';
 export {
 	MenuSeparator,
+	type MenuSeparatorDefaults,
 	type MenuSeparatorProps,
 } from './menu_separator/menu_separator';
 export {
@@ -139,6 +146,7 @@ export {
 	type PopoverAlign,
 	type PopoverOpenChangeDetails,
 	type PopoverOpenChangeReason,
+	type PopoverDefaults,
 	type PopoverProps,
 	type PopoverSide,
 } from './popover/popover';

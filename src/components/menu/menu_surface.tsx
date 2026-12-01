@@ -14,13 +14,22 @@ import {
 	FLOATING_BG,
 	FLOATING_BORDER,
 } from '#components/shared/surface_tokens';
+import { slotAttribute } from '#components/shared/ui_slot';
 
 const ENABLED = ':not(:disabled):not([aria-disabled="true"])';
 const MENU_ITEM_SELECTOR = `[role="menuitem"]${ENABLED}, [role="menuitemradio"]${ENABLED}`;
 
 type MenuSurfaceInitialFocus = 'first' | 'last';
 
+/** The component whose panel the surface renders, which names its slot (`<prefix>-panel`). */
+export type MenuSurfaceSlotPrefix =
+	| 'menu'
+	| 'split-button-menu'
+	| 'context-menu';
+
 interface MenuSurfaceProps {
+	/** Defaults to `menu`. */
+	slotPrefix?: MenuSurfaceSlotPrefix;
 	setFloating: (node: HTMLElement | null) => void;
 	panelRef: RefObject<HTMLDivElement | null>;
 	floatingStyles: CSSProperties;
@@ -130,6 +139,7 @@ function focusTypeaheadMatch(
  * focus movement still happens.
  */
 export function MenuSurface({
+	slotPrefix = 'menu',
 	setFloating,
 	panelRef,
 	floatingStyles,
@@ -219,6 +229,7 @@ export function MenuSurface({
 						panelClassName
 					)}
 					onClick={(event) => event.stopPropagation()}
+					{...slotAttribute(`${slotPrefix}-panel`)}
 				>
 					<MenuCloseContext.Provider value={onClose}>
 						{children}

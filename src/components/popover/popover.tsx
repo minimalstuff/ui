@@ -25,6 +25,7 @@ import {
 	type FocusEvent,
 } from 'react';
 
+import { type PopoverDefaults } from '#components/popover/popover_defaults';
 import {
 	type PopoverOpenChangeDetails,
 	type PopoverOpenChangeReason,
@@ -39,13 +40,14 @@ import { usePopoverState } from '#components/popover/use_popover_state';
 import { findDialogPortalTarget } from '#components/shared/dialog_portal_target';
 import { FLOATING_VIEWPORT_PADDING } from '#components/shared/floating';
 import { limitToAvailableHeight } from '#components/shared/limit_to_available_height';
-import { type Radius } from '#components/shared/radius';
+import { slotAttribute } from '#components/shared/ui_slot';
 import {
 	useEnterOnPositioned,
 	useOverlayState,
 } from '#components/shared/use_overlay_state';
 import { useStableCallback } from '#components/shared/use_stable_callback';
 import { useWarnUnnamed } from '#components/shared/use_warn_unnamed';
+import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 import { mergeRefs } from '#lib/merge_refs';
 
 const OFFSET_FROM_TRIGGER = 4;
@@ -54,6 +56,7 @@ export type {
 	PopoverAlign,
 	PopoverSide,
 } from '#components/popover/popover_placement';
+export type { PopoverDefaults } from '#components/popover/popover_defaults';
 export type {
 	PopoverOpenChangeDetails,
 	PopoverOpenChangeReason,
@@ -74,7 +77,7 @@ type PopoverNameProps =
 	| { 'aria-label': string; 'aria-labelledby'?: string }
 	| { 'aria-labelledby': string; 'aria-label'?: string };
 
-interface PopoverBaseProps {
+interface PopoverBaseProps extends PopoverDefaults {
 	/** Cloned with a toggling `onClick`, `aria-haspopup="dialog"`, `aria-expanded` and `aria-controls`. */
 	trigger: ReactElement;
 	/** Free content: the panel stays open while the user interacts with it. */
@@ -91,25 +94,8 @@ interface PopoverBaseProps {
 	 * first reason wins.
 	 */
 	onOpenChange?: (isOpen: boolean, details: PopoverOpenChangeDetails) => void;
-	side?: PopoverSide;
-	align?: PopoverAlign;
 	/** Focused on open instead of the first tabbable element of the panel. */
 	initialFocusRef?: RefObject<HTMLElement | null>;
-	/** Corner radius. Absent, it reads the `floating` family (`--ms-radius-floating`); a step reads `--ms-radius-<step>`. */
-	radius?: Radius;
-	className?: string;
-	/**
-	 * Strips the panel's visual styling (border, background, shadow, blur,
-	 * padding, radius, width bounds and the open/close animation). Positioning
-	 * and the keyboard and focus handling stay. `radius` is ignored.
-	 */
-	unstyled?: boolean;
-	/**
-	 * Styles the floating panel (`role="dialog"`), with or without `unstyled`.
-	 * Its position comes from inline floating styles: don't set
-	 * `position`, `top` or `left` on it.
-	 */
-	panelClassName?: string;
 	/**
 	 * Keeps the popover closed (and closes it if open). The trigger itself is
 	 * left alone: mark it `aria-disabled` or `disabled` yourself.
@@ -133,24 +119,25 @@ export type PopoverProps = PopoverBaseProps & PopoverNameProps;
  * stays on what the user clicked. Escape calls `event.preventDefault()`, so
  * inside a `Modal` only the popover closes.
  */
-export function Popover({
-	trigger,
-	children,
-	'aria-label': ariaLabel,
-	'aria-labelledby': ariaLabelledBy,
-	isOpen: controlledIsOpen,
-	defaultOpen = false,
-	onOpenChange,
-	side = 'bottom',
-	align = 'start',
-	initialFocusRef,
-	radius,
-	unstyled = false,
-	className,
-	panelClassName,
-	disabled = false,
-	ref,
-}: Readonly<PopoverProps>) {
+export function Popover(popoverProps: Readonly<PopoverProps>) {
+	const {
+		trigger,
+		children,
+		'aria-label': ariaLabel,
+		'aria-labelledby': ariaLabelledBy,
+		isOpen: controlledIsOpen,
+		defaultOpen = false,
+		onOpenChange,
+		side = 'bottom',
+		align = 'start',
+		initialFocusRef,
+		radius,
+		unstyled = false,
+		className,
+		panelClassName,
+		disabled = false,
+		ref,
+	} = useComponentDefaults('Popover', popoverProps);
 	useWarnUnnamed('Popover', Boolean(ariaLabel ?? ariaLabelledBy));
 
 	const wrapperRef = useRef<HTMLSpanElement>(null);
@@ -290,6 +277,7 @@ export function Popover({
 			className={clsx('ms-inline-flex', className)}
 			onKeyDown={handleKeyDown}
 			onBlur={handleBlur}
+			{...slotAttribute('popover')}
 		>
 			{clonedTrigger}
 			{isMounted && (

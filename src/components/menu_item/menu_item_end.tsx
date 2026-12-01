@@ -1,6 +1,8 @@
 import clsx from 'clsx';
 import type { ReactNode } from 'react';
 
+import { slotAttribute } from '#components/shared/ui_slot';
+
 export interface MenuItemEndProps {
 	trailing?: ReactNode;
 	selected?: boolean;
@@ -23,10 +25,16 @@ export function MenuItemEnd({
 	if (!trailing && !isOption) return null;
 
 	return (
-		<span className="ms-ml-auto ms-flex ms-flex-shrink-0 ms-items-center ms-gap-2 ms-pl-2">
+		<span
+			className="ms-ml-auto ms-flex ms-flex-shrink-0 ms-items-center ms-gap-2 ms-pl-2"
+			{...slotAttribute('menu-item-end')}
+		>
 			{trailing && (
 				// Dimmed, but not below AA: gray-400 sits at 2.5:1 on white.
-				<span className={clsx(!unstyled && 'ms-text-xs ms-text-ink-subtle')}>
+				<span
+					className={clsx(!unstyled && 'ms-text-xs ms-text-ink-subtle')}
+					{...slotAttribute('menu-item-trailing')}
+				>
 					{trailing}
 				</span>
 			)}
@@ -40,6 +48,7 @@ export function MenuItemEnd({
 						!selected && 'ms-invisible'
 					)}
 					aria-hidden="true"
+					{...slotAttribute('menu-item-check')}
 				/>
 			)}
 		</span>

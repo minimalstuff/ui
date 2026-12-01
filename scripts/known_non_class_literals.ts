@@ -62,7 +62,7 @@ const KNOWN_NON_CLASS_LITERALS: readonly KnownNonClassLiteral[] = [
 		reason: FLOATING_STRATEGY,
 	},
 	{
-		filePath: 'src/components/menu/menu.tsx',
+		filePath: 'src/components/menu/menu_base.tsx',
 		value: 'fixed',
 		reason: FLOATING_STRATEGY,
 	},
