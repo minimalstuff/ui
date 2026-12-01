@@ -10,7 +10,10 @@ import { createPortal } from 'react-dom';
 import { findTypeaheadIndex } from '#components/menu/find_typeahead_index';
 import { MenuCloseContext } from '#components/menu/menu_context';
 import { getRadiusClass, type Radius } from '#components/shared/radius';
-import { OVERLAY_BG, OVERLAY_BORDER } from '#components/shared/surface_tokens';
+import {
+	FLOATING_BG,
+	FLOATING_BORDER,
+} from '#components/shared/surface_tokens';
 
 const ENABLED = ':not(:disabled):not([aria-disabled="true"])';
 const MENU_ITEM_SELECTOR = `[role="menuitem"]${ENABLED}, [role="menuitemradio"]${ENABLED}`;
@@ -209,8 +212,8 @@ export function MenuSurface({
 								? 'ms-scale-100 ms-opacity-100'
 								: 'ms-menu-surface-closed',
 							'ms-scheme ms-font-base',
-							OVERLAY_BG,
-							OVERLAY_BORDER,
+							FLOATING_BG,
+							FLOATING_BORDER,
 							getRadiusClass(radius, 'floating'),
 						],
 						panelClassName

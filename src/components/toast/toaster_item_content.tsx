@@ -6,13 +6,13 @@ import {
 	ALERT_BUTTON_COLORS,
 	ALERT_ICON_COLOR_CLASSES,
 	ALERT_DEFAULT_ICONS,
-	ALERT_TONE_CLASSES,
 } from '#components/alert/alert_styles';
 import { type AlertTone } from '#components/alert/alert_tone';
 import { buildButtonClassName } from '#components/button/build_button_class_name';
 import { Button } from '#components/button/button';
 import { getPanelRadiusClass, type Radius } from '#components/shared/radius';
 import { ToastTimerBar } from '#components/toast/toast_timer_bar';
+import { TOAST_TONE_CLASSES } from '#components/toast/toast_tone_classes';
 import { type ToastAction } from '#components/toast/toast_types';
 
 interface ToasterItemContentProps {
@@ -52,7 +52,7 @@ export function ToasterItemContent({
 				!unstyled && [
 					'ms-relative ms-overflow-hidden ms-px-4 ms-py-3 ms-border ms-text-sm',
 					getPanelRadiusClass(radius, 'panel'),
-					ALERT_TONE_CLASSES[tone],
+					TOAST_TONE_CLASSES[tone],
 				]
 			)}
 		>

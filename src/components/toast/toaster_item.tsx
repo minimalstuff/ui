@@ -12,7 +12,7 @@ import {
 } from 'react';
 
 import { getPanelRadiusClass, type Radius } from '#components/shared/radius';
-import { OVERLAY_BG } from '#components/shared/surface_tokens';
+import { FLOATING_BG } from '#components/shared/surface_tokens';
 import { useWatchExit } from '#components/shared/use_watch_exit';
 import { moveFocusOutOfToast } from '#components/toast/toast_focus';
 import { isPersistentDuration } from '#components/toast/toast_styles';
@@ -134,7 +134,7 @@ function ToasterItemView({
 				!unstyled && [
 					'ms-shadow-floating',
 					'ms-scheme ms-font-base',
-					OVERLAY_BG,
+					FLOATING_BG,
 					getPanelRadiusClass(radius, 'panel'),
 					'ms-toaster-item-transition',
 					TOASTER_ITEM_POSITION_CLASSES[position],

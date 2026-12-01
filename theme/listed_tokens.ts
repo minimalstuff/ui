@@ -167,6 +167,24 @@ const LISTED_TOKEN_DEFINITIONS: readonly ListedTokenDefinition[] = [
 			'Largest height of the dialog panel. Without it, the viewport minus 16 steps and the safe areas below the sm breakpoint, minus 40 steps from it. The size `full` ignores it.',
 	},
 	{
+		name: '--ms-floating-bg',
+		kind: 'hook',
+		component:
+			'Menu, ContextMenu, Popover, Combobox, MultiCombobox and Toaster',
+		fallback: 'var(--ms-color-surface-overlay)',
+		description:
+			'Background of a menu, a popover and a list. A toast paints its tone fill over it, so only the translucent fills of dark mode let it through.',
+	},
+	{
+		name: '--ms-floating-border-color',
+		kind: 'hook',
+		component:
+			'Menu, ContextMenu, Popover, Combobox, MultiCombobox and Toaster',
+		fallback: 'var(--ms-color-border-overlay)',
+		description:
+			'Border colour of a menu, a popover and a list, and of the lines inside them. A toast keeps the border colour of its tone until this is set, which then replaces it.',
+	},
+	{
 		name: '--ms-keyboard-inset',
 		kind: 'runtime',
 		component: 'BottomSheet',

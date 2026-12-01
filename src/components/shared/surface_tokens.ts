@@ -1,7 +1,9 @@
 export const CONTROL_BORDER = 'ms-border-border-strong';
 export const CONTROL_BG = 'ms-bg-surface';
 export const SURFACE_BORDER = 'ms-border-border';
-export const OVERLAY_BORDER = 'ms-border-border-overlay';
+/** The background and border colour of a floating surface (menu, popover, list, toast): `--ms-floating-bg` and `--ms-floating-border-color`. */
+export const FLOATING_BG = 'ms-floating-bg';
+export const FLOATING_BORDER = 'ms-floating-border';
 export const OVERLAY_BG = 'ms-bg-surface-overlay';
 export const SELECTED_FILL = 'ms-bg-selected';
 const THIN_SCROLLBAR_COLORS =

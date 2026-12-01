@@ -42,7 +42,10 @@ import {
 	getRadiusClass,
 	type Radius,
 } from '#components/shared/radius';
-import { OVERLAY_BG, OVERLAY_BORDER } from '#components/shared/surface_tokens';
+import {
+	FLOATING_BG,
+	FLOATING_BORDER,
+} from '#components/shared/surface_tokens';
 import { useActiveOption } from '#components/shared/use_active_option';
 import { useControlledState } from '#components/shared/use_controlled_state';
 import { useDropdownViewportFit } from '#components/shared/use_dropdown_viewport_fit';
@@ -567,8 +570,8 @@ export function MultiCombobox({
 							!unstyled && [
 								'ms-border ms-overflow-hidden',
 								'ms-scheme ms-font-base',
-								OVERLAY_BG,
-								OVERLAY_BORDER,
+								FLOATING_BG,
+								FLOATING_BORDER,
 								getPanelRadiusClass(radius, 'floating'),
 							],
 							dropdownClassName
@@ -603,7 +606,7 @@ export function MultiCombobox({
 									'ms-px-3 ms-py-2 ms-border-b ms-bg-transparent',
 									ACTIVE_ITEM_FOCUS_OUTLINE,
 									FIELD_TEXT_COLORS,
-									OVERLAY_BORDER,
+									FLOATING_BORDER,
 								]
 							)}
 						/>
@@ -612,7 +615,7 @@ export function MultiCombobox({
 								id={maxHintId}
 								className={clsx(
 									'ms-px-3 ms-py-1 ms-text-xs',
-									!unstyled && ['ms-border-b', OVERLAY_BORDER],
+									!unstyled && ['ms-border-b', FLOATING_BORDER],
 									!unstyled && 'ms-text-ink-subtle'
 								)}
 							>
@@ -643,7 +646,7 @@ export function MultiCombobox({
 							<div
 								className={clsx(
 									'ms-flex ms-items-center ms-justify-between ms-px-3 ms-py-2',
-									!unstyled && ['ms-border-t', OVERLAY_BORDER]
+									!unstyled && ['ms-border-t', FLOATING_BORDER]
 								)}
 							>
 								<span className="ms-text-xs ms-text-ink-subtle">

@@ -29,7 +29,10 @@ import { isWindowedListbox } from '#components/shared/listbox_window';
 import type { OptionLabelOverflow } from '#components/shared/option_label_overflow';
 import { getRadiusClass, type Radius } from '#components/shared/radius';
 import { resolveNodeLabelledBy } from '#components/shared/resolve_node_labelled_by';
-import { OVERLAY_BG, OVERLAY_BORDER } from '#components/shared/surface_tokens';
+import {
+	FLOATING_BG,
+	FLOATING_BORDER,
+} from '#components/shared/surface_tokens';
 import { useActiveOption } from '#components/shared/use_active_option';
 import { useControlledState } from '#components/shared/use_controlled_state';
 import { useDropdownViewportFit } from '#components/shared/use_dropdown_viewport_fit';
@@ -371,8 +374,8 @@ export function Combobox({
 							!unstyled && [
 								'ms-border',
 								'ms-scheme ms-font-base',
-								OVERLAY_BG,
-								OVERLAY_BORDER,
+								FLOATING_BG,
+								FLOATING_BORDER,
 								getRadiusClass(radius, 'floating'),
 							],
 							dropdownClassName

@@ -1,6 +1,6 @@
 import clsx from 'clsx';
 
-import { OVERLAY_BORDER } from '#components/shared/surface_tokens';
+import { FLOATING_BORDER } from '#components/shared/surface_tokens';
 
 export interface MenuSeparatorProps {
 	unstyled?: boolean;
@@ -20,7 +20,7 @@ export const MenuSeparator = ({
 		aria-orientation="horizontal"
 		className={clsx(
 			'ms-w-full',
-			!unstyled && ['ms-my-1 ms-border-t', OVERLAY_BORDER],
+			!unstyled && ['ms-my-1 ms-border-t', FLOATING_BORDER],
 			className
 		)}
 	/>

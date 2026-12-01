@@ -19,6 +19,7 @@ type HookRuleDefinition = readonly [
 	declarations: readonly HookDeclaration[],
 ];
 
+const TOAST_TONES = ['info', 'success', 'warning', 'danger'] as const;
 const SIDE_PANEL_BORDER_WIDTH = 'var(--ms-border-width)';
 const SIDE_PANEL_BORDER_COLOR = 'var(--ms-color-border)';
 const UNTITLED_MODAL_PADDING_TOP = 'calc(var(--ms-spacing) * 6)';
@@ -89,6 +90,18 @@ const HOOK_RULE_DEFINITIONS: readonly HookRuleDefinition[] = [
 			['border-color', '--ms-dialog-footer-border-color'],
 		],
 	],
+	['ms-floating-bg', [['background-color', '--ms-floating-bg']]],
+	['ms-floating-border', [['border-color', '--ms-floating-border-color']]],
+	...TOAST_TONES.map((tone): HookRuleDefinition => [
+		`ms-toast-border-${tone}`,
+		[
+			[
+				'border-color',
+				'--ms-floating-border-color',
+				`var(--ms-color-${tone}-border)`,
+			],
+		],
+	]),
 	['ms-modal-width', [['width', '--ms-modal-width']]],
 	['ms-modal-max-width-sm', [['max-width', '--ms-modal-max-width-sm']]],
 	['ms-modal-max-width-md', [['max-width', '--ms-modal-max-width-md']]],
