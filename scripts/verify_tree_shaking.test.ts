@@ -18,6 +18,7 @@ function buildChunk(
 	return {
 		exports: ['Button'],
 		imports: ['react', 'react/jsx-runtime', 'clsx'],
+		moduleIds: ['/lib/dist/components/button/button.js'],
 		gzipBytes: 2700,
 		...overrides,
 	};
@@ -82,4 +83,47 @@ test('should allow a dependency that the entry does not forbid', () => {
 	const chunk = buildChunk({ imports: ['react-call'] });
 
 	expect(findTreeShakingProblems(chunk, expectation)).toEqual([]);
+});
+
+test('should report a component folder the bundle must not pull', () => {
+	const problems = findTreeShakingProblems(
+		buildChunk({
+			moduleIds: [
+				'/lib/dist/components/button/button.js',
+				'/lib/dist/components/shared/radius.js',
+				'/lib/dist/components/modal/modal.js',
+			],
+		}),
+		{ ...EXPECTATION, allowedComponentDirectories: ['button', 'shared'] }
+	);
+
+	expect(problems).toEqual([
+		'Button: the bundle holds modules of components/modal, which it must not pull.',
+	]);
+});
+
+test('should accept a bundle that only holds the allowed component folders', () => {
+	const problems = findTreeShakingProblems(
+		buildChunk({
+			moduleIds: [
+				'/lib/dist/components/button/button.js',
+				'/lib/dist/components/ui_provider/use_component_defaults.js',
+			],
+		}),
+		{
+			...EXPECTATION,
+			allowedComponentDirectories: ['button', 'ui_provider'],
+		}
+	);
+
+	expect(problems).toEqual([]);
+});
+
+test('should not restrict the component folders when none are allowed explicitly', () => {
+	const problems = findTreeShakingProblems(
+		buildChunk({ moduleIds: ['/lib/dist/components/modal/modal.js'] }),
+		EXPECTATION
+	);
+
+	expect(problems).toEqual([]);
 });

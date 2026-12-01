@@ -7,6 +7,7 @@ import { build } from 'vite';
 export type ChunkDescription = {
 	readonly exports: readonly string[];
 	readonly imports: readonly string[];
+	readonly moduleIds: readonly string[];
 	readonly gzipBytes: number;
 };
 
@@ -14,6 +15,8 @@ type EntryExpectation = {
 	readonly exportName: string;
 	readonly maximumGzipBytes: number;
 	readonly forbiddenDependencies: readonly string[];
+	/** When set, the bundle may only hold modules of these `components/` folders: another component's folder means its code leaked in. */
+	readonly allowedComponentDirectories?: readonly string[];
 };
 
 const LIBRARY_ENTRY_PATH = path.resolve('dist/index.js');
@@ -26,6 +29,8 @@ const CONTROL_DEPENDENCY = STATE_DEPENDENCY;
 const BUTTON_MAXIMUM_GZIP_BYTES = 5400;
 const BADGE_MAXIMUM_GZIP_BYTES = 2500;
 const MODAL_MAXIMUM_GZIP_BYTES = 13400;
+const COMPONENT_DIRECTORY_PATTERN = /[\\/]components[\\/]([^\\/]+)[\\/]/;
+const BUTTON_COMPONENT_DIRECTORIES = ['button', 'shared', 'ui_provider'];
 const ALL_HEAVY_DEPENDENCIES = [
 	STATE_DEPENDENCY,
 	CALL_DEPENDENCY,
@@ -36,6 +41,7 @@ const TREE_SHAKEN_ENTRIES: readonly EntryExpectation[] = [
 		exportName: 'Button',
 		maximumGzipBytes: BUTTON_MAXIMUM_GZIP_BYTES,
 		forbiddenDependencies: ALL_HEAVY_DEPENDENCIES,
+		allowedComponentDirectories: BUTTON_COMPONENT_DIRECTORIES,
 	},
 	{
 		exportName: 'Badge',
@@ -56,11 +62,26 @@ function isImportOf(importedModule: string, packageName: string): boolean {
 	);
 }
 
+function listComponentDirectories(
+	moduleIds: readonly string[]
+): readonly string[] {
+	const directories = moduleIds.flatMap((moduleId) => {
+		const directory = COMPONENT_DIRECTORY_PATTERN.exec(moduleId)?.[1];
+		return directory ? [directory] : [];
+	});
+	return Array.from(new Set(directories));
+}
+
 export function findTreeShakingProblems(
 	chunk: ChunkDescription,
 	expectation: Readonly<EntryExpectation>
 ): readonly string[] {
-	const { exportName, maximumGzipBytes, forbiddenDependencies } = expectation;
+	const {
+		exportName,
+		maximumGzipBytes,
+		forbiddenDependencies,
+		allowedComponentDirectories,
+	} = expectation;
 	const problems: string[] = [];
 
 	if (!chunk.exports.includes(exportName)) {
@@ -72,6 +93,12 @@ export function findTreeShakingProblems(
 				`${exportName}: the bundle imports '${dependency}', so unused components are not tree-shaken.`
 			);
 		}
+	}
+	for (const directory of listComponentDirectories(chunk.moduleIds)) {
+		if (allowedComponentDirectories?.includes(directory) !== false) continue;
+		problems.push(
+			`${exportName}: the bundle holds modules of components/${directory}, which it must not pull.`
+		);
 	}
 	if (chunk.gzipBytes > maximumGzipBytes) {
 		problems.push(
@@ -131,6 +158,7 @@ async function bundleExport(exportName: string): Promise<ChunkDescription> {
 		return {
 			exports: chunk.exports,
 			imports: chunk.imports,
+			moduleIds: Object.keys(chunk.modules),
 			gzipBytes: gzipSync(chunk.code).length,
 		};
 	} finally {
