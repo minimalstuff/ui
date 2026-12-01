@@ -35,8 +35,14 @@ class UnsupportedPseudoElementError extends Error {
 	readonly code = 'E_UNSUPPORTED_PSEUDO_ELEMENT';
 }
 
+/**
+ * A declaration the browser dropped as invalid does not take part in the
+ * cascade. A custom property is never invalid at parse time, yet the browser
+ * flags one written with `!important` as not parsed, so it is kept.
+ */
 function isActive(property: CdpProperty): boolean {
-	return property.disabled !== true && property.parsedOk !== false;
+	if (property.disabled === true) return false;
+	return property.parsedOk !== false || property.name.startsWith('--');
 }
 
 /** The declarations the author wrote: the browser appends their expansion after them, which is left out. */

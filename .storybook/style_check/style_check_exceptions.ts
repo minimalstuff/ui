@@ -14,14 +14,7 @@ type SlotException = {
  * under the probe theme although they are not an admitted constant of
  * spec 9.1. One entry per selector and property, one reason each.
  */
-const DECLARATION_EXCEPTIONS: readonly DeclarationException[] = [
-	{
-		selector: '.ms-side-panel-layout-xl',
-		property: '--un-shadow',
-		reason:
-			'PENDING: the story passes the consumer class !shadow-2xl, which wins; the browser did not list that rule among the matches of the element, so the cascade cannot be confirmed',
-	},
-];
+const DECLARATION_EXCEPTIONS: readonly DeclarationException[] = [];
 
 type SlotStoryException = {
 	readonly storyFileSuffix: string;

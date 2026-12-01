@@ -117,4 +117,21 @@ describe('listLibraryDeclarations', () => {
 
 		expect(declarations.map(({ property }) => property)).toEqual(['padding']);
 	});
+
+	test('should keep a custom property the browser flags as not parsed because of !important', () => {
+		const declarations = listFor([
+			buildMatch(LIBRARY_SHEET, '.ms-a', [authored('--un-shadow', 'var(--x)')]),
+			buildMatch(APP_SHEET, '.app', [
+				{
+					name: '--un-shadow',
+					value: '0 0 red !important',
+					text: '--un-shadow:0 0 red !important;',
+					important: true,
+					parsedOk: false,
+				},
+			]),
+		]);
+
+		expect(declarations.map(({ isWinner }) => isWinner)).toEqual([false]);
+	});
 });
