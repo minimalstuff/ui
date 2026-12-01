@@ -1,12 +1,12 @@
 import clsx from 'clsx';
 import { useState } from 'react';
 
-import {
-	BUTTON_COLOR_TOKENS,
-	type ButtonColor,
-} from '#components/shared/button_styles';
-import { getRadiusClass, type Radius } from '#components/shared/radius';
+import { type AvatarDefaults } from '#components/avatar/avatar_defaults';
+import { BUTTON_COLOR_TOKENS } from '#components/shared/button_styles';
+import { getRadiusClass } from '#components/shared/radius';
 import { type ControlSize } from '#components/shared/sizes';
+import { slotAttribute } from '#components/shared/ui_slot';
+import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 
 export type { ButtonColor as AvatarColor } from '#components/shared/button_styles';
 
@@ -21,16 +21,12 @@ const SIZE_CLASSES: Record<AvatarSize, string> = {
 	lg: 'ms-h-12 ms-w-12 ms-text-xl',
 };
 
-export interface AvatarProps {
+export interface AvatarProps extends AvatarDefaults {
 	name: string;
 	src?: string;
-	size?: AvatarSize;
-	color?: ButtonColor;
-	/** Corner radius. Absent, it reads the `pill` family (`--ms-radius-pill`); a step reads `--ms-radius-<step>`. */
-	radius?: Radius;
-	unstyled?: boolean;
-	className?: string;
 }
+
+export type { AvatarDefaults } from '#components/avatar/avatar_defaults';
 
 // Segment by grapheme rather than slicing code units: `charAt(0)` cuts a
 // surrogate pair in half, and even iterating code points splits clusters
@@ -61,15 +57,16 @@ function deriveInitial(name: string): string {
  * starts with, and an empty circle for a blank string, rather than inventing
  * a placeholder identity.
  */
-export function Avatar({
-	name,
-	src,
-	size = 'sm',
-	color = 'primary',
-	radius,
-	unstyled = false,
-	className,
-}: Readonly<AvatarProps>) {
+export function Avatar(avatarProps: Readonly<AvatarProps>) {
+	const {
+		name,
+		src,
+		size = 'sm',
+		color = 'primary',
+		radius,
+		unstyled = false,
+		className,
+	} = useComponentDefaults('Avatar', avatarProps);
 	const [failedSource, setFailedSource] = useState<string | null>(null);
 	const isShowingImage = src !== undefined && src !== failedSource;
 	// An `img` role with no accessible name is an error, not a nameless
@@ -85,6 +82,7 @@ export function Avatar({
 			alt=""
 			onError={handleImageError}
 			className="ms-h-full ms-w-full ms-object-cover"
+			{...slotAttribute('avatar-image')}
 		/>
 	) : (
 		<span aria-hidden="true">{deriveInitial(name)}</span>
@@ -109,6 +107,7 @@ export function Avatar({
 					],
 				className
 			)}
+			{...slotAttribute('avatar')}
 		>
 			{content}
 		</span>

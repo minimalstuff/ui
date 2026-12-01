@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 
+import { type AlertDefaults } from '#components/alert/alert_defaults';
 import { AlertDismissButton } from '#components/alert/alert_dismiss_button';
 import {
 	ALERT_BUTTON_COLORS,
@@ -10,17 +11,15 @@ import {
 } from '#components/alert/alert_styles';
 import { type AlertTone } from '#components/alert/alert_tone';
 import { IconColorSlot } from '#components/shared/icon_color_slot';
-import { getPanelRadiusClass, type Radius } from '#components/shared/radius';
+import { getPanelRadiusClass } from '#components/shared/radius';
+import { slotAttribute } from '#components/shared/ui_slot';
+import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 import { useLabels } from '#components/ui_provider/use_labels';
 
 export type { AlertTone } from '#components/alert/alert_tone';
 
-export interface AlertProps extends Omit<
-	ComponentPropsWithRef<'div'>,
-	'title' | 'role'
-> {
-	/** Colour and default icon of the alert. Defaults to `'info'`. */
-	tone?: AlertTone;
+export interface AlertProps
+	extends Omit<ComponentPropsWithRef<'div'>, 'title' | 'role'>, AlertDefaults {
 	/**
 	 * Bold first line, rendered in a `<div>` and not a heading. For a real
 	 * section heading, pass an `<h2>` to `<h6>` element.
@@ -56,14 +55,9 @@ export interface AlertProps extends Omit<
 	 * through a toast or a live region of your own.
 	 */
 	role?: 'alert' | 'note';
-	/** Corner radius. `full` caps at `lg`. Absent, it reads the `panel` family (`--ms-radius-panel`). */
-	radius?: Radius;
-	/**
-	 * Strips surface, border, padding, radius, font size, tone colours and the
-	 * default icon. Keeps the layout, the bold title and the actions row.
-	 */
-	unstyled?: boolean;
 }
+
+export type { AlertDefaults } from '#components/alert/alert_defaults';
 
 function resolveIconClass({
 	icon,
@@ -79,19 +73,23 @@ function resolveIconClass({
 	return unstyled ? undefined : ALERT_DEFAULT_ICONS[tone];
 }
 
-export function Alert({
-	tone = 'info',
-	title,
-	icon,
-	children,
-	actions,
-	onDismiss,
-	dismissLabel,
-	radius,
-	unstyled = false,
-	className,
-	...props
-}: Readonly<AlertProps>) {
+export function Alert(alertProps: Readonly<AlertProps>) {
+	const {
+		tone = 'info',
+		title,
+		icon,
+		children,
+		actions,
+		onDismiss,
+		dismissLabel,
+		radius,
+		unstyled = false,
+		className,
+		titleClassName,
+		actionsClassName,
+		dismissButtonClassName,
+		...props
+	} = useComponentDefaults('Alert', alertProps);
 	const labels = useLabels();
 	const iconClass = resolveIconClass({ icon, tone, unstyled });
 
@@ -107,24 +105,42 @@ export function Alert({
 				className
 			)}
 			{...props}
+			{...slotAttribute('alert')}
 		>
 			{iconClass && (
 				<IconColorSlot
 					colorClassName={
 						!unstyled ? ALERT_ICON_COLOR_CLASSES[tone] : undefined
 					}
+					slot="alert-icon-color"
 				>
 					<span
 						aria-hidden="true"
 						className={clsx('ms-h-5 ms-w-5 ms-shrink-0', iconClass)}
+						{...slotAttribute('alert-icon')}
 					/>
 				</IconColorSlot>
 			)}
 			<div className="ms-min-w-0 ms-flex-1 ms-break-words">
-				{title && <div className="ms-font-semibold">{title}</div>}
+				{title && (
+					<div
+						className={clsx('ms-font-semibold', titleClassName)}
+						{...slotAttribute('alert-title')}
+					>
+						{title}
+					</div>
+				)}
 				{children}
 				{actions && (
-					<div className="ms-mt-2 ms-flex ms-flex-wrap ms-gap-2">{actions}</div>
+					<div
+						className={clsx(
+							'ms-mt-2 ms-flex ms-flex-wrap ms-gap-2',
+							actionsClassName
+						)}
+						{...slotAttribute('alert-actions')}
+					>
+						{actions}
+					</div>
 				)}
 			</div>
 			{onDismiss && (
@@ -133,6 +149,8 @@ export function Alert({
 					color={ALERT_BUTTON_COLORS[tone]}
 					radius={radius}
 					unstyled={unstyled}
+					className={dismissButtonClassName}
+					slotName="alert-dismiss"
 					onClick={onDismiss}
 				/>
 			)}

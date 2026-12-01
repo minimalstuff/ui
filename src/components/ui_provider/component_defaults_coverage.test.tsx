@@ -6,7 +6,10 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
+import { Alert } from '#components/alert/alert';
 import { AppBar } from '#components/app_bar/app_bar';
+import { Avatar } from '#components/avatar/avatar';
+import { Badge } from '#components/badge/badge';
 import { BottomSheet } from '#components/bottom_sheet/bottom_sheet';
 import { Button } from '#components/button/button';
 import { Card } from '#components/card/card';
@@ -17,8 +20,10 @@ import { Combobox } from '#components/combobox/combobox';
 import { ContextMenu } from '#components/context_menu/context_menu';
 import { CopyButton } from '#components/copy_button/copy_button';
 import { Drawer } from '#components/drawer/drawer';
+import { Highlight } from '#components/highlight/highlight';
 import { IconButton } from '#components/icon_button/icon_button';
 import { Input } from '#components/input/input';
+import { Kbd } from '#components/kbd/kbd';
 import { Menu } from '#components/menu/menu';
 import { MenuGroup } from '#components/menu_group/menu_group';
 import { MenuItem } from '#components/menu_item/menu_item';
@@ -33,6 +38,7 @@ import { Select } from '#components/select/select';
 import { installExitTransition } from '#components/shared/exit_test_style';
 import { type UISlotName } from '#components/shared/ui_slot';
 import { SidePanel } from '#components/side_panel/side_panel';
+import { Spinner } from '#components/spinner/spinner';
 import { SplitButton } from '#components/split_button/split_button';
 import { Switch } from '#components/switch/switch';
 import { TabBar } from '#components/tab_bar/tab_bar';
@@ -1440,6 +1446,205 @@ const ROWS: readonly ErasedRow[] = [
 			className: {
 				defaults: { ThemeToggle: { className: 'from-provider' } },
 				slot: 'theme-toggle',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'Alert',
+		mount: (defaults) =>
+			mountInProvider(
+				defaults,
+				<Alert title="Title" actions={<button>Go</button>} onDismiss={noop}>
+					Body
+				</Alert>
+			),
+		checks: {
+			tone: {
+				defaults: { Alert: { tone: 'danger' } },
+				slot: 'alert',
+				hasClasses: ['ms-border-danger-border'],
+			},
+			radius: {
+				defaults: { Alert: { radius: 'none' } },
+				slot: 'alert',
+				hasClasses: ['ms-rounded-none'],
+			},
+			unstyled: {
+				defaults: { Alert: { unstyled: true } },
+				slot: 'alert',
+				lacksClasses: ['ms-scheme'],
+			},
+			className: {
+				defaults: { Alert: { className: 'from-provider' } },
+				slot: 'alert',
+				hasClasses: ['from-provider'],
+			},
+			titleClassName: {
+				defaults: { Alert: { titleClassName: 'from-provider' } },
+				slot: 'alert-title',
+				hasClasses: ['from-provider'],
+			},
+			actionsClassName: {
+				defaults: { Alert: { actionsClassName: 'from-provider' } },
+				slot: 'alert-actions',
+				hasClasses: ['from-provider'],
+			},
+			dismissButtonClassName: {
+				defaults: { Alert: { dismissButtonClassName: 'from-provider' } },
+				slot: 'alert-dismiss',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'Avatar',
+		mount: (defaults) => mountInProvider(defaults, <Avatar name="Ada" />),
+		checks: {
+			size: {
+				defaults: { Avatar: { size: 'lg' } },
+				slot: 'avatar',
+				hasClasses: ['ms-h-12'],
+			},
+			color: {
+				defaults: { Avatar: { color: 'danger' } },
+				slot: 'avatar',
+				hasClasses: ['ms-bg-danger'],
+			},
+			radius: {
+				defaults: { Avatar: { radius: 'none' } },
+				slot: 'avatar',
+				hasClasses: ['ms-rounded-none'],
+			},
+			unstyled: {
+				defaults: { Avatar: { unstyled: true } },
+				slot: 'avatar',
+				lacksClasses: ['ms-scheme'],
+			},
+			className: {
+				defaults: { Avatar: { className: 'from-provider' } },
+				slot: 'avatar',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'Badge',
+		mount: (defaults) => mountInProvider(defaults, <Badge>New</Badge>),
+		checks: {
+			color: {
+				defaults: { Badge: { color: 'danger' } },
+				slot: 'badge',
+				hasClasses: ['ms-text-danger-ink'],
+			},
+			variant: {
+				defaults: { Badge: { variant: 'solid' } },
+				slot: 'badge',
+				hasClasses: ['ms-bg-primary'],
+			},
+			size: {
+				defaults: { Badge: { size: 'lg' } },
+				slot: 'badge',
+				hasClasses: ['ms-text-lg'],
+			},
+			radius: {
+				defaults: { Badge: { radius: 'none' } },
+				slot: 'badge',
+				hasClasses: ['ms-rounded-none'],
+			},
+			unstyled: {
+				defaults: { Badge: { unstyled: true } },
+				slot: 'badge',
+				lacksClasses: ['ms-scheme'],
+			},
+			className: {
+				defaults: { Badge: { className: 'from-provider' } },
+				slot: 'badge',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'Highlight',
+		mount: (defaults) =>
+			mountInProvider(
+				defaults,
+				<Highlight text="Hello world" ranges={[0, 5]} />
+			),
+		checks: {
+			radius: {
+				defaults: { Highlight: { radius: 'none' } },
+				slot: 'highlight-mark',
+				hasClasses: ['ms-rounded-none'],
+			},
+			unstyled: {
+				defaults: { Highlight: { unstyled: true } },
+				slot: 'highlight-mark',
+				lacksClasses: ['ms-bg-highlight'],
+			},
+			markClassName: {
+				defaults: { Highlight: { markClassName: 'from-provider' } },
+				slot: 'highlight-mark',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'Kbd',
+		mount: (defaults) => mountInProvider(defaults, <Kbd>K</Kbd>),
+		checks: {
+			size: {
+				defaults: { Kbd: { size: 'lg' } },
+				slot: 'kbd',
+				hasClasses: ['ms-px-3'],
+			},
+			radius: {
+				defaults: { Kbd: { radius: 'none' } },
+				slot: 'kbd',
+				hasClasses: ['ms-rounded-none'],
+			},
+			unstyled: {
+				defaults: { Kbd: { unstyled: true } },
+				slot: 'kbd',
+				lacksClasses: ['ms-kbd'],
+			},
+			className: {
+				defaults: { Kbd: { className: 'from-provider' } },
+				slot: 'kbd',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'Spinner',
+		mount: async (defaults) => {
+			mountInProvider(defaults, <Spinner label="Wait" />);
+			await screen.findByText('Wait');
+		},
+		checks: {
+			size: {
+				defaults: { Spinner: { size: 'lg' } },
+				slot: 'spinner',
+				hasClasses: ['ms-text-base'],
+			},
+			unstyled: {
+				defaults: { Spinner: { unstyled: true } },
+				slot: 'spinner',
+				lacksClasses: ['ms-inline-flex'],
+			},
+			className: {
+				defaults: { Spinner: { className: 'from-provider' } },
+				slot: 'spinner',
+				hasClasses: ['from-provider'],
+			},
+			iconClassName: {
+				defaults: { Spinner: { iconClassName: 'from-provider' } },
+				slot: 'spinner-icon',
+				hasClasses: ['from-provider'],
+			},
+			labelClassName: {
+				defaults: { Spinner: { labelClassName: 'from-provider' } },
+				slot: 'spinner-label',
 				hasClasses: ['from-provider'],
 			},
 		},

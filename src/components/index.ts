@@ -1,4 +1,9 @@
-export { Alert, type AlertProps, type AlertTone } from './alert/alert';
+export {
+	Alert,
+	type AlertDefaults,
+	type AlertProps,
+	type AlertTone,
+} from './alert/alert';
 export {
 	AppBar,
 	type AppBarDefaults,
@@ -7,12 +12,14 @@ export {
 export {
 	Avatar,
 	type AvatarColor,
+	type AvatarDefaults,
 	type AvatarProps,
 	type AvatarSize,
 } from './avatar/avatar';
 export {
 	Badge,
 	type BadgeColor,
+	type BadgeDefaults,
 	type BadgeProps,
 	type BadgeSize,
 	type BadgeVariant,
@@ -71,7 +78,11 @@ export {
 	type CopyButtonDefaults,
 	type CopyButtonProps,
 } from './copy_button/copy_button';
-export { Highlight, type HighlightProps } from './highlight/highlight';
+export {
+	Highlight,
+	type HighlightDefaults,
+	type HighlightProps,
+} from './highlight/highlight';
 export {
 	type HighlightSegment,
 	splitIntoHighlightSegments,
@@ -97,7 +108,7 @@ export {
 } from './icon_button/icon_button';
 export { Input, type InputDefaults, type InputProps } from './input/input';
 export { BASE_INPUT_STYLES } from './shared/field_styles';
-export { Kbd, type KbdProps, type KbdSize } from './kbd/kbd';
+export { Kbd, type KbdDefaults, type KbdProps, type KbdSize } from './kbd/kbd';
 export {
 	Menu,
 	type MenuAlign,
@@ -179,7 +190,11 @@ export {
 	type SplitButtonDefaults,
 	type SplitButtonProps,
 } from './split_button/split_button';
-export { Spinner, type SpinnerProps } from './spinner/spinner';
+export {
+	Spinner,
+	type SpinnerDefaults,
+	type SpinnerProps,
+} from './spinner/spinner';
 export { Switch, type SwitchDefaults, type SwitchProps } from './switch/switch';
 export {
 	TabBar,

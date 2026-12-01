@@ -17,6 +17,11 @@ const HTML_ELEMENT = 'HTML element name';
  */
 const KNOWN_NON_CLASS_LITERALS: readonly KnownNonClassLiteral[] = [
 	{
+		filePath: 'src/components/badge/badge_defaults.ts',
+		value: 'outline',
+		reason: VARIANT_VALUE,
+	},
+	{
 		filePath: 'src/components/checkbox/checkbox_defaults.ts',
 		value: 'inline',
 		reason: VARIANT_VALUE,

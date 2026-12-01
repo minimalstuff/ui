@@ -3,7 +3,10 @@ import '@testing-library/jest-dom/vitest';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, test } from 'vitest';
 
+import { Alert } from '#components/alert/alert';
 import { AppBar } from '#components/app_bar/app_bar';
+import { Avatar } from '#components/avatar/avatar';
+import { Badge } from '#components/badge/badge';
 import { BottomSheet } from '#components/bottom_sheet/bottom_sheet';
 import { Button } from '#components/button/button';
 import { Card } from '#components/card/card';
@@ -14,8 +17,10 @@ import { Combobox } from '#components/combobox/combobox';
 import { ContextMenu } from '#components/context_menu/context_menu';
 import { CopyButton } from '#components/copy_button/copy_button';
 import { Drawer } from '#components/drawer/drawer';
+import { Highlight } from '#components/highlight/highlight';
 import { IconButton } from '#components/icon_button/icon_button';
 import { Input } from '#components/input/input';
+import { Kbd } from '#components/kbd/kbd';
 import { Menu } from '#components/menu/menu';
 import { MenuGroup } from '#components/menu_group/menu_group';
 import { MenuItem } from '#components/menu_item/menu_item';
@@ -30,6 +35,7 @@ import { Select } from '#components/select/select';
 import { installExitTransition } from '#components/shared/exit_test_style';
 import { UI_SLOT_NAMES } from '#components/shared/ui_slot';
 import { SidePanel } from '#components/side_panel/side_panel';
+import { Spinner } from '#components/spinner/spinner';
 import { SplitButton } from '#components/split_button/split_button';
 import { Switch } from '#components/switch/switch';
 import { TabBar } from '#components/tab_bar/tab_bar';
@@ -302,6 +308,24 @@ describe('data-ms-slot', () => {
 				<ThemeToggle />
 			</>
 		);
+
+		expect(recordRenderedSlotNames()).toBeGreaterThan(0);
+	});
+
+	test('should name the parts of the alert, the avatar, the badge, the highlight, the key and the spinner', async () => {
+		render(
+			<>
+				<Alert title="Title" actions={<button>Go</button>} onDismiss={noop}>
+					Body
+				</Alert>
+				<Avatar name="Ada" src="/ada.png" />
+				<Badge>New</Badge>
+				<Highlight text="Hello world" ranges={[0, 5]} />
+				<Kbd>K</Kbd>
+				<Spinner label="Wait" />
+			</>
+		);
+		await screen.findByText('Wait');
 
 		expect(recordRenderedSlotNames()).toBeGreaterThan(0);
 	});

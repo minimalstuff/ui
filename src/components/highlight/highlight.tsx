@@ -1,29 +1,20 @@
 import clsx from 'clsx';
 
-import { getRadiusClass, type Radius } from '#components/shared/radius';
+import { type HighlightDefaults } from '#components/highlight/highlight_defaults';
+import { getRadiusClass } from '#components/shared/radius';
+import { slotAttribute } from '#components/shared/ui_slot';
+import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 import {
 	type HighlightSegment,
 	splitIntoHighlightSegments,
 } from '#lib/split_into_highlight_segments';
 
-export interface HighlightProps {
+export interface HighlightProps extends HighlightDefaults {
 	text: string;
 	ranges: readonly number[];
-	/**
-	 * Corner radius of each `<mark>`. Absent, it reads the `mark` family
-	 * (`--ms-radius-mark`). Ignored when `unstyled` is set.
-	 */
-	radius?: Radius;
-	/**
-	 * Removes the library's classes from each `<mark>` (radius, background and
-	 * text colours). `radius` then has no effect. Matches then rely on
-	 * `markClassName` (or the browser's default `<mark>` style) to stay visible,
-	 * so a consumer who resets `mark` styles must style `markClassName`.
-	 */
-	unstyled?: boolean;
-	/** Applied to every `<mark>`, whether or not `unstyled` is set. */
-	markClassName?: string;
 }
+
+export type { HighlightDefaults } from '#components/highlight/highlight_defaults';
 
 const MARK_CLASSES =
 	'ms-scheme ms-font-base ms-bg-highlight ms-text-on-highlight';
@@ -48,13 +39,14 @@ function positionHighlightSegments(
 	});
 }
 
-export function Highlight({
-	text,
-	ranges,
-	radius,
-	unstyled = false,
-	markClassName,
-}: Readonly<HighlightProps>) {
+export function Highlight(highlightProps: Readonly<HighlightProps>) {
+	const {
+		text,
+		ranges,
+		radius,
+		unstyled = false,
+		markClassName,
+	} = useComponentDefaults('Highlight', highlightProps);
 	const segments = splitIntoHighlightSegments(text, ranges);
 	const positionedSegments = positionHighlightSegments(segments);
 
@@ -68,6 +60,7 @@ export function Highlight({
 							!unstyled && [getRadiusClass(radius, 'mark'), MARK_CLASSES],
 							markClassName
 						)}
+						{...slotAttribute('highlight-mark')}
 					>
 						{segment.text}
 					</mark>

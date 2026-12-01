@@ -1,6 +1,9 @@
 import { describe, expect, expectTypeOf, test } from 'vitest';
 
+import { type AlertProps } from '#components/alert/alert';
 import { type AppBarProps } from '#components/app_bar/app_bar';
+import { type AvatarProps } from '#components/avatar/avatar';
+import { type BadgeProps } from '#components/badge/badge';
 import { type BottomSheetProps } from '#components/bottom_sheet/bottom_sheet';
 import { type ButtonProps } from '#components/button/button_base';
 import { type ButtonDefaults } from '#components/button/button_defaults';
@@ -12,8 +15,10 @@ import { type ComboboxProps } from '#components/combobox/combobox';
 import { type ContextMenuProps } from '#components/context_menu/context_menu';
 import { type CopyButtonProps } from '#components/copy_button/copy_button';
 import { type DrawerProps } from '#components/drawer/drawer';
+import { type HighlightProps } from '#components/highlight/highlight';
 import { type IconButtonProps } from '#components/icon_button/icon_button';
 import { type InputProps } from '#components/input/input';
+import { type KbdProps } from '#components/kbd/kbd';
 import { type MenuProps } from '#components/menu/menu';
 import { type MenuGroupProps } from '#components/menu_group/menu_group';
 import { type MenuSeparatorProps } from '#components/menu_separator/menu_separator';
@@ -24,6 +29,7 @@ import { type PopoverProps } from '#components/popover/popover';
 import { type RadioOptionsProps } from '#components/radio_options/radio_options';
 import { type SelectProps } from '#components/select/select';
 import { type SidePanelProps } from '#components/side_panel/side_panel';
+import { type SpinnerProps } from '#components/spinner/spinner';
 import { type SplitButtonProps } from '#components/split_button/split_button';
 import { type SwitchProps } from '#components/switch/switch';
 import { type TabBarProps } from '#components/tab_bar/tab_bar';
@@ -198,6 +204,24 @@ describe('UIComponentDefaults', () => {
 		>();
 		expectTypeOf<ThemeToggleProps>().toExtend<
 			NonNullable<UIComponentDefaults['ThemeToggle']>
+		>();
+		expectTypeOf<AlertProps>().toExtend<
+			NonNullable<UIComponentDefaults['Alert']>
+		>();
+		expectTypeOf<AvatarProps>().toExtend<
+			NonNullable<UIComponentDefaults['Avatar']>
+		>();
+		expectTypeOf<BadgeProps>().toExtend<
+			NonNullable<UIComponentDefaults['Badge']>
+		>();
+		expectTypeOf<HighlightProps>().toExtend<
+			NonNullable<UIComponentDefaults['Highlight']>
+		>();
+		expectTypeOf<KbdProps>().toExtend<
+			NonNullable<UIComponentDefaults['Kbd']>
+		>();
+		expectTypeOf<SpinnerProps>().toExtend<
+			NonNullable<UIComponentDefaults['Spinner']>
 		>();
 		expectTypeOf<TooltipProps>().toExtend<
 			NonNullable<UIComponentDefaults['Tooltip']>

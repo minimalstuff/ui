@@ -1,4 +1,7 @@
+import { type AlertDefaults } from '#components/alert/alert_defaults';
 import { type AppBarDefaults } from '#components/app_bar/app_bar_defaults';
+import { type AvatarDefaults } from '#components/avatar/avatar_defaults';
+import { type BadgeDefaults } from '#components/badge/badge_defaults';
 import { type BottomSheetDefaults } from '#components/bottom_sheet/bottom_sheet_defaults';
 import { type ButtonDefaults } from '#components/button/button_defaults';
 import { type CardDefaults } from '#components/card/card_defaults';
@@ -9,8 +12,10 @@ import { type ComboboxDefaults } from '#components/combobox/combobox_defaults';
 import { type ContextMenuDefaults } from '#components/context_menu/context_menu_defaults';
 import { type CopyButtonDefaults } from '#components/copy_button/copy_button_defaults';
 import { type DrawerDefaults } from '#components/drawer/drawer_defaults';
+import { type HighlightDefaults } from '#components/highlight/highlight_defaults';
 import { type IconButtonDefaults } from '#components/icon_button/icon_button_defaults';
 import { type InputDefaults } from '#components/input/input_defaults';
+import { type KbdDefaults } from '#components/kbd/kbd_defaults';
 import { type MenuDefaults } from '#components/menu/menu_defaults';
 import { type MenuGroupDefaults } from '#components/menu_group/menu_group_defaults';
 import { type MenuItemDefaults } from '#components/menu_item/menu_item_defaults';
@@ -22,6 +27,7 @@ import { type PopoverDefaults } from '#components/popover/popover_defaults';
 import { type RadioOptionsDefaults } from '#components/radio_options/radio_options_defaults';
 import { type SelectDefaults } from '#components/select/select_defaults';
 import { type SidePanelDefaults } from '#components/side_panel/side_panel_defaults';
+import { type SpinnerDefaults } from '#components/spinner/spinner_defaults';
 import { type SplitButtonDefaults } from '#components/split_button/split_button_defaults';
 import { type SwitchDefaults } from '#components/switch/switch_defaults';
 import { type TabBarDefaults } from '#components/tab_bar/tab_bar_defaults';
@@ -40,6 +46,12 @@ import { type TooltipDefaults } from '#components/tooltip/tooltip_defaults';
  * `as const satisfies UIComponentDefaults`.
  */
 export type UIComponentDefaults = {
+	Spinner?: SpinnerDefaults;
+	Kbd?: KbdDefaults;
+	Highlight?: HighlightDefaults;
+	Badge?: BadgeDefaults;
+	Avatar?: AvatarDefaults;
+	Alert?: AlertDefaults;
 	ThemeToggle?: ThemeToggleDefaults;
 	TabBarLink?: TabBarLinkDefaults;
 	TabBar?: TabBarDefaults;

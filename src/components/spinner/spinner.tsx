@@ -2,6 +2,9 @@ import clsx from 'clsx';
 import { useEffect, useState, type ComponentPropsWithRef } from 'react';
 
 import { type ControlSize } from '#components/shared/sizes';
+import { slotAttribute } from '#components/shared/ui_slot';
+import { type SpinnerDefaults } from '#components/spinner/spinner_defaults';
+import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 import { useLabels } from '#components/ui_provider/use_labels';
 
 const ANNOUNCEMENT_DELAY = 0;
@@ -24,14 +27,11 @@ const ICON_SIZE_CLASSES: Record<ControlSize, string> = {
 };
 
 export type SpinnerProps = Omit<ComponentPropsWithRef<'span'>, 'children'> & {
-	size?: ControlSize;
 	/** Visible text next to the icon. Without it, `labels.loading` is announced instead. */
 	label?: string;
-	/** Strips the built-in layout, text size and icon size; size the icon with `iconClassName`. */
-	unstyled?: boolean;
-	iconClassName?: string;
-	labelClassName?: string;
-};
+} & SpinnerDefaults;
+
+export type { SpinnerDefaults } from '#components/spinner/spinner_defaults';
 
 /**
  * A loading indicator exposed as a `role="status"` live region. It uses the
@@ -52,7 +52,7 @@ export function Spinner(spinnerProps: Readonly<SpinnerProps>) {
 		iconClassName,
 		labelClassName,
 		...rest
-	} = spinnerProps;
+	} = useComponentDefaults<typeof spinnerProps>('Spinner', spinnerProps);
 	const labels = useLabels();
 	const [isAnnounced, setIsAnnounced] = useState(false);
 
@@ -75,6 +75,7 @@ export function Spinner(spinnerProps: Readonly<SpinnerProps>) {
 				!unstyled && [ROOT_CLASSES, SIZE_CLASSES[size]],
 				className
 			)}
+			{...slotAttribute('spinner')}
 		>
 			<span
 				className={clsx(
@@ -82,13 +83,18 @@ export function Spinner(spinnerProps: Readonly<SpinnerProps>) {
 					iconClasses
 				)}
 				aria-hidden="true"
+				{...slotAttribute('spinner-icon')}
 			/>
 			<span
 				className={clsx('ms-icon-loading ms-spinner-static', iconClasses)}
 				aria-hidden="true"
+				{...slotAttribute('spinner-icon')}
 			/>
 			{isAnnounced && (
-				<span className={label === undefined ? 'ms-sr-only' : labelClassName}>
+				<span
+					className={label === undefined ? 'ms-sr-only' : labelClassName}
+					{...slotAttribute('spinner-label')}
+				>
 					{text}
 				</span>
 			)}
