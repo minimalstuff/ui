@@ -1,0 +1,119 @@
+/*
+ * Compact and angular: tight spacing, almost square corners, strong borders,
+ * hard shadows, a monospace face and quick motion.
+ *
+ * Load derive.css before this sheet: it computes every hover, soft tint and
+ * text colour from the base colours below. Only sources (--ms-light-*,
+ * --ms-dark-*) and tokens without a mode are set, all on :root.
+ */
+:root {
+	/* Colours, light mode */
+	--ms-light-color-primary: oklch(47% 0.2 285);
+	--ms-light-color-on-primary: oklch(100% 0 0);
+	--ms-light-color-neutral: oklch(92% 0.006 260);
+	--ms-light-color-on-neutral: oklch(22% 0.02 260);
+	--ms-light-color-info: oklch(46% 0.12 235);
+	--ms-light-color-on-info: oklch(100% 0 0);
+	--ms-light-color-danger: oklch(49% 0.21 27);
+	--ms-light-color-on-danger: oklch(100% 0 0);
+	--ms-light-color-success: oklch(45% 0.12 150);
+	--ms-light-color-on-success: oklch(100% 0 0);
+	--ms-light-color-warning: oklch(48% 0.1 70);
+	--ms-light-color-on-warning: oklch(100% 0 0);
+	--ms-light-color-surface: oklch(100% 0 0);
+	--ms-light-color-surface-overlay: oklch(96.5% 0.004 260);
+	--ms-light-color-surface-inverse: oklch(20% 0.02 260);
+	--ms-light-color-on-surface-inverse: oklch(98% 0.004 260);
+	--ms-light-color-ink: oklch(20% 0.02 260);
+	--ms-light-color-border: oklch(38% 0.025 260);
+	--ms-light-color-focus: oklch(50% 0.22 285);
+	--ms-light-color-selected: oklch(47% 0.2 285);
+	--ms-light-color-on-selected: oklch(100% 0 0);
+	--ms-light-color-highlight: oklch(90% 0.16 100);
+	--ms-light-color-on-highlight: oklch(20% 0.02 260);
+	--ms-light-color-backdrop: oklch(15% 0.02 260 / 70%);
+
+	/* Colours, dark mode */
+	--ms-dark-color-primary: oklch(52% 0.2 285);
+	--ms-dark-color-on-primary: oklch(100% 0 0);
+	--ms-dark-color-neutral: oklch(36% 0.012 260);
+	--ms-dark-color-on-neutral: oklch(96% 0.006 260);
+	--ms-dark-color-info: oklch(48% 0.12 235);
+	--ms-dark-color-on-info: oklch(100% 0 0);
+	--ms-dark-color-danger: oklch(52% 0.21 27);
+	--ms-dark-color-on-danger: oklch(100% 0 0);
+	--ms-dark-color-success: oklch(46% 0.12 150);
+	--ms-dark-color-on-success: oklch(100% 0 0);
+	--ms-dark-color-warning: oklch(50% 0.1 70);
+	--ms-dark-color-on-warning: oklch(100% 0 0);
+	--ms-dark-color-surface: oklch(21% 0.014 260);
+	--ms-dark-color-surface-overlay: oklch(16% 0.012 260);
+	--ms-dark-color-surface-inverse: oklch(96% 0.006 260);
+	--ms-dark-color-on-surface-inverse: oklch(18% 0.014 260);
+	--ms-dark-color-ink: oklch(96% 0.006 260);
+	--ms-dark-color-border: oklch(58% 0.03 260);
+	--ms-dark-color-focus: oklch(72% 0.17 285);
+	--ms-dark-color-selected: oklch(60% 0.2 285);
+	--ms-dark-color-on-selected: oklch(14% 0.02 260);
+	--ms-dark-color-highlight: oklch(52% 0.11 100);
+	--ms-dark-color-on-highlight: oklch(97% 0.04 100);
+	--ms-dark-color-backdrop: oklch(8% 0.01 260 / 75%);
+
+	/* Radii: almost square, and the pill shapes follow */
+	--ms-radius-sm: 0;
+	--ms-radius-md: 0.125rem;
+	--ms-radius-lg: 0.1875rem;
+	--ms-radius-xl: 0.25rem;
+	--ms-radius-pill: var(--ms-radius-md);
+
+	/* Borders and focus: heavier lines */
+	--ms-border-width: 2px;
+	--ms-border-width-thick: 3px;
+	--ms-focus-width: 3px;
+	--ms-focus-offset-width: 1px;
+
+	/* Shadows: hard offsets, no blur */
+	--ms-light-shadow-raised: 2px 2px 0 0 oklch(20% 0.02 260);
+	--ms-dark-shadow-raised: 2px 2px 0 0 oklch(0% 0 0);
+	--ms-light-shadow-floating: 4px 4px 0 0 oklch(20% 0.02 260);
+	--ms-dark-shadow-floating: 4px 4px 0 0 oklch(0% 0 0);
+	--ms-light-shadow-dialog: 8px 8px 0 0 oklch(20% 0.02 260);
+	--ms-dark-shadow-dialog: 8px 8px 0 0 oklch(0% 0 0);
+
+	/* Typography: monospace, small and tight */
+	--ms-font-family:
+		ui-monospace, 'JetBrains Mono', 'Cascadia Mono', Menlo, monospace;
+	--ms-heading-font-weight: 700;
+	--ms-heading-letter-spacing: 0;
+	--ms-font-size-sm: 0.8125rem;
+	--ms-line-height-sm: 1.125rem;
+	--ms-font-size-base: 0.875rem;
+	--ms-line-height-base: 1.25rem;
+
+	/* Density: tight */
+	--ms-spacing: 0.1875rem;
+
+	/* Motion: quick and without overshoot */
+	--ms-duration-instant: 0ms;
+	--ms-duration-fast: 80ms;
+	--ms-duration-normal: 110ms;
+	--ms-duration-slow: 140ms;
+	--ms-enter-scale: 0.99;
+	--ms-enter-offset: 0.125rem;
+
+	/* Effects: nothing translucent or blurred */
+	--ms-backdrop-filter: none;
+	--ms-floating-backdrop-filter: none;
+	--ms-disabled-opacity: 0.4;
+	--ms-press-scale: 1;
+
+	/* Icons: a heavy square-ended cross */
+	--ms-icon-close: url("data:image/svg+xml;utf8,%3Csvg viewBox='0 0 24 24' width='1em' height='1em' xmlns='http://www.w3.org/2000/svg' %3E%3Cpath d='M4 4l16 16M20 4L4 20' fill='none' stroke='currentColor' stroke-width='3.2' stroke-linecap='square'/%3E%3C/svg%3E");
+
+	/* Hooks of single components */
+	--ms-dialog-border-width: var(--ms-border-width);
+	--ms-dialog-border-color: var(--ms-color-border);
+	--ms-kbd-text-transform: none;
+	--ms-button-font-weight: var(--ms-font-weight-semibold);
+	--ms-card-border-color: var(--ms-color-border);
+}

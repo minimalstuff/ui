@@ -20,9 +20,9 @@ export function getContrastRatio(
 	first: Readonly<OklabColor>,
 	second: Readonly<OklabColor>
 ): number {
-	const [lighter, darker] = [
-		getRelativeLuminance(first),
-		getRelativeLuminance(second),
-	].toSorted((left, right) => right - left);
+	const firstLuminance = getRelativeLuminance(first);
+	const secondLuminance = getRelativeLuminance(second);
+	const lighter = Math.max(firstLuminance, secondLuminance);
+	const darker = Math.min(firstLuminance, secondLuminance);
 	return (lighter + FLARE) / (darker + FLARE);
 }

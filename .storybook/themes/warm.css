@@ -1,0 +1,118 @@
+/*
+ * Warm and round: cream surfaces, terracotta accents, large radii, soft
+ * shadows, a serif for headings and slow, gentle motion.
+ *
+ * Load derive.css before this sheet: it computes every hover, soft tint and
+ * text colour from the base colours below. Only sources (--ms-light-*,
+ * --ms-dark-*) and tokens without a mode are set, all on :root.
+ */
+:root {
+	/* Colours, light mode */
+	--ms-light-color-primary: oklch(50% 0.15 40);
+	--ms-light-color-on-primary: oklch(99% 0.01 80);
+	--ms-light-color-neutral: oklch(91% 0.025 80);
+	--ms-light-color-on-neutral: oklch(28% 0.03 50);
+	--ms-light-color-info: oklch(48% 0.09 215);
+	--ms-light-color-on-info: oklch(99% 0.01 80);
+	--ms-light-color-danger: oklch(50% 0.18 25);
+	--ms-light-color-on-danger: oklch(99% 0.01 80);
+	--ms-light-color-success: oklch(46% 0.11 150);
+	--ms-light-color-on-success: oklch(99% 0.01 80);
+	--ms-light-color-warning: oklch(50% 0.1 75);
+	--ms-light-color-on-warning: oklch(99% 0.01 80);
+	--ms-light-color-surface: oklch(99.4% 0.006 80);
+	--ms-light-color-surface-overlay: oklch(97.6% 0.014 80);
+	--ms-light-color-surface-inverse: oklch(30% 0.03 50);
+	--ms-light-color-on-surface-inverse: oklch(97% 0.012 80);
+	--ms-light-color-ink: oklch(27% 0.03 50);
+	--ms-light-color-border: oklch(88% 0.025 80);
+	--ms-light-color-focus: oklch(55% 0.16 45);
+	--ms-light-color-selected: oklch(50% 0.15 40);
+	--ms-light-color-on-selected: oklch(99% 0.01 80);
+	--ms-light-color-highlight: oklch(89% 0.12 90);
+	--ms-light-color-on-highlight: oklch(30% 0.06 80);
+	--ms-light-color-backdrop: oklch(25% 0.03 50 / 55%);
+
+	/* Colours, dark mode */
+	--ms-dark-color-primary: oklch(52% 0.15 40);
+	--ms-dark-color-on-primary: oklch(99% 0.01 80);
+	--ms-dark-color-neutral: oklch(40% 0.025 60);
+	--ms-dark-color-on-neutral: oklch(95% 0.012 80);
+	--ms-dark-color-info: oklch(48% 0.09 215);
+	--ms-dark-color-on-info: oklch(99% 0.01 80);
+	--ms-dark-color-danger: oklch(52% 0.18 25);
+	--ms-dark-color-on-danger: oklch(99% 0.01 80);
+	--ms-dark-color-success: oklch(46% 0.11 150);
+	--ms-dark-color-on-success: oklch(99% 0.01 80);
+	--ms-dark-color-warning: oklch(50% 0.1 75);
+	--ms-dark-color-on-warning: oklch(99% 0.01 80);
+	--ms-dark-color-surface: oklch(27% 0.016 55);
+	--ms-dark-color-surface-overlay: oklch(21% 0.014 55);
+	--ms-dark-color-surface-inverse: oklch(94% 0.014 80);
+	--ms-dark-color-on-surface-inverse: oklch(24% 0.02 55);
+	--ms-dark-color-ink: oklch(94% 0.014 80);
+	--ms-dark-color-border: oklch(37% 0.022 60);
+	--ms-dark-color-focus: oklch(68% 0.14 50);
+	--ms-dark-color-selected: oklch(64% 0.14 42);
+	--ms-dark-color-on-selected: oklch(14% 0.02 55);
+	--ms-dark-color-highlight: oklch(50% 0.09 85);
+	--ms-dark-color-on-highlight: oklch(96% 0.04 90);
+	--ms-dark-color-backdrop: oklch(12% 0.02 55 / 65%);
+
+	/* Radii: a rounder scale, and families that sit higher on it */
+	--ms-radius-sm: 0.5rem;
+	--ms-radius-md: 0.75rem;
+	--ms-radius-lg: 1rem;
+	--ms-radius-xl: 1.5rem;
+	--ms-radius-control: var(--ms-radius-lg);
+	--ms-radius-selector: var(--ms-radius-md);
+	--ms-radius-dialog: 1.75rem;
+
+	/* Shadows, soft and tinted by the surface they fall on */
+	--ms-light-shadow-raised: 0 2px 6px rgb(120 70 30 / 0.14);
+	--ms-dark-shadow-raised: 0 2px 6px rgb(0 0 0 / 0.5);
+	--ms-light-shadow-floating:
+		0 14px 34px -8px rgb(120 70 30 / 0.2), 0 3px 8px rgb(120 70 30 / 0.08);
+	--ms-dark-shadow-floating:
+		0 14px 34px -8px rgb(0 0 0 / 0.6), 0 3px 8px rgb(0 0 0 / 0.3);
+	--ms-light-shadow-dialog: 0 32px 80px -20px rgb(90 50 20 / 0.38);
+	--ms-dark-shadow-dialog: 0 32px 80px -20px rgb(0 0 0 / 0.75);
+
+	/* Typography */
+	--ms-font-family: ui-rounded, 'SF Pro Rounded', Nunito, system-ui, sans-serif;
+	--ms-heading-font-family:
+		Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+	--ms-heading-font-weight: var(--ms-font-weight-semibold);
+	--ms-heading-font-size: var(--ms-font-size-lg);
+	--ms-heading-line-height: var(--ms-line-height-lg);
+	--ms-heading-letter-spacing: 0;
+	--ms-font-size-base: 1.0625rem;
+	--ms-line-height-base: 1.625rem;
+
+	/* Density: a little more air, and a comfortable touch target */
+	--ms-spacing: 0.28rem;
+	--ms-control-min-height: 2.75rem;
+
+	/* Motion: slower, with a long ease out */
+	--ms-duration-instant: 120ms;
+	--ms-duration-fast: 240ms;
+	--ms-duration-normal: 320ms;
+	--ms-duration-slow: 400ms;
+	--ms-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+	--ms-enter-scale: 0.9;
+	--ms-enter-offset: 0.5rem;
+
+	/* Effects */
+	--ms-backdrop-filter: blur(6px);
+	--ms-floating-backdrop-filter: blur(14px);
+	--ms-disabled-opacity: 0.45;
+	--ms-press-scale: 0.97;
+
+	/* Icons: a round check */
+	--ms-icon-check: url("data:image/svg+xml;utf8,%3Csvg viewBox='0 0 24 24' width='1em' height='1em' xmlns='http://www.w3.org/2000/svg' %3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+	/* Hooks of single components */
+	--ms-kbd-radius: var(--ms-radius-md);
+	--ms-card-border-color: transparent;
+	--ms-modal-max-width-md: 34rem;
+}
