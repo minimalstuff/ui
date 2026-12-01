@@ -136,9 +136,12 @@ test('should report a property that is not classified', async () => {
 });
 
 test('should report a literal style value, and accept the same constant as a hook fallback', async () => {
-	const css = `.ms-a{color:#123456}\n.ms-b{text-transform:uppercase}\n.ms-c{text-transform:var(--ms-spacing,uppercase)}`;
+	const context = buildContext({
+		manifestNames: new Set(['--ms-spacing', '--ms-kbd-text-transform']),
+	});
+	const css = `.ms-a{color:#123456}\n.ms-b{text-transform:uppercase}\n.ms-c{text-transform:var(--ms-kbd-text-transform,uppercase)}`;
 
-	expect(await check(css)).toEqual([
+	expect(await check(css, context)).toEqual([
 		{ rule: 'style-literal', subject: '.ms-a { color: #123456 } (color)' },
 		{
 			rule: 'style-literal',
@@ -169,5 +172,32 @@ test('should accept a hook read with a fallback', async () => {
 			'.ms-card{background-color:var(--ms-card-bg,var(--ms-spacing))}',
 			context
 		)
+	).toEqual([]);
+});
+
+test('should report a hook fallback that is a free style value', async () => {
+	const css = `.ms-a{color:var(--ms-spacing,#123456)}\n.ms-b{opacity:var(--ms-toast-timer-opacity,.4)}\n.ms-c{opacity:var(--ms-spacing,.3)}\n.ms-d{padding:var(--ms-spacing,calc(var(--ms-spacing) * 2))}`;
+
+	const violations = await check(css);
+
+	expect(
+		violations.filter(({ rule }) => rule === 'hook-fallback-literal')
+	).toEqual([
+		{
+			rule: 'hook-fallback-literal',
+			subject: '.ms-a { color: var(--ms-spacing, #123456) } (color)',
+		},
+		{
+			rule: 'hook-fallback-literal',
+			subject: '.ms-c { opacity: var(--ms-spacing, .3) } (effect)',
+		},
+	]);
+});
+
+test('should not check the fallback of a structural property', async () => {
+	const css = `.ms-a{z-index:var(--ms-spacing,40)}`;
+
+	expect(
+		(await check(css)).filter(({ rule }) => rule === 'hook-fallback-literal')
 	).toEqual([]);
 });

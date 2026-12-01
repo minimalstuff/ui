@@ -27,9 +27,9 @@ const STYLESHEET_PATH = 'dist/minimalstuff-ui.css';
 const UN_PROPERTY_SNAPSHOT_PATH = 'scripts/un_property_snapshot.json';
 const DETAILS_FLAG = '--details';
 const UPDATE_SNAPSHOT_FLAG = '--update-snapshot';
-/** The stylesheet size with the component hooks (93.02 KB, 14.37 KB gzipped) plus about 1.5 %. The hooks added 4.3 KB to the 88.75 KB before them: every hook utility spells its fallback out (a token, or a spacing step), and the modal widths and the kbd font sizes come in one rule per size. */
+/** The stylesheet size with the component hooks (92.89 KB, 14.35 KB gzipped) plus about 1.5 %. The hooks added 4.1 KB to the 88.75 KB before them: every hook utility spells its fallback out (a token, or a spacing step), and the modal widths and the kbd font sizes come in one rule per size. */
 const STYLESHEET_BUDGET = {
-	maximumRawBytes: 94_400,
+	maximumRawBytes: 94_300,
 	maximumGzipBytes: 14_600,
 };
 
@@ -50,6 +50,8 @@ const RULE_EXPLANATIONS: Readonly<Record<StyleTokenRule, string>> = {
 		'a default unprefixed presetWind4 generates the same class name',
 	'unclassified-property':
 		'a property is not in scripts/style_property_classes.ts',
+	'hook-fallback-literal':
+		'the fallback of a hook is a free style value, not a token expression or an admitted constant (scripts/hook_fallback_exceptions.ts lists the justified ones)',
 	'style-literal':
 		'a declaration holds a literal style value instead of a token',
 };

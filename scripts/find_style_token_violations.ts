@@ -4,9 +4,14 @@ import type {
 } from '#node-scripts/collect_stylesheet_facts.ts';
 import { isComponentDimension } from '#node-scripts/component_dimensions.ts';
 import { findStaticClassViolations } from '#node-scripts/find_static_class_violations.ts';
+import { isHookFallbackException } from '#node-scripts/hook_fallback_exceptions.ts';
 import { isStyleValueAllowed } from '#node-scripts/is_style_value_allowed.ts';
+import { listHookFallbacks } from '#node-scripts/list_hook_fallbacks.ts';
 import { splitClassToken } from '#node-scripts/split_class_token.ts';
-import { classifyProperty } from '#node-scripts/style_property_classes.ts';
+import {
+	classifyProperty,
+	type StylePropertyClass,
+} from '#node-scripts/style_property_classes.ts';
 
 export type StyleTokenRule =
 	| 'foreign-variable'
@@ -18,7 +23,8 @@ export type StyleTokenRule =
 	| 'unprefixed-keyframes'
 	| 'default-wind4-collision'
 	| 'unclassified-property'
-	| 'style-literal';
+	| 'style-literal'
+	| 'hook-fallback-literal';
 
 export type StyleTokenViolation = {
 	readonly rule: StyleTokenRule;
@@ -181,6 +187,37 @@ function findPropertyViolations(
 	return violations;
 }
 
+function isFallbackAllowed(
+	propertyClass: StylePropertyClass,
+	hook: string,
+	fallback: string
+): boolean {
+	return (
+		isStyleValueAllowed(propertyClass, fallback) ||
+		isComponentDimension(propertyClass, fallback) ||
+		isHookFallbackException(hook, propertyClass, fallback)
+	);
+}
+
+function findFallbackViolations(
+	facts: Readonly<StylesheetFacts>
+): StyleTokenViolation[] {
+	const violations: StyleTokenViolation[] = [];
+	for (const declaration of facts.declarations) {
+		if (!declaration.isStyledByClass) continue;
+		const propertyClass = classifyProperty(declaration.property);
+		if (propertyClass === undefined || propertyClass === 'structure') continue;
+		for (const { hook, fallback } of listHookFallbacks(declaration.value)) {
+			if (isFallbackAllowed(propertyClass, hook, fallback)) continue;
+			violations.push({
+				rule: 'hook-fallback-literal',
+				subject: `${declaration.selector} { ${declaration.property}: var(${hook}, ${fallback}) } (${propertyClass})`,
+			});
+		}
+	}
+	return violations;
+}
+
 /**
  * The rules of spec 9.1 on the built stylesheet: only `--ms-*` and `--un-*`
  * variables, every read declared (`--un-*` registered, `--ms-*` in the
@@ -197,5 +234,6 @@ export async function findStyleTokenViolations(
 		...findUnreadHooks(facts, context),
 		...(await findClassViolations(facts, context)),
 		...findPropertyViolations(facts),
+		...findFallbackViolations(facts),
 	];
 }
