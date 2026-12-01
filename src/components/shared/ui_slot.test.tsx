@@ -110,6 +110,7 @@ describe('data-ms-slot', () => {
 					]}
 				/>
 				<Input
+					required
 					label="Name"
 					description="Your name"
 					error="Required"
@@ -136,6 +137,7 @@ describe('data-ms-slot', () => {
 		render(
 			<>
 				<Textarea
+					required
 					label="Notes"
 					description="Free text"
 					error="Required"
@@ -143,6 +145,7 @@ describe('data-ms-slot', () => {
 					maxLength={20}
 				/>
 				<Select
+					required
 					label="Fruit"
 					description="Pick one"
 					error="Required"
@@ -196,6 +199,7 @@ describe('data-ms-slot', () => {
 		render(
 			<>
 				<Combobox
+					required
 					label="Fruit"
 					description="Pick"
 					error="Required"
@@ -203,6 +207,7 @@ describe('data-ms-slot', () => {
 					defaultValue="a"
 				/>
 				<MultiCombobox
+					required
 					label="Fruits"
 					description="Pick"
 					error="Required"

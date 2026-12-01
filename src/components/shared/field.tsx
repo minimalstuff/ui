@@ -3,10 +3,8 @@ import type { ReactNode } from 'react';
 
 import { FieldDescription } from '#components/shared/field_description';
 import { FieldError } from '#components/shared/field_error';
-import {
-	FIELD_LABEL_TEXT,
-	FIELD_REQUIRED_MARK,
-} from '#components/shared/field_styles';
+import { FIELD_LABEL_TEXT } from '#components/shared/field_styles';
+import { RequiredMark } from '#components/shared/required_mark';
 import { slotAttribute } from '#components/shared/ui_slot';
 
 /** The field components that name the slots of their `Field`: its parts are `<prefix>-label`, `-description` and `-error`. */
@@ -64,9 +62,7 @@ export const Field = ({
 				>
 					{label}
 					{required && (
-						<span className={FIELD_REQUIRED_MARK} aria-hidden="true">
-							*
-						</span>
+						<RequiredMark slot={slotPrefix && `${slotPrefix}-required`} />
 					)}
 				</label>
 			) : (
@@ -76,9 +72,7 @@ export const Field = ({
 				>
 					{label}
 					{required && (
-						<span className={FIELD_REQUIRED_MARK} aria-hidden="true">
-							*
-						</span>
+						<RequiredMark slot={slotPrefix && `${slotPrefix}-required`} />
 					)}
 				</span>
 			))}

@@ -36,6 +36,7 @@ export function TabPanel({
 			<div
 				key={contentKey}
 				className={clsx(isAnimated && 'ms-tabs-panel-inner')}
+				{...slotAttribute('tabs-panel-inner')}
 			>
 				{children}
 			</div>

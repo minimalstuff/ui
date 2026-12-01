@@ -55,7 +55,10 @@ export function CardHeader({
 			className={clsx(HEADER_MARGIN_CLASSES[size], className)}
 			{...slotAttribute('card-header')}
 		>
-			<div className="ms-flex ms-items-center ms-justify-between ms-gap-4">
+			<div
+				className="ms-flex ms-items-center ms-justify-between ms-gap-4"
+				{...slotAttribute('card-header-row')}
+			>
 				<Heading
 					id={titleId}
 					className={clsx(

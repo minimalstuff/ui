@@ -168,6 +168,7 @@ export function Switch(switchProps: Readonly<SwitchProps>) {
 						aria-label={ariaLabel}
 						aria-labelledby={ariaLabelledBy}
 						{...props}
+						{...slotAttribute('switch-input')}
 					/>
 					<span
 						className={clsx(

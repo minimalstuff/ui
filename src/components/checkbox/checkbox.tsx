@@ -263,6 +263,7 @@ export function Checkbox(checkboxProps: Readonly<CheckboxProps>) {
 						aria-label={ariaLabel}
 						aria-labelledby={ariaLabelledBy}
 						{...props}
+						{...slotAttribute('checkbox-input')}
 					/>
 					<span
 						{...slotAttribute('checkbox-box')}
