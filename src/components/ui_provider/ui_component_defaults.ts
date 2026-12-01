@@ -43,8 +43,10 @@ import { type TooltipDefaults } from '#components/tooltip/tooltip_defaults';
  * The defaults `UIProvider` applies per component, keyed by the exported name
  * of the component. Each entry lists the appearance and layout props of that
  * component (`ButtonDefaults`...) and nothing else: no content, state,
- * handler, identity, ARIA or label. Declare an object with
- * `as const satisfies UIComponentDefaults`.
+ * handler, identity, ARIA or label. Every value is a primitive (a string, a
+ * number or a boolean): the provider compares entries one by one, so an object
+ * or a function would make every render look like a change. Declare an object
+ * with `as const satisfies UIComponentDefaults`.
  */
 export type UIComponentDefaults = {
 	Toaster?: ToasterDefaults;

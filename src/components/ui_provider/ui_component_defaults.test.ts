@@ -111,6 +111,18 @@ describe('UIComponentDefaults', () => {
 		expect(unknown).toBeDefined();
 	});
 
+	test('should hold primitive values only in every entry', () => {
+		type EntryValue = {
+			[Name in keyof UIComponentDefaults]-?: NonNullable<
+				UIComponentDefaults[Name]
+			>[keyof NonNullable<UIComponentDefaults[Name]>];
+		}[keyof UIComponentDefaults];
+
+		expectTypeOf<EntryValue>().toExtend<
+			string | number | boolean | undefined
+		>();
+	});
+
 	test('should keep the props of every component assignable to its defaults', () => {
 		expectTypeOf<ButtonProps>().toExtend<
 			NonNullable<UIComponentDefaults['Button']>

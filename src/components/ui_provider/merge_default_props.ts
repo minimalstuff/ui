@@ -4,19 +4,15 @@ import { isClassPropName } from '#components/ui_provider/class_prop_name';
 
 type PropRecord = Readonly<Record<string, unknown>>;
 
-function listEntries(source: object): [string, unknown][] {
-	return Object.entries(source);
-}
-
 function collectCorrections(
 	defaults: PropRecord,
 	overrides: object
 ): Record<string, unknown> {
 	const corrections: Record<string, unknown> = {};
 
-	for (const [propName, overrideValue] of listEntries(overrides)) {
-		const defaultValue = defaults[propName];
+	for (const [propName, defaultValue] of Object.entries(defaults)) {
 		if (defaultValue === undefined) continue;
+		const overrideValue: unknown = Reflect.get(overrides, propName);
 		if (overrideValue === undefined) {
 			corrections[propName] = defaultValue;
 			continue;
