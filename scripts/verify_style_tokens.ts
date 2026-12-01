@@ -27,10 +27,10 @@ const STYLESHEET_PATH = 'dist/minimalstuff-ui.css';
 const UN_PROPERTY_SNAPSHOT_PATH = 'scripts/un_property_snapshot.json';
 const DETAILS_FLAG = '--details';
 const UPDATE_SNAPSHOT_FLAG = '--update-snapshot';
-/** The stylesheet size with the radius families, the width rules, the icon table and the dialog hooks (90.15 KB, 13.92 KB gzipped) plus about 1.5 %. */
+/** The stylesheet size with the component hooks (92.99 KB, 14.36 KB gzipped) plus about 1.5 %. The hooks added 4.2 KB to the 88.75 KB before them: every hook utility spells its fallback out (a token, or a spacing step), and the modal widths and the kbd font sizes come in one rule per size. */
 const STYLESHEET_BUDGET = {
-	maximumRawBytes: 93_000,
-	maximumGzipBytes: 14_700,
+	maximumRawBytes: 94_400,
+	maximumGzipBytes: 14_600,
 };
 
 const RULE_EXPLANATIONS: Readonly<Record<StyleTokenRule, string>> = {

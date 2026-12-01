@@ -21,6 +21,9 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 - Card hooks: `Card` reads `--ms-card-bg`, `--ms-card-border-color` and `--ms-card-backdrop-filter` (`none` by default, so a card is not the containing block of its `position: fixed` descendants until you set a filter).
 - Kbd hooks: `Kbd` reads `--ms-kbd-bg`, `--ms-kbd-color`, `--ms-kbd-border-color`, `--ms-kbd-border-width`, `--ms-kbd-font-size`, `--ms-kbd-font-weight`, `--ms-kbd-radius` (used while the `radius` prop is absent), `--ms-kbd-text-transform` (`uppercase`; `none` keeps the case of the label) and `--ms-kbd-font-family` (the monospace font of the reset).
 - `Kbd` forwards the native attributes of `<kbd>` and its `ref`, `aria-hidden` and `id` included.
+- `--ms-button-font-weight` (medium) sets the font weight of every button.
+- ThemeToggle hooks: `--ms-theme-toggle-light-color`, `--ms-theme-toggle-dark-color` and `--ms-theme-toggle-system-color` colour the icon of each mode (warning, muted text and primary text by default).
+- `--ms-split-button-quiet-divider-opacity` (25 %) sets the divider of a ghost or subtle `SplitButton`; the solid one keeps `--ms-divider-opacity`.
 
 ### Changed
 

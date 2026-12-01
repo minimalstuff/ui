@@ -14,9 +14,9 @@ import { useThemeStore } from '#stores/theme_store/theme_store';
 import { type Theme } from '#types/theme';
 
 const THEME_ICON_CLASSES: Record<Theme, string> = {
-	light: 'ms-icon-theme-light ms-text-warning-ink',
-	dark: 'ms-icon-theme-dark ms-text-ink-muted',
-	system: 'ms-icon-theme-system ms-text-primary-ink',
+	light: 'ms-icon-theme-light ms-theme-toggle-light',
+	dark: 'ms-icon-theme-dark ms-theme-toggle-dark',
+	system: 'ms-icon-theme-system ms-theme-toggle-system',
 };
 
 const UNSTYLED_THEME_ICON_CLASSES: Record<Theme, string> = {

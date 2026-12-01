@@ -68,7 +68,7 @@ export function buildButtonClassName(
 		!unstyled && [
 			'ms-scheme ms-font-base',
 			BUTTON_INTERACTIVE_CLASSES,
-			'ms-gap-2 ms-font-medium ms-border',
+			'ms-gap-2 ms-button-font-weight ms-border',
 			CONTROL_MIN_HEIGHT,
 			getRadiusClass(radius, radiusFamily),
 			SIZE_CLASSES[size],

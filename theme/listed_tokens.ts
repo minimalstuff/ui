@@ -272,6 +272,43 @@ const LISTED_TOKEN_DEFINITIONS: readonly ListedTokenDefinition[] = [
 			'Font family of a key: the monospace font of the reset unless set.',
 	},
 	{
+		name: '--ms-button-font-weight',
+		kind: 'hook',
+		component:
+			'Button, IconButton, SplitButton, CopyButton and the buttons of ConfirmModal and Toaster',
+		fallback: 'var(--ms-font-weight-medium)',
+		description: 'Font weight of a button.',
+	},
+	{
+		name: '--ms-theme-toggle-light-color',
+		kind: 'hook',
+		component: 'ThemeToggle',
+		fallback: 'var(--ms-color-warning-ink)',
+		description: 'Colour of the icon of a ThemeToggle in light mode.',
+	},
+	{
+		name: '--ms-theme-toggle-dark-color',
+		kind: 'hook',
+		component: 'ThemeToggle',
+		fallback: 'var(--ms-color-ink-muted)',
+		description: 'Colour of the icon of a ThemeToggle in dark mode.',
+	},
+	{
+		name: '--ms-theme-toggle-system-color',
+		kind: 'hook',
+		component: 'ThemeToggle',
+		fallback: 'var(--ms-color-primary-ink)',
+		description: 'Colour of the icon of a ThemeToggle that follows the system.',
+	},
+	{
+		name: '--ms-split-button-quiet-divider-opacity',
+		kind: 'hook',
+		component: 'SplitButton',
+		fallback: '25%',
+		description:
+			'Share of the text colour kept by the divider between the two halves of a ghost or subtle SplitButton (the solid divider reads --ms-divider-opacity).',
+	},
+	{
 		name: '--ms-keyboard-inset',
 		kind: 'runtime',
 		component: 'BottomSheet',
