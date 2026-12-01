@@ -111,6 +111,31 @@ const HOOK_RULE_DEFINITIONS: readonly HookRuleDefinition[] = [
 			['backdrop-filter', '--ms-card-backdrop-filter'],
 		],
 	],
+	[
+		'ms-kbd',
+		[
+			['background-color', '--ms-kbd-bg'],
+			['color', '--ms-kbd-color'],
+			['border-width', '--ms-kbd-border-width'],
+			['border-color', '--ms-kbd-border-color'],
+			['font-family', '--ms-kbd-font-family'],
+			['font-weight', '--ms-kbd-font-weight'],
+			['text-transform', '--ms-kbd-text-transform'],
+		],
+	],
+	['ms-kbd-radius', [['border-radius', '--ms-kbd-radius']]],
+	[
+		'ms-kbd-text-xs',
+		[['font-size', '--ms-kbd-font-size', 'var(--ms-font-size-xs)']],
+	],
+	[
+		'ms-kbd-text-sm',
+		[['font-size', '--ms-kbd-font-size', 'var(--ms-font-size-sm)']],
+	],
+	[
+		'ms-kbd-text-base',
+		[['font-size', '--ms-kbd-font-size', 'var(--ms-font-size-base)']],
+	],
 	['ms-modal-width', [['width', '--ms-modal-width']]],
 	['ms-modal-max-width-sm', [['max-width', '--ms-modal-max-width-sm']]],
 	['ms-modal-max-width-md', [['max-width', '--ms-modal-max-width-md']]],

@@ -19,6 +19,8 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 - Modal hooks: `--ms-modal-width` (100%; `fit-content` sizes one dialog to its content, set on the panel through `panelClassName`), `--ms-modal-max-width-sm`, `-md`, `-lg` and `-xl` (one per size), and `--ms-modal-max-height`. The `xl` width is no longer capped by a fixed `max-w-4xl`: it is the hook, 56rem by default.
 - Floating surface hooks: `Menu`, `ContextMenu`, `Popover`, `Combobox`, `MultiCombobox` and the toasts read `--ms-floating-bg` and `--ms-floating-border-color` (also the dividers inside a menu and a `MultiCombobox` list). A toast paints its tone over `--ms-floating-bg`, so only the translucent fills of dark mode let it through, and it keeps the border colour of its tone until `--ms-floating-border-color` is set.
 - Card hooks: `Card` reads `--ms-card-bg`, `--ms-card-border-color` and `--ms-card-backdrop-filter` (`none` by default, so a card is not the containing block of its `position: fixed` descendants until you set a filter).
+- Kbd hooks: `Kbd` reads `--ms-kbd-bg`, `--ms-kbd-color`, `--ms-kbd-border-color`, `--ms-kbd-border-width`, `--ms-kbd-font-size`, `--ms-kbd-font-weight`, `--ms-kbd-radius` (used while the `radius` prop is absent), `--ms-kbd-text-transform` (`uppercase`; `none` keeps the case of the label) and `--ms-kbd-font-family` (the monospace font of the reset).
+- `Kbd` forwards the native attributes of `<kbd>` and its `ref`, `aria-hidden` and `id` included.
 
 ### Changed
 

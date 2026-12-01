@@ -5,7 +5,6 @@ import type {
 import { isComponentDimension } from '#node-scripts/component_dimensions.ts';
 import { findStaticClassViolations } from '#node-scripts/find_static_class_violations.ts';
 import { isStyleValueAllowed } from '#node-scripts/is_style_value_allowed.ts';
-import { isPendingPhase4Literal } from '#node-scripts/pending_phase_4_literals.ts';
 import { splitClassToken } from '#node-scripts/split_class_token.ts';
 import { classifyProperty } from '#node-scripts/style_property_classes.ts';
 
@@ -171,7 +170,6 @@ function findPropertyViolations(
 			violations.push({ rule: 'unclassified-property', subject: property });
 		} else if (
 			!isStyleValueAllowed(propertyClass, value) &&
-			!isPendingPhase4Literal(propertyClass, value) &&
 			!isComponentDimension(propertyClass, value)
 		) {
 			violations.push({

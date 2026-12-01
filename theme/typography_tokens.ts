@@ -10,7 +10,7 @@ const TYPOGRAPHY_DEFINITIONS: readonly TypographyDefinition[] = [
 	[
 		'--ms-font-family',
 		'inherit',
-		'Font family of every component and surface. It inherits the font of the page by default; Kbd keeps its monospace font until its own hook.',
+		'Font family of every component and surface. It inherits the font of the page by default; Kbd keeps its monospace font, which --ms-kbd-font-family sets.',
 	],
 	[
 		'--ms-heading-font-family',

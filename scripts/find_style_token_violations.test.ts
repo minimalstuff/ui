@@ -135,11 +135,15 @@ test('should report a property that is not classified', async () => {
 	]);
 });
 
-test('should report a literal style value, and accept a pending phase 3 one', async () => {
-	const css = `.ms-a{color:#123456}\n.ms-b{text-transform:uppercase}`;
+test('should report a literal style value, and accept the same constant as a hook fallback', async () => {
+	const css = `.ms-a{color:#123456}\n.ms-b{text-transform:uppercase}\n.ms-c{text-transform:var(--ms-spacing,uppercase)}`;
 
 	expect(await check(css)).toEqual([
 		{ rule: 'style-literal', subject: '.ms-a { color: #123456 } (color)' },
+		{
+			rule: 'style-literal',
+			subject: '.ms-b { text-transform: uppercase } (typography)',
+		},
 	]);
 });
 

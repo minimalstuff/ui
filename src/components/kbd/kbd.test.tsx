@@ -1,6 +1,7 @@
 import '@testing-library/jest-dom/vitest';
 
 import { render, screen } from '@testing-library/react';
+import { createRef } from 'react';
 import { describe, expect, test } from 'vitest';
 
 import { Kbd } from '#components/kbd/kbd';
@@ -19,21 +20,44 @@ describe('Kbd', () => {
 
 	test('applies default size', () => {
 		render(<Kbd>Ctrl</Kbd>);
-		expect(screen.getByText('Ctrl')).toHaveClass('ms-text-xs', 'ms-px-2');
+		expect(screen.getByText('Ctrl')).toHaveClass('ms-kbd-text-xs', 'ms-px-2');
 	});
 
 	test('applies size classes', () => {
 		render(<Kbd size="lg">Ctrl</Kbd>);
-		expect(screen.getByText('Ctrl')).toHaveClass('ms-text-base', 'ms-px-3');
+		expect(screen.getByText('Ctrl')).toHaveClass('ms-kbd-text-base', 'ms-px-3');
 	});
 
-	test('unstyled drops the default box styling', () => {
+	test('unstyled drops the hooks and keeps the size', () => {
 		render(<Kbd unstyled>Ctrl</Kbd>);
-		expect(screen.getByText('Ctrl')).not.toHaveClass('ms-bg-neutral-soft');
+		const kbd = screen.getByText('Ctrl');
+		expect(kbd).not.toHaveClass('ms-kbd', 'ms-kbd-radius', 'ms-kbd-text-xs');
+		expect(kbd).toHaveClass('ms-px-2', 'ms-text-xs');
+	});
+
+	test('reads the radius hook when the radius prop is absent', () => {
+		render(<Kbd>Ctrl</Kbd>);
+		expect(screen.getByText('Ctrl')).toHaveClass('ms-kbd', 'ms-kbd-radius');
 	});
 
 	test('applies radius class', () => {
 		render(<Kbd radius="full">Ctrl</Kbd>);
-		expect(screen.getByText('Ctrl')).toHaveClass('ms-rounded-full');
+		const kbd = screen.getByText('Ctrl');
+		expect(kbd).toHaveClass('ms-rounded-full');
+		expect(kbd).not.toHaveClass('ms-kbd-radius');
+	});
+
+	test('forwards the native attributes and the ref', () => {
+		const ref = createRef<HTMLElement>();
+		render(
+			<Kbd ref={ref} aria-hidden="true" id="shortcut" title="Shortcut">
+				K
+			</Kbd>
+		);
+		const kbd = screen.getByText('K');
+		expect(kbd).toHaveAttribute('aria-hidden', 'true');
+		expect(kbd).toHaveAttribute('id', 'shortcut');
+		expect(kbd).toHaveAttribute('title', 'Shortcut');
+		expect(ref.current).toBe(kbd);
 	});
 });
