@@ -33,7 +33,7 @@ export const styleThemeGlobalTypes = {
 	styleDerive: {
 		name: 'derive.css',
 		description:
-			'Whether derive.css loads with an example theme, which computes the hover, tint and text colours from its base colours',
+			'Whether derive.css loads with an example theme, which computes the hover, tint and text colours from its base colours. Without it an example theme leaves the derived colours stock, so mismatched colours are expected',
 		toolbar: {
 			title: 'derive.css',
 			icon: 'switchalt' as const,

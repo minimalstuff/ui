@@ -4,6 +4,8 @@ import type { ReferenceToken } from '#theme/reference/theme_reference_types.ts';
 
 type TokenTableProps = {
 	label: string;
+	/** The id of the heading of the section, which names the table. */
+	headingId: string;
 	tokens: readonly ReferenceToken[];
 	backdrops: Backdrops;
 };
@@ -11,11 +13,12 @@ type TokenTableProps = {
 /** The tokens of a section. The table scrolls inside its own region, which takes the keyboard focus so that it can be scrolled without a mouse. */
 export const TokenTable = ({
 	label,
+	headingId,
 	tokens,
 	backdrops,
 }: Readonly<TokenTableProps>) => (
 	<ScrollRegion label={`${label}, table of tokens`}>
-		<table className="theme-ref-table">
+		<table className="theme-ref-table" aria-labelledby={headingId}>
 			<thead>
 				<tr>
 					<th scope="col">Token</th>

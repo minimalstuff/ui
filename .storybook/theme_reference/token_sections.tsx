@@ -24,6 +24,7 @@ export const TokenSections = ({
 				</h3>
 				<TokenTable
 					label={section.label}
+					headingId={`${HEADING_ID_PREFIX}${section.id}`}
 					tokens={section.tokens}
 					backdrops={backdrops}
 				/>
