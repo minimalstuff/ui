@@ -23,7 +23,7 @@ export function App() {
 }
 ```
 
-The `@minimalstuff/ui/style.css` import is required for styles and icons to render. It can load before your app's own utilities (UnoCSS or Tailwind): component sizing does not depend on load order.
+The `@minimalstuff/ui/style.css` import is required for styles and icons to render. Load it before your app's own stylesheet, so your classes and tokens win over the library's (see [Theme](#theme)).
 
 ### Mount the providers
 
@@ -143,6 +143,77 @@ node --input-type=module -e "import { THEME_INIT_SCRIPT } from '@minimalstuff/ui
 
 The hash changes if a release changes the script: recompute it when you upgrade.
 
+### Theme
+
+A project gives the library its look with CSS custom properties (tokens) set in a stylesheet of its own. Without one, the library keeps its stock look. The full guide is [docs/theming.md](docs/theming.md); the Theme page of the Storybook lists every token and component hook. Moving an app from v5? Follow [docs/migration-v6.md](docs/migration-v6.md).
+
+**Write sources on `:root`, never resolved tokens.** A colour exists in three forms: `--ms-light-color-primary` and `--ms-dark-color-primary` are the sources a theme writes, and `--ms-color-primary` is the resolved token the components read, which the library points at the light or the dark source. A resolved token set on `:root` beats that switch and applies to both modes. Set resolved tokens only on a local element (see below).
+
+Load the stylesheets in this order, so your classes and tokens win:
+
+```tsx
+import '@minimalstuff/ui/style.css';
+import '@minimalstuff/ui/derive.css';
+import './app.css';
+```
+
+`derive.css` is optional (see below). Every class the library writes starts with `ms-`, and every variable with `--ms-`: do not name your own classes or variables that way (the logical margin utilities `ms-2` and `ms-auto` are fine, the library never defines them). Because the names no longer overlap, a class of yours passed through `className` beats the library's base styles.
+
+A minimal theme sets the base colours, light and dark, in `app.css`. A base left out keeps its stock value.
+
+```css
+:root {
+	--ms-light-color-primary: #0f766e;
+	--ms-dark-color-primary: #14b8a6;
+	--ms-light-color-on-primary: #ffffff;
+	--ms-dark-color-on-primary: #042f2e;
+	--ms-light-color-selected: #0f766e;
+	--ms-dark-color-selected: #14b8a6;
+	--ms-light-color-focus: #0d9488;
+	--ms-dark-color-focus: #2dd4bf;
+}
+```
+
+The 24 base colours are listed in [docs/theming.md](docs/theming.md#the-base-colours). Radius, borders, shadows, fonts, density, motion, effects and icons have tokens too, set the same way.
+
+`derive.css` recomputes the colours derived from a base (hover and pressed states, tinted fills, text and border colours, muted text, the scrollbar) from your base colours, in both modes. Without it, a theme that changes a base keeps the stock hover, pressed and tint colours, so set those by hand. It needs relative colour syntax (Chrome 119, Safari 18, Firefox 128): older browsers keep the stock derived colours.
+
+To theme part of the page, set resolved tokens on an element. With `derive.css`, add `data-ms-theme="primary"` (a space separated list of groups) so the colours derived from that token follow:
+
+```html
+<section class="promo" data-ms-theme="primary">…</section>
+```
+
+```css
+.promo {
+	--ms-color-primary: #7c3aed;
+	--ms-color-on-primary: #ffffff;
+}
+```
+
+A local token does not reach what the library portals out of the element (modals, menus, popovers, toasts, tooltips): see [docs/theming.md](docs/theming.md#theme-part-of-the-page).
+
+Three more ways to change one component:
+
+- **Component hooks** (`--ms-modal-width`, `--ms-kbd-bg`, `--ms-dialog-padding-x`...) are never declared: set them on `:root` or on one element.
+- **Slots**: each styled element carries `data-ms-slot`, so `[data-ms-slot="modal-panel"]` targets it in CSS. Slot names are public API.
+- **Provider defaults**: `UIProvider` takes `components`, the default props of a component type. A prop on the instance wins, and `className` props add up.
+
+```tsx
+import { UIProvider, type UIComponentDefaults } from '@minimalstuff/ui';
+
+const UI_COMPONENTS = {
+	Button: { size: 'sm' },
+	Modal: { phoneLayout: 'sheet' },
+} as const satisfies UIComponentDefaults;
+
+<UIProvider components={UI_COMPONENTS}>…</UIProvider>;
+```
+
+Entries hold only primitive values (strings, numbers, booleans). The parts the library builds inside another component (the close button of a `Modal`) follow their parent's entry, not the one of their own type. `useButtonClassName(options)` is `buttonClassName` with the `Button` defaults applied, for a link styled as a button. The details are in [docs/theming.md](docs/theming.md#set-default-props-with-uiprovider).
+
+An app that is only ever dark puts `class="dark"` on `<html>` by hand, calls neither `startThemeSync()` nor `THEME_INIT_SCRIPT`, and sets only the `--ms-dark-*` sources.
+
 ### Bottom sheets
 
 `BottomSheet` is a modal sheet attached to the bottom edge at every viewport width. Set its height per sheet with the `--ms-sheet-height` custom property (default `85svh`): `height="auto"` fits the content up to that height, `height="fixed"` uses exactly that height.
@@ -243,8 +314,8 @@ html {
 - **Purpose**: the components shared by my own apps, so each app stops re-implementing accessible dialogs, menus, fields and toasts.
 - **Users**: about fifteen apps of mine (Vite SPAs, AdonisJS + Inertia, TanStack Start), several with SSR. Anyone else may use it, but their needs do not drive the roadmap.
 - **Stakes**: an upgrade must not silently break a consumer (behaviour, SSR, dark mode), and an app must only pay for the components it imports.
-- **Non-goals**: being a general-purpose design system, theming beyond light and dark, supporting React before 19 or CommonJS.
-- **Hard constraints**: React 19, ESM only, UnoCSS (presetWind4) with one stylesheet, SSR-safe imports (no DOM access at module load), WCAG 2.2 AA behaviour (focus, keyboard, ARIA) without changing the existing colours, borders or spacing.
+- **Non-goals**: being a general-purpose design system, supporting React before 19 or CommonJS.
+- **Hard constraints**: React 19, ESM only, UnoCSS (presetWind4) with one stylesheet, SSR-safe imports (no DOM access at module load), WCAG 2.2 AA behaviour (focus, keyboard, ARIA). A project gives the library its visual identity through tokens (colours, radius, density, motion, icons), and the stock theme stays the default look.
 
 ## Develop
 
