@@ -33,7 +33,40 @@ const INVISIBLE_FAMILIES: readonly InvisibleFamily[] = [
 ];
 
 /** One entry per token, one reason each. */
-const INVISIBLE_TOKENS: readonly InvisibleToken[] = [];
+const INFO_SOLID_REASON =
+	'no component paints the solid info fill: only its ink, border and soft tints are read';
+
+const INVISIBLE_TOKENS: readonly InvisibleToken[] = [
+	{
+		name: '--ms-color-info',
+		reason: INFO_SOLID_REASON,
+	},
+	{
+		name: '--ms-color-info-hover',
+		reason: INFO_SOLID_REASON,
+	},
+	{
+		name: '--ms-color-info-active',
+		reason: INFO_SOLID_REASON,
+	},
+	{
+		name: '--ms-color-info-soft-hover',
+		reason: INFO_SOLID_REASON,
+	},
+	{
+		name: '--ms-color-info-soft-active',
+		reason: INFO_SOLID_REASON,
+	},
+	{
+		name: '--ms-color-on-info',
+		reason: INFO_SOLID_REASON,
+	},
+	{
+		name: '--ms-radius-default',
+		reason:
+			'internal step of the scale that no utility reads: a bare rounded class is not used',
+	},
+];
 
 /**
  * The reason a token is not read by any slot of any story, or `undefined`

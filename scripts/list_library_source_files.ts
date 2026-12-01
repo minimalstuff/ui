@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 const SOURCE_DIRECTORY = 'src';
 const SOURCE_FILE_PATTERN = /\.(?:ts|tsx)$/;
-const EXCLUDED_FILE_PATTERN = /\.(?:test|stories)\.|\.d\.ts$/;
+const EXCLUDED_FILE_PATTERN = /\.(?:test|stories|states)\.|\.d\.ts$/;
 const STORYBOOK_ONLY_DIRECTORIES = new Set([
 	join(SOURCE_DIRECTORY, 'overview'),
 ]);
@@ -22,7 +22,7 @@ function listFiles(directory: string): string[] {
 	});
 }
 
-/** The source files the library ships: no stories, tests, declarations or Storybook-only folders. */
+/** The source files the library ships: no stories, state manifests, tests, declarations or Storybook-only folders. */
 export function listLibrarySourceFiles(): string[] {
 	return listFiles(SOURCE_DIRECTORY).sort();
 }

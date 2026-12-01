@@ -27,7 +27,7 @@ const KEYFRAME_EXCEPTIONS: readonly KeyframeException[] = [
 	{
 		keyframes: 'ms-tabs-panel-in',
 		property: 'transform',
-		value: 'translateY(0)',
+		value: 'translateY(0px)',
 		reason:
 			'the panel ends at its resting position: the enter offset is the token',
 	},

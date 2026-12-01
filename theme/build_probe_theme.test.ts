@@ -7,11 +7,16 @@ import { TOKEN_MANIFEST } from '#theme/token_manifest.ts';
 const DECLARATION = /^\t(--[\w-]+):(.*);$/;
 const HUE = /^oklch\([\d.]+ [\d.]+ ([\d.]+)\)$/;
 
-function listDefaultDeclarations(): Map<string, string> {
-	const declarations = new Map<string, string>();
+function listDefaultDeclarations(): Map<string, string[]> {
+	const declarations = new Map<string, string[]>();
 	for (const line of buildTokenPreflight(TOKEN_MANIFEST).split('\n')) {
 		const match = DECLARATION.exec(line);
-		if (match) declarations.set(match[1], match[2]);
+		if (match) {
+			declarations.set(match[1], [
+				...(declarations.get(match[1]) ?? []),
+				match[2],
+			]);
+		}
 	}
 	return declarations;
 }
@@ -43,7 +48,7 @@ test('should never give a property the value it has by default', () => {
 	const defaults = listDefaultDeclarations();
 
 	const unchanged = probeTheme.entries
-		.filter(({ property, value }) => defaults.get(property) === value)
+		.filter(({ property, value }) => defaults.get(property)?.includes(value))
 		.map(({ property }) => property);
 
 	expect(unchanged).toEqual([]);

@@ -1,0 +1,34 @@
+import type { ButtonDefaults } from '#components/button/button';
+import type {
+	ComponentState,
+	StateManifest,
+} from '#storybook/states/state_manifest.ts';
+
+type ButtonState = ButtonDefaults & {
+	disabled?: boolean;
+	loading?: boolean;
+	pressed?: boolean;
+};
+
+const VARIANTS = ['solid', 'outline', 'ghost', 'subtle'] as const;
+const COLORS = ['primary', 'neutral', 'danger', 'success'] as const;
+
+const LOOKS: readonly ComponentState<ButtonState>[] = VARIANTS.flatMap(
+	(variant) =>
+		COLORS.map((color) => ({
+			name: `${variant} ${color}`,
+			props: { variant, color },
+		}))
+);
+
+export const BUTTON_STATES: StateManifest<ButtonState> = {
+	component: 'Button',
+	pseudoStates: ['hover', 'active', 'focus-visible'],
+	states: [
+		...LOOKS,
+		{ name: 'disabled', props: { disabled: true } },
+		{ name: 'loading', props: { loading: true } },
+		{ name: 'pressed', props: { pressed: true } },
+		{ name: 'pressed outline', props: { pressed: true, variant: 'outline' } },
+	],
+};

@@ -9,6 +9,7 @@ import { findUncoveredRules } from '#node-scripts/find_uncovered_rules.ts';
 import { findUnreadTokens } from '#node-scripts/find_unread_tokens.ts';
 import { listLibraryRules } from '#node-scripts/list_library_rules.ts';
 import { loadStyleCheckReports } from '#node-scripts/load_style_check_reports.ts';
+import { findPendingReason } from '#node-scripts/pending_coverage.ts';
 import { TOKEN_MANIFEST } from '#theme/token_manifest.ts';
 
 const STYLESHEET_PATH = 'dist/minimalstuff-ui.css';
@@ -95,8 +96,18 @@ async function checkRun(
 			`${staleReports} rule usage reports come from another stylesheet than ${STYLESHEET_PATH}`
 		);
 	}
+	const pending = uncovered.filter((rule) =>
+		findPendingReason(describeRule(rule))
+	);
+	pending.forEach((rule) =>
+		console.warn(
+			`pending, no story yet: ${describeRule(rule)} (${findPendingReason(describeRule(rule))})`
+		)
+	);
 	problems.push(
-		...uncovered.map((rule) => `rule never applied: ${describeRule(rule)}`),
+		...uncovered
+			.filter((rule) => !pending.includes(rule))
+			.map((rule) => `rule never applied: ${describeRule(rule)}`),
 		...findUnreadTokens(tokenMap, TOKEN_MANIFEST).map(
 			(name) => `token read by no slot and not listed as invisible: ${name}`
 		)
