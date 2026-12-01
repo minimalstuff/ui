@@ -2,6 +2,15 @@ import { describe, expect, expectTypeOf, test } from 'vitest';
 
 import { type ButtonProps } from '#components/button/button_base';
 import { type ButtonDefaults } from '#components/button/button_defaults';
+import { type CardProps } from '#components/card/card';
+import { type CopyButtonProps } from '#components/copy_button/copy_button';
+import { type IconButtonProps } from '#components/icon_button/icon_button';
+import { type InputProps } from '#components/input/input';
+import { type ConfirmModalProps } from '#components/modal/confirm_modal';
+import { type ModalProps } from '#components/modal/modal';
+import { type SplitButtonProps } from '#components/split_button/split_button';
+import { type TabsProps } from '#components/tabs/tabs';
+import { type TooltipProps } from '#components/tooltip/tooltip';
 import { type UIComponentDefaults } from '#components/ui_provider/ui_component_defaults';
 
 describe('UIComponentDefaults', () => {
@@ -73,8 +82,105 @@ describe('UIComponentDefaults', () => {
 		expect(unknown).toBeDefined();
 	});
 
-	test('should keep the props of a component assignable to its defaults', () => {
+	test('should keep the props of every component assignable to its defaults', () => {
+		expectTypeOf<ButtonProps>().toExtend<
+			NonNullable<UIComponentDefaults['Button']>
+		>();
 		expectTypeOf<ButtonProps>().toExtend<ButtonDefaults>();
+		expectTypeOf<IconButtonProps>().toExtend<
+			NonNullable<UIComponentDefaults['IconButton']>
+		>();
+		expectTypeOf<SplitButtonProps>().toExtend<
+			NonNullable<UIComponentDefaults['SplitButton']>
+		>();
+		expectTypeOf<CopyButtonProps>().toExtend<
+			NonNullable<UIComponentDefaults['CopyButton']>
+		>();
+		expectTypeOf<ModalProps>().toExtend<
+			NonNullable<UIComponentDefaults['Modal']>
+		>();
+		expectTypeOf<ConfirmModalProps>().toExtend<
+			NonNullable<UIComponentDefaults['ConfirmModal']>
+		>();
+		expectTypeOf<TabsProps>().toExtend<
+			NonNullable<UIComponentDefaults['Tabs']>
+		>();
+		expectTypeOf<InputProps>().toExtend<
+			NonNullable<UIComponentDefaults['Input']>
+		>();
+		expectTypeOf<CardProps>().toExtend<
+			NonNullable<UIComponentDefaults['Card']>
+		>();
+		expectTypeOf<TooltipProps>().toExtend<
+			NonNullable<UIComponentDefaults['Tooltip']>
+		>();
+	});
+
+	test('should reject content, state and handlers of the other components', () => {
+		const withForbiddenProps: UIComponentDefaults[] = [
+			{
+				Modal: {
+					// @ts-expect-error content is not a default
+					children: 'Body',
+				},
+			},
+			{
+				Modal: {
+					// @ts-expect-error a label is not a default
+					closeLabel: 'Close',
+				},
+			},
+			{
+				Tabs: {
+					// @ts-expect-error the items are content
+					items: [],
+				},
+			},
+			{
+				Tabs: {
+					// @ts-expect-error controlled state is not a default
+					value: 1,
+				},
+			},
+			{
+				Input: {
+					// @ts-expect-error a value is not a default
+					value: 'x',
+				},
+			},
+			{
+				Input: {
+					// @ts-expect-error a label is content
+					label: 'Name',
+				},
+			},
+			{
+				Card: {
+					// @ts-expect-error a title is content
+					title: 'Title',
+				},
+			},
+			{
+				Tooltip: {
+					// @ts-expect-error tooltip content is not a default
+					content: 'Tip',
+				},
+			},
+			{
+				SplitButton: {
+					// @ts-expect-error a handler is not a default
+					onClick: () => undefined,
+				},
+			},
+			{
+				CopyButton: {
+					// @ts-expect-error the copied value is not a default
+					value: 'x',
+				},
+			},
+		];
+
+		expect(withForbiddenProps).toHaveLength(10);
 	});
 
 	test('should keep rejecting unstyled next to style props on an instance', () => {

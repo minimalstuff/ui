@@ -2,23 +2,22 @@ import '#components/tabs/tabs.css';
 
 import { type ReactNode, useId, useRef } from 'react';
 
-import type { Radius } from '#components/shared/radius';
-import type { ControlSize } from '#components/shared/sizes';
+import { slotAttribute } from '#components/shared/ui_slot';
 import { useControlledState } from '#components/shared/use_controlled_state';
 import { TabButton } from '#components/tabs/tab_button';
 import { TabPanel } from '#components/tabs/tab_panel';
+import { type TabsDefaults } from '#components/tabs/tabs_defaults';
 import {
 	tabsListClasses,
 	tabsPanelClasses,
 	tabsRootClasses,
-	type TabsOrientation,
-	type TabsVariant,
 } from '#components/tabs/tabs_styles';
 import { useTabIndicatorTransition } from '#components/tabs/use_tab_indicator_transition';
 import {
 	getTabStopIndex,
 	useTabsKeyboardNavigation,
 } from '#components/tabs/use_tabs_keyboard_navigation';
+import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 
 export interface TabItem {
 	title: string;
@@ -34,30 +33,10 @@ export interface TabItem {
 	badge?: ReactNode;
 }
 
-export interface TabsProps {
+export type TabsProps = {
 	items: readonly TabItem[];
 	value?: number;
 	defaultIndex?: number;
-	variant?: TabsVariant;
-	/**
-	 * Direction the tabs are laid out in. `vertical` stacks the tablist beside
-	 * the panel and navigates with ArrowDown/ArrowUp instead of
-	 * ArrowRight/ArrowLeft. Give the root a height (e.g. `className="min-h-0
-	 * flex-1"` in a fixed-height parent) and the tablist and panel scroll
-	 * independently. Defaults to `horizontal`.
-	 */
-	orientation?: TabsOrientation;
-	size?: ControlSize;
-	/**
-	 * Only visibly rounds the `segmented` variant's track and tabs. The `line`
-	 * variant has no filled surface to round, so radius is a no-op there.
-	 * Absent, it reads the `tag` family (`--ms-radius-tag`).
-	 */
-	radius?: Radius;
-	/** Stretches the tabs across the tablist. A no-op when `orientation` is `vertical`. */
-	fullWidth?: boolean;
-	unstyled?: boolean;
-	animated?: boolean;
 	/**
 	 * Keeps every panel in the DOM and only hides the inactive ones, so React
 	 * state (typed input, scroll position) inside a panel survives tab
@@ -72,31 +51,32 @@ export interface TabsProps {
 	'aria-label'?: string;
 	/** Id of the element that names the tablist. Takes precedence over `aria-label`. */
 	'aria-labelledby'?: string;
-	className?: string;
-	tabListClassName?: string;
-	panelClassName?: string;
 	onChange?: (index: number) => void;
-}
+} & TabsDefaults;
 
-export function Tabs({
-	items,
-	value,
-	defaultIndex = 0,
-	variant = 'line',
-	orientation = 'horizontal',
-	size = 'md',
-	radius,
-	fullWidth = false,
-	unstyled = false,
-	animated = true,
-	keepMounted = false,
-	'aria-label': ariaLabel,
-	'aria-labelledby': ariaLabelledby,
-	className,
-	tabListClassName,
-	panelClassName,
-	onChange,
-}: Readonly<TabsProps>) {
+export type { TabsDefaults } from '#components/tabs/tabs_defaults';
+
+export function Tabs(tabsProps: Readonly<TabsProps>) {
+	const {
+		items,
+		value,
+		defaultIndex = 0,
+		variant = 'line',
+		orientation = 'horizontal',
+		size = 'md',
+		radius,
+		fullWidth = false,
+		unstyled = false,
+		animated = true,
+		keepMounted = false,
+		'aria-label': ariaLabel,
+		'aria-labelledby': ariaLabelledby,
+		className,
+		tabListClassName,
+		panelClassName,
+		tabClassName,
+		onChange,
+	} = useComponentDefaults('Tabs', tabsProps);
 	const [activeIndex, setActiveIndex] = useControlledState(value, defaultIndex);
 	const id = useId();
 	const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -164,7 +144,10 @@ export function Tabs({
 	});
 
 	return (
-		<div className={tabsRootClasses(orientation, className)}>
+		<div
+			className={tabsRootClasses(orientation, className)}
+			{...slotAttribute('tabs')}
+		>
 			<div
 				role="tablist"
 				aria-label={ariaLabel}
@@ -178,6 +161,7 @@ export function Tabs({
 					isFullWidth: fullWidth,
 					className: tabListClassName,
 				})}
+				{...slotAttribute('tabs-list')}
 			>
 				{items.map((item, index) => (
 					<TabButton
@@ -196,6 +180,7 @@ export function Tabs({
 						size={size}
 						radius={radius}
 						unstyled={unstyled}
+						className={tabClassName}
 						tabId={`${id}-tab-${index}`}
 						panelId={`${id}-panel-${index}`}
 						onSelect={() => activateTab(index)}

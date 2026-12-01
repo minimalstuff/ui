@@ -69,7 +69,6 @@ export const UI_SLOT_NAMES = [
 	'card-header',
 	'card-title',
 	'card-description',
-	'card-actions',
 ] as const;
 
 export type UISlotName = (typeof UI_SLOT_NAMES)[number];

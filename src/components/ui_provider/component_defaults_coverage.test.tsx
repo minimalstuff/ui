@@ -5,8 +5,10 @@ import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, test } from 'vitest';
 
 import { Button } from '#components/button/button';
+import { Card } from '#components/card/card';
 import { CopyButton } from '#components/copy_button/copy_button';
 import { IconButton } from '#components/icon_button/icon_button';
+import { Input } from '#components/input/input';
 import { MenuItem } from '#components/menu_item/menu_item';
 import { ConfirmModal } from '#components/modal/confirm_modal';
 import { Modal } from '#components/modal/modal';
@@ -14,6 +16,7 @@ import { ModalProvider } from '#components/modal_provider/modal_provider';
 import { installExitTransition } from '#components/shared/exit_test_style';
 import { type UISlotName } from '#components/shared/ui_slot';
 import { SplitButton } from '#components/split_button/split_button';
+import { Tabs } from '#components/tabs/tabs';
 import { Tooltip } from '#components/tooltip/tooltip';
 import { type UIComponentDefaults } from '#components/ui_provider/ui_component_defaults';
 import { UIProvider } from '#components/ui_provider/ui_provider';
@@ -28,6 +31,10 @@ type DefaultCheck = {
 	hasClasses?: readonly string[];
 	lacksClasses?: readonly string[];
 	hasAttributes?: Readonly<Record<string, string>>;
+	/** Selectors no descendant of the slot element may match. */
+	lacksDescendants?: readonly string[];
+	/** Replaces the mount of the row, for a prop only visible next to another one. */
+	mount?: (defaults: UIComponentDefaults) => Promise<void> | void;
 };
 
 type CoverageRow<TName extends keyof UIComponentDefaults> = {
@@ -81,6 +88,21 @@ function findSlot(root: HTMLElement, slotName: string): HTMLElement {
 	);
 	if (!element) throw new Error(`No element has the slot ${slotName}.`);
 	return element;
+}
+
+function TabsSubject({
+	variant,
+}: Readonly<{ variant?: 'line' | 'segmented' }>) {
+	return (
+		<Tabs
+			aria-label="Sections"
+			variant={variant}
+			items={[
+				{ title: 'One', content: 'First' },
+				{ title: 'Two', content: 'Second' },
+			]}
+		/>
+	);
 }
 
 const ROWS: readonly ErasedRow[] = [
@@ -428,6 +450,138 @@ const ROWS: readonly ErasedRow[] = [
 			},
 		},
 	}),
+	defineRow({
+		name: 'Tabs',
+		mount: (defaults) => mountInProvider(defaults, <TabsSubject />),
+		checks: {
+			variant: {
+				defaults: { Tabs: { variant: 'segmented' } },
+				slot: 'tabs-list',
+				hasClasses: ['ms-bg-neutral-soft'],
+			},
+			orientation: {
+				defaults: { Tabs: { orientation: 'vertical' } },
+				slot: 'tabs-list',
+				hasClasses: ['ms-flex-col'],
+			},
+			size: {
+				defaults: { Tabs: { size: 'lg' } },
+				slot: 'tabs-tab',
+				hasClasses: ['ms-py-3'],
+			},
+			radius: {
+				defaults: { Tabs: { radius: 'full' } },
+				slot: 'tabs-list',
+				hasClasses: ['ms-rounded-full'],
+				mount: (defaults) =>
+					mountInProvider(defaults, <TabsSubject variant="segmented" />),
+			},
+			fullWidth: {
+				defaults: { Tabs: { fullWidth: true } },
+				slot: 'tabs-tab',
+				hasClasses: ['ms-flex-1'],
+			},
+			unstyled: {
+				defaults: { Tabs: { unstyled: true } },
+				slot: 'tabs-tab',
+				lacksClasses: ['ms-font-medium'],
+			},
+			animated: {
+				defaults: { Tabs: { animated: false } },
+				slot: 'tabs-panel',
+				lacksDescendants: ['.ms-tabs-panel-inner'],
+			},
+			className: {
+				defaults: { Tabs: { className: 'from-provider' } },
+				slot: 'tabs',
+				hasClasses: ['from-provider'],
+			},
+			tabListClassName: {
+				defaults: { Tabs: { tabListClassName: 'from-provider' } },
+				slot: 'tabs-list',
+				hasClasses: ['from-provider'],
+			},
+			panelClassName: {
+				defaults: { Tabs: { panelClassName: 'from-provider' } },
+				slot: 'tabs-panel',
+				hasClasses: ['from-provider'],
+			},
+			tabClassName: {
+				defaults: { Tabs: { tabClassName: 'from-provider' } },
+				slot: 'tabs-tab',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'Input',
+		mount: (defaults) =>
+			mountInProvider(defaults, <Input label="Name" description="Your name" />),
+		checks: {
+			radius: {
+				defaults: { Input: { radius: 'full' } },
+				slot: 'input-field',
+				hasClasses: ['ms-rounded-full'],
+			},
+			unstyled: {
+				defaults: { Input: { unstyled: true } },
+				slot: 'input-field',
+				lacksClasses: ['ms-px-3'],
+			},
+			className: {
+				defaults: { Input: { className: 'from-provider' } },
+				slot: 'input-field',
+				hasClasses: ['from-provider'],
+			},
+			wrapperClassName: {
+				defaults: { Input: { wrapperClassName: 'from-provider' } },
+				slot: 'input',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'Card',
+		mount: (defaults) =>
+			mountInProvider(
+				defaults,
+				<Card title="Title" description="About">
+					Body
+				</Card>
+			),
+		checks: {
+			titleSize: {
+				defaults: { Card: { titleSize: 'sm' } },
+				slot: 'card-title',
+				hasClasses: ['ms-text-base'],
+			},
+			padding: {
+				defaults: { Card: { padding: 'lg' } },
+				slot: 'card',
+				hasClasses: ['ms-p-8'],
+			},
+			radius: {
+				defaults: { Card: { radius: 'full' } },
+				slot: 'card',
+				hasClasses: ['ms-rounded-full'],
+			},
+			unstyled: {
+				defaults: { Card: { unstyled: true } },
+				slot: 'card',
+				lacksClasses: ['ms-border'],
+			},
+			className: {
+				defaults: { Card: { className: 'from-provider' } },
+				slot: 'card',
+				hasClasses: ['from-provider'],
+			},
+			headerClassName: {
+				defaults: { Card: { headerClassName: 'from-provider' } },
+				slot: 'card-header',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
 ];
 
 beforeEach(() => installExitTransition());
@@ -439,7 +593,7 @@ describe('component defaults reach the component', () => {
 			async (propName, check) => {
 				expect(Object.keys(check.defaults[row.name] ?? {})).toEqual([propName]);
 
-				await row.mount(check.defaults);
+				await (check.mount ?? row.mount)(check.defaults);
 
 				const element = findSlot(document.body, check.slot);
 				for (const className of check.hasClasses ?? []) {
@@ -447,6 +601,9 @@ describe('component defaults reach the component', () => {
 				}
 				for (const className of check.lacksClasses ?? []) {
 					expect(element).not.toHaveClass(className);
+				}
+				for (const selector of check.lacksDescendants ?? []) {
+					expect(element.querySelector(selector)).toBeNull();
 				}
 				for (const [name, value] of Object.entries(check.hasAttributes ?? {})) {
 					expect(element).toHaveAttribute(name, value);

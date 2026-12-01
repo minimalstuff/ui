@@ -1,12 +1,15 @@
 import clsx from 'clsx';
 
 import { FIELD_ERROR_TEXT } from '#components/shared/field_styles';
+import { slotAttribute, type UISlotName } from '#components/shared/ui_slot';
 import { useAnnounceFieldErrors } from '#components/ui_provider/use_announce_field_errors';
 
 interface FieldErrorProps {
 	id: string;
 	error?: string;
 	className?: string;
+	/** The slot this message is a part of, when its owner names one. */
+	slot?: UISlotName;
 }
 
 /**
@@ -19,6 +22,7 @@ export const FieldError = ({
 	id,
 	error,
 	className,
+	slot,
 }: Readonly<FieldErrorProps>) => {
 	const announceFieldErrors = useAnnounceFieldErrors();
 
@@ -29,6 +33,7 @@ export const FieldError = ({
 			id={id}
 			className={clsx(FIELD_ERROR_TEXT, className)}
 			role={announceFieldErrors ? 'alert' : undefined}
+			{...(slot && slotAttribute(slot))}
 		>
 			{error}
 		</p>

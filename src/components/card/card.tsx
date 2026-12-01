@@ -2,18 +2,24 @@ import clsx from 'clsx';
 import { useId, type ReactNode } from 'react';
 
 import {
+	type CardDefaults,
+	type CardPadding,
+} from '#components/card/card_defaults';
+import {
 	CardHeader,
 	type CardHeadingLevel,
-	type CardTitleSize,
 } from '#components/card/card_header';
-import { getRadiusClass, type Radius } from '#components/shared/radius';
+import { getRadiusClass } from '#components/shared/radius';
+import { slotAttribute } from '#components/shared/ui_slot';
+import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
+
+export type { CardHeadingLevel } from '#components/card/card_header';
 
 export type {
-	CardHeadingLevel,
+	CardDefaults,
+	CardPadding,
 	CardTitleSize,
-} from '#components/card/card_header';
-
-export type CardPadding = 'none' | 'sm' | 'md' | 'lg';
+} from '#components/card/card_defaults';
 
 const PADDING_CLASSES: Record<CardPadding, string> = {
 	none: '',
@@ -22,19 +28,13 @@ const PADDING_CLASSES: Record<CardPadding, string> = {
 	lg: 'ms-p-8',
 };
 
-export interface CardProps {
+export type CardProps = {
 	children: ReactNode;
 	title?: ReactNode;
 	description?: ReactNode;
 	actions?: ReactNode;
 	headingLevel?: CardHeadingLevel;
-	titleSize?: CardTitleSize;
-	padding?: CardPadding;
-	/** Corner radius. Absent, it reads the `panel` family (`--ms-radius-panel`); a step reads `--ms-radius-<step>`. */
-	radius?: Radius;
-	unstyled?: boolean;
-	className?: string;
-}
+} & CardDefaults;
 
 /**
  * A section container: surface, border, radius, padding. Pass `title` (plus
@@ -54,18 +54,20 @@ export interface CardProps {
  * `unstyled` strips the surface, border, radius and padding; the header
  * markup stays, since that is structure rather than skin.
  */
-export function Card({
-	children,
-	title,
-	description,
-	actions,
-	headingLevel = 2,
-	titleSize = 'md',
-	padding = 'md',
-	radius,
-	unstyled = false,
-	className,
-}: Readonly<CardProps>) {
+export function Card(cardProps: Readonly<CardProps>) {
+	const {
+		children,
+		title,
+		description,
+		actions,
+		headingLevel = 2,
+		titleSize = 'md',
+		padding = 'md',
+		radius,
+		unstyled = false,
+		className,
+		headerClassName,
+	} = useComponentDefaults('Card', cardProps);
 	const titleId = useId();
 	const hasTitle = Boolean(title);
 
@@ -82,6 +84,7 @@ export function Card({
 				],
 				className
 			)}
+			{...slotAttribute('card')}
 		>
 			{hasTitle && (
 				<CardHeader
@@ -91,6 +94,7 @@ export function Card({
 					size={titleSize}
 					description={description}
 					actions={actions}
+					className={headerClassName}
 				/>
 			)}
 			{children}

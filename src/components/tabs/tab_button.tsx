@@ -3,6 +3,7 @@ import type { KeyboardEvent, Ref } from 'react';
 
 import type { Radius } from '#components/shared/radius';
 import type { ControlSize } from '#components/shared/sizes';
+import { slotAttribute } from '#components/shared/ui_slot';
 import type { TabItem } from '#components/tabs/tabs';
 import {
 	TAB_ICON_SIZE_CLASSES,
@@ -23,6 +24,7 @@ type TabButtonProps = {
 	size: ControlSize;
 	radius: Radius | undefined;
 	unstyled: boolean;
+	className?: string;
 	tabId: string;
 	panelId: string;
 	onSelect: () => void;
@@ -43,6 +45,7 @@ export function TabButton({
 	size,
 	radius,
 	unstyled,
+	className,
 	tabId,
 	panelId,
 	onSelect,
@@ -74,13 +77,16 @@ export function TabButton({
 				isActive,
 				isDisabled,
 				isFullWidth,
+				className,
 			})}
+			{...slotAttribute('tabs-tab')}
 		>
 			{isActive && !unstyled && (
 				<span
 					ref={indicatorRef}
 					aria-hidden="true"
 					className={tabIndicatorClasses({ variant, orientation, radius })}
+					{...slotAttribute('tabs-indicator')}
 				/>
 			)}
 			{item.icon && (
@@ -91,6 +97,7 @@ export function TabButton({
 						TAB_ICON_SIZE_CLASSES[size],
 						item.icon
 					)}
+					{...slotAttribute('tabs-icon')}
 				/>
 			)}
 			<span className="ms-relative">{item.title}</span>

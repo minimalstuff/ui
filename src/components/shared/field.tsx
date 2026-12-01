@@ -7,6 +7,10 @@ import {
 	FIELD_LABEL_TEXT,
 	FIELD_REQUIRED_MARK,
 } from '#components/shared/field_styles';
+import { slotAttribute } from '#components/shared/ui_slot';
+
+/** The field components that name the slots of their `Field`: its parts are `<prefix>-label`, `-description` and `-error`. */
+export type FieldSlotPrefix = 'input';
 
 interface FieldProps {
 	fieldId: string;
@@ -17,6 +21,8 @@ interface FieldProps {
 	error?: string;
 	required?: boolean;
 	wrapperClassName?: string;
+	/** The field component this wraps, which names its slots. Without it the wrapper and its parts have none. */
+	slotPrefix?: FieldSlotPrefix;
 	children: ReactNode;
 }
 
@@ -36,15 +42,20 @@ export const Field = ({
 	error,
 	required = false,
 	wrapperClassName,
+	slotPrefix,
 	children,
 }: Readonly<FieldProps>) => (
-	<div className={clsx('ms-w-full', wrapperClassName)}>
+	<div
+		className={clsx('ms-w-full', wrapperClassName)}
+		{...(slotPrefix && slotAttribute(slotPrefix))}
+	>
 		{Boolean(label) &&
 			(typeof label === 'string' ? (
 				<label
 					id={`${fieldId}-label`}
 					className={clsx(FIELD_LABEL_TEXT, 'ms-block ms-mb-1')}
 					htmlFor={fieldId}
+					{...(slotPrefix && slotAttribute(`${slotPrefix}-label`))}
 				>
 					{label}
 					{required && (
@@ -54,7 +65,10 @@ export const Field = ({
 					)}
 				</label>
 			) : (
-				<span id={`${fieldId}-label`}>
+				<span
+					id={`${fieldId}-label`}
+					{...(slotPrefix && slotAttribute(`${slotPrefix}-label`))}
+				>
 					{label}
 					{required && (
 						<span className={FIELD_REQUIRED_MARK} aria-hidden="true">
@@ -69,8 +83,14 @@ export const Field = ({
 				id={descriptionId}
 				description={description}
 				className="ms-mt-1"
+				slot={slotPrefix && `${slotPrefix}-description`}
 			/>
 		)}
-		<FieldError id={errorId} error={error} className="ms-mt-1" />
+		<FieldError
+			id={errorId}
+			error={error}
+			className="ms-mt-1"
+			slot={slotPrefix && `${slotPrefix}-error`}
+		/>
 	</div>
 );

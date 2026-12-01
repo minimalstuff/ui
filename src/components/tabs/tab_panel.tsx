@@ -1,6 +1,8 @@
 import clsx from 'clsx';
 import type { Key, ReactNode } from 'react';
 
+import { slotAttribute } from '#components/shared/ui_slot';
+
 type TabPanelProps = {
 	panelId: string;
 	tabId: string;
@@ -29,6 +31,7 @@ export function TabPanel({
 			tabIndex={0}
 			hidden={isHidden}
 			className={className}
+			{...slotAttribute('tabs-panel')}
 		>
 			<div
 				key={contentKey}

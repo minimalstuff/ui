@@ -1,9 +1,12 @@
 import clsx from 'clsx';
 import type { ReactNode } from 'react';
 
-export type CardHeadingLevel = 2 | 3 | 4;
+import { type CardTitleSize } from '#components/card/card_defaults';
+import { slotAttribute } from '#components/shared/ui_slot';
 
-export type CardTitleSize = 'sm' | 'md';
+export type { CardTitleSize } from '#components/card/card_defaults';
+
+export type CardHeadingLevel = 2 | 3 | 4;
 
 const TITLE_SIZE_CLASSES: Record<CardTitleSize, string> = {
 	sm: 'ms-text-base',
@@ -28,6 +31,7 @@ export interface CardHeaderProps {
 	size: CardTitleSize;
 	description?: ReactNode;
 	actions?: ReactNode;
+	className?: string;
 }
 
 /**
@@ -42,11 +46,15 @@ export function CardHeader({
 	size,
 	description,
 	actions,
+	className,
 }: Readonly<CardHeaderProps>) {
 	const Heading = HEADING_TAGS[level];
 
 	return (
-		<div className={HEADER_MARGIN_CLASSES[size]}>
+		<div
+			className={clsx(HEADER_MARGIN_CLASSES[size], className)}
+			{...slotAttribute('card-header')}
+		>
 			<div className="ms-flex ms-items-center ms-justify-between ms-gap-4">
 				<Heading
 					id={titleId}
@@ -54,13 +62,19 @@ export function CardHeader({
 						TITLE_SIZE_CLASSES[size],
 						'ms-font-heading ms-text-ink'
 					)}
+					{...slotAttribute('card-title')}
 				>
 					{title}
 				</Heading>
 				{actions}
 			</div>
 			{description && (
-				<p className="ms-mt-1 ms-text-sm ms-text-ink-subtle">{description}</p>
+				<p
+					className="ms-mt-1 ms-text-sm ms-text-ink-subtle"
+					{...slotAttribute('card-description')}
+				>
+					{description}
+				</p>
 			)}
 		</div>
 	);
