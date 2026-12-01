@@ -6,6 +6,7 @@ import { commands } from 'vitest/browser';
 
 import { clearModalStack } from '#components/modal/modal_stack';
 import { useGlobalHotkeysStore } from '#stores/global_hotkeys_store/global_hotkeys_store';
+import { useThemeStore } from '#stores/theme_store/theme_store';
 import { useToastStore } from '#stores/toast_store/toast_store';
 import { resetGlobalModalRoot } from '#storybook/modal_root_decorator';
 import { DISABLE_MOTION_STYLE_ID } from '#storybook/style_snapshot/disable_motion_style_id.ts';
@@ -37,6 +38,7 @@ beforeEach(async () => {
 	clearModalStack();
 	useGlobalHotkeysStore.setState({ globalHotkeysEnabled: true });
 	useToastStore.getState().resetToasts();
+	useThemeStore.getState().setTheme('system');
 	(document.activeElement as HTMLElement | null)?.blur();
 	await commands.movePointerOutOfStory();
 });

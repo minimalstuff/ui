@@ -41,6 +41,15 @@ async function measureInCondition(
 }
 
 /**
+ * What matched while the story rendered and played includes the passing states
+ * of an enter or an exit, which depend on timing: only what the settled page
+ * matches counts, so that two runs report the same.
+ */
+async function discardRuleUsageOfThePlay(): Promise<void> {
+	await commands.takeRuleUsage();
+}
+
+/**
  * Looks at the story that just ran, in each condition of its kind, and
  * collects what the run-level checks need. The story must be done: its play
  * function has finished and its timers have fired.
@@ -52,6 +61,7 @@ export async function checkStory(
 	await waitForQuietDocument();
 	await waitForStableDocument();
 	await document.fonts.ready;
+	await discardRuleUsageOfThePlay();
 	const viewport = { width: window.innerWidth, height: window.innerHeight };
 	const conditions =
 		readDeclaredConditions() ??
