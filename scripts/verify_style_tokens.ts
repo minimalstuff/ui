@@ -40,6 +40,8 @@ const RULE_EXPLANATIONS: Readonly<Record<StyleTokenRule, string>> = {
 		'an --un-* variable is read without an @property registration, so it inherits from an app',
 	'unknown-token-read':
 		'a --ms-* variable is read that the manifest does not list',
+	'unread-hook':
+		'a hook of the manifest is read by no rule of the stylesheet (a typo in the component, or a hook nothing uses)',
 	'source-read-outside-preflight':
 		'a rule outside the token preflight reads a --ms-light-* or --ms-dark-* source',
 	'unprefixed-class': 'a class name does not start with ms- after its variants',
@@ -128,6 +130,11 @@ async function main(): Promise<void> {
 	const detector = await createClassNameDetector();
 	const violations = await findStyleTokenViolations(facts, {
 		manifestNames: new Set(TOKEN_MANIFEST.map(({ name }) => name)),
+		hookNames: new Set(
+			TOKEN_MANIFEST.filter(({ kind }) => kind === 'hook').map(
+				({ name }) => name
+			)
+		),
 		isGeneratedByDefaultWind4: (className) =>
 			detector.isGeneratedByDefaultWind4(className),
 	});

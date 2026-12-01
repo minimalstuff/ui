@@ -90,9 +90,17 @@ export type ModeValueToken = TokenIdentity & {
 	readonly dark: string;
 };
 
+/**
+ * A hook or a runtime variable of one component: never declared by the
+ * stylesheet. `fallback` is the expression the component reads when the
+ * variable is unset, which is what it renders today; a runtime variable has
+ * none.
+ */
 export type ListedToken = TokenIdentity & {
 	readonly type: 'listed';
 	readonly family: 'component';
+	readonly component: string;
+	readonly fallback?: string;
 };
 
 export type Token =

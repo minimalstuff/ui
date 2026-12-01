@@ -13,6 +13,7 @@ export type StyleTokenRule =
 	| 'foreign-variable'
 	| 'unregistered-un-read'
 	| 'unknown-token-read'
+	| 'unread-hook'
 	| 'source-read-outside-preflight'
 	| 'unprefixed-class'
 	| 'unprefixed-keyframes'
@@ -28,6 +29,8 @@ export type StyleTokenViolation = {
 export type StyleTokenContext = {
 	/** Every `--ms-*` custom property of the token manifest. */
 	readonly manifestNames: ReadonlySet<string>;
+	/** Every hook of the token manifest: a variable only a component reads. */
+	readonly hookNames: ReadonlySet<string>;
 	/** Whether a default, unprefixed presetWind4 generates this class. */
 	readonly isGeneratedByDefaultWind4: (className: string) => Promise<boolean>;
 };
@@ -65,6 +68,16 @@ function listDeclaredVariables(
 		declaredByRule.set(ruleIndex, declared);
 	}
 	return declaredByRule;
+}
+
+function findUnreadHooks(
+	facts: Readonly<StylesheetFacts>,
+	context: Readonly<StyleTokenContext>
+): StyleTokenViolation[] {
+	const reads = new Set(facts.declarations.flatMap(listReads));
+	return Array.from(context.hookNames)
+		.filter((name) => !reads.has(name))
+		.map((name) => ({ rule: 'unread-hook', subject: name }));
 }
 
 function findVariableViolations(
@@ -183,6 +196,7 @@ export async function findStyleTokenViolations(
 ): Promise<StyleTokenViolation[]> {
 	return [
 		...findVariableViolations(facts, context),
+		...findUnreadHooks(facts, context),
 		...(await findClassViolations(facts, context)),
 		...findPropertyViolations(facts),
 	];

@@ -12,6 +12,7 @@ function buildContext(
 ): StyleTokenContext {
 	return {
 		manifestNames: new Set(['--ms-spacing', '--ms-color-primary']),
+		hookNames: new Set(),
 		isGeneratedByDefaultWind4: async () => false,
 		...overrides,
 	};
@@ -140,4 +141,29 @@ test('should report a literal style value, and accept a pending phase 3 one', as
 	expect(await check(css)).toEqual([
 		{ rule: 'style-literal', subject: '.ms-a { color: #123456 } (color)' },
 	]);
+});
+
+test('should report a hook that no rule reads', async () => {
+	const context = buildContext({
+		manifestNames: new Set(['--ms-spacing', '--ms-card-bg']),
+		hookNames: new Set(['--ms-card-bg']),
+	});
+
+	expect(await check('.ms-p-2{padding:var(--ms-spacing)}', context)).toEqual([
+		{ rule: 'unread-hook', subject: '--ms-card-bg' },
+	]);
+});
+
+test('should accept a hook read with a fallback', async () => {
+	const context = buildContext({
+		manifestNames: new Set(['--ms-spacing', '--ms-card-bg']),
+		hookNames: new Set(['--ms-card-bg']),
+	});
+
+	expect(
+		await check(
+			'.ms-card{background-color:var(--ms-card-bg,var(--ms-spacing))}',
+			context
+		)
+	).toEqual([]);
 });
