@@ -2,8 +2,8 @@ import '#components/theme_toggle/theme_toggle.css';
 
 import { useCallback, useRef } from 'react';
 
-import { IconButton } from '#components/icon_button/icon_button';
 import { type IconButtonTooltip } from '#components/icon_button/icon_button_tooltip';
+import { IconButtonWithTooltip } from '#components/icon_button/icon_button_with_tooltip';
 import { type ButtonVariant } from '#components/shared/button_styles';
 import { type Radius } from '#components/shared/radius';
 import { useLabels } from '#components/ui_provider/use_labels';
@@ -124,7 +124,7 @@ export function ThemeToggle({
 	const styleProps = resolveIconButtonStyle(unstyled, radius, variant);
 
 	return (
-		<IconButton
+		<IconButtonWithTooltip
 			ref={buttonRef}
 			icon={iconClass}
 			aria-label={(getAriaLabel ?? labels.currentTheme)(theme)}

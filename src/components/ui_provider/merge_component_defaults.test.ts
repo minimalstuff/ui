@@ -3,6 +3,18 @@ import { describe, expect, test } from 'vitest';
 import { mergeComponentDefaults } from '#components/ui_provider/merge_component_defaults';
 
 describe('mergeComponentDefaults', () => {
+	test('should keep the components only the parent configures', () => {
+		const merged = mergeComponentDefaults(
+			{ Button: { size: 'sm' } },
+			{ IconButton: { size: 'lg' } }
+		);
+
+		expect(merged).toEqual({
+			Button: { size: 'sm' },
+			IconButton: { size: 'lg' },
+		});
+	});
+
 	test('should merge the entries of a component both configure, per prop', () => {
 		const merged = mergeComponentDefaults(
 			{ Button: { size: 'sm', fullWidth: true } },

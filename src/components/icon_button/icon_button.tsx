@@ -1,47 +1,23 @@
 import {
-	IconButtonBase,
-	type IconButtonBaseProps,
-} from '#components/icon_button/icon_button_base';
-import {
-	type IconButtonTooltip,
-	type IconButtonTooltipOptions,
-} from '#components/icon_button/icon_button_tooltip';
-import { Tooltip } from '#components/tooltip/tooltip';
+	IconButtonWithTooltip,
+	type IconButtonProps,
+} from '#components/icon_button/icon_button_with_tooltip';
+import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 
-export type { IconButtonTooltip } from '#components/icon_button/icon_button_tooltip';
+export type {
+	IconButtonProps,
+	IconButtonTooltip,
+} from '#components/icon_button/icon_button_with_tooltip';
+export type { IconButtonDefaults } from '#components/icon_button/icon_button_defaults';
 
-export type IconButtonProps = IconButtonBaseProps & {
-	tooltip?: IconButtonTooltip | undefined;
-};
-
-function resolveTooltipOptions(
-	tooltip: IconButtonTooltip | undefined
-): IconButtonTooltipOptions | undefined {
-	if (!tooltip) return undefined;
-	if (tooltip === true) return {};
-	if (typeof tooltip === 'string') return { position: tooltip };
-	return tooltip;
-}
-
+/**
+ * A button holding only an icon. `UIProvider` can set its look and layout for
+ * every icon button below it (`components={{ IconButton: { size: 'sm' } }}`);
+ * an instance prop wins. The icon buttons the library renders inside another
+ * component (the close button of a `Modal`) are not reached by those defaults.
+ */
 export function IconButton(iconButtonProps: Readonly<IconButtonProps>) {
-	const { tooltip, ...baseProps } = iconButtonProps;
-	const tooltipOptions = resolveTooltipOptions(tooltip);
-	const button = <IconButtonBase {...baseProps} />;
+	const mergedProps = useComponentDefaults('IconButton', iconButtonProps);
 
-	if (!tooltipOptions) return button;
-
-	const hasCustomContent = tooltipOptions.content !== undefined;
-	return (
-		<Tooltip
-			content={
-				hasCustomContent
-					? tooltipOptions.content
-					: iconButtonProps['aria-label']
-			}
-			position={tooltipOptions.position}
-			describeChild={hasCustomContent ? undefined : false}
-		>
-			{button}
-		</Tooltip>
-	);
+	return <IconButtonWithTooltip {...mergedProps} />;
 }

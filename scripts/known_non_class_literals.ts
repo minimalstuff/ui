@@ -32,7 +32,7 @@ const KNOWN_NON_CLASS_LITERALS: readonly KnownNonClassLiteral[] = [
 		reason: STYLE_VALUE,
 	},
 	{
-		filePath: 'src/components/tooltip/tooltip.tsx',
+		filePath: 'src/components/tooltip/tooltip_base.tsx',
 		value: 'absolute',
 		reason: STYLE_VALUE,
 	},
@@ -67,7 +67,7 @@ const KNOWN_NON_CLASS_LITERALS: readonly KnownNonClassLiteral[] = [
 		reason: FLOATING_STRATEGY,
 	},
 	{
-		filePath: 'src/components/tooltip/tooltip.tsx',
+		filePath: 'src/components/tooltip/tooltip_base.tsx',
 		value: 'fixed',
 		reason: FLOATING_STRATEGY,
 	},

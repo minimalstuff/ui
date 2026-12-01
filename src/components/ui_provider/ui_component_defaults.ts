@@ -1,4 +1,8 @@
 import { type ButtonDefaults } from '#components/button/button_defaults';
+import { type CopyButtonDefaults } from '#components/copy_button/copy_button_defaults';
+import { type IconButtonDefaults } from '#components/icon_button/icon_button_defaults';
+import { type SplitButtonDefaults } from '#components/split_button/split_button_defaults';
+import { type TooltipDefaults } from '#components/tooltip/tooltip_defaults';
 
 /**
  * The defaults `UIProvider` applies per component, keyed by the exported name
@@ -9,4 +13,8 @@ import { type ButtonDefaults } from '#components/button/button_defaults';
  */
 export type UIComponentDefaults = {
 	Button?: ButtonDefaults;
+	CopyButton?: CopyButtonDefaults;
+	IconButton?: IconButtonDefaults;
+	SplitButton?: SplitButtonDefaults;
+	Tooltip?: TooltipDefaults;
 };

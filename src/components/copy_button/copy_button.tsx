@@ -1,14 +1,32 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
+import { type CopyButtonDefaults } from '#components/copy_button/copy_button_defaults';
 import { IconButtonBase } from '#components/icon_button/icon_button_base';
+import { type ButtonStyle } from '#components/shared/button_style';
+import {
+	type ButtonColor,
+	type ButtonVariant,
+} from '#components/shared/button_styles';
+import { type Radius } from '#components/shared/radius';
 import { DEFAULT_COPY_LABEL } from '#components/ui_provider/ui_labels';
+import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 import { useLabels } from '#components/ui_provider/use_labels';
 import { surfaceError } from '#lib/surface_error';
 
 const COPIED_INDICATOR_TIMEOUT = 2_000;
 const ANNOUNCEMENT_REFRESH_DELAY = 0;
 
-export interface CopyButtonProps {
+export type { CopyButtonDefaults } from '#components/copy_button/copy_button_defaults';
+
+// See Button's `FlatButtonStyle` for why this cast is here.
+type FlatCopyButtonStyle = {
+	unstyled?: boolean;
+	variant?: ButtonVariant;
+	color?: ButtonColor;
+	radius?: Radius;
+};
+
+export type CopyButtonProps = {
 	value: string;
 	/**
 	 * Render prop for a custom control. Omit it to get the default icon button,
@@ -21,14 +39,25 @@ export interface CopyButtonProps {
 	/** Accessible name of the default icon button. Defaults to `labels.copy`. */
 	label?: string;
 	onError?: (error: unknown) => void;
-}
+} & CopyButtonDefaults;
 
-export function CopyButton({
-	value,
-	children,
-	label,
-	onError,
-}: Readonly<CopyButtonProps>) {
+export function CopyButton(copyButtonProps: Readonly<CopyButtonProps>) {
+	const mergedProps = useComponentDefaults('CopyButton', copyButtonProps);
+	const {
+		value,
+		children,
+		label,
+		onError,
+		size,
+		className,
+		unstyled = false,
+		variant,
+		color,
+		radius,
+	} = mergedProps as CopyButtonProps & FlatCopyButtonStyle;
+	const styleProps: ButtonStyle = unstyled
+		? { unstyled: true }
+		: { variant, color, radius };
 	const labels = useLabels();
 	const [copied, setCopied] = useState(false);
 	const [announcement, setAnnouncement] = useState('');
@@ -77,6 +106,10 @@ export function CopyButton({
 				icon={copied ? 'ms-icon-check' : 'ms-icon-copy'}
 				aria-label={label ?? labels.copy ?? DEFAULT_COPY_LABEL}
 				onClick={() => void copy()}
+				size={size}
+				className={className}
+				slotName="copy-button"
+				{...styleProps}
 			/>
 		));
 

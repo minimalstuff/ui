@@ -2,31 +2,25 @@ import clsx from 'clsx';
 import type { MouseEventHandler, ReactNode, Ref } from 'react';
 
 import { ButtonBase } from '#components/button/button_base';
-import { IconButton } from '#components/icon_button/icon_button';
+import { IconButtonWithTooltip } from '#components/icon_button/icon_button_with_tooltip';
 import { Menu } from '#components/menu/menu';
 import { type MenuAlign } from '#components/menu/menu_align';
+import { type ButtonStyle } from '#components/shared/button_style';
 import {
 	type ButtonColor,
 	type ButtonVariant,
 } from '#components/shared/button_styles';
 import { type Radius } from '#components/shared/radius';
-import { type ControlSize } from '#components/shared/sizes';
+import { slotAttribute } from '#components/shared/ui_slot';
+import { type SplitButtonDefaults } from '#components/split_button/split_button_defaults';
 import {
 	getTriggerHalfClasses,
 	MAIN_HALF_CLASSES,
 	SPLIT_HALF_FOCUS_CLASSES,
 } from '#components/split_button/split_button_styles';
+import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 
 const DEFAULT_MENU_ICON = 'ms-icon-chevron-down';
-
-type SplitButtonStyle =
-	| { unstyled: true }
-	| {
-			unstyled?: false;
-			variant?: ButtonVariant;
-			color?: ButtonColor;
-			radius?: Radius;
-	  };
 
 export type SplitButtonProps = {
 	/** Label of the main button. */
@@ -39,7 +33,6 @@ export type SplitButtonProps = {
 	menuIcon?: string;
 	menuAlign?: MenuAlign;
 	startIcon?: string;
-	size?: ControlSize;
 	/** Shows the main button's loading state and keeps the menu closed. */
 	loading?: boolean;
 	/** Disables both halves. */
@@ -48,11 +41,11 @@ export type SplitButtonProps = {
 	'aria-label'?: string;
 	/** Id of the element that names the group. Takes precedence over `aria-label`. */
 	'aria-labelledby'?: string;
-	/** Class on the wrapper around both halves. */
-	className?: string;
 	/** Ref to the main button. */
 	ref?: Ref<HTMLButtonElement>;
-} & SplitButtonStyle;
+} & SplitButtonDefaults;
+
+export type { SplitButtonDefaults } from '#components/split_button/split_button_defaults';
 
 // See Button's `FlatButtonStyle` for why this cast is here.
 type FlatSplitButtonStyle = {
@@ -70,6 +63,7 @@ type FlatSplitButtonStyle = {
  * `loading`; while loading, the trigger stays focusable as `aria-disabled`.
  */
 export function SplitButton(splitButtonProps: Readonly<SplitButtonProps>) {
+	const mergedProps = useComponentDefaults('SplitButton', splitButtonProps);
 	const {
 		children,
 		onClick,
@@ -84,18 +78,21 @@ export function SplitButton(splitButtonProps: Readonly<SplitButtonProps>) {
 		'aria-label': ariaLabel,
 		'aria-labelledby': ariaLabelledby,
 		className,
+		mainButtonClassName,
+		menuButtonClassName,
 		ref,
 		unstyled = false,
 		variant = 'solid',
 		color = 'primary',
 		radius,
-	} = splitButtonProps as SplitButtonProps & FlatSplitButtonStyle;
-	const styleProps: SplitButtonStyle = unstyled
+	} = mergedProps as SplitButtonProps & FlatSplitButtonStyle;
+	const styleProps: ButtonStyle = unstyled
 		? { unstyled: true }
 		: { variant, color, radius };
 
 	const trigger = (
-		<IconButton
+		<IconButtonWithTooltip
+			slotName="split-button-trigger"
 			icon={menuIcon}
 			aria-label={menuLabel}
 			tooltip
@@ -106,7 +103,8 @@ export function SplitButton(splitButtonProps: Readonly<SplitButtonProps>) {
 				!unstyled && [
 					SPLIT_HALF_FOCUS_CLASSES,
 					getTriggerHalfClasses(variant, color),
-				]
+				],
+				menuButtonClassName
 			)}
 			{...styleProps}
 		/>
@@ -118,8 +116,10 @@ export function SplitButton(splitButtonProps: Readonly<SplitButtonProps>) {
 			aria-label={ariaLabel}
 			aria-labelledby={ariaLabelledby}
 			className={clsx('ms-scheme ms-font-base ms-inline-flex', className)}
+			{...slotAttribute('split-button')}
 		>
 			<ButtonBase
+				slotName="split-button-main"
 				ref={ref}
 				size={size}
 				startIcon={startIcon}
@@ -127,7 +127,8 @@ export function SplitButton(splitButtonProps: Readonly<SplitButtonProps>) {
 				disabled={disabled}
 				onClick={onClick}
 				className={clsx(
-					!unstyled && [SPLIT_HALF_FOCUS_CLASSES, MAIN_HALF_CLASSES]
+					!unstyled && [SPLIT_HALF_FOCUS_CLASSES, MAIN_HALF_CLASSES],
+					mainButtonClassName
 				)}
 				{...styleProps}
 			>

@@ -1,10 +1,16 @@
 import '@testing-library/jest-dom/vitest';
 
-import { render } from '@testing-library/react';
+import { act, fireEvent, render } from '@testing-library/react';
+import type { ReactNode } from 'react';
 import { describe, expect, test } from 'vitest';
 
 import { Button } from '#components/button/button';
+import { CopyButton } from '#components/copy_button/copy_button';
+import { IconButton } from '#components/icon_button/icon_button';
+import { MenuItem } from '#components/menu_item/menu_item';
 import { type UISlotName } from '#components/shared/ui_slot';
+import { SplitButton } from '#components/split_button/split_button';
+import { Tooltip } from '#components/tooltip/tooltip';
 import { type UIComponentDefaults } from '#components/ui_provider/ui_component_defaults';
 import { UIProvider } from '#components/ui_provider/ui_provider';
 
@@ -36,10 +42,19 @@ type ErasedRow = {
 	checks: Record<string, DefaultCheck>;
 };
 
+function noop() {}
+
 function defineRow<TName extends keyof UIComponentDefaults>(
 	row: CoverageRow<TName>
 ): ErasedRow {
 	return row;
+}
+
+function mountInProvider(
+	defaults: UIComponentDefaults,
+	subject: ReactNode
+): void {
+	render(<UIProvider components={defaults}>{subject}</UIProvider>);
 }
 
 function findSlot(root: HTMLElement, slotName: string): HTMLElement {
@@ -53,13 +68,7 @@ function findSlot(root: HTMLElement, slotName: string): HTMLElement {
 const ROWS: readonly ErasedRow[] = [
 	defineRow({
 		name: 'Button',
-		mount: (defaults) => {
-			render(
-				<UIProvider components={defaults}>
-					<Button>Go</Button>
-				</UIProvider>
-			);
-		},
+		mount: (defaults) => mountInProvider(defaults, <Button>Go</Button>),
 		checks: {
 			size: {
 				defaults: { Button: { size: 'lg' } },
@@ -95,6 +104,178 @@ const ROWS: readonly ErasedRow[] = [
 				defaults: { Button: { radius: 'full' } },
 				slot: 'button',
 				hasClasses: ['ms-rounded-full'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'IconButton',
+		mount: (defaults) =>
+			mountInProvider(
+				defaults,
+				<IconButton icon="ms-icon-check" aria-label="Go" />
+			),
+		checks: {
+			size: {
+				defaults: { IconButton: { size: 'lg' } },
+				slot: 'icon-button',
+				hasClasses: ['ms-p-3'],
+			},
+			className: {
+				defaults: { IconButton: { className: 'from-provider' } },
+				slot: 'icon-button',
+				hasClasses: ['from-provider'],
+			},
+			unstyled: {
+				defaults: { IconButton: { unstyled: true } },
+				slot: 'icon-button',
+				lacksClasses: ['ms-scheme'],
+			},
+			variant: {
+				defaults: { IconButton: { variant: 'solid' } },
+				slot: 'icon-button',
+				hasClasses: ['ms-bg-neutral'],
+			},
+			color: {
+				defaults: { IconButton: { color: 'danger' } },
+				slot: 'icon-button',
+				hasClasses: ['ms-border-danger-border'],
+			},
+			radius: {
+				defaults: { IconButton: { radius: 'full' } },
+				slot: 'icon-button',
+				hasClasses: ['ms-rounded-full'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'SplitButton',
+		mount: (defaults) =>
+			mountInProvider(
+				defaults,
+				<SplitButton
+					menu={<MenuItem onClick={noop}>More</MenuItem>}
+					menuLabel="More"
+				>
+					Go
+				</SplitButton>
+			),
+		checks: {
+			size: {
+				defaults: { SplitButton: { size: 'lg' } },
+				slot: 'split-button-main',
+				hasClasses: ['ms-py-3'],
+			},
+			className: {
+				defaults: { SplitButton: { className: 'from-provider' } },
+				slot: 'split-button',
+				hasClasses: ['from-provider'],
+			},
+			mainButtonClassName: {
+				defaults: { SplitButton: { mainButtonClassName: 'from-provider' } },
+				slot: 'split-button-main',
+				hasClasses: ['from-provider'],
+			},
+			menuButtonClassName: {
+				defaults: { SplitButton: { menuButtonClassName: 'from-provider' } },
+				slot: 'split-button-trigger',
+				hasClasses: ['from-provider'],
+			},
+			unstyled: {
+				defaults: { SplitButton: { unstyled: true } },
+				slot: 'split-button-main',
+				lacksClasses: ['ms-scheme'],
+			},
+			variant: {
+				defaults: { SplitButton: { variant: 'outline' } },
+				slot: 'split-button-main',
+				lacksClasses: ['ms-bg-primary'],
+			},
+			color: {
+				defaults: { SplitButton: { color: 'danger' } },
+				slot: 'split-button-main',
+				hasClasses: ['ms-bg-danger'],
+			},
+			radius: {
+				defaults: { SplitButton: { radius: 'full' } },
+				slot: 'split-button-trigger',
+				hasClasses: ['ms-rounded-full'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'CopyButton',
+		mount: (defaults) => mountInProvider(defaults, <CopyButton value="text" />),
+		checks: {
+			size: {
+				defaults: { CopyButton: { size: 'lg' } },
+				slot: 'copy-button',
+				hasClasses: ['ms-p-3'],
+			},
+			className: {
+				defaults: { CopyButton: { className: 'from-provider' } },
+				slot: 'copy-button',
+				hasClasses: ['from-provider'],
+			},
+			unstyled: {
+				defaults: { CopyButton: { unstyled: true } },
+				slot: 'copy-button',
+				lacksClasses: ['ms-scheme'],
+			},
+			variant: {
+				defaults: { CopyButton: { variant: 'solid' } },
+				slot: 'copy-button',
+				hasClasses: ['ms-bg-neutral'],
+			},
+			color: {
+				defaults: { CopyButton: { color: 'danger' } },
+				slot: 'copy-button',
+				hasClasses: ['ms-border-danger-border'],
+			},
+			radius: {
+				defaults: { CopyButton: { radius: 'full' } },
+				slot: 'copy-button',
+				hasClasses: ['ms-rounded-full'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'Tooltip',
+		mount: (defaults) => {
+			mountInProvider(
+				defaults,
+				<Tooltip content="Helpful text">
+					<button>Hover me</button>
+				</Tooltip>
+			);
+			act(() => {
+				fireEvent.pointerEnter(findSlot(document.body, 'tooltip'));
+			});
+		},
+		checks: {
+			position: {
+				defaults: { Tooltip: { position: 'bottom' } },
+				slot: 'tooltip-panel',
+				hasClasses: ['ms-tooltip-enter-bottom'],
+			},
+			radius: {
+				defaults: { Tooltip: { radius: 'full' } },
+				slot: 'tooltip-panel',
+				hasClasses: ['ms-rounded-full'],
+			},
+			unstyled: {
+				defaults: { Tooltip: { unstyled: true } },
+				slot: 'tooltip-panel',
+				lacksClasses: ['ms-bg-surface-inverse'],
+			},
+			panelClassName: {
+				defaults: { Tooltip: { panelClassName: 'from-provider' } },
+				slot: 'tooltip-panel',
+				hasClasses: ['from-provider'],
+			},
+			className: {
+				defaults: { Tooltip: { className: 'from-provider' } },
+				slot: 'tooltip',
+				hasClasses: ['from-provider'],
 			},
 		},
 	}),

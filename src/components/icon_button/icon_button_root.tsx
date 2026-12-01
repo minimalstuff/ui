@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 
+import { type IconButtonDefaults } from '#components/icon_button/icon_button_defaults';
 import {
 	BUTTON_COLOR_TOKENS,
 	BUTTON_INTERACTIVE_CLASSES,
@@ -16,6 +17,7 @@ import {
 	type RadiusFamily,
 } from '#components/shared/radius';
 import { type ControlSize } from '#components/shared/sizes';
+import { slotAttribute, type UISlotName } from '#components/shared/ui_slot';
 
 const SIZE_CLASSES: Record<ControlSize, string> = {
 	xs: 'ms-p-1',
@@ -31,26 +33,16 @@ const ICON_SIZE_CLASSES: Record<ControlSize, string> = {
 	lg: 'ms-w-6 ms-h-6',
 };
 
-type IconButtonStyle =
-	| { unstyled: true }
-	| {
-			unstyled?: false | undefined;
-			variant?: ButtonVariant | undefined;
-			color?: ButtonColor | undefined;
-			radius?: Radius | undefined;
-	  };
-
 export type IconButtonBaseProps = ComponentPropsWithRef<'button'> & {
 	icon: string;
 	'aria-label': string;
-	size?: ControlSize | undefined;
 	children?: ReactNode;
 	/**
 	 * Turns the button into a toggle: sets `aria-pressed` and a pressed look (dark fill and inset ring).
 	 * Leave it `undefined` for a regular button (no attribute).
 	 */
 	pressed?: boolean | undefined;
-} & IconButtonStyle;
+} & IconButtonDefaults;
 
 // See Button's `FlatButtonStyle` for why this cast is here: it only widens
 // the destructuring inside this implementation, not the public prop type.
@@ -64,9 +56,11 @@ type FlatIconButtonStyle = {
 
 type IconButtonRootProps = IconButtonBaseProps & {
 	radiusFamily?: RadiusFamily | undefined;
+	/** The slot of the button: its own, or the part of another component it is. */
+	slotName?: UISlotName | undefined;
 };
 
-/** @internal the button of `IconButton` with the radius family it reads when `radius` is absent. Not part of the public API. */
+/** @internal the button of `IconButton` with the radius family it reads when `radius` is absent and the slot it renders. Not part of the public API. */
 export function IconButtonRoot(iconButtonProps: Readonly<IconButtonRootProps>) {
 	const {
 		icon,
@@ -77,6 +71,7 @@ export function IconButtonRoot(iconButtonProps: Readonly<IconButtonRootProps>) {
 		size = 'md',
 		radius,
 		radiusFamily = 'control',
+		slotName = 'icon-button',
 		className,
 		children,
 		pressed,
@@ -106,9 +101,11 @@ export function IconButtonRoot(iconButtonProps: Readonly<IconButtonRootProps>) {
 				className
 			)}
 			{...props}
+			{...slotAttribute(slotName)}
 		>
 			<span
 				className={clsx(icon, ICON_SIZE_CLASSES[size], children && 'ms-mr-1')}
+				{...slotAttribute('icon-button-icon')}
 			/>
 			{children}
 		</button>
