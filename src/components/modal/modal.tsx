@@ -1,7 +1,9 @@
-import { type ReactNode, type RefObject } from 'react';
+import { type ReactNode, type RefObject, useState } from 'react';
 import { createCallable } from 'react-call';
 
+import { CALLABLE_RELEASE_DELAY_MS } from '#components/modal/callable_release_delay';
 import { DismissGuardContext } from '#components/modal/dismiss_guard_context';
+import { HotkeysDisabler } from '#components/modal/hotkeys_disabler';
 import {
 	ModalShell,
 	type ModalRole,
@@ -10,9 +12,7 @@ import {
 	type ModalHeight,
 } from '#components/modal/modal_shell';
 import { useGuardedDismiss } from '#components/modal/use_guarded_dismiss';
-import { MODAL_EXIT_DURATION_MS } from '#components/shared/animation';
 import { type Radius } from '#components/shared/radius';
-import { useDisableHotkeysWhileMounted } from '#hooks/use_disable_hotkeys_while_mounted/use_disable_hotkeys_while_mounted';
 
 export type {
 	ModalRole,
@@ -81,17 +81,20 @@ export const Modal = createCallable<ModalProps, void>(
 		initialFocusRef,
 		'aria-label': ariaLabel,
 	}) => {
-		useDisableHotkeysWhileMounted();
-
+		const [hasExited, setHasExited] = useState(false);
 		const { dismiss, registry } = useGuardedDismiss({
 			onDismiss: () => call.end(),
 			isEnded: call.ended,
 		});
 
+		if (hasExited) return null;
+
 		return (
 			<DismissGuardContext.Provider value={registry}>
+				<HotkeysDisabler />
 				<ModalShell
 					isEnded={call.ended}
+					onExitComplete={() => setHasExited(true)}
 					onDismiss={dismiss}
 					title={title}
 					size={size}
@@ -113,5 +116,5 @@ export const Modal = createCallable<ModalProps, void>(
 			</DismissGuardContext.Provider>
 		);
 	},
-	MODAL_EXIT_DURATION_MS
+	CALLABLE_RELEASE_DELAY_MS
 );

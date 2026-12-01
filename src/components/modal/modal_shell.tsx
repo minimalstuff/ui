@@ -33,6 +33,8 @@ export type ModalRole = 'dialog' | 'alertdialog';
 
 interface ModalShellProps {
 	isEnded: boolean;
+	/** Called once the shell has finished its exit transition after `isEnded` turned `true`: the owner unmounts it then. */
+	onExitComplete: () => void;
 	onDismiss: () => void;
 	title?: ReactNode;
 	children: ReactNode;
@@ -79,6 +81,7 @@ const CONTENT_OVERFLOW_CLASSES = {
 
 export function ModalShell({
 	isEnded,
+	onExitComplete,
 	onDismiss,
 	title,
 	children,
@@ -100,6 +103,7 @@ export function ModalShell({
 	const titleId = useId();
 	const contentId = useId();
 	const {
+		rootRef,
 		dialogRef,
 		contentRef,
 		footerSlot,
@@ -107,7 +111,13 @@ export function ModalShell({
 		isVisible,
 		handleBackdropClick,
 		handleBackdropMouseDown,
-	} = useModalDialog({ isEnded, onDismiss, dismissible, initialFocusRef });
+	} = useModalDialog({
+		isEnded,
+		onExited: onExitComplete,
+		onDismiss,
+		dismissible,
+		initialFocusRef,
+	});
 
 	useWarnUnnamed(
 		'Modal',
@@ -133,12 +143,13 @@ export function ModalShell({
 
 	return createPortal(
 		<div
+			ref={rootRef}
 			className={clsx(
 				'ms-fixed ms-inset-0 ms-z-50 ms-flex ms-justify-center',
 				isSheet
 					? 'ms-modal-sheet-backdrop'
 					: 'ms-items-start ms-modal-backdrop-padding',
-				!unstyled && 'ms-transition-opacity ms-duration-200 ms-ease-out',
+				!unstyled && 'ms-transition-opacity ms-duration-normal ms-ease-out',
 				isVisible ? 'ms-opacity-100' : 'ms-opacity-0'
 			)}
 			onClick={handleBackdropClick}
@@ -149,7 +160,7 @@ export function ModalShell({
 					'ms-fixed ms-inset-0',
 					!unstyled && [
 						'ms-bg-backdrop ms-backdrop-overlay',
-						'ms-transition-opacity ms-duration-200 ms-ease-out',
+						'ms-transition-opacity ms-duration-normal ms-ease-out',
 						isVisible ? 'ms-opacity-100' : 'ms-opacity-0',
 					],
 					backdropClassName
@@ -182,7 +193,7 @@ export function ModalShell({
 						isSheet
 							? MODAL_SHEET_RADIUS_CLASSES[radius ?? 'family']
 							: getRadiusClass(radius, 'dialog'),
-						'ms-transition-all ms-duration-200 ms-ease-out',
+						'ms-transition-all ms-duration-normal ms-ease-out',
 						isVisible
 							? 'ms-opacity-100'
 							: isSheet

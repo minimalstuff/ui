@@ -175,7 +175,7 @@ describe('MenuItem', () => {
 			);
 
 			expect(screen.getByText('⌘D')).toBeInTheDocument();
-			expect(container.querySelector('.ms-i-mdi-check')).toBeInTheDocument();
+			expect(container.querySelector('.ms-icon-check')).toBeInTheDocument();
 		});
 
 		test('groups with the check mark behind a single auto margin', () => {
@@ -241,7 +241,7 @@ describe('MenuItem', () => {
 					Light
 				</MenuItem>
 			);
-			expect(container.querySelector('.ms-i-mdi-check')).not.toHaveClass(
+			expect(container.querySelector('.ms-icon-check')).not.toHaveClass(
 				'ms-invisible'
 			);
 		});
@@ -252,7 +252,7 @@ describe('MenuItem', () => {
 					Light
 				</MenuItem>
 			);
-			expect(container.querySelector('.ms-i-mdi-check')).toHaveClass(
+			expect(container.querySelector('.ms-icon-check')).toHaveClass(
 				'ms-invisible'
 			);
 		});
@@ -261,9 +261,7 @@ describe('MenuItem', () => {
 			const { container } = render(
 				<MenuItem onClick={vi.fn<() => void>()}>Move up</MenuItem>
 			);
-			expect(
-				container.querySelector('.ms-i-mdi-check')
-			).not.toBeInTheDocument();
+			expect(container.querySelector('.ms-icon-check')).not.toBeInTheDocument();
 		});
 
 		test('still calls onClick and closes the menu', () => {
@@ -468,7 +466,7 @@ describe('MenuItem', () => {
 				'ms-text-ink-subtle'
 			);
 			expect(screen.getByText('Dark')).not.toHaveClass('ms-text-xs');
-			expect(container.querySelector('.ms-i-mdi-check')).not.toHaveClass(
+			expect(container.querySelector('.ms-icon-check')).not.toHaveClass(
 				'ms-text-selected'
 			);
 		});

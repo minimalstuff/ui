@@ -551,7 +551,7 @@ export function MultiCombobox({
 						)}
 					>
 						<span
-							className="ms-i-mdi-close ms-block ms-w-4 ms-h-4"
+							className="ms-icon-close ms-block ms-w-4 ms-h-4"
 							aria-hidden
 						/>
 					</button>

@@ -78,13 +78,13 @@ export function Spinner(spinnerProps: Readonly<SpinnerProps>) {
 		>
 			<span
 				className={clsx(
-					'ms-i-svg-spinners-3-dots-fade ms-spinner-animated',
+					'ms-icon-loading-dots ms-spinner-animated',
 					iconClasses
 				)}
 				aria-hidden="true"
 			/>
 			<span
-				className={clsx('ms-i-mdi-loading ms-spinner-static', iconClasses)}
+				className={clsx('ms-icon-loading ms-spinner-static', iconClasses)}
 				aria-hidden="true"
 			/>
 			{isAnnounced && (

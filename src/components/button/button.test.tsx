@@ -112,17 +112,17 @@ describe('Button', () => {
 
 	test('shows an animated spinner and a static one for reduced motion while loading', () => {
 		const { container } = render(<Button loading>Submit</Button>);
-		expect(
-			container.querySelector('.ms-i-svg-spinners-3-dots-fade')
-		).toHaveClass('ms-spinner-animated');
-		expect(container.querySelector('.ms-i-mdi-loading')).toHaveClass(
+		expect(container.querySelector('.ms-icon-loading-dots')).toHaveClass(
+			'ms-spinner-animated'
+		);
+		expect(container.querySelector('.ms-icon-loading')).toHaveClass(
 			'ms-spinner-static'
 		);
 	});
 
 	test('renders no spinner when not loading', () => {
 		const { container } = render(<Button>Submit</Button>);
-		expect(container.querySelector('.ms-i-mdi-loading')).toBeNull();
+		expect(container.querySelector('.ms-icon-loading')).toBeNull();
 	});
 
 	test('is not marked busy when not loading', () => {
@@ -376,7 +376,7 @@ describe('Button', () => {
 			const button = screen.getByRole('button');
 			expect(button).toHaveAttribute('aria-busy', 'true');
 			expect(button).toHaveAttribute('aria-disabled', 'true');
-			expect(container.querySelector('.ms-i-mdi-loading')).not.toBeNull();
+			expect(container.querySelector('.ms-icon-loading')).not.toBeNull();
 			expect(screen.getByText(REASON)).toBeInTheDocument();
 		});
 

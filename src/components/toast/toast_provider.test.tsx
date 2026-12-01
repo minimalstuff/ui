@@ -12,7 +12,10 @@ import { useEffect } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
-import { TOAST_EXIT_DURATION_MS } from '#components/shared/animation';
+import {
+	installExitTransition,
+	TEST_EXIT_SETTLE_MS,
+} from '#components/shared/exit_test_style';
 import { ToastProvider } from '#components/toast/toast_provider';
 import { type ToastApi } from '#components/toast/toast_types';
 import { useToast } from '#components/toast/use_toast';
@@ -51,7 +54,7 @@ function advance(milliseconds: number): void {
 
 function advanceThroughExit(milliseconds: number): void {
 	advance(milliseconds);
-	advance(TOAST_EXIT_DURATION_MS);
+	advance(TEST_EXIT_SETTLE_MS);
 }
 
 beforeEach(() => {
@@ -72,7 +75,7 @@ describe('ToastProvider', () => {
 		expect(stack().getByText('Saved')).toBeInTheDocument();
 
 		act(() => getApi().dismiss(id));
-		advance(TOAST_EXIT_DURATION_MS);
+		advance(TEST_EXIT_SETTLE_MS);
 
 		expect(stack().queryByText('Saved')).not.toBeInTheDocument();
 	});
@@ -96,7 +99,7 @@ describe('ToastProvider', () => {
 			getApi().show({ message: 'Failed', tone: 'error' });
 		});
 
-		advance(4000 + TOAST_EXIT_DURATION_MS);
+		advance(4000 + TEST_EXIT_SETTLE_MS);
 		expect(stack().getByText('Failed')).toBeInTheDocument();
 
 		advanceThroughExit(2000);
@@ -161,7 +164,7 @@ describe('ToastProvider', () => {
 				getApi().show({ message, duration: 0 });
 			}
 		});
-		advance(TOAST_EXIT_DURATION_MS);
+		advance(TEST_EXIT_SETTLE_MS);
 
 		expect(stack().queryByText('One')).not.toBeInTheDocument();
 		expect(stack().getByText('Two')).toBeInTheDocument();
@@ -180,7 +183,7 @@ describe('ToastProvider', () => {
 		});
 
 		fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
-		advance(TOAST_EXIT_DURATION_MS);
+		advance(TEST_EXIT_SETTLE_MS);
 
 		expect(onClick).toHaveBeenCalledTimes(1);
 		expect(stack().queryByText('Removed')).not.toBeInTheDocument();
@@ -193,7 +196,7 @@ describe('ToastProvider', () => {
 		});
 
 		fireEvent.click(screen.getByRole('button', { name: 'Close notification' }));
-		advance(TOAST_EXIT_DURATION_MS);
+		advance(TEST_EXIT_SETTLE_MS);
 
 		expect(stack().queryByText('Saved')).not.toBeInTheDocument();
 	});
@@ -265,3 +268,5 @@ describe('useToast', () => {
 		expect(second.result.current).toBe(first.result.current);
 	});
 });
+
+beforeEach(() => installExitTransition());

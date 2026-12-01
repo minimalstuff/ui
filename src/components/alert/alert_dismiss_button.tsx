@@ -22,7 +22,7 @@ export function AlertDismissButton({
 	if (unstyled) {
 		return (
 			<IconButtonBase
-				icon="ms-i-mdi-close"
+				icon="ms-icon-close"
 				aria-label={label}
 				className="ms-min-h-6 ms-min-w-6"
 				unstyled
@@ -33,7 +33,7 @@ export function AlertDismissButton({
 
 	return (
 		<IconButtonRoot
-			icon="ms-i-mdi-close"
+			icon="ms-icon-close"
 			aria-label={label}
 			className="-ms-my-0.5 -ms-mr-1.5"
 			variant="subtle"

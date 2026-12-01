@@ -13,6 +13,7 @@ import { axe } from 'vitest-axe';
 
 import { Modal, type ModalProps } from '#components/modal/modal';
 import { ModalFooter } from '#components/modal/modal_footer';
+import { installExitTransition } from '#components/shared/exit_test_style';
 
 const MAX_RENDERS_BEFORE_LOOP_DETECTED = 50;
 
@@ -45,6 +46,28 @@ describe('Modal', () => {
 		fireEvent.click(screen.getByRole('button', { name: 'Close' }));
 
 		await expect(result).resolves.toBeUndefined();
+	});
+
+	test('stays mounted after the call ends until the dialog and its backdrop end their transition', async () => {
+		const removeTransition = installExitTransition();
+		render(<Modal />);
+		act(() => {
+			void Modal.call({ title: 'Hello', children: 'Body' });
+		});
+		const dialog = await screen.findByRole('dialog');
+		const backdrop = dialog.parentElement as HTMLElement;
+
+		fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+		act(() => {
+			dialog.dispatchEvent(new Event('transitionend', { bubbles: true }));
+		});
+		expect(screen.getByText('Hello')).toBeInTheDocument();
+		act(() => {
+			backdrop.dispatchEvent(new Event('transitionend', { bubbles: true }));
+		});
+
+		expect(screen.queryByText('Hello')).not.toBeInTheDocument();
+		removeTransition();
 	});
 
 	test('pressing Escape resolves the call', async () => {

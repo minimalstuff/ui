@@ -1,6 +1,6 @@
+import { useExitMount } from '#components/shared/use_exit_mount';
 import { SidePanelAside } from '#components/side_panel/side_panel_aside';
 import type { SidePanelProps } from '#components/side_panel/side_panel_props';
-import { useSidePanelMounted } from '#components/side_panel/use_side_panel_mounted';
 
 export type { SidePanelProps } from '#components/side_panel/side_panel_props';
 export type {
@@ -26,7 +26,7 @@ export function SidePanel({
 	overlayBelow = 'xl',
 	...panelProps
 }: Readonly<SidePanelProps>) {
-	const isMounted = useSidePanelMounted(isOpen);
+	const { isMounted, completeExit } = useExitMount(isOpen);
 
 	if (!isMounted) return null;
 
@@ -34,6 +34,7 @@ export function SidePanel({
 		<SidePanelAside
 			{...panelProps}
 			isOpen={isOpen}
+			onExitComplete={completeExit}
 			side={side}
 			size={size}
 			overlayBelow={overlayBelow}

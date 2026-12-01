@@ -39,12 +39,15 @@ export type BottomSheetDialogProps = Omit<
 > &
 	Required<Pick<BottomSheetProps, 'height' | 'dismissible' | 'expandable'>> & {
 		isEnded: boolean;
+		/** Called once the exit transition has ended after `isEnded` turned `true`. */
+		onExitComplete: () => void;
 		onDismiss: () => void;
 	};
 
 /** @internal the mounted part of `BottomSheet`: the portalled backdrop and panel, drag, keyboard and expansion handling. */
 export function BottomSheetDialog({
 	isEnded,
+	onExitComplete,
 	onDismiss: onClose,
 	title,
 	children,
@@ -68,6 +71,7 @@ export function BottomSheetDialog({
 		isEnded,
 	});
 	const {
+		rootRef,
 		dialogRef,
 		contentRef,
 		footerSlot,
@@ -77,6 +81,7 @@ export function BottomSheetDialog({
 		handleBackdropMouseDown,
 	} = useModalDialog({
 		isEnded,
+		onExited: onExitComplete,
 		onDismiss: dismiss,
 		dismissible,
 		initialFocusRef,
@@ -137,9 +142,10 @@ export function BottomSheetDialog({
 		<DismissGuardContext.Provider value={registry}>
 			{createPortal(
 				<div
+					ref={rootRef}
 					className={clsx(
 						'ms-fixed ms-inset-0 ms-z-50',
-						!unstyled && 'ms-transition-opacity ms-duration-200 ms-ease-out',
+						!unstyled && 'ms-transition-opacity ms-duration-normal ms-ease-out',
 						isVisible ? 'ms-opacity-100' : 'ms-opacity-0'
 					)}
 					onClick={handleBackdropClick}

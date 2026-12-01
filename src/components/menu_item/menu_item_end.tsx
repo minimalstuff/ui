@@ -35,7 +35,7 @@ export function MenuItemEnd({
 				// row it left behind.
 				<span
 					className={clsx(
-						'ms-i-mdi-check ms-h-4 ms-w-4',
+						'ms-icon-check ms-h-4 ms-w-4',
 						!unstyled && 'ms-text-selected',
 						!selected && 'ms-invisible'
 					)}

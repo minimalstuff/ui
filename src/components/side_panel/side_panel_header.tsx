@@ -8,8 +8,8 @@ import { DEFAULT_COLLAPSE_PANEL_LABEL } from '#components/ui_provider/ui_labels'
 import { useLabels } from '#components/ui_provider/use_labels';
 
 const COLLAPSE_ICONS: Record<SidePanelSide, string> = {
-	right: 'ms-i-mdi-chevron-right',
-	left: 'ms-i-mdi-chevron-left',
+	right: 'ms-icon-chevron-right',
+	left: 'ms-icon-chevron-left',
 };
 
 type SidePanelHeaderProps = {

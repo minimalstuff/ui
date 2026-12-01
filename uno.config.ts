@@ -1,4 +1,3 @@
-import presetIcons from '@unocss/preset-icons';
 import type { Theme } from '@unocss/preset-wind4';
 import { defineConfig, presetWind4, type Variant } from 'unocss';
 
@@ -6,12 +5,14 @@ import { BORDER_FOCUS_RULES } from '#theme/border_focus_rules.ts';
 import { buildTokenPreflight } from '#theme/build_token_preflight.ts';
 import { buildUnRegistrations } from '#theme/build_un_registrations.ts';
 import { EFFECT_RULES } from '#theme/effect_rules.ts';
+import { ICON_LAYER, ICON_RULES } from '#theme/icon_rules.ts';
 import { isolatePresetRules } from '#theme/isolate_preset_rules.ts';
 import { LIBRARY_ANIMATION } from '#theme/library_animation.ts';
 import { LIBRARY_COLORS } from '#theme/library_colors.ts';
 import { libraryPostprocess } from '#theme/library_postprocess.ts';
 import { LIBRARY_RADIUS_FAMILIES } from '#theme/library_radius_families.ts';
 import { LIBRARY_SHORTCUTS } from '#theme/library_shortcuts.ts';
+import { MOTION_RULES } from '#theme/motion_rules.ts';
 import { SHADOW_RULES } from '#theme/shadow_rules.ts';
 import { TOKEN_MANIFEST } from '#theme/token_manifest.ts';
 import { TYPOGRAPHY_RULES } from '#theme/typography_rules.ts';
@@ -51,7 +52,10 @@ export default defineConfig<Theme>({
 		...SHADOW_RULES,
 		...TYPOGRAPHY_RULES,
 		...EFFECT_RULES,
+		...MOTION_RULES,
+		...ICON_RULES,
 	],
+	layers: { [ICON_LAYER]: -30 },
 	extendTheme: (theme) => {
 		theme.colors = { ...LIBRARY_COLORS };
 		theme.animation = { ...LIBRARY_ANIMATION };
@@ -73,10 +77,6 @@ export default defineConfig<Theme>({
 				})
 			)
 		),
-		presetIcons({
-			prefix: `${LIBRARY_CLASS_PREFIX}i-`,
-			cdn: 'https://esm.sh/',
-		}),
 	],
 	/**
 	 * Only the library's own sources feed this generator: stories and

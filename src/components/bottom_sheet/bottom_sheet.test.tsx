@@ -2,7 +2,7 @@ import '@testing-library/jest-dom/vitest';
 
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { createRef } from 'react';
-import { afterEach, describe, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
 import {
@@ -10,7 +10,10 @@ import {
 	type BottomSheetProps,
 } from '#components/bottom_sheet/bottom_sheet';
 import { ModalFooter } from '#components/modal/modal_footer';
-import { BOTTOM_SHEET_EXIT_DURATION_MS } from '#components/shared/animation';
+import {
+	installExitTransition,
+	TEST_EXIT_SETTLE_MS,
+} from '#components/shared/exit_test_style';
 
 function renderSheet(props: Partial<BottomSheetProps> = {}) {
 	const onClose = vi.fn<() => void>();
@@ -295,9 +298,11 @@ describe('BottomSheet onExited', () => {
 		);
 		expect(onExited).not.toHaveBeenCalled();
 		act(() => {
-			vi.advanceTimersByTime(BOTTOM_SHEET_EXIT_DURATION_MS);
+			vi.advanceTimersByTime(TEST_EXIT_SETTLE_MS);
 		});
 		expect(onExited).toHaveBeenCalledTimes(1);
 		expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 	});
 });
+
+beforeEach(() => installExitTransition());

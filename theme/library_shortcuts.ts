@@ -49,7 +49,7 @@ export const LIBRARY_SHORTCUTS: Readonly<Record<string, string>> = {
 	'ms-drawer-offscreen-left':
 		'-ms-translate-x-full motion-reduce:ms-translate-x-0',
 	'ms-drawer-transition':
-		'ms-transition-transform ms-duration-200 ms-ease-out motion-reduce:ms-transition-none',
+		'ms-transition-transform ms-duration-normal ms-ease-out motion-reduce:ms-transition-none',
 	'ms-bottom-sheet-height-auto': `ms-max-h-[min(var(--ms-sheet-height,85svh),${SHEET_AVAILABLE_HEIGHT})]`,
 	'ms-bottom-sheet-height-fixed': `ms-h-[var(--ms-sheet-height,85svh)] ms-max-h-[${SHEET_AVAILABLE_HEIGHT}]`,
 	'ms-bottom-sheet-expanded':
@@ -57,7 +57,7 @@ export const LIBRARY_SHORTCUTS: Readonly<Record<string, string>> = {
 	'ms-bottom-sheet-offscreen':
 		'ms-translate-y-full motion-reduce:ms-translate-y-0',
 	'ms-bottom-sheet-transition':
-		'ms-[interpolate-size:allow-keywords] ms-[transition-property:translate,height] ms-duration-200 ms-ease-out motion-reduce:ms-transition-none',
+		'ms-[interpolate-size:allow-keywords] ms-[transition-property:translate,height] ms-duration-normal ms-ease-out motion-reduce:ms-transition-none',
 	'ms-modal-backdrop-padding':
 		'ms-pt-[calc(calc(var(--ms-spacing)_*_2)_+_env(safe-area-inset-top))] ms-pr-[calc(calc(var(--ms-spacing)_*_2)_+_env(safe-area-inset-right))] ms-pb-[calc(calc(var(--ms-spacing)_*_2)_+_env(safe-area-inset-bottom))] ms-pl-[calc(calc(var(--ms-spacing)_*_2)_+_env(safe-area-inset-left))] sm:ms-pt-[calc(calc(var(--ms-spacing)_*_12)_+_env(safe-area-inset-top))] sm:ms-pb-[calc(calc(var(--ms-spacing)_*_12)_+_env(safe-area-inset-bottom))] lg:ms-pt-[calc(calc(var(--ms-spacing)_*_20)_+_env(safe-area-inset-top))] lg:ms-pb-[calc(calc(var(--ms-spacing)_*_20)_+_env(safe-area-inset-bottom))]',
 	'ms-button-press':
@@ -65,21 +65,21 @@ export const LIBRARY_SHORTCUTS: Readonly<Record<string, string>> = {
 	'ms-spinner-animated': 'motion-reduce:ms-hidden',
 	'ms-spinner-static': 'ms-hidden motion-reduce:ms-inline-block',
 	'ms-modal-panel-closed':
-		'ms-opacity-0 ms-scale-95 ms-translate-y-1 motion-reduce:ms-scale-100 motion-reduce:ms-translate-y-0',
+		'ms-opacity-0 ms-scale-enter ms-enter-offset-y motion-reduce:ms-scale-100 motion-reduce:ms-translate-y-0',
 	'ms-floating-panel-scroll':
 		'ms-max-h-[var(--ms-floating-max-height)] ms-overflow-y-auto ms-overscroll-contain',
 	'ms-menu-surface-closed':
-		'ms-scale-95 ms-opacity-0 motion-reduce:ms-scale-100',
+		'ms-scale-enter ms-opacity-0 motion-reduce:ms-scale-100',
 	'ms-tooltip-enter-top':
-		'data-[state=closed]:ms-translate-y-1 motion-reduce:data-[state=closed]:ms-translate-y-0',
+		'data-[state=closed]:ms-enter-offset-y motion-reduce:data-[state=closed]:ms-translate-y-0',
 	'ms-tooltip-enter-bottom':
-		'data-[state=closed]:-ms-translate-y-1 motion-reduce:data-[state=closed]:ms-translate-y-0',
+		'data-[state=closed]:ms-enter-offset-y-reverse motion-reduce:data-[state=closed]:ms-translate-y-0',
 	'ms-tooltip-enter-left':
-		'data-[state=closed]:ms-translate-x-1 motion-reduce:data-[state=closed]:ms-translate-x-0',
+		'data-[state=closed]:ms-enter-offset-x motion-reduce:data-[state=closed]:ms-translate-x-0',
 	'ms-tooltip-enter-right':
-		'data-[state=closed]:-ms-translate-x-1 motion-reduce:data-[state=closed]:ms-translate-x-0',
+		'data-[state=closed]:ms-enter-offset-x-reverse motion-reduce:data-[state=closed]:ms-translate-x-0',
 	'ms-switch-thumb-transition':
-		'ms-transition ms-duration-200 ms-ease-in-out motion-reduce:ms-transition-none',
+		'ms-transition ms-duration-normal ms-ease-in-out motion-reduce:ms-transition-none',
 	'ms-toaster':
 		'ms-fixed ms-z-[60] ms-pointer-events-none max-sm:ms-inset-x-0 max-sm:ms-px-4',
 	'ms-toaster-bottom': `ms-bottom-[${TOAST_OFFSET_BOTTOM}] max-sm:[body:has([data-phone-layout=sheet][data-state=open])_&]:ms-bottom-auto max-sm:[body:has([data-phone-layout=sheet][data-state=open])_&]:ms-top-[${TOAST_OFFSET_TOP}] [body:has([data-bottom-sheet][data-state=open])_&]:ms-bottom-auto [body:has([data-bottom-sheet][data-state=open])_&]:ms-top-[${TOAST_OFFSET_TOP}]`,
@@ -91,7 +91,7 @@ export const LIBRARY_SHORTCUTS: Readonly<Record<string, string>> = {
 		'sm:ms-right-[calc(calc(var(--ms-spacing)_*_4)_+_env(safe-area-inset-right))] sm:ms-w-[22rem]',
 	'ms-toaster-center': 'sm:ms-left-1/2 sm:-ms-translate-x-1/2 sm:ms-w-[22rem]',
 	'ms-toaster-item-transition':
-		'ms-transition ms-duration-150 ms-ease-out motion-reduce:ms-transition-opacity',
+		'ms-transition ms-duration-fast ms-ease-out motion-reduce:ms-transition-opacity',
 	'ms-toaster-item-top-left': `${TOASTER_ITEM_CLOSED} ${TOASTER_ITEM_SLIDE_LEFT} ${TOASTER_ITEM_PHONE_TOP}`,
 	'ms-toaster-item-top-center': `${TOASTER_ITEM_CLOSED} ${TOASTER_ITEM_SLIDE_UP} ${TOASTER_ITEM_PHONE_TOP}`,
 	'ms-toaster-item-top-right': `${TOASTER_ITEM_CLOSED} ${TOASTER_ITEM_SLIDE_RIGHT} ${TOASTER_ITEM_PHONE_TOP}`,
@@ -124,11 +124,11 @@ export const LIBRARY_SHORTCUTS: Readonly<Record<string, string>> = {
 		'max-sm:ms-max-h-[85svh] max-sm:ms-pb-[env(safe-area-inset-bottom)]',
 	'ms-modal-sheet-height-fixed': 'max-sm:ms-h-[85svh]',
 	'ms-modal-sheet-closed':
-		'ms-opacity-0 ms-scale-95 ms-translate-y-1 max-sm:ms-scale-100 max-sm:motion-safe:ms-translate-y-full motion-reduce:ms-scale-100 motion-reduce:ms-translate-y-0',
+		'ms-opacity-0 ms-scale-enter ms-enter-offset-y max-sm:ms-scale-100 max-sm:motion-safe:ms-translate-y-full motion-reduce:ms-scale-100 motion-reduce:ms-translate-y-0',
 	'ms-modal-max-height':
 		'ms-max-h-[calc(100vh_-_calc(var(--ms-spacing)_*_16)_-_env(safe-area-inset-top)_-_env(safe-area-inset-bottom))] sm:ms-max-h-[calc(100vh_-_calc(var(--ms-spacing)_*_40)_-_env(safe-area-inset-top)_-_env(safe-area-inset-bottom))]',
 	'ms-side-panel-transition':
-		'ms-transition-transform ms-duration-200 ms-ease-out motion-reduce:ms-transition-none',
+		'ms-transition-transform ms-duration-normal ms-ease-out motion-reduce:ms-transition-none',
 	...buildSidePanelShortcuts('lg'),
 	...buildSidePanelShortcuts('xl'),
 };

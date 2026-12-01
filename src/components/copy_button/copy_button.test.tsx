@@ -165,9 +165,7 @@ describe('CopyButton', () => {
 		test('should render an icon button named Copy when children are omitted', () => {
 			const { container } = render(<CopyButton value="hello" />);
 			expect(screen.getByRole('button', { name: 'Copy' })).toBeInTheDocument();
-			expect(
-				container.querySelector('.ms-i-mdi-content-copy')
-			).toBeInTheDocument();
+			expect(container.querySelector('.ms-icon-copy')).toBeInTheDocument();
 		});
 
 		test('should name the button from the label prop', () => {
@@ -195,15 +193,13 @@ describe('CopyButton', () => {
 				screen.getByRole('button').click();
 			});
 
-			expect(container.querySelector('.ms-i-mdi-check')).toBeInTheDocument();
-			expect(container.querySelector('.ms-i-mdi-content-copy')).toBeNull();
+			expect(container.querySelector('.ms-icon-check')).toBeInTheDocument();
+			expect(container.querySelector('.ms-icon-copy')).toBeNull();
 
 			await act(async () => {
 				vi.advanceTimersByTime(2_000);
 			});
-			expect(
-				container.querySelector('.ms-i-mdi-content-copy')
-			).toBeInTheDocument();
+			expect(container.querySelector('.ms-icon-copy')).toBeInTheDocument();
 		});
 
 		test('should write the value and announce the copy', async () => {

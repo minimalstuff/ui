@@ -12,7 +12,10 @@ import { StrictMode } from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import { Modal } from '#components/modal/modal';
-import { TOAST_EXIT_DURATION_MS } from '#components/shared/animation';
+import {
+	installExitTransition,
+	TEST_EXIT_SETTLE_MS,
+} from '#components/shared/exit_test_style';
 import { toast } from '#components/toast/toast';
 import { Toaster } from '#components/toast/toaster';
 import { TOAST_ANNOUNCE_DELAY_MS } from '#components/toast/use_toast_announcer';
@@ -270,7 +273,7 @@ describe('Toaster focus on close', () => {
 		act(() => getToastButton(0).focus());
 
 		act(() => toast.dismiss(id));
-		advance(TOAST_EXIT_DURATION_MS);
+		advance(TEST_EXIT_SETTLE_MS);
 
 		expect(document.activeElement).toBe(getRegion());
 	});
@@ -513,3 +516,5 @@ describe('Toaster keyboard', () => {
 		expect(getRegion()).toHaveAttribute('aria-keyshortcuts', 'F8');
 	});
 });
+
+beforeEach(() => installExitTransition());

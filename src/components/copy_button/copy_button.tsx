@@ -74,7 +74,7 @@ export function CopyButton({
 		customContent ??
 		(children ? null : (
 			<IconButtonBase
-				icon={copied ? 'ms-i-mdi-check' : 'ms-i-mdi-content-copy'}
+				icon={copied ? 'ms-icon-check' : 'ms-icon-copy'}
 				aria-label={label ?? labels.copy ?? DEFAULT_COPY_LABEL}
 				onClick={() => void copy()}
 			/>

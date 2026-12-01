@@ -109,7 +109,8 @@ export function ContextMenu({
 }: Readonly<ContextMenuProps>) {
 	const previouslyFocusedRef = useRef<HTMLElement | null>(null);
 	const [areaElement, setAreaElement] = useState<HTMLDivElement | null>(null);
-	const { isMounted, isVisible, setIsVisible, open, close } = useOverlayState();
+	const { isMounted, isVisible, setIsVisible, open, close, panelRef } =
+		useOverlayState();
 
 	const { refs, floatingStyles, isPositioned } = useFloating({
 		placement: 'bottom-start',
@@ -162,6 +163,7 @@ export function ContextMenu({
 				<MenuSurface
 					aria-label={ariaLabel}
 					setFloating={refs.setFloating}
+					panelRef={panelRef}
 					floatingStyles={floatingStyles}
 					isVisible={isVisible}
 					isPositioned={isPositioned}

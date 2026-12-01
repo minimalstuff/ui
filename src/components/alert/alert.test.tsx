@@ -10,10 +10,10 @@ import { FRENCH_UI_LABELS } from '#components/ui_provider/french_ui_labels';
 import { UIProvider } from '#components/ui_provider/ui_provider';
 
 const DEFAULT_ICONS: Record<AlertTone, string> = {
-	info: 'ms-i-mdi-information-outline',
-	success: 'ms-i-mdi-check-circle-outline',
-	warning: 'ms-i-mdi-alert-outline',
-	danger: 'ms-i-mdi-alert-circle-outline',
+	info: 'ms-icon-info',
+	success: 'ms-icon-success',
+	warning: 'ms-icon-warning',
+	danger: 'ms-icon-danger',
 };
 
 function getRoot(container: HTMLElement): HTMLElement {
@@ -82,7 +82,7 @@ describe('Alert', () => {
 		expect(icon).toHaveClass('i-mdi-bell');
 		expect(icon?.parentElement).toHaveClass('ms-text-danger-ink');
 		expect(icon).not.toHaveClass('ms-text-danger-ink');
-		expect(icon).not.toHaveClass('ms-i-mdi-alert-circle-outline');
+		expect(icon).not.toHaveClass('ms-icon-danger');
 	});
 
 	test('should render no close button when onDismiss is missing', () => {

@@ -8,7 +8,10 @@ import { axe } from 'vitest-axe';
 import { Combobox } from '#components/combobox/combobox';
 import { Drawer } from '#components/drawer/drawer';
 import { clearModalStack } from '#components/modal/modal_stack';
-import { DRAWER_EXIT_DURATION_MS } from '#components/shared/animation';
+import {
+	installExitTransition,
+	TEST_EXIT_SETTLE_MS,
+} from '#components/shared/exit_test_style';
 import {
 	SidePanel,
 	type SidePanelProps,
@@ -88,7 +91,7 @@ describe('SidePanel', () => {
 
 		rerenderPanel({ isOpen: false });
 		act(() => {
-			vi.advanceTimersByTime(DRAWER_EXIT_DURATION_MS);
+			vi.advanceTimersByTime(TEST_EXIT_SETTLE_MS);
 		});
 
 		expect(
@@ -391,3 +394,5 @@ describe('SidePanel Escape', () => {
 		expect(onPanelClose).not.toHaveBeenCalled();
 	});
 });
+
+beforeEach(() => installExitTransition());

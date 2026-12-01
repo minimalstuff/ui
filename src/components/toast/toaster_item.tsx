@@ -11,9 +11,9 @@ import {
 	type RefObject,
 } from 'react';
 
-import { TOAST_EXIT_DURATION_MS } from '#components/shared/animation';
 import { getPanelRadiusClass, type Radius } from '#components/shared/radius';
 import { OVERLAY_BG } from '#components/shared/surface_tokens';
+import { useWatchExit } from '#components/shared/use_watch_exit';
 import { moveFocusOutOfToast } from '#components/toast/toast_focus';
 import { isPersistentDuration } from '#components/toast/toast_styles';
 import { ToasterItemContent } from '#components/toast/toaster_item_content';
@@ -86,11 +86,11 @@ function ToasterItemView({
 		});
 	}, [isClosing, previousFocusRef]);
 
-	useEffect(() => {
-		if (!isClosing) return;
-		const timeoutId = setTimeout(() => removeToast(id), TOAST_EXIT_DURATION_MS);
-		return () => clearTimeout(timeoutId);
-	}, [isClosing, id, removeToast]);
+	useWatchExit({
+		isExiting: isClosing,
+		getElements: () => [toastRef.current],
+		onExited: () => removeToast(id),
+	});
 
 	const handleBlur = (event: FocusEvent<HTMLLIElement>) => {
 		if (event.currentTarget.contains(event.relatedTarget)) return;

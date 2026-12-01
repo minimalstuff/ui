@@ -1,7 +1,7 @@
 @keyframes ms-tabs-panel-in {
 	0% {
 		opacity: 0;
-		transform: translateY(6px);
+		transform: translateY(var(--ms-enter-offset));
 	}
 	100% {
 		opacity: 1;
@@ -10,7 +10,7 @@
 }
 
 .ms-tabs-panel-inner {
-	animation: ms-tabs-panel-in 0.25s ease-out;
+	animation: ms-tabs-panel-in var(--ms-duration-slow) var(--ms-ease-out);
 }
 
 @media (prefers-reduced-motion: reduce) {

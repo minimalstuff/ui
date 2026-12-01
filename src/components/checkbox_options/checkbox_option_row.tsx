@@ -68,7 +68,7 @@ export function CheckboxOptionRow({
 			indicator={
 				<span
 					className={clsx(
-						'ms-mt-0.5 ms-flex ms-h-4 ms-w-4 ms-shrink-0 ms-items-center ms-justify-center ms-border-thick ms-transition-colors ms-duration-150',
+						'ms-mt-0.5 ms-flex ms-h-4 ms-w-4 ms-shrink-0 ms-items-center ms-justify-center ms-border-thick ms-transition-colors ms-duration-fast',
 						'ms-rounded-selector',
 						optionIndicatorBorderClasses({ isSelected, isError }),
 						isSelected && (isError ? 'ms-bg-danger' : SELECTED_FILL)

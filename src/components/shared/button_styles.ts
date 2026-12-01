@@ -91,7 +91,7 @@ export const BUTTON_LAYOUT_CLASSES =
 	'ms-inline-flex ms-items-center ms-justify-center disabled:ms-opacity-disabled disabled:ms-cursor-not-allowed aria-disabled:ms-opacity-disabled aria-disabled:ms-cursor-not-allowed';
 
 /** Visual chrome, dropped entirely when `unstyled`. */
-export const BUTTON_INTERACTIVE_CLASSES = `ms-cursor-pointer ms-transition-[color,background-color,border-color,transform] ms-duration-200 interactive:active:ms-duration-75 ms-button-press ${BUTTON_FOCUS_OUTLINE}`;
+export const BUTTON_INTERACTIVE_CLASSES = `ms-cursor-pointer ms-transition-[color,background-color,border-color,transform] ms-duration-normal interactive:active:ms-duration-instant ms-button-press ${BUTTON_FOCUS_OUTLINE}`;
 
 /**
  * Colour classes of a button. A pressed button of any variant takes the dark

@@ -447,7 +447,7 @@ describe('useDismissGuard in a Drawer', () => {
 		expect(onClose).not.toHaveBeenCalled();
 	});
 
-	test('should close without running the guard when isOpen turns false', () => {
+	test('should close without running the guard when isOpen turns false', async () => {
 		vi.useFakeTimers();
 		const guard = vi.fn<DismissGuard>(() => false);
 		const { rerender } = renderGuardedDrawer(guard);
@@ -457,8 +457,8 @@ describe('useDismissGuard in a Drawer', () => {
 				<GuardedContent guard={guard} />
 			</Drawer>
 		);
-		act(() => {
-			vi.runAllTimers();
+		await act(async () => {
+			await vi.runAllTimersAsync();
 		});
 
 		expect(screen.queryByRole('dialog')).not.toBeInTheDocument();

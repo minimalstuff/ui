@@ -138,6 +138,28 @@ test('should allow motion tokens and structural constants, and refuse a literal 
 	expect(isStyleValueAllowed('motion', 'var(--ms-duration-fast)')).toBe(true);
 	expect(isStyleValueAllowed('motion', '-100%')).toBe(true);
 	expect(isStyleValueAllowed('motion', '.2s')).toBe(false);
+	expect(isStyleValueAllowed('motion', '.95')).toBe(false);
+	expect(isStyleValueAllowed('motion', '0 4px')).toBe(false);
+	expect(isStyleValueAllowed('motion', '0 var(--ms-enter-offset)')).toBe(true);
+	expect(
+		isStyleValueAllowed('motion', 'calc(var(--ms-enter-offset) * -1) 0')
+	).toBe(true);
+	expect(isStyleValueAllowed('motion', 'calc(var(--ms-spacing) * 5.25)')).toBe(
+		true
+	);
+	expect(
+		isStyleValueAllowed(
+			'motion',
+			'ms-tabs-panel-in var(--ms-duration-slow) var(--ms-ease-out)'
+		)
+	).toBe(true);
+	expect(
+		isStyleValueAllowed(
+			'motion',
+			'ms-tabs-panel-in var(--ms-duration-slow) ease-out'
+		)
+	).toBe(false);
+	expect(isStyleValueAllowed('motion', '45deg')).toBe(true);
 	expect(isStyleValueAllowed('motion', 'cubic-bezier(.4,0,.2,1)')).toBe(false);
 });
 
@@ -153,6 +175,7 @@ test('should allow dimensions from steps and structural constants, and refuse a 
 		true
 	);
 	expect(isStyleValueAllowed('dimension', '100%')).toBe(true);
+	expect(isStyleValueAllowed('dimension', '1em')).toBe(true);
 	expect(isStyleValueAllowed('dimension', 'fit-content')).toBe(true);
 	expect(isStyleValueAllowed('dimension', '22.5rem')).toBe(false);
 });

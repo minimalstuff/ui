@@ -380,6 +380,13 @@ describe('Tabs', () => {
 	});
 });
 
+function setDurationToken(duration: string, easing = ''): void {
+	const style = document.createElement('style');
+	style.dataset.durationToken = '';
+	style.textContent = `* { --ms-duration-normal: ${duration}; ${easing && `--ms-ease-out: ${easing};`} }`;
+	document.head.append(style);
+}
+
 describe('Tabs vertical orientation', () => {
 	const originalAnimateDescriptor = Object.getOwnPropertyDescriptor(
 		Element.prototype,
@@ -387,6 +394,9 @@ describe('Tabs vertical orientation', () => {
 	);
 
 	afterEach(() => {
+		document
+			.querySelectorAll('style[data-duration-token]')
+			.forEach((style) => style.remove());
 		if (!originalAnimateDescriptor) {
 			Reflect.deleteProperty(Element.prototype, 'animate');
 		} else {
@@ -605,6 +615,7 @@ describe('Tabs vertical orientation', () => {
 	});
 
 	test('should animate the indicator along the Y axis when vertical', () => {
+		setDurationToken('200ms');
 		const animate = vi.fn<() => void>();
 		Object.defineProperty(Element.prototype, 'animate', {
 			value: animate,
@@ -632,8 +643,67 @@ describe('Tabs vertical orientation', () => {
 				{ transform: 'translateY(-48px)', height: '40px' },
 				{ transform: 'none', height: '40px' },
 			],
-			expect.any(Object)
+			expect.objectContaining({ duration: 200 })
 		);
+	});
+
+	test('should slide the indicator for the duration of the theme token', () => {
+		setDurationToken('.4s');
+		const animate = vi.fn<() => void>();
+		Object.defineProperty(Element.prototype, 'animate', {
+			value: animate,
+			configurable: true,
+			writable: true,
+		});
+		render(<Tabs items={ITEMS} />);
+
+		fireEvent.click(screen.getByRole('tab', { name: 'Second' }));
+
+		expect(animate).toHaveBeenCalledWith(
+			expect.any(Array),
+			expect.objectContaining({ duration: 400 })
+		);
+	});
+
+	test('should slide the indicator along the --ms-ease-out curve of the theme, and with the default one when there is none', () => {
+		const animate = vi.fn<() => void>();
+		Object.defineProperty(Element.prototype, 'animate', {
+			value: animate,
+			configurable: true,
+			writable: true,
+		});
+		setDurationToken('.2s', 'cubic-bezier(0, 0, 0.2, 1)');
+		render(<Tabs items={ITEMS} />);
+
+		fireEvent.click(screen.getByRole('tab', { name: 'Second' }));
+		expect(animate).toHaveBeenLastCalledWith(
+			expect.any(Array),
+			expect.objectContaining({ easing: 'cubic-bezier(0, 0, 0.2, 1)' })
+		);
+
+		document
+			.querySelectorAll('style[data-duration-token]')
+			.forEach((style) => style.remove());
+		setDurationToken('.2s');
+		fireEvent.click(screen.getByRole('tab', { name: 'First' }));
+		expect(animate).toHaveBeenLastCalledWith(
+			expect.any(Array),
+			expect.objectContaining({ easing: undefined })
+		);
+	});
+
+	test('should not slide the indicator when the stylesheet gives no duration', () => {
+		const animate = vi.fn<() => void>();
+		Object.defineProperty(Element.prototype, 'animate', {
+			value: animate,
+			configurable: true,
+			writable: true,
+		});
+		render(<Tabs items={ITEMS} />);
+
+		fireEvent.click(screen.getByRole('tab', { name: 'Second' }));
+
+		expect(animate).not.toHaveBeenCalled();
 	});
 
 	test('should have no axe violations for the vertical line variant', async () => {

@@ -120,5 +120,75 @@
 		"storyFile": "src/components/shared/style_tokens.stories.tsx",
 		"kind": "story-only-in-head",
 		"reason": "Phase 3a: the stories that check that the style tokens drive the components, added after the baseline"
+	},
+	{
+		"storyFile": "src/components/select/select.stories.tsx",
+		"kind": "element-only-in-base",
+		"reason": "Section 4.10 (Q8): the native select of a styled Select now sits in a row with its chevron, a masked span (ms-icon-select-chevron): the select moves one level down and an element is added (its own styles are unchanged except display inline-block -> block and min-width auto, as a flex item)"
+	},
+	{
+		"storyFile": "src/components/select/select.stories.tsx",
+		"kind": "element-only-in-head",
+		"reason": "Section 4.10 (Q8): the native select of a styled Select now sits in a row with its chevron, a masked span (ms-icon-select-chevron): the select moves one level down and an element is added (its own styles are unchanged except display inline-block -> block and min-width auto, as a flex item)"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"kind": "element-only-in-base",
+		"reason": "Section 4.10 (Q8): the native select of a styled Select now sits in a row with its chevron, a masked span (ms-icon-select-chevron): the select moves one level down and an element is added (its own styles are unchanged except display inline-block -> block and min-width auto, as a flex item)"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"kind": "element-only-in-head",
+		"reason": "Section 4.10 (Q8): the native select of a styled Select now sits in a row with its chevron, a masked span (ms-icon-select-chevron): the select moves one level down and an element is added (its own styles are unchanged except display inline-block -> block and min-width auto, as a flex item)"
+	},
+	{
+		"storyFile": "src/components/shared/control_min_size.stories.tsx",
+		"kind": "element-only-in-base",
+		"reason": "Section 4.10 (Q8): the native select of a styled Select now sits in a row with its chevron, a masked span (ms-icon-select-chevron): the select moves one level down and an element is added (its own styles are unchanged except display inline-block -> block and min-width auto, as a flex item)"
+	},
+	{
+		"storyFile": "src/components/shared/control_min_size.stories.tsx",
+		"kind": "element-only-in-head",
+		"reason": "Section 4.10 (Q8): the native select of a styled Select now sits in a row with its chevron, a masked span (ms-icon-select-chevron): the select moves one level down and an element is added (its own styles are unchanged except display inline-block -> block and min-width auto, as a flex item)"
+	},
+	{
+		"storyFile": "src/components/shared/style_tokens.stories.tsx",
+		"kind": "element-only-in-base",
+		"reason": "Section 4.10 (Q8): the native select of a styled Select now sits in a row with its chevron, a masked span (ms-icon-select-chevron): the select moves one level down and an element is added (its own styles are unchanged except display inline-block -> block and min-width auto, as a flex item)"
+	},
+	{
+		"storyFile": "src/components/shared/style_tokens.stories.tsx",
+		"kind": "element-only-in-head",
+		"reason": "Section 4.10 (Q8): the native select of a styled Select now sits in a row with its chevron, a masked span (ms-icon-select-chevron): the select moves one level down and an element is added (its own styles are unchanged except display inline-block -> block and min-width auto, as a flex item)"
+	},
+	{
+		"storyFile": "src/components/checkbox/checkbox.stories.tsx",
+		"kind": "element-only-in-base",
+		"reason": "Section 4.10: the two inline checkbox SVGs (checkmark, dash) become the ms-icon-checkbox-check and ms-icon-checkbox-indeterminate masks on a span of the same 12px box and the same shape (the 18 other icons are pixel-identical, these two differ by at most 1/255 on 127 antialiased pixels)"
+	},
+	{
+		"storyFile": "src/components/checkbox/checkbox.stories.tsx",
+		"kind": "element-only-in-head",
+		"reason": "Section 4.10: the two inline checkbox SVGs (checkmark, dash) become the ms-icon-checkbox-check and ms-icon-checkbox-indeterminate masks on a span of the same 12px box and the same shape (the 18 other icons are pixel-identical, these two differ by at most 1/255 on 127 antialiased pixels)"
+	},
+	{
+		"storyFile": "src/components/checkbox_options/checkbox_options.stories.tsx",
+		"kind": "element-only-in-base",
+		"reason": "Section 4.10: the two inline checkbox SVGs (checkmark, dash) become the ms-icon-checkbox-check and ms-icon-checkbox-indeterminate masks on a span of the same 12px box and the same shape (the 18 other icons are pixel-identical, these two differ by at most 1/255 on 127 antialiased pixels)"
+	},
+	{
+		"storyFile": "src/components/checkbox_options/checkbox_options.stories.tsx",
+		"kind": "element-only-in-head",
+		"reason": "Section 4.10: the two inline checkbox SVGs (checkmark, dash) become the ms-icon-checkbox-check and ms-icon-checkbox-indeterminate masks on a span of the same 12px box and the same shape (the 18 other icons are pixel-identical, these two differ by at most 1/255 on 127 antialiased pixels)"
+	},
+	{
+		"storyFile": "src/components/radio_options/radio_options.stories.tsx",
+		"kind": "element-only-in-base",
+		"reason": "Section 4.10: the two inline checkbox SVGs (checkmark, dash) become the ms-icon-checkbox-check and ms-icon-checkbox-indeterminate masks on a span of the same 12px box and the same shape (the 18 other icons are pixel-identical, these two differ by at most 1/255 on 127 antialiased pixels)"
+	},
+	{
+		"storyFile": "src/components/radio_options/radio_options.stories.tsx",
+		"kind": "element-only-in-head",
+		"reason": "Section 4.10: the two inline checkbox SVGs (checkmark, dash) become the ms-icon-checkbox-check and ms-icon-checkbox-indeterminate masks on a span of the same 12px box and the same shape (the 18 other icons are pixel-identical, these two differ by at most 1/255 on 127 antialiased pixels)"
 	}
 ]

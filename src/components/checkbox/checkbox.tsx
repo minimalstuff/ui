@@ -250,7 +250,7 @@ export function Checkbox({
 					/>
 					<span
 						className={clsx(
-							'ms-flex ms-h-5 ms-w-5 ms-items-center ms-justify-center ms-transition-all ms-duration-200',
+							'ms-flex ms-h-5 ms-w-5 ms-items-center ms-justify-center ms-transition-all ms-duration-normal',
 							!unstyled && [
 								getRadiusClass(radius, 'selector'),
 								'ms-border-thick',

@@ -176,3 +176,40 @@ test('should honour group markers through group-[...] with the ms-group marker',
 
 	expect(css).toContain('.ms-group:hover');
 });
+
+test('should draw an icon as a mask of its token on a 1em box in the icons layer', async () => {
+	const { css } = await generateCss('ms-icon-close');
+
+	expect(css).toContain('/* layer: icons */');
+	expect(css).toContain('mask-image:var(--ms-icon-close)');
+	expect(css).toContain('background-color:currentColor');
+	expect(css).toContain('width:1em;height:1em');
+});
+
+test('should generate no icon for a key the table does not hold', async () => {
+	const { matched } = await generateCss('ms-icon-unknown ms-i-mdi-close');
+
+	expect([...matched]).toEqual([]);
+});
+
+test('should read the duration steps from their tokens', async () => {
+	const { css } = await generateCss(
+		'ms-duration-instant ms-duration-fast ms-duration-normal ms-duration-slow'
+	);
+
+	for (const step of ['instant', 'fast', 'normal', 'slow']) {
+		expect(css).toContain(`transition-duration:var(--ms-duration-${step})`);
+	}
+});
+
+test('should read the enter scale and the enter offsets from their tokens', async () => {
+	const { css } = await generateCss(
+		'ms-scale-enter ms-enter-offset-y ms-enter-offset-y-reverse ms-enter-offset-x ms-enter-offset-x-reverse'
+	);
+
+	expect(css).toContain('scale:var(--ms-enter-scale)');
+	expect(css).toContain('translate:0 var(--ms-enter-offset)');
+	expect(css).toContain('translate:0 calc(var(--ms-enter-offset) * -1)');
+	expect(css).toContain('translate:var(--ms-enter-offset) 0');
+	expect(css).toContain('translate:calc(var(--ms-enter-offset) * -1) 0');
+});

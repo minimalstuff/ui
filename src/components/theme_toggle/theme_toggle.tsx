@@ -14,19 +14,19 @@ import { useThemeStore } from '#stores/theme_store/theme_store';
 import { type Theme } from '#types/theme';
 
 const THEME_ICON_CLASSES: Record<Theme, string> = {
-	light: 'ms-i-tabler-sun ms-text-warning-ink',
-	dark: 'ms-i-tabler-moon-stars ms-text-ink-muted',
-	system: 'ms-i-tabler-device-desktop ms-text-primary-ink',
+	light: 'ms-icon-theme-light ms-text-warning-ink',
+	dark: 'ms-icon-theme-dark ms-text-ink-muted',
+	system: 'ms-icon-theme-system ms-text-primary-ink',
 };
 
 const UNSTYLED_THEME_ICON_CLASSES: Record<Theme, string> = {
-	light: 'ms-i-tabler-sun',
-	dark: 'ms-i-tabler-moon-stars',
-	system: 'ms-i-tabler-device-desktop',
+	light: 'ms-icon-theme-light',
+	dark: 'ms-icon-theme-dark',
+	system: 'ms-icon-theme-system',
 };
 
-const FALLBACK_ICON_CLASS = 'ms-i-tabler-device-desktop ms-text-ink-subtle';
-const UNSTYLED_FALLBACK_ICON_CLASS = 'ms-i-tabler-device-desktop';
+const FALLBACK_ICON_CLASS = 'ms-icon-theme-system ms-text-ink-subtle';
+const UNSTYLED_FALLBACK_ICON_CLASS = 'ms-icon-theme-system';
 
 type IconButtonStyleProps =
 	| { unstyled: true }

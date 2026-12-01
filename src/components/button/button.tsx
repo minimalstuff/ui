@@ -144,16 +144,13 @@ export function Button(buttonProps: Readonly<ButtonProps>) {
 				<>
 					<span
 						className={clsx(
-							'ms-i-svg-spinners-3-dots-fade ms-spinner-animated',
+							'ms-icon-loading-dots ms-spinner-animated',
 							iconSizeClass
 						)}
 						aria-hidden="true"
 					/>
 					<span
-						className={clsx(
-							'ms-i-mdi-loading ms-spinner-static',
-							iconSizeClass
-						)}
+						className={clsx('ms-icon-loading ms-spinner-static', iconSizeClass)}
 						aria-hidden="true"
 					/>
 				</>

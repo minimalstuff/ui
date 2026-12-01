@@ -88,7 +88,7 @@ export function PopoverSurface({
 					'ms-w-max ms-floating-panel-scroll',
 					!unstyled && [
 						'ms-max-w-sm ms-origin-top ms-border ms-p-3 ms-shadow-floating ms-backdrop-floating',
-						'ms-transition-[opacity,transform] ms-duration-150 ms-ease-out',
+						'ms-transition-[opacity,transform] ms-duration-fast ms-ease-out',
 						isVisible
 							? 'ms-scale-100 ms-opacity-100'
 							: 'ms-menu-surface-closed',

@@ -2,12 +2,12 @@ import { type ReactNode, useRef, useState } from 'react';
 import { createCallable } from 'react-call';
 
 import { Button, type ButtonColor } from '#components/button/button';
+import { CALLABLE_RELEASE_DELAY_MS } from '#components/modal/callable_release_delay';
 import { ConfirmModalTitle } from '#components/modal/confirm_modal_title';
+import { HotkeysDisabler } from '#components/modal/hotkeys_disabler';
 import { ModalShell } from '#components/modal/modal_shell';
-import { MODAL_EXIT_DURATION_MS } from '#components/shared/animation';
 import { type Radius } from '#components/shared/radius';
 import { useLabels } from '#components/ui_provider/use_labels';
-import { useDisableHotkeysWhileMounted } from '#hooks/use_disable_hotkeys_while_mounted/use_disable_hotkeys_while_mounted';
 import { surfaceError } from '#lib/surface_error';
 
 export type ConfirmModalColor = Extract<
@@ -46,7 +46,7 @@ export const ConfirmModal = createCallable<
 		onConfirm,
 		onError,
 	}) => {
-		useDisableHotkeysWhileMounted();
+		const [hasExited, setHasExited] = useState(false);
 		const [isConfirming, setIsConfirming] = useState(false);
 		const cancelButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -74,44 +74,52 @@ export const ConfirmModal = createCallable<
 		const resolvedCancelLabel = cancelLabel ?? labels.cancel;
 		const resolvedConfirmColor = confirmColor ?? 'primary';
 
+		if (hasExited) return null;
+
 		return (
-			<ModalShell
-				isEnded={call.ended}
-				onDismiss={handleCancel}
-				title={<ConfirmModalTitle title={title} color={resolvedConfirmColor} />}
-				size="sm"
-				radius={radius}
-				closeLabel={closeLabel}
-				role="alertdialog"
-				initialFocusRef={cancelButtonRef}
-				footer={
-					<>
-						<Button
-							ref={cancelButtonRef}
-							variant="outline"
-							color="neutral"
-							onClick={handleCancel}
-							disabled={isConfirming}
-							size="sm"
-						>
-							{resolvedCancelLabel}
-						</Button>
-						<Button
-							color={resolvedConfirmColor}
-							onClick={() => {
-								void handleConfirm();
-							}}
-							loading={isConfirming}
-							size="sm"
-						>
-							{resolvedConfirmLabel}
-						</Button>
-					</>
-				}
-			>
-				{children}
-			</ModalShell>
+			<>
+				<HotkeysDisabler />
+				<ModalShell
+					isEnded={call.ended}
+					onExitComplete={() => setHasExited(true)}
+					onDismiss={handleCancel}
+					title={
+						<ConfirmModalTitle title={title} color={resolvedConfirmColor} />
+					}
+					size="sm"
+					radius={radius}
+					closeLabel={closeLabel}
+					role="alertdialog"
+					initialFocusRef={cancelButtonRef}
+					footer={
+						<>
+							<Button
+								ref={cancelButtonRef}
+								variant="outline"
+								color="neutral"
+								onClick={handleCancel}
+								disabled={isConfirming}
+								size="sm"
+							>
+								{resolvedCancelLabel}
+							</Button>
+							<Button
+								color={resolvedConfirmColor}
+								onClick={() => {
+									void handleConfirm();
+								}}
+								loading={isConfirming}
+								size="sm"
+							>
+								{resolvedConfirmLabel}
+							</Button>
+						</>
+					}
+				>
+					{children}
+				</ModalShell>
+			</>
 		);
 	},
-	MODAL_EXIT_DURATION_MS
+	CALLABLE_RELEASE_DELAY_MS
 );

@@ -123,7 +123,8 @@ export function Menu({
 		null
 	);
 	const [initialFocus, setInitialFocus] = useState<'first' | 'last'>('first');
-	const { isMounted, isVisible, setIsVisible, open, close } = useOverlayState();
+	const { isMounted, isVisible, setIsVisible, open, close, panelRef } =
+		useOverlayState();
 
 	const { refs, floatingStyles, isPositioned } = useFloating({
 		placement: toPlacement(side, align),
@@ -225,6 +226,7 @@ export function Menu({
 					id={menuId}
 					labelledBy={triggerId}
 					setFloating={refs.setFloating}
+					panelRef={panelRef}
 					floatingStyles={floatingStyles}
 					isVisible={isVisible}
 					isPositioned={isPositioned}

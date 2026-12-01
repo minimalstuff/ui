@@ -133,7 +133,7 @@ const MOTION_TOKENS: readonly ValueTokenDefinition[] = [
 		kind: 'internal',
 		name: '--ms-default-transition-duration',
 		genericName: '--default-transition-duration',
-		value: '150ms',
+		value: 'var(--ms-duration-fast)',
 		description: 'Duration of a bare transition utility.',
 	},
 	{
@@ -141,7 +141,7 @@ const MOTION_TOKENS: readonly ValueTokenDefinition[] = [
 		kind: 'internal',
 		name: '--ms-default-transition-timing-function',
 		genericName: '--default-transition-timingFunction',
-		value: STANDARD_EASING,
+		value: 'var(--ms-ease-in-out)',
 		description: 'Easing of a bare transition utility.',
 	},
 ];

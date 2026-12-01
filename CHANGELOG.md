@@ -12,6 +12,8 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 - Shadow tokens: `--ms-shadow-raised`, `--ms-shadow-floating` and `--ms-shadow-dialog`, each with a `--ms-light-shadow-*` and a `--ms-dark-shadow-*` source holding the whole shadow.
 - Typography tokens: `--ms-font-family` and the title tokens `--ms-heading-font-family`, `-font-weight`, `-font-size`, `-line-height` and `-letter-spacing`, read by the titles of `Modal`, `ConfirmModal`, `Drawer`, `BottomSheet` and `SidePanel` (the `Card` title reads the family and the weight).
 - Effect tokens: `--ms-backdrop-filter` (the veil behind dialogs), `--ms-floating-backdrop-filter` (menus and popovers), `--ms-disabled-opacity`, `--ms-divider-opacity` (the `SplitButton` divider) and `--ms-press-scale` (a pressed button).
+- Motion tokens: `--ms-duration-instant` (75ms), `-fast` (150ms), `-normal` (200ms) and `-slow` (250ms), `--ms-enter-scale` (the scale a modal, menu or popover opens from) and `--ms-enter-offset` (the distance a modal, tooltip or tab panel travels while it enters). The easings are `--ms-ease-out` and `--ms-ease-in-out`.
+- Icon tokens: `--ms-icon-close`, `-loading`, `-check`, `-search`, `-chevron-left`, `-chevron-right`, `-chevron-down`, `-copy`, `-expand`, `-collapse`, `-help`, `-info`, `-success`, `-warning`, `-danger`, `-checkbox-check`, `-checkbox-indeterminate`, `-select-chevron`, `-loading-dots`, `-theme-light`, `-theme-dark` and `-theme-system`, each a whole `url("data:image/svg+xml,...")`. Set one to your own image to change that icon in every component that draws it.
 
 ### Changed
 
@@ -48,6 +50,11 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 - The `radius` prop of every component has no default written in the component any more: absent, it reads its radius family token, and an explicit value reads the scale, so `radius="md"` follows a `--ms-radius-md` you redefine. The rendering is unchanged, except for the two entries below, and `MenuItem` now reads `--ms-radius-item` (square by default).
 - Default rendering: the `MultiCombobox` field and list use the medium radius instead of the small one, and the `Tooltip` uses the medium radius instead of the large one.
 - The paddings that clear the safe areas, the heights of `Modal` and its sheet, the offsets of the toasts, the minimum height of the controls and of `Textarea`, and the touch target of the comboboxes are written in `--ms-spacing` steps, so changing `--ms-spacing` scales them with the rest.
+- `Modal`, `ConfirmModal`, `Drawer`, `BottomSheet`, `SidePanel`, `Menu`, `ContextMenu`, `Popover`, `Tooltip` and toasts now stay mounted until their own exit transition or animation ends (with a safety timer read from the computed durations), instead of for a fixed 150 or 200 ms: a longer `--ms-duration-normal` or `--ms-duration-fast` no longer cuts the exit short, and an exit with no transition (reduced motion, `unstyled`, `display: none`) unmounts at once. `onExited` is called at that moment. The `Tabs` indicator slides for `--ms-duration-normal`.
+- The icons of the library are drawn by the `ms-icon-<key>` classes (a mask of the `--ms-icon-<key>` token on the text colour) instead of the `ms-i-*` classes, and the checkbox marks are no longer inline SVG elements. Icon classes you pass through `icon` props keep working as before.
+- Default rendering: the tab panel travels 4 px (`--ms-enter-offset`) instead of 6 px when it enters, and the panel animation and the indicator slide follow `--ms-ease-out` (the CSS `ease-out` curve was slightly softer).
+- Default rendering: the icons of `ConfirmModal` are the outline `danger` and `success` icons of `Alert` (they were the filled ones).
+- **Breaking:** a styled `Select` is now a row holding the native `select` and its chevron, so a selector that targeted the `select` as a direct child of its field, and layout classes (`flex-1`, `col-span-2`, margins, `self-*`) you put on the `select` through `className`, no longer position it in your layout: use `wrapperClassName`. `className` and `ref` still land on the native `select`; an `unstyled` `Select` renders the `select` alone, as before.
 
 ### Fixed
 
@@ -56,6 +63,7 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 - A disabled `Switch`, `Checkbox`, `CheckboxOptions` and `RadioOptions` shows the not-allowed cursor instead of the pointer.
 - The border of an invalid field is red in light mode again (a neutral border rule used to win over it).
 - The close icon of `Alert` and toasts is 16 px (was 14 px) and the icon of a medium `IconButton` or `CopyButton` is 20 px (was 16 px), the sizes the components always declared: a story stylesheet used to override them.
+- The chevron of a styled `Select` is now drawn: it never showed (its image class was broken). It follows the text colour, dims with a disabled select, and sits on the other side in a right-to-left page.
 
 ## [5.10.0] - 2026-11-29
 

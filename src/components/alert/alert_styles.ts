@@ -16,10 +16,10 @@ export const ALERT_ICON_COLOR_CLASSES: Record<AlertTone, string> = {
 };
 
 export const ALERT_DEFAULT_ICONS: Record<AlertTone, string> = {
-	info: 'ms-i-mdi-information-outline',
-	success: 'ms-i-mdi-check-circle-outline',
-	warning: 'ms-i-mdi-alert-outline',
-	danger: 'ms-i-mdi-alert-circle-outline',
+	info: 'ms-icon-info',
+	success: 'ms-icon-success',
+	warning: 'ms-icon-warning',
+	danger: 'ms-icon-danger',
 };
 
 export const ALERT_BUTTON_COLORS: Record<AlertTone, ButtonColor> = {

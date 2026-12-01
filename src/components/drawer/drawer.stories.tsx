@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 import { Button } from '#components/button/button';
 import { Drawer, type DrawerProps } from '#components/drawer/drawer';
@@ -324,9 +324,20 @@ export const NoSlideUnderReducedMotion: Story = {
 
 		await userEvent.click(canvas.getByRole('button', { name: 'Open drawer' }));
 		const panel = await body.findByRole('dialog', { name: 'Settings' });
+		const translatesWhenClosed: string[] = [];
+		const closedObserver = new MutationObserver(() => {
+			if (panel.getAttribute('data-state') !== 'closed') return;
+			translatesWhenClosed.push(getComputedStyle(panel).translate);
+		});
+		closedObserver.observe(panel, {
+			attributes: true,
+			attributeFilter: ['data-state'],
+		});
 		await userEvent.click(body.getByRole('button', { name: 'Close' }));
+		await waitFor(() => expect(translatesWhenClosed).toHaveLength(1));
+		closedObserver.disconnect();
 
-		await expect(getComputedStyle(panel).translate).not.toContain('100%');
-		await expect(getComputedStyle(panel).translate).toMatch(/^(none|0px)/);
+		await expect(translatesWhenClosed[0]).not.toContain('100%');
+		await expect(translatesWhenClosed[0]).toMatch(/^(none|0px)/);
 	},
 };

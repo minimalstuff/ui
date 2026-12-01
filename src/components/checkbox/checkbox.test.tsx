@@ -232,21 +232,27 @@ describe('Checkbox', () => {
 
 	test('should render the dash when indeterminate is true', () => {
 		const { container } = render(<Checkbox label="Select all" indeterminate />);
-		expect(container.querySelector('line')).toBeInTheDocument();
+		expect(
+			container.querySelector('.ms-icon-checkbox-indeterminate')
+		).toBeInTheDocument();
 	});
 
 	test('should render the dash instead of the checkmark when indeterminate and checked', () => {
 		const { container } = render(
 			<Checkbox label="Select all" indeterminate defaultChecked />
 		);
-		expect(container.querySelector('polyline')).not.toBeInTheDocument();
+		expect(
+			container.querySelector('.ms-icon-checkbox-check')
+		).not.toBeInTheDocument();
 	});
 
 	test('should render the dash when indeterminate in the card variant', () => {
 		const { container } = render(
 			<Checkbox label="Select all" indeterminate variant="card" />
 		);
-		expect(container.querySelector('line')).toBeInTheDocument();
+		expect(
+			container.querySelector('.ms-icon-checkbox-indeterminate')
+		).toBeInTheDocument();
 	});
 
 	test('should keep the caller ref working when indeterminate is true', () => {

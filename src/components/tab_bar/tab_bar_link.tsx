@@ -18,7 +18,7 @@ const PILL_LAYOUT_CLASSES =
 	'ms-flex ms-max-w-full ms-items-center ms-justify-center';
 
 const PILL_STYLE_CLASSES = clsx(
-	'ms-h-7 ms-w-14 ms-transition-colors ms-duration-200',
+	'ms-h-7 ms-w-14 ms-transition-colors ms-duration-normal',
 	'group-[:not([aria-current=page]):hover]:ms-bg-neutral-soft',
 	'group-[[aria-current=page]]:ms-bg-selected-soft'
 );

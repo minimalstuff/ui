@@ -144,6 +144,17 @@ test.each([
 });
 
 test.each([
+	['--ms-duration-instant', '75ms'],
+	['--ms-duration-fast', '150ms'],
+	['--ms-duration-normal', '200ms'],
+	['--ms-duration-slow', '250ms'],
+	['--ms-enter-scale', '.95'],
+	['--ms-enter-offset', '.25rem'],
+])('should default %s to the motion of today', (name, value) => {
+	expect(findValueToken(name).value).toBe(value);
+});
+
+test.each([
 	['--ms-backdrop-filter', 'blur(12px)'],
 	['--ms-floating-backdrop-filter', 'blur(8px)'],
 	['--ms-disabled-opacity', '.5'],
@@ -187,9 +198,15 @@ test('should keep the values presetWind4 emits for scale tokens', () => {
 		theme.font.mono
 	);
 	expect(findValueToken('--ms-default-transition-duration').value).toBe(
+		'var(--ms-duration-fast)'
+	);
+	expect(findValueToken('--ms-duration-fast').value).toBe(
 		theme.default.transition.duration
 	);
 	expect(findValueToken('--ms-default-transition-timing-function').value).toBe(
+		'var(--ms-ease-in-out)'
+	);
+	expect(findValueToken('--ms-ease-in-out').value).toBe(
 		theme.default.transition.timingFunction
 	);
 });

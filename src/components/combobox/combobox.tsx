@@ -302,7 +302,7 @@ export function Combobox({
 			<div className="ms-relative">
 				{!unstyled && (
 					<span
-						className="ms-i-mdi-magnify ms-absolute ms-left-2.5 ms-top-1/2 -ms-translate-y-1/2 ms-w-4 ms-h-4 ms-text-ink-subtle ms-pointer-events-none"
+						className="ms-icon-search ms-absolute ms-left-2.5 ms-top-1/2 -ms-translate-y-1/2 ms-w-4 ms-h-4 ms-text-ink-subtle ms-pointer-events-none"
 						aria-hidden
 					/>
 				)}
@@ -356,7 +356,7 @@ export function Combobox({
 						)}
 					>
 						<span
-							className="ms-i-mdi-close ms-block ms-w-4 ms-h-4"
+							className="ms-icon-close ms-block ms-w-4 ms-h-4"
 							aria-hidden
 						/>
 					</button>

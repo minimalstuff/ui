@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 
+import { SelectChevronFrame } from '#components/select/select_chevron_frame';
 import { CONTROL_MIN_HEIGHT } from '#components/shared/control_min_size';
 import { Field } from '#components/shared/field';
 import {
@@ -53,6 +54,42 @@ export function Select({
 }: Readonly<SelectProps>) {
 	const { fieldId, errorId, descriptionId, labelId } = useFieldIds(id);
 
+	const selectElement = (
+		<select
+			id={fieldId}
+			className={clsx(
+				'ms-w-full disabled:ms-opacity-disabled disabled:ms-cursor-not-allowed',
+				!unstyled && [
+					'ms-peer',
+					BASE_INPUT_STYLES,
+					getRadiusClass(radius, 'control'),
+					CONTROL_MIN_HEIGHT,
+					'ms-ps-3 ms-pe-8 ms-py-2 ms-text-sm ms-appearance-none',
+				],
+				!unstyled && getFieldStateClasses(Boolean(error)),
+				className
+			)}
+			{...(value === undefined ? { defaultValue } : { value })}
+			onChange={onChange}
+			aria-invalid={!!error}
+			aria-label={ariaLabel}
+			aria-labelledby={resolveNodeLabelledBy(label, labelId, ariaLabel)}
+			aria-describedby={joinIds(
+				callerDescribedBy,
+				Boolean(description) && descriptionId,
+				error && errorId
+			)}
+			{...props}
+		>
+			{placeholder !== undefined && <option value="">{placeholder}</option>}
+			{options.map((option) => (
+				<option key={option.value} value={option.value}>
+					{option.label}
+				</option>
+			))}
+		</select>
+	);
+
 	return (
 		<Field
 			fieldId={fieldId}
@@ -64,39 +101,11 @@ export function Select({
 			required={props.required}
 			wrapperClassName={wrapperClassName}
 		>
-			<select
-				id={fieldId}
-				className={clsx(
-					'ms-w-full disabled:ms-opacity-disabled disabled:ms-cursor-not-allowed',
-					!unstyled && [
-						BASE_INPUT_STYLES,
-						getRadiusClass(radius, 'control'),
-						CONTROL_MIN_HEIGHT,
-						'ms-pl-3 ms-pr-8 ms-py-2 ms-text-sm ms-appearance-none ms-bg-[length:1rem_1rem] ms-bg-[position:right_0.5rem_center] ms-bg-no-repeat',
-						'ms-bg-[url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 fill=%27none%27 viewBox=%270 0 20 20%27%3e%3cpath stroke=%27%236b7280%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27 stroke-width=%271.5%27 d=%27M6 8l4 4 4-4%27/%3e%3c/svg%3e")]',
-					],
-					!unstyled && getFieldStateClasses(Boolean(error)),
-					className
-				)}
-				{...(value === undefined ? { defaultValue } : { value })}
-				onChange={onChange}
-				aria-invalid={!!error}
-				aria-label={ariaLabel}
-				aria-labelledby={resolveNodeLabelledBy(label, labelId, ariaLabel)}
-				aria-describedby={joinIds(
-					callerDescribedBy,
-					Boolean(description) && descriptionId,
-					error && errorId
-				)}
-				{...props}
-			>
-				{placeholder !== undefined && <option value="">{placeholder}</option>}
-				{options.map((option) => (
-					<option key={option.value} value={option.value}>
-						{option.label}
-					</option>
-				))}
-			</select>
+			{unstyled ? (
+				selectElement
+			) : (
+				<SelectChevronFrame>{selectElement}</SelectChevronFrame>
+			)}
 		</Field>
 	);
 }

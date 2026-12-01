@@ -18,7 +18,7 @@ export function BottomSheetExpandButton({
 	unstyled,
 }: Readonly<BottomSheetExpandButtonProps>) {
 	const labels = useLabels();
-	const icon = isExpanded ? 'ms-i-mdi-fullscreen-exit' : 'ms-i-mdi-fullscreen';
+	const icon = isExpanded ? 'ms-icon-collapse' : 'ms-icon-expand';
 	const ariaLabel = isExpanded
 		? (labels.exitFullScreen ?? DEFAULT_EXIT_FULL_SCREEN_LABEL)
 		: (labels.enterFullScreen ?? DEFAULT_ENTER_FULL_SCREEN_LABEL);

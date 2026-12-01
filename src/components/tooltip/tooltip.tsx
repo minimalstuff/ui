@@ -139,7 +139,8 @@ export function Tooltip({
 	portalContainer,
 	ref,
 }: Readonly<TooltipProps>) {
-	const { isMounted, isVisible, setIsVisible, open, close } = useOverlayState();
+	const { isMounted, isVisible, setIsVisible, open, close, panelRef } =
+		useOverlayState();
 	const [showTemporary, setShowTemporary] = useState(false);
 	const [isOpenRequested, setIsOpenRequested] = useState(false);
 	const tooltipId = useId();
@@ -390,6 +391,7 @@ export function Tooltip({
 						onPointerLeave={hoverable ? handlePointerLeave : undefined}
 					>
 						<div
+							ref={panelRef}
 							id={tooltipId}
 							role="tooltip"
 							data-state={isVisible ? 'open' : 'closed'}
@@ -398,7 +400,7 @@ export function Tooltip({
 								!unstyled && [
 									'ms-px-3 ms-py-1.5 ms-text-sm',
 									'ms-scheme ms-font-base ms-text-on-surface-inverse ms-bg-surface-inverse ms-shadow-floating',
-									'ms-transition-[opacity,transform] ms-duration-150 ms-ease-out',
+									'ms-transition-[opacity,transform] ms-duration-fast ms-ease-out',
 									isVisible ? 'ms-opacity-100' : 'ms-opacity-0',
 									ENTER_TRANSLATE_CLASSES[resolvedSide],
 									getRadiusClass(radius, 'floating'),

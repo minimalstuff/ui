@@ -13,9 +13,14 @@ const STRUCTURAL_CONSTANT =
 	/^(?:0|0px|none|auto|inherit|initial|unset|normal)$/;
 const EFFECT_CONSTANT = /^(?:0|1|none|inherit|initial|unset)$/;
 const MOTION_CONSTANT =
-	/^(?:-?(?:100|50)%|0|1|-?1|none|linear|infinite|initial|inherit)$/;
+	/^(?:-?(?:100|50)%|0|1|-?1|none|linear|infinite|initial|inherit|-?\d+deg)$/;
+const TOAST_TIMER_ANIMATION = /^1s linear ms-[a-z-]+$/;
+const SPACING_STEP = /calc\(var\(--ms-spacing\)\s*\*\s*-?[\d.]+\)/g;
+const KEYFRAMES_NAME = /\bms-[a-z-]+\b/g;
+const EASING_KEYWORD = /\blinear\b/g;
+const BARE_ZERO = /(?<![\w.])0(?![\w.])/g;
 const DIMENSION_CONSTANT =
-	/^(?:100%|auto|fit-content|min-content|max-content|none|0|0px|100vw|100vh|100dvh|100svh)$/;
+	/^(?:100%|auto|fit-content|min-content|max-content|none|0|0px|1em|100vw|100vh|100dvh|100svh)$/;
 
 function stripTokenReads(value: string): string {
 	let remainder = value;
@@ -64,6 +69,23 @@ function isTokenOrConstant(value: string, constant: RegExp): boolean {
 	return isTokenComposition(value) || constant.test(value.trim());
 }
 
+/**
+ * Tokens, spacing steps (`calc(var(--ms-spacing) * n)`, a structural
+ * offset that follows the density), the library's keyframes names, the
+ * `linear` keyword and a bare `0`, composed.
+ */
+function isMotionValue(value: string): boolean {
+	if (MOTION_CONSTANT.test(value.trim())) return true;
+	if (TOAST_TIMER_ANIMATION.test(value.trim())) return true;
+	const remainder = stripWidthArithmetic(
+		stripTokenReads(value.replace(SPACING_STEP, ''))
+	)
+		.replace(KEYFRAMES_NAME, '')
+		.replace(EASING_KEYWORD, '')
+		.replace(BARE_ZERO, '');
+	return COMPOSITION_ONLY.test(remainder);
+}
+
 function isSpacingValue(value: string): boolean {
 	return (
 		isLengthExpression(value, { allowsViewportUnits: false }) ||
@@ -106,7 +128,7 @@ export function isStyleValueAllowed(
 		case 'spacing':
 			return isSpacingValue(value);
 		case 'motion':
-			return isTokenOrConstant(value, MOTION_CONSTANT);
+			return isMotionValue(value);
 		case 'dimension':
 			return isDimensionValue(value);
 		case 'structure':

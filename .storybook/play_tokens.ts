@@ -1,3 +1,5 @@
+import { DISABLE_MOTION_STYLE_ID } from '#storybook/style_snapshot/disable_motion_style_id.ts';
+
 type TokenOverrides = Readonly<Record<string, string>>;
 
 /**
@@ -47,4 +49,22 @@ export function queryRequired(root: ParentNode, selector: string): Element {
 
 export function readStyle(element: Element, property: string): string {
 	return getComputedStyle(element).getPropertyValue(property);
+}
+
+/**
+ * Lets transitions and animations run while `assertions` runs: the Storybook
+ * test setup turns them off for every story, so a play that measures a
+ * duration or waits for an exit must lift that rule, then put it back.
+ */
+export async function withMotionEnabled(
+	assertions: () => Promise<void> | void
+): Promise<void> {
+	const disableMotionStyle = document.getElementById(DISABLE_MOTION_STYLE_ID);
+	const parent = disableMotionStyle?.parentNode;
+	disableMotionStyle?.remove();
+	try {
+		await assertions();
+	} finally {
+		if (disableMotionStyle) parent?.appendChild(disableMotionStyle);
+	}
 }

@@ -27,10 +27,10 @@ const STYLESHEET_PATH = 'dist/minimalstuff-ui.css';
 const UN_PROPERTY_SNAPSHOT_PATH = 'scripts/un_property_snapshot.json';
 const DETAILS_FLAG = '--details';
 const UPDATE_SNAPSHOT_FLAG = '--update-snapshot';
-/** The stylesheet size of the token migration (83.4 KB, 12.9 KB gzipped) plus about 5 %, raised for the radius families and the width rules. */
+/** The stylesheet size with the radius families, the width rules and the icon table (88.75 KB, 13.87 KB gzipped) plus about 1.5 %. */
 const STYLESHEET_BUDGET = {
-	maximumRawBytes: 88_000,
-	maximumGzipBytes: 13_900,
+	maximumRawBytes: 90_100,
+	maximumGzipBytes: 14_100,
 };
 
 const RULE_EXPLANATIONS: Readonly<Record<StyleTokenRule, string>> = {
@@ -49,7 +49,7 @@ const RULE_EXPLANATIONS: Readonly<Record<StyleTokenRule, string>> = {
 	'unclassified-property':
 		'a property is not in scripts/style_property_classes.ts',
 	'style-literal':
-		'a declaration holds a literal style value instead of a token, and is not in the pending phase 3 list',
+		'a declaration holds a literal style value instead of a token, and is not in the pending phase 4 list',
 };
 
 function countByRule(

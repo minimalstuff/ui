@@ -129,7 +129,7 @@ export function Switch({
 				<span
 					className={clsx(
 						'ms-relative ms-inline-flex ms-w-11 ms-shrink-0',
-						'ms-transition-colors ms-duration-200 ms-ease-in-out',
+						'ms-transition-colors ms-duration-normal ms-ease-in-out',
 						CONTROL_FOCUS_RING,
 						CONTROL_FOCUS_RING_COLOR,
 						!unstyled && [

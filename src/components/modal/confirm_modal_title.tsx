@@ -4,9 +4,9 @@ import { type ReactNode } from 'react';
 import type { ConfirmModalColor } from '#components/modal/confirm_modal';
 
 const BADGE_ICON: Record<ConfirmModalColor, string> = {
-	danger: 'ms-i-mdi-alert-circle',
-	primary: 'ms-i-mdi-help-circle',
-	success: 'ms-i-mdi-check-circle',
+	danger: 'ms-icon-danger',
+	primary: 'ms-icon-help',
+	success: 'ms-icon-success',
 };
 
 const BADGE_COLOR_CLASSES: Record<ConfirmModalColor, string> = {

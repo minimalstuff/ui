@@ -9,12 +9,15 @@ import { axe } from 'vitest-axe';
 import { ModalFooter } from '#components/modal/modal_footer';
 import { ModalShell } from '#components/modal/modal_shell';
 
+const noop = () => undefined;
+
 function ModalShellWithInitialFocus() {
 	const cancelRef = useRef<HTMLButtonElement>(null);
 
 	return (
 		<ModalShell
 			isEnded={false}
+			onExitComplete={noop}
 			onDismiss={vi.fn<() => void>()}
 			initialFocusRef={cancelRef}
 		>
@@ -29,6 +32,7 @@ describe('ModalShell', () => {
 		render(
 			<ModalShell
 				isEnded={false}
+				onExitComplete={noop}
 				onDismiss={vi.fn<() => void>()}
 				title="Delete item?"
 			>
@@ -41,7 +45,12 @@ describe('ModalShell', () => {
 
 	test('shows a close button by default', () => {
 		render(
-			<ModalShell isEnded={false} onDismiss={vi.fn<() => void>()} title="Title">
+			<ModalShell
+				isEnded={false}
+				onExitComplete={noop}
+				onDismiss={vi.fn<() => void>()}
+				title="Title"
+			>
 				Body
 			</ModalShell>
 		);
@@ -52,6 +61,7 @@ describe('ModalShell', () => {
 		render(
 			<ModalShell
 				isEnded={false}
+				onExitComplete={noop}
 				onDismiss={vi.fn<() => void>()}
 				title="Title"
 				dismissible={false}
@@ -68,6 +78,7 @@ describe('ModalShell', () => {
 		render(
 			<ModalShell
 				isEnded={false}
+				onExitComplete={noop}
 				onDismiss={vi.fn<() => void>()}
 				title="Title"
 				closeLabel="Fermer"
@@ -81,7 +92,12 @@ describe('ModalShell', () => {
 	test('clicking the close button calls onDismiss', () => {
 		const handleDismiss = vi.fn<() => void>();
 		render(
-			<ModalShell isEnded={false} onDismiss={handleDismiss} title="Title">
+			<ModalShell
+				isEnded={false}
+				onExitComplete={noop}
+				onDismiss={handleDismiss}
+				title="Title"
+			>
 				Body
 			</ModalShell>
 		);
@@ -92,7 +108,12 @@ describe('ModalShell', () => {
 	test('clicking the backdrop calls onDismiss when dismissible', () => {
 		const handleDismiss = vi.fn<() => void>();
 		render(
-			<ModalShell isEnded={false} onDismiss={handleDismiss} title="Title">
+			<ModalShell
+				isEnded={false}
+				onExitComplete={noop}
+				onDismiss={handleDismiss}
+				title="Title"
+			>
 				Body
 			</ModalShell>
 		);
@@ -102,7 +123,12 @@ describe('ModalShell', () => {
 
 	test('should prevent the default of a mousedown on the backdrop', () => {
 		render(
-			<ModalShell isEnded={false} onDismiss={vi.fn<() => void>()} title="Title">
+			<ModalShell
+				isEnded={false}
+				onExitComplete={noop}
+				onDismiss={vi.fn<() => void>()}
+				title="Title"
+			>
 				Body
 			</ModalShell>
 		);
@@ -114,7 +140,12 @@ describe('ModalShell', () => {
 
 	test('should not prevent the default of a mousedown inside the dialog', () => {
 		render(
-			<ModalShell isEnded={false} onDismiss={vi.fn<() => void>()} title="Title">
+			<ModalShell
+				isEnded={false}
+				onExitComplete={noop}
+				onDismiss={vi.fn<() => void>()}
+				title="Title"
+			>
 				Body
 			</ModalShell>
 		);
@@ -124,7 +155,12 @@ describe('ModalShell', () => {
 
 	test('should not prevent the default of a mousedown on content portaled out of the dialog', () => {
 		render(
-			<ModalShell isEnded={false} onDismiss={vi.fn<() => void>()} title="Title">
+			<ModalShell
+				isEnded={false}
+				onExitComplete={noop}
+				onDismiss={vi.fn<() => void>()}
+				title="Title"
+			>
 				{createPortal(<button type="button">Portaled</button>, document.body)}
 			</ModalShell>
 		);
@@ -139,6 +175,7 @@ describe('ModalShell', () => {
 		render(
 			<ModalShell
 				isEnded={false}
+				onExitComplete={noop}
 				onDismiss={handleDismiss}
 				title="Title"
 				dismissible={false}
@@ -153,7 +190,12 @@ describe('ModalShell', () => {
 	test('Escape calls onDismiss when dismissible', () => {
 		const handleDismiss = vi.fn<() => void>();
 		render(
-			<ModalShell isEnded={false} onDismiss={handleDismiss} title="Title">
+			<ModalShell
+				isEnded={false}
+				onExitComplete={noop}
+				onDismiss={handleDismiss}
+				title="Title"
+			>
 				Body
 			</ModalShell>
 		);
@@ -166,6 +208,7 @@ describe('ModalShell', () => {
 		render(
 			<ModalShell
 				isEnded={false}
+				onExitComplete={noop}
 				onDismiss={handleDismiss}
 				title="Title"
 				dismissible={false}
@@ -179,7 +222,12 @@ describe('ModalShell', () => {
 
 	test('focuses the first focusable element on mount', () => {
 		render(
-			<ModalShell isEnded={false} onDismiss={vi.fn<() => void>()} title="Title">
+			<ModalShell
+				isEnded={false}
+				onExitComplete={noop}
+				onDismiss={vi.fn<() => void>()}
+				title="Title"
+			>
 				<button>First</button>
 				<button>Second</button>
 			</ModalShell>
@@ -191,6 +239,7 @@ describe('ModalShell', () => {
 		render(
 			<ModalShell
 				isEnded={false}
+				onExitComplete={noop}
 				onDismiss={vi.fn<() => void>()}
 				dismissible={false}
 			>
@@ -207,6 +256,7 @@ describe('ModalShell', () => {
 		render(
 			<ModalShell
 				isEnded={false}
+				onExitComplete={noop}
 				onDismiss={vi.fn<() => void>()}
 				dismissible={false}
 			>
@@ -226,13 +276,23 @@ describe('ModalShell', () => {
 		trigger.focus();
 
 		const { rerender } = render(
-			<ModalShell isEnded={false} onDismiss={vi.fn<() => void>()} title="Title">
+			<ModalShell
+				isEnded={false}
+				onExitComplete={noop}
+				onDismiss={vi.fn<() => void>()}
+				title="Title"
+			>
 				Body
 			</ModalShell>
 		);
 
 		rerender(
-			<ModalShell isEnded={true} onDismiss={vi.fn<() => void>()} title="Title">
+			<ModalShell
+				isEnded={true}
+				onExitComplete={noop}
+				onDismiss={vi.fn<() => void>()}
+				title="Title"
+			>
 				Body
 			</ModalShell>
 		);
@@ -248,12 +308,22 @@ describe('ModalShell', () => {
 		const focusSpy = vi.spyOn(trigger, 'focus');
 
 		const { rerender } = render(
-			<ModalShell isEnded={false} onDismiss={vi.fn<() => void>()} title="Title">
+			<ModalShell
+				isEnded={false}
+				onExitComplete={noop}
+				onDismiss={vi.fn<() => void>()}
+				title="Title"
+			>
 				Body
 			</ModalShell>
 		);
 		rerender(
-			<ModalShell isEnded={true} onDismiss={vi.fn<() => void>()} title="Title">
+			<ModalShell
+				isEnded={true}
+				onExitComplete={noop}
+				onDismiss={vi.fn<() => void>()}
+				title="Title"
+			>
 				Body
 			</ModalShell>
 		);
@@ -266,6 +336,7 @@ describe('ModalShell', () => {
 		render(
 			<ModalShell
 				isEnded={false}
+				onExitComplete={noop}
 				onDismiss={vi.fn<() => void>()}
 				title="Title"
 				footer={<button>Confirm</button>}
@@ -278,7 +349,12 @@ describe('ModalShell', () => {
 
 	test('uses role="dialog" by default', () => {
 		render(
-			<ModalShell isEnded={false} onDismiss={vi.fn<() => void>()} title="Title">
+			<ModalShell
+				isEnded={false}
+				onExitComplete={noop}
+				onDismiss={vi.fn<() => void>()}
+				title="Title"
+			>
 				Body
 			</ModalShell>
 		);
@@ -289,6 +365,7 @@ describe('ModalShell', () => {
 		render(
 			<ModalShell
 				isEnded={false}
+				onExitComplete={noop}
 				onDismiss={vi.fn<() => void>()}
 				title="Title"
 				role="alertdialog"
@@ -303,6 +380,7 @@ describe('ModalShell', () => {
 		render(
 			<ModalShell
 				isEnded={false}
+				onExitComplete={noop}
 				onDismiss={vi.fn<() => void>()}
 				title="Title"
 				role="alertdialog"
@@ -320,7 +398,12 @@ describe('ModalShell', () => {
 
 	test('does not add aria-describedby for a plain dialog', () => {
 		render(
-			<ModalShell isEnded={false} onDismiss={vi.fn<() => void>()} title="Title">
+			<ModalShell
+				isEnded={false}
+				onExitComplete={noop}
+				onDismiss={vi.fn<() => void>()}
+				title="Title"
+			>
 				Body
 			</ModalShell>
 		);
@@ -331,6 +414,7 @@ describe('ModalShell', () => {
 		render(
 			<ModalShell
 				isEnded={false}
+				onExitComplete={noop}
 				onDismiss={vi.fn<() => void>()}
 				aria-label="Notice"
 			>
@@ -344,6 +428,7 @@ describe('ModalShell', () => {
 		render(
 			<ModalShell
 				isEnded={false}
+				onExitComplete={noop}
 				onDismiss={vi.fn<() => void>()}
 				title="Title"
 				aria-label="Notice"
@@ -362,7 +447,12 @@ describe('ModalShell', () => {
 	test('Escape does nothing when the event was already handled', () => {
 		const handleDismiss = vi.fn<() => void>();
 		render(
-			<ModalShell isEnded={false} onDismiss={handleDismiss} title="Title">
+			<ModalShell
+				isEnded={false}
+				onExitComplete={noop}
+				onDismiss={handleDismiss}
+				title="Title"
+			>
 				Body
 			</ModalShell>
 		);
@@ -385,6 +475,7 @@ describe('ModalShell', () => {
 			<>
 				<ModalShell
 					isEnded={false}
+					onExitComplete={noop}
 					onDismiss={handleDismissFirst}
 					title="First"
 				>
@@ -392,6 +483,7 @@ describe('ModalShell', () => {
 				</ModalShell>
 				<ModalShell
 					isEnded={false}
+					onExitComplete={noop}
 					onDismiss={handleDismissSecond}
 					title="Second"
 				>
@@ -413,6 +505,7 @@ describe('ModalShell', () => {
 			<>
 				<ModalShell
 					isEnded={false}
+					onExitComplete={noop}
 					onDismiss={handleDismissFirst}
 					title="First"
 				>
@@ -420,6 +513,7 @@ describe('ModalShell', () => {
 				</ModalShell>
 				<ModalShell
 					isEnded={false}
+					onExitComplete={noop}
 					onDismiss={handleDismissSecond}
 					title="Second"
 				>
@@ -432,6 +526,7 @@ describe('ModalShell', () => {
 			<>
 				<ModalShell
 					isEnded={false}
+					onExitComplete={noop}
 					onDismiss={handleDismissFirst}
 					title="First"
 				>
@@ -439,6 +534,7 @@ describe('ModalShell', () => {
 				</ModalShell>
 				<ModalShell
 					isEnded={true}
+					onExitComplete={noop}
 					onDismiss={handleDismissSecond}
 					title="Second"
 				>
@@ -457,6 +553,7 @@ describe('ModalShell', () => {
 		render(
 			<ModalShell
 				isEnded={false}
+				onExitComplete={noop}
 				onDismiss={vi.fn<() => void>()}
 				title="Title"
 				height="fixed"
@@ -471,6 +568,7 @@ describe('ModalShell', () => {
 		render(
 			<ModalShell
 				isEnded={false}
+				onExitComplete={noop}
 				onDismiss={vi.fn<() => void>()}
 				title="Title"
 				height="fixed"
@@ -492,6 +590,7 @@ describe('ModalShell', () => {
 		render(
 			<ModalShell
 				isEnded={false}
+				onExitComplete={noop}
 				onDismiss={vi.fn<() => void>()}
 				title="Title"
 				height="fixed"
@@ -507,7 +606,12 @@ describe('ModalShell', () => {
 
 	test('should scroll the content without a fixed height by default', () => {
 		render(
-			<ModalShell isEnded={false} onDismiss={vi.fn<() => void>()} title="Title">
+			<ModalShell
+				isEnded={false}
+				onExitComplete={noop}
+				onDismiss={vi.fn<() => void>()}
+				title="Title"
+			>
 				Body
 			</ModalShell>
 		);
@@ -517,7 +621,12 @@ describe('ModalShell', () => {
 
 	test('should pad the backdrop with the library shortcut', () => {
 		render(
-			<ModalShell isEnded={false} onDismiss={vi.fn<() => void>()} title="Title">
+			<ModalShell
+				isEnded={false}
+				onExitComplete={noop}
+				onDismiss={vi.fn<() => void>()}
+				title="Title"
+			>
 				Body
 			</ModalShell>
 		);
@@ -527,7 +636,12 @@ describe('ModalShell', () => {
 
 	test('should cap the dialog height with the library shortcut', () => {
 		render(
-			<ModalShell isEnded={false} onDismiss={vi.fn<() => void>()} title="Title">
+			<ModalShell
+				isEnded={false}
+				onExitComplete={noop}
+				onDismiss={vi.fn<() => void>()}
+				title="Title"
+			>
 				Body
 			</ModalShell>
 		);
@@ -538,6 +652,7 @@ describe('ModalShell', () => {
 		render(
 			<ModalShell
 				isEnded={false}
+				onExitComplete={noop}
 				onDismiss={vi.fn<() => void>()}
 				title="Title"
 				height="fixed"
@@ -553,13 +668,19 @@ describe('ModalShell', () => {
 
 	test('should keep the page scroll locked when the top of two stacked modals unmounts', () => {
 		const first = render(
-			<ModalShell isEnded={false} onDismiss={vi.fn<() => void>()} title="First">
+			<ModalShell
+				isEnded={false}
+				onExitComplete={noop}
+				onDismiss={vi.fn<() => void>()}
+				title="First"
+			>
 				Body
 			</ModalShell>
 		);
 		const second = render(
 			<ModalShell
 				isEnded={false}
+				onExitComplete={noop}
 				onDismiss={vi.fn<() => void>()}
 				title="Second"
 			>
@@ -576,13 +697,19 @@ describe('ModalShell', () => {
 	test('should restore the previous page overflow once every stacked modal has unmounted', () => {
 		document.documentElement.style.overflow = 'scroll';
 		const first = render(
-			<ModalShell isEnded={false} onDismiss={vi.fn<() => void>()} title="First">
+			<ModalShell
+				isEnded={false}
+				onExitComplete={noop}
+				onDismiss={vi.fn<() => void>()}
+				title="First"
+			>
 				Body
 			</ModalShell>
 		);
 		const second = render(
 			<ModalShell
 				isEnded={false}
+				onExitComplete={noop}
 				onDismiss={vi.fn<() => void>()}
 				title="Second"
 			>
@@ -605,7 +732,11 @@ describe('ModalShell', () => {
 		test('should warn when neither title nor aria-label is given', () => {
 			const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
 			render(
-				<ModalShell isEnded={false} onDismiss={vi.fn<() => void>()}>
+				<ModalShell
+					isEnded={false}
+					onExitComplete={noop}
+					onDismiss={vi.fn<() => void>()}
+				>
 					Body
 				</ModalShell>
 			);
@@ -620,6 +751,7 @@ describe('ModalShell', () => {
 			render(
 				<ModalShell
 					isEnded={false}
+					onExitComplete={noop}
 					onDismiss={vi.fn<() => void>()}
 					title="Named"
 				>
@@ -649,6 +781,7 @@ describe('ModalShell', () => {
 			render(
 				<ModalShell
 					isEnded={false}
+					onExitComplete={noop}
 					onDismiss={vi.fn<() => void>()}
 					title="Terms"
 				>
@@ -664,6 +797,7 @@ describe('ModalShell', () => {
 			render(
 				<ModalShell
 					isEnded={false}
+					onExitComplete={noop}
 					onDismiss={vi.fn<() => void>()}
 					title="Terms"
 					dismissible={false}
@@ -682,6 +816,7 @@ describe('ModalShell', () => {
 			render(
 				<ModalShell
 					isEnded={false}
+					onExitComplete={noop}
 					onDismiss={vi.fn<() => void>()}
 					title="Terms"
 				>
@@ -701,6 +836,7 @@ describe('ModalShell unstyled and styling hooks', () => {
 		render(
 			<ModalShell
 				isEnded={false}
+				onExitComplete={noop}
 				onDismiss={handleDismiss}
 				title="Title"
 				{...props}
@@ -815,6 +951,7 @@ describe('ModalShell unstyled and styling hooks', () => {
 		const { rerender } = render(
 			<ModalShell
 				isEnded={false}
+				onExitComplete={noop}
 				onDismiss={vi.fn<() => void>()}
 				title="Title"
 				unstyled
@@ -825,6 +962,7 @@ describe('ModalShell unstyled and styling hooks', () => {
 		rerender(
 			<ModalShell
 				isEnded
+				onExitComplete={noop}
 				onDismiss={vi.fn<() => void>()}
 				title="Title"
 				unstyled
@@ -871,7 +1009,12 @@ describe('ModalShell unstyled and styling hooks', () => {
 
 	test('should set data-state to open then closed once ended', async () => {
 		const { rerender } = render(
-			<ModalShell isEnded={false} onDismiss={vi.fn<() => void>()} title="Title">
+			<ModalShell
+				isEnded={false}
+				onExitComplete={noop}
+				onDismiss={vi.fn<() => void>()}
+				title="Title"
+			>
 				Body
 			</ModalShell>
 		);
@@ -879,7 +1022,12 @@ describe('ModalShell unstyled and styling hooks', () => {
 			expect(screen.getByRole('dialog')).toHaveAttribute('data-state', 'open')
 		);
 		rerender(
-			<ModalShell isEnded onDismiss={vi.fn<() => void>()} title="Title">
+			<ModalShell
+				isEnded
+				onExitComplete={noop}
+				onDismiss={vi.fn<() => void>()}
+				title="Title"
+			>
 				Body
 			</ModalShell>
 		);
@@ -894,6 +1042,7 @@ describe('ModalShell phoneLayout', () => {
 		render(
 			<ModalShell
 				isEnded={false}
+				onExitComplete={noop}
 				onDismiss={vi.fn<() => void>()}
 				title="Title"
 				{...props}

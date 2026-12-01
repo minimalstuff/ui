@@ -58,7 +58,7 @@ test('should report a read of an --un-* variable that has no @property', async (
 test('should accept an --un-* read that the same rule declares or that is registered', async () => {
 	const css = `
 @property --un-ease{syntax:"*";inherits:false}
-.ms-a{--un-icon:url(x);mask:var(--un-icon) no-repeat}
+.ms-a{--un-ease:var(--ms-ease-out);transition-timing-function:var(--un-ease)}
 .ms-b{transition-timing-function:var(--un-ease, var(--ms-spacing))}
 `;
 

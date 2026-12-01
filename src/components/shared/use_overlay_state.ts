@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { OVERLAY_EXIT_DURATION_MS } from '#components/shared/animation';
+import { useWatchExit } from '#components/shared/use_watch_exit';
 
 /**
  * Mount/visible state machine shared by every floating-ui overlay (`Menu`,
@@ -10,33 +10,41 @@ import { OVERLAY_EXIT_DURATION_MS } from '#components/shared/animation';
  * `isMounted` in the first place: threading `isPositioned` back in as a
  * constructor argument would be circular.
  *
- * Re-showing before the delayed unmount fires must re-apply `isVisible`
- * directly (via the `isPositioned` check in `open`), since `isMounted` won't
- * change value in that case and `useEnterOnPositioned` alone won't re-fire.
+ * Closing hides the overlay at once and unmounts it when its own exit
+ * transition ends: attach `panelRef` to the element that fades (see
+ * `useWatchExit`); without it, or without a transition, it unmounts at once.
+ *
+ * Re-showing before the unmount must re-apply `isVisible` directly (via the
+ * `isPositioned` check in `open`), since `isMounted` won't change value in
+ * that case and `useEnterOnPositioned` alone won't re-fire.
  */
 export function useOverlayState() {
 	const [isMounted, setIsMounted] = useState(false);
 	const [isVisible, setIsVisible] = useState(false);
-	const hideTimeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+	const [isClosing, setIsClosing] = useState(false);
+	const panelRef = useRef<HTMLDivElement>(null);
 
-	useEffect(() => () => clearTimeout(hideTimeoutRef.current), []);
+	useWatchExit({
+		isExiting: isClosing,
+		getElements: () => [panelRef.current],
+		onExited: () => {
+			setIsClosing(false);
+			setIsMounted(false);
+		},
+	});
 
 	const open = useCallback((isPositioned: boolean) => {
-		clearTimeout(hideTimeoutRef.current);
+		setIsClosing(false);
 		setIsMounted(true);
 		if (isPositioned) setIsVisible(true);
 	}, []);
 
 	const close = useCallback(() => {
-		clearTimeout(hideTimeoutRef.current);
 		setIsVisible(false);
-		hideTimeoutRef.current = setTimeout(
-			() => setIsMounted(false),
-			OVERLAY_EXIT_DURATION_MS
-		);
+		setIsClosing(true);
 	}, []);
 
-	return { isMounted, isVisible, setIsVisible, open, close };
+	return { isMounted, isVisible, setIsVisible, open, close, panelRef };
 }
 
 /**

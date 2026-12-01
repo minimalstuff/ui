@@ -154,7 +154,6 @@ export function Popover({
 	useWarnUnnamed('Popover', Boolean(ariaLabel ?? ariaLabelledBy));
 
 	const wrapperRef = useRef<HTMLSpanElement>(null);
-	const panelRef = useRef<HTMLDivElement>(null);
 	const [wrapperElement, setWrapperElement] = useState<HTMLSpanElement | null>(
 		null
 	);
@@ -163,7 +162,8 @@ export function Popover({
 		defaultOpen,
 		onOpenChange,
 	});
-	const { isMounted, isVisible, setIsVisible, open, close } = useOverlayState();
+	const { isMounted, isVisible, setIsVisible, open, close, panelRef } =
+		useOverlayState();
 
 	const { refs, floatingStyles, isPositioned } = useFloating({
 		placement: toPlacement(side, align),
@@ -191,7 +191,7 @@ export function Popover({
 
 	const generatedId = useId();
 	const panelId = `${generatedId}-popover`;
-	const insideRefs = useMemo(() => [wrapperRef, panelRef], []);
+	const insideRefs = useMemo(() => [wrapperRef, panelRef], [panelRef]);
 
 	const setWrapperRef = useCallback(
 		(node: HTMLSpanElement | null) =>
@@ -215,7 +215,7 @@ export function Popover({
 		const active = document.activeElement;
 		if (!active || active === document.body) return focusTrigger();
 		if (panelRef.current?.contains(active)) focusTrigger();
-	}, [focusTrigger]);
+	}, [focusTrigger, panelRef]);
 
 	const closeAndFocusTrigger = useCallback(
 		(reason: PopoverOpenChangeReason) => {

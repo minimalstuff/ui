@@ -1,9 +1,10 @@
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 
-import { MODAL_EXIT_DURATION_MS } from '#components/shared/animation';
-
 /** The enter transition starts from a requestAnimationFrame, which a starved CPU delays well past the default `asyncUtilTimeout`. */
 const DIALOG_OPEN_TIMEOUT_MS = 10_000;
+
+/** The default `--ms-duration-normal`, the exit duration of a modal. */
+const MODAL_EXIT_DURATION_MS = 200;
 
 /** Margin on top of the modal exit animation, so a "still open" check can't pass merely because it ran before react-call finished unmounting a closing modal. */
 const EXIT_ANIMATION_SETTLE_MARGIN_MS = 100;

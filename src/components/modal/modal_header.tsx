@@ -32,7 +32,7 @@ export function ModalHeader({
 		<>
 			{dismissible && unstyled && (
 				<IconButtonBase
-					icon="ms-i-mdi-close"
+					icon="ms-icon-close"
 					onClick={onDismiss}
 					aria-label={closeAriaLabel}
 					className="ms-min-h-6 ms-min-w-6"
@@ -41,7 +41,7 @@ export function ModalHeader({
 			)}
 			{dismissible && !unstyled && (
 				<IconButtonBase
-					icon="ms-i-mdi-close"
+					icon="ms-icon-close"
 					onClick={onDismiss}
 					aria-label={closeAriaLabel}
 					variant="subtle"

@@ -1,10 +1,25 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
-import { describe, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
+import { installExitTransition } from '#components/shared/exit_test_style';
 import {
 	useEnterOnPositioned,
 	useOverlayState,
 } from '#components/shared/use_overlay_state';
+
+function renderPanelHook() {
+	const view = renderHook(() => useOverlayState());
+	view.result.current.panelRef.current = document.body.appendChild(
+		document.createElement('div')
+	);
+	return view;
+}
+
+beforeEach(() => installExitTransition());
+
+afterEach(() => {
+	document.body.replaceChildren();
+});
 
 describe('useOverlayState', () => {
 	test('starts unmounted and hidden', () => {
@@ -36,8 +51,7 @@ describe('useOverlayState', () => {
 	});
 
 	test('close hides immediately but keeps mounted during the exit fade', () => {
-		vi.useFakeTimers();
-		const { result } = renderHook(() => useOverlayState());
+		const { result } = renderPanelHook();
 
 		act(() => {
 			result.current.open(true);
@@ -48,13 +62,10 @@ describe('useOverlayState', () => {
 
 		expect(result.current.isVisible).toBe(false);
 		expect(result.current.isMounted).toBe(true);
-
-		vi.useRealTimers();
 	});
 
-	test('unmounts after the exit fade completes', () => {
-		vi.useFakeTimers();
-		const { result } = renderHook(() => useOverlayState());
+	test('unmounts when the panel ends its own transition', () => {
+		const { result } = renderPanelHook();
 
 		act(() => {
 			result.current.open(true);
@@ -63,17 +74,29 @@ describe('useOverlayState', () => {
 			result.current.close();
 		});
 		act(() => {
-			vi.advanceTimersByTime(150);
+			result.current.panelRef.current?.dispatchEvent(
+				new Event('transitionend')
+			);
 		});
 
 		expect(result.current.isMounted).toBe(false);
+	});
 
-		vi.useRealTimers();
+	test('unmounts right after the task when there is no panel to wait for', async () => {
+		const { result } = renderHook(() => useOverlayState());
+
+		act(() => {
+			result.current.open(true);
+		});
+		await act(async () => {
+			result.current.close();
+		});
+
+		expect(result.current.isMounted).toBe(false);
 	});
 
 	test('reopening during the exit fade cancels the pending unmount', () => {
-		vi.useFakeTimers();
-		const { result } = renderHook(() => useOverlayState());
+		const { result } = renderPanelHook();
 
 		act(() => {
 			result.current.open(true);
@@ -85,13 +108,13 @@ describe('useOverlayState', () => {
 			result.current.open(true);
 		});
 		act(() => {
-			vi.advanceTimersByTime(150);
+			result.current.panelRef.current?.dispatchEvent(
+				new Event('transitionend')
+			);
 		});
 
 		expect(result.current.isMounted).toBe(true);
 		expect(result.current.isVisible).toBe(true);
-
-		vi.useRealTimers();
 	});
 });
 

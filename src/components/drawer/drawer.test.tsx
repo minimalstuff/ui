@@ -3,13 +3,16 @@ import '@testing-library/jest-dom/vitest';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { createRef } from 'react';
 import { createPortal } from 'react-dom';
-import { afterEach, describe, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
 import { Drawer, type DrawerProps } from '#components/drawer/drawer';
 import { ConfirmModal } from '#components/modal/confirm_modal';
 import { ModalFooter } from '#components/modal/modal_footer';
-import { DRAWER_EXIT_DURATION_MS } from '#components/shared/animation';
+import {
+	installExitTransition,
+	TEST_EXIT_SETTLE_MS,
+} from '#components/shared/exit_test_style';
 
 function renderDrawer(props: Partial<DrawerProps> = {}) {
 	const onClose = vi.fn<() => void>();
@@ -38,7 +41,7 @@ function pressEscape(): void {
 
 function advancePastExit(): void {
 	act(() => {
-		vi.advanceTimersByTime(DRAWER_EXIT_DURATION_MS);
+		vi.advanceTimersByTime(TEST_EXIT_SETTLE_MS);
 	});
 }
 
@@ -47,6 +50,39 @@ afterEach(() => {
 });
 
 describe('Drawer', () => {
+	test('should unmount as soon as the dialog and its backdrop end their own transition', () => {
+		vi.useFakeTimers();
+		const onExited = vi.fn<() => void>();
+		const { rerender } = renderDrawer({ onExited });
+		const dialog = screen.getByRole('dialog');
+		const backdrop = dialog.parentElement as HTMLElement;
+
+		rerenderDrawer(rerender, { isOpen: false, onExited });
+		act(() => {
+			dialog.dispatchEvent(new Event('transitionend', { bubbles: true }));
+		});
+		expect(onExited).not.toHaveBeenCalled();
+		act(() => {
+			backdrop.dispatchEvent(new Event('transitionend', { bubbles: true }));
+		});
+
+		expect(onExited).toHaveBeenCalledTimes(1);
+		expect(screen.queryByRole('dialog', { hidden: true })).toBeNull();
+	});
+
+	test('should unmount right after the task when nothing is transitioned', async () => {
+		vi.useFakeTimers();
+		document.head.querySelectorAll('style').forEach((style) => style.remove());
+		const onExited = vi.fn<() => void>();
+		const { rerender } = renderDrawer({ onExited });
+
+		rerenderDrawer(rerender, { isOpen: false, onExited });
+		await act(async () => {});
+
+		expect(onExited).toHaveBeenCalledTimes(1);
+		expect(screen.queryByRole('dialog', { hidden: true })).toBeNull();
+	});
+
 	test('should name the dialog by its title', () => {
 		renderDrawer();
 		expect(
@@ -613,7 +649,7 @@ describe('Drawer onExited', () => {
 
 		rerenderDrawer(rerender, { isOpen: false, onExited: firstOnExited });
 		act(() => {
-			vi.advanceTimersByTime(DRAWER_EXIT_DURATION_MS - 1);
+			vi.advanceTimersByTime(TEST_EXIT_SETTLE_MS - 1);
 		});
 		rerenderDrawer(rerender, { isOpen: false, onExited: latestOnExited });
 		act(() => {
@@ -624,3 +660,5 @@ describe('Drawer onExited', () => {
 		expect(latestOnExited).toHaveBeenCalledTimes(1);
 	});
 });
+
+beforeEach(() => installExitTransition());

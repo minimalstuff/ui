@@ -12,6 +12,7 @@ import {
 	SURFACE_BORDER,
 	THIN_SCROLLBAR_SCOPE,
 } from '#components/shared/surface_tokens';
+import { useWatchExit } from '#components/shared/use_watch_exit';
 import { SidePanelHeader } from '#components/side_panel/side_panel_header';
 import type { SidePanelProps } from '#components/side_panel/side_panel_props';
 import {
@@ -27,7 +28,10 @@ import { useSidePanelEscape } from '#components/side_panel/use_side_panel_escape
 import { useSidePanelFocus } from '#components/side_panel/use_side_panel_focus';
 
 type SidePanelAsideProps = SidePanelProps &
-	Required<Pick<SidePanelProps, 'side' | 'size' | 'overlayBelow'>>;
+	Required<Pick<SidePanelProps, 'side' | 'size' | 'overlayBelow'>> & {
+		/** Called once the exit transition has ended after `isOpen` turned `false`. */
+		onExitComplete: () => void;
+	};
 
 /** @internal the mounted `<aside>` of `SidePanel`, which unmounts after its exit: not part of the public API. */
 export function SidePanelAside({
@@ -40,6 +44,7 @@ export function SidePanelAside({
 	side,
 	size,
 	overlayBelow,
+	onExitComplete,
 	focusOnOpen = false,
 	initialFocusRef,
 	returnFocusRef,
@@ -68,6 +73,11 @@ export function SidePanelAside({
 		returnFocusRef,
 	});
 	useSidePanelEscape(panelRef, isOpen, onClose);
+	useWatchExit({
+		isExiting: !isOpen,
+		getElements: () => [panelRef.current],
+		onExited: onExitComplete,
+	});
 
 	const isOffscreen = !isOpen || !hasEntered;
 

@@ -1,6 +1,8 @@
 import { BORDER_FOCUS_TOKENS } from '#theme/border_focus_tokens.ts';
 import { EFFECT_TOKENS } from '#theme/effect_tokens.ts';
+import { ICON_TOKENS } from '#theme/icon_tokens.ts';
 import { LISTED_TOKENS } from '#theme/listed_tokens.ts';
+import { MOTION_TOKENS } from '#theme/motion_tokens.ts';
 import { RADIUS_FAMILY_TOKENS } from '#theme/radius_family_tokens.ts';
 import { SHADOW_TOKENS } from '#theme/shadow_tokens.ts';
 import { SURFACE_COLOR_TOKENS } from '#theme/surface_color_tokens.ts';
@@ -34,5 +36,7 @@ export const TOKEN_MANIFEST: readonly Token[] = [
 	...SHADOW_TOKENS,
 	...TYPOGRAPHY_TOKENS,
 	...EFFECT_TOKENS,
+	...MOTION_TOKENS,
+	...ICON_TOKENS,
 	...LISTED_TOKENS,
 ];

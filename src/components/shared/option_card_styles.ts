@@ -45,7 +45,7 @@ export function optionCardClasses(options: {
 		options;
 
 	return clsx(
-		'ms-relative ms-flex ms-items-start ms-gap-3 ms-transition-colors ms-duration-150',
+		'ms-relative ms-flex ms-items-start ms-gap-3 ms-transition-colors ms-duration-fast',
 		CONTROL_FOCUS_RING,
 		isError ? CONTROL_FOCUS_RING_ERROR_COLOR : CONTROL_FOCUS_RING_COLOR,
 		!unstyled && [

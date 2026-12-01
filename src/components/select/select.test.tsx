@@ -119,6 +119,45 @@ describe('Select', () => {
 		);
 	});
 
+	test('draws the chevron in an element that is hidden from assistive technology and lets clicks through', () => {
+		const { container } = render(<Select label="Country" options={OPTIONS} />);
+		const chevron = container.querySelector('.ms-icon-select-chevron');
+
+		expect(chevron).toHaveAttribute('aria-hidden', 'true');
+		expect(chevron).toHaveClass('ms-pointer-events-none');
+	});
+
+	test('keeps the select and its chevron in one row, with the chevron after the select', () => {
+		const { container } = render(<Select label="Country" options={OPTIONS} />);
+		const select = screen.getByLabelText('Country');
+
+		expect(select.nextElementSibling).toBe(
+			container.querySelector('.ms-icon-select-chevron')
+		);
+	});
+
+	test('dims the chevron with a disabled select', () => {
+		const { container } = render(
+			<Select label="Country" options={OPTIONS} disabled />
+		);
+
+		expect(screen.getByLabelText('Country')).toHaveClass('ms-peer');
+		expect(container.querySelector('.ms-icon-select-chevron')).toHaveClass(
+			'peer-disabled:ms-opacity-disabled'
+		);
+	});
+
+	test('draws no chevron and adds no wrapper when unstyled', () => {
+		const { container } = render(
+			<Select label="Country" options={OPTIONS} unstyled />
+		);
+		const select = screen.getByLabelText('Country');
+
+		expect(container.querySelector('.ms-icon-select-chevron')).toBeNull();
+		expect(select.nextElementSibling).toBeNull();
+		expect(select.parentElement).not.toHaveClass('ms-flex');
+	});
+
 	test('uses the caller id verbatim so external labels can target it', () => {
 		render(<Select label="Country" options={OPTIONS} id="country" />);
 		expect(screen.getByLabelText('Country')).toHaveAttribute('id', 'country');

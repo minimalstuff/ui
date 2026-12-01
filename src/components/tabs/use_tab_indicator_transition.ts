@@ -1,9 +1,10 @@
 import { type RefObject, useLayoutEffect, useRef } from 'react';
 
+import { parseTimeMs } from '#components/shared/parse_time_list';
 import type { TabsOrientation } from '#components/tabs/tabs_styles';
 
-const TAB_INDICATOR_TRANSITION_DURATION_MS = 200;
-const TAB_INDICATOR_TRANSITION_EASING = 'ease-out';
+const TAB_INDICATOR_DURATION_TOKEN = '--ms-duration-normal';
+const TAB_INDICATOR_EASING_TOKEN = '--ms-ease-out';
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 
 type UseTabIndicatorTransitionParams = {
@@ -18,6 +19,21 @@ function prefersReducedMotion(): boolean {
 	if (typeof window.matchMedia !== 'function') return false;
 
 	return window.matchMedia(REDUCED_MOTION_QUERY).matches;
+}
+
+/** The indicator slides for the `--ms-duration-normal` of the theme: 0 (no slide) when the stylesheet does not provide it. */
+function readIndicatorDurationMs(indicator: HTMLElement): number {
+	return parseTimeMs(
+		getComputedStyle(indicator).getPropertyValue(TAB_INDICATOR_DURATION_TOKEN)
+	);
+}
+
+/** The resolved `--ms-ease-out` of the theme, or `undefined` (the default easing) when the stylesheet does not provide it: WAAPI rejects an empty easing. */
+function readIndicatorEasing(indicator: HTMLElement): string | undefined {
+	const easing = getComputedStyle(indicator)
+		.getPropertyValue(TAB_INDICATOR_EASING_TOKEN)
+		.trim();
+	return easing === '' ? undefined : easing;
 }
 
 function getIndicatorKeyframes(
@@ -50,11 +66,14 @@ function animateIndicatorMove(
 	previousRect: DOMRect,
 	nextRect: DOMRect
 ): void {
+	const durationMs = readIndicatorDurationMs(indicator);
+	if (durationMs === 0) return;
+
 	indicator.animate(
 		getIndicatorKeyframes(orientation, previousRect, nextRect),
 		{
-			duration: TAB_INDICATOR_TRANSITION_DURATION_MS,
-			easing: TAB_INDICATOR_TRANSITION_EASING,
+			duration: durationMs,
+			easing: readIndicatorEasing(indicator),
 		}
 	);
 }

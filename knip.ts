@@ -11,5 +11,10 @@ export default minimalstuffPreset({
 		'.storybook/**/*.{ts,tsx,mdx}',
 		'scripts/**/*.ts',
 	],
-	ignoreDependencies: ['@typescript/typescript6'],
+	ignoreDependencies: [
+		'@typescript/typescript6',
+		'@iconify-json/mdi',
+		'@iconify-json/svg-spinners',
+		'@iconify-json/tabler',
+	],
 });

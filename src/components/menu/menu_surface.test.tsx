@@ -1,6 +1,7 @@
 import '@testing-library/jest-dom/vitest';
 
 import { fireEvent, render, screen } from '@testing-library/react';
+import { createRef } from 'react';
 import { describe, expect, test, vi } from 'vitest';
 
 import { MenuSurface } from '#components/menu/menu_surface';
@@ -11,6 +12,7 @@ function renderSurface(
 	return render(
 		<MenuSurface
 			setFloating={vi.fn<() => void>()}
+			panelRef={createRef<HTMLDivElement>()}
 			floatingStyles={{}}
 			isVisible={true}
 			isPositioned={true}
@@ -86,6 +88,7 @@ describe('MenuSurface', () => {
 		render(
 			<MenuSurface
 				setFloating={vi.fn<() => void>()}
+				panelRef={createRef<HTMLDivElement>()}
 				floatingStyles={{}}
 				isVisible={true}
 				isPositioned={true}
@@ -108,6 +111,7 @@ describe('MenuSurface', () => {
 		render(
 			<MenuSurface
 				setFloating={vi.fn<() => void>()}
+				panelRef={createRef<HTMLDivElement>()}
 				floatingStyles={{}}
 				isVisible={true}
 				isPositioned={true}
@@ -130,6 +134,7 @@ describe('MenuSurface', () => {
 		render(
 			<MenuSurface
 				setFloating={vi.fn<() => void>()}
+				panelRef={createRef<HTMLDivElement>()}
 				floatingStyles={{}}
 				isVisible={true}
 				isPositioned={true}
@@ -205,6 +210,7 @@ describe('MenuSurface', () => {
 				<span id="trigger-id">Options</span>
 				<MenuSurface
 					setFloating={vi.fn<() => void>()}
+					panelRef={createRef<HTMLDivElement>()}
 					floatingStyles={{}}
 					isVisible={true}
 					isPositioned={true}
@@ -233,6 +239,7 @@ describe('MenuSurface', () => {
 		render(
 			<MenuSurface
 				setFloating={vi.fn<() => void>()}
+				panelRef={createRef<HTMLDivElement>()}
 				floatingStyles={{}}
 				isVisible={true}
 				isPositioned={true}

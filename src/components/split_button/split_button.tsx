@@ -17,7 +17,7 @@ import {
 	SPLIT_HALF_FOCUS_CLASSES,
 } from '#components/split_button/split_button_styles';
 
-const DEFAULT_MENU_ICON = 'ms-i-mdi-chevron-down';
+const DEFAULT_MENU_ICON = 'ms-icon-chevron-down';
 
 type SplitButtonStyle =
 	| { unstyled: true }

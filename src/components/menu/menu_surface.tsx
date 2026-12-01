@@ -1,5 +1,10 @@
 import clsx from 'clsx';
-import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
+import {
+	useEffect,
+	type CSSProperties,
+	type ReactNode,
+	type RefObject,
+} from 'react';
 import { createPortal } from 'react-dom';
 
 import { findTypeaheadIndex } from '#components/menu/find_typeahead_index';
@@ -14,6 +19,7 @@ type MenuSurfaceInitialFocus = 'first' | 'last';
 
 interface MenuSurfaceProps {
 	setFloating: (node: HTMLElement | null) => void;
+	panelRef: RefObject<HTMLDivElement | null>;
 	floatingStyles: CSSProperties;
 	isVisible: boolean;
 	isPositioned: boolean;
@@ -120,6 +126,7 @@ function focusTypeaheadMatch(
  */
 export function MenuSurface({
 	setFloating,
+	panelRef,
 	floatingStyles,
 	isVisible,
 	isPositioned,
@@ -134,8 +141,6 @@ export function MenuSurface({
 	initialFocus = 'first',
 	portalTarget = document.body,
 }: Readonly<MenuSurfaceProps>) {
-	const panelRef = useRef<HTMLDivElement>(null);
-
 	// Wait for a real position before focusing: focusing an element still
 	// sitting at floating-ui's un-positioned (0, 0) default scrolls the page
 	// there, since `.focus()` scrolls its target into view by default.
@@ -148,7 +153,7 @@ export function MenuSurface({
 			initialFocus === 'last' ? items[items.length - 1] : items[0];
 		targetItem?.focus({ preventScroll: true });
 		targetItem?.scrollIntoView?.({ block: 'nearest' });
-	}, [isPositioned, initialFocus]);
+	}, [isPositioned, initialFocus, panelRef]);
 
 	const handleKeyDown = (event: React.KeyboardEvent) => {
 		const container = panelRef.current;
@@ -195,7 +200,7 @@ export function MenuSurface({
 						'ms-w-max ms-floating-panel-scroll',
 						!unstyled && [
 							'ms-min-w-40 ms-max-w-xs ms-origin-top ms-border ms-py-1 ms-shadow-floating ms-backdrop-floating',
-							'ms-transition-[opacity,transform] ms-duration-150 ms-ease-out',
+							'ms-transition-[opacity,transform] ms-duration-fast ms-ease-out',
 							isVisible
 								? 'ms-scale-100 ms-opacity-100'
 								: 'ms-menu-surface-closed',

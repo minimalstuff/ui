@@ -15,12 +15,15 @@ import {
 	registerModal,
 } from '#components/modal/modal_stack';
 import { getTabbableElements } from '#components/shared/tabbable';
+import { useWatchExit } from '#components/shared/use_watch_exit';
 
 /** Where initial focus looks for a tabbable element once the content has none: anywhere in the `dialog` (header and footer included), or nowhere (`content`), which leaves focus on the dialog itself. */
 type InitialFocusFallbackScope = 'dialog' | 'content';
 
 export interface UseModalDialogOptions {
 	isEnded: boolean;
+	/** Called once the dialog has finished its exit transition, after `isEnded` turned `true`: the owner unmounts the dialog then. Not called when the dialog reopens first. */
+	onExited: () => void;
 	onDismiss: () => void;
 	dismissible: boolean;
 	/** Wins over the first-tabbable rule for where focus lands on open, once it holds an element. */
@@ -32,6 +35,8 @@ export interface UseModalDialogOptions {
 }
 
 export interface ModalDialog {
+	/** Goes on the outermost element (the backdrop layer), which fades out with the dialog. */
+	rootRef: RefObject<HTMLDivElement | null>;
 	dialogRef: RefObject<HTMLDivElement | null>;
 	contentRef: RefObject<HTMLDivElement | null>;
 	footerSlot: HTMLDivElement | null;
@@ -164,6 +169,7 @@ function useDialogKeyboard(
  */
 export function useModalDialog({
 	isEnded,
+	onExited,
 	onDismiss,
 	dismissible,
 	initialFocusRef,
@@ -172,6 +178,7 @@ export function useModalDialog({
 }: Readonly<UseModalDialogOptions>): ModalDialog {
 	const [modalToken] = useState(() => Symbol('modal'));
 	const [footerSlot, setFooterSlot] = useState<HTMLDivElement | null>(null);
+	const rootRef = useRef<HTMLDivElement>(null);
 	const dialogRef = useRef<HTMLDivElement>(null);
 	const contentRef = useRef<HTMLDivElement>(null);
 	const [previouslyFocused] = useState(captureActiveElement);
@@ -212,6 +219,12 @@ export function useModalDialog({
 
 	useDialogKeyboard(dialogRef, { isEnded, modalToken });
 
+	useWatchExit({
+		isExiting: isEnded,
+		getElements: () => [rootRef.current, dialogRef.current],
+		onExited,
+	});
+
 	const handleBackdropClick = () => {
 		if (!isEnded && dismissible) onDismiss();
 	};
@@ -225,6 +238,7 @@ export function useModalDialog({
 	};
 
 	return {
+		rootRef,
 		dialogRef,
 		contentRef,
 		footerSlot,

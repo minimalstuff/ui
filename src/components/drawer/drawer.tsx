@@ -1,13 +1,5 @@
 import clsx from 'clsx';
-import {
-	type ReactNode,
-	type RefObject,
-	useEffect,
-	useEffectEvent,
-	useId,
-	useMemo,
-	useState,
-} from 'react';
+import { type ReactNode, type RefObject, useId, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 
 import {
@@ -26,13 +18,13 @@ import { ModalHeader } from '#components/modal/modal_header';
 import { useGuardedDismiss } from '#components/modal/use_guarded_dismiss';
 import { useKeyboardScrollRegion } from '#components/modal/use_keyboard_scroll_region';
 import { useModalDialog } from '#components/modal/use_modal_dialog';
-import { DRAWER_EXIT_DURATION_MS } from '#components/shared/animation';
 import { getMainElement } from '#components/shared/get_main_element';
 import { type Radius } from '#components/shared/radius';
 import {
 	OVERLAY_BG,
 	THIN_SCROLLBAR_SCOPE,
 } from '#components/shared/surface_tokens';
+import { useExitMount } from '#components/shared/use_exit_mount';
 import { ToastAnnouncerSlot } from '#components/toast/toast_announcer_slot';
 import { useDisableHotkeysWhileMounted } from '#hooks/use_disable_hotkeys_while_mounted/use_disable_hotkeys_while_mounted';
 import { mergeRefs } from '#lib/merge_refs';
@@ -72,11 +64,14 @@ export interface DrawerProps {
 type DrawerDialogProps = Omit<DrawerProps, 'isOpen' | 'onClose'> &
 	Required<Pick<DrawerProps, 'size' | 'side' | 'dismissible'>> & {
 		isEnded: boolean;
+		/** Called once the exit transition has ended after `isEnded` turned `true`. */
+		onExitComplete: () => void;
 		onDismiss: () => void;
 	};
 
 function DrawerDialog({
 	isEnded,
+	onExitComplete,
 	onDismiss: onClose,
 	title,
 	children,
@@ -99,6 +94,7 @@ function DrawerDialog({
 		isEnded,
 	});
 	const {
+		rootRef,
 		dialogRef,
 		contentRef,
 		footerSlot,
@@ -108,6 +104,7 @@ function DrawerDialog({
 		handleBackdropMouseDown,
 	} = useModalDialog({
 		isEnded,
+		onExited: onExitComplete,
 		onDismiss: dismiss,
 		dismissible,
 		initialFocusRef,
@@ -129,9 +126,10 @@ function DrawerDialog({
 		<DismissGuardContext.Provider value={registry}>
 			{createPortal(
 				<div
+					ref={rootRef}
 					className={clsx(
 						'ms-fixed ms-inset-0 ms-z-50',
-						!unstyled && 'ms-transition-opacity ms-duration-200 ms-ease-out',
+						!unstyled && 'ms-transition-opacity ms-duration-normal ms-ease-out',
 						isVisible ? 'ms-opacity-100' : 'ms-opacity-0'
 					)}
 					onClick={handleBackdropClick}
@@ -207,29 +205,6 @@ function DrawerDialog({
 	);
 }
 
-/**
- * Whether the dialog should stay mounted: while open, and for the exit
- * duration after `isOpen` turns `false` so the panel can slide out.
- * Reopening during that window cancels the unmount.
- */
-function useIsMounted(isOpen: boolean, onExited?: () => void): boolean {
-	const [hasExited, setHasExited] = useState(!isOpen);
-	const notifyExited = useEffectEvent(() => onExited?.());
-
-	if (isOpen && hasExited) setHasExited(false);
-
-	useEffect(() => {
-		if (isOpen || hasExited) return;
-		const timerId = setTimeout(() => {
-			setHasExited(true);
-			notifyExited();
-		}, DRAWER_EXIT_DURATION_MS);
-		return () => clearTimeout(timerId);
-	}, [isOpen, hasExited]);
-
-	return isOpen || !hasExited;
-}
-
 /** A modal side panel with the same focus handling, stacking and footer slot as `Modal`. */
 export function Drawer({
 	isOpen,
@@ -240,7 +215,7 @@ export function Drawer({
 	onExited,
 	...dialogProps
 }: Readonly<DrawerProps>) {
-	const isMounted = useIsMounted(isOpen, onExited);
+	const { isMounted, completeExit } = useExitMount(isOpen, onExited);
 
 	if (!isMounted) return null;
 
@@ -248,6 +223,7 @@ export function Drawer({
 		<DrawerDialog
 			{...dialogProps}
 			isEnded={!isOpen}
+			onExitComplete={completeExit}
 			onDismiss={onClose}
 			size={size}
 			side={side}

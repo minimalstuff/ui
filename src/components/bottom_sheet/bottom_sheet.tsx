@@ -2,8 +2,8 @@ import { type ReactNode, type RefObject } from 'react';
 
 import { BottomSheetDialog } from '#components/bottom_sheet/bottom_sheet_dialog';
 import { type BottomSheetHeight } from '#components/bottom_sheet/bottom_sheet_styles';
-import { useIsSheetMounted } from '#components/bottom_sheet/use_is_sheet_mounted';
 import { type Radius } from '#components/shared/radius';
+import { useExitMount } from '#components/shared/use_exit_mount';
 
 export type { BottomSheetHeight } from '#components/bottom_sheet/bottom_sheet_styles';
 
@@ -59,7 +59,7 @@ export function BottomSheet({
 	onExited,
 	...dialogProps
 }: Readonly<BottomSheetProps>) {
-	const isMounted = useIsSheetMounted(isOpen, onExited);
+	const { isMounted, completeExit } = useExitMount(isOpen, onExited);
 
 	if (!isMounted) return null;
 
@@ -67,6 +67,7 @@ export function BottomSheet({
 		<BottomSheetDialog
 			{...dialogProps}
 			isEnded={!isOpen}
+			onExitComplete={completeExit}
 			onDismiss={onClose}
 			height={height}
 			radius={radius}

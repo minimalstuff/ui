@@ -206,7 +206,7 @@ export function tabClasses(params: Readonly<TabClassesParams>): string {
 			? 'ms-opacity-disabled ms-cursor-not-allowed'
 			: 'ms-cursor-pointer',
 		!unstyled && [
-			'ms-font-medium ms-transition-colors ms-duration-200',
+			'ms-font-medium ms-transition-colors ms-duration-normal',
 			TAB_SIZE_CLASSES[size],
 			CONTROL_MIN_HEIGHT,
 			tokens.byOrientation[orientation].tab,

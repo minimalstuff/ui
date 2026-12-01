@@ -10,11 +10,17 @@ import {
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
+import {
+	installExitTransition,
+	TEST_EXIT_SETTLE_MS,
+} from '#components/shared/exit_test_style';
 import { Tooltip } from '#components/tooltip/tooltip';
 
-const EXIT_ANIMATION_DURATION_MS = 150;
+const EXIT_ANIMATION_DURATION_MS = TEST_EXIT_SETTLE_MS;
 const POINTER_LEAVE_GRACE_MS = 100;
 const ENTER_FRAME_DURATION_MS = 20;
+
+beforeEach(() => installExitTransition());
 
 async function waitForEnterFrame() {
 	await act(async () => {
@@ -79,6 +85,9 @@ describe('Tooltip', () => {
 
 		act(() => {
 			trigger.blur();
+			vi.advanceTimersByTime(EXIT_ANIMATION_DURATION_MS);
+		});
+		act(() => {
 			vi.advanceTimersByTime(EXIT_ANIMATION_DURATION_MS);
 		});
 		expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
@@ -187,7 +196,7 @@ describe('Tooltip', () => {
 		expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
 	});
 
-	test('should stay closed after re-enabling when disabled turned true while open', () => {
+	test('should stay closed after re-enabling when disabled turned true while open', async () => {
 		const { rerender } = render(
 			<Tooltip content="Helpful text">
 				<button>Hover me</button>
@@ -204,8 +213,8 @@ describe('Tooltip', () => {
 				<button>Hover me</button>
 			</Tooltip>
 		);
-		act(() => {
-			vi.advanceTimersByTime(EXIT_ANIMATION_DURATION_MS);
+		await act(async () => {
+			await vi.advanceTimersByTimeAsync(EXIT_ANIMATION_DURATION_MS);
 		});
 		rerender(
 			<Tooltip content="Helpful text">
@@ -216,7 +225,7 @@ describe('Tooltip', () => {
 		expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
 	});
 
-	test('should stay closed after re-enabling when disabled turned true while focused', () => {
+	test('should stay closed after re-enabling when disabled turned true while focused', async () => {
 		const { rerender } = render(
 			<Tooltip content="Helpful text">
 				<button>Focus me</button>
@@ -232,8 +241,8 @@ describe('Tooltip', () => {
 				<button>Focus me</button>
 			</Tooltip>
 		);
-		act(() => {
-			vi.advanceTimersByTime(EXIT_ANIMATION_DURATION_MS);
+		await act(async () => {
+			await vi.advanceTimersByTimeAsync(EXIT_ANIMATION_DURATION_MS);
 		});
 		rerender(
 			<Tooltip content="Helpful text">
@@ -308,6 +317,9 @@ describe('Tooltip', () => {
 
 		act(() => {
 			vi.advanceTimersByTime(2000 + EXIT_ANIMATION_DURATION_MS);
+		});
+		act(() => {
+			vi.advanceTimersByTime(EXIT_ANIMATION_DURATION_MS);
 		});
 		expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
 	});
@@ -617,6 +629,9 @@ describe('Tooltip', () => {
 			vi.advanceTimersByTime(EXIT_ANIMATION_DURATION_MS);
 		});
 
+		act(() => {
+			vi.advanceTimersByTime(EXIT_ANIMATION_DURATION_MS);
+		});
 		expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
 	});
 
@@ -685,6 +700,9 @@ describe('Tooltip', () => {
 			);
 		});
 
+		act(() => {
+			vi.advanceTimersByTime(EXIT_ANIMATION_DURATION_MS);
+		});
 		expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
 	});
 
