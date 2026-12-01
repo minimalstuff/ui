@@ -1,8 +1,10 @@
 import { useExitMount } from '#components/shared/use_exit_mount';
 import { SidePanelAside } from '#components/side_panel/side_panel_aside';
 import type { SidePanelProps } from '#components/side_panel/side_panel_props';
+import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 
 export type { SidePanelProps } from '#components/side_panel/side_panel_props';
+export type { SidePanelDefaults } from '#components/side_panel/side_panel_defaults';
 export type {
 	SidePanelOverlayBelow,
 	SidePanelSide,
@@ -19,13 +21,14 @@ export type {
  * over the page and slides in. It unmounts after its exit, so keep its open
  * state in your own store.
  */
-export function SidePanel({
-	isOpen,
-	side = 'right',
-	size = 'md',
-	overlayBelow = 'xl',
-	...panelProps
-}: Readonly<SidePanelProps>) {
+export function SidePanel(sidePanelProps: Readonly<SidePanelProps>) {
+	const {
+		isOpen,
+		side = 'right',
+		size = 'md',
+		overlayBelow = 'xl',
+		...panelProps
+	} = useComponentDefaults('SidePanel', sidePanelProps);
 	const { isMounted, completeExit } = useExitMount(isOpen);
 
 	if (!isMounted) return null;

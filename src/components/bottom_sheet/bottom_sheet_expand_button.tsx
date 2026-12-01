@@ -1,3 +1,5 @@
+import clsx from 'clsx';
+
 import { IconButtonBase } from '#components/icon_button/icon_button_base';
 import {
 	DEFAULT_ENTER_FULL_SCREEN_LABEL,
@@ -9,6 +11,7 @@ interface BottomSheetExpandButtonProps {
 	isExpanded: boolean;
 	onToggle: () => void;
 	unstyled: boolean;
+	className?: string;
 }
 
 /** @internal the header button of an `expandable` `BottomSheet`. Its name follows the state; it carries no `aria-pressed`. */
@@ -16,6 +19,7 @@ export function BottomSheetExpandButton({
 	isExpanded,
 	onToggle,
 	unstyled,
+	className,
 }: Readonly<BottomSheetExpandButtonProps>) {
 	const labels = useLabels();
 	const icon = isExpanded ? 'ms-icon-collapse' : 'ms-icon-expand';
@@ -29,7 +33,8 @@ export function BottomSheetExpandButton({
 				icon={icon}
 				onClick={onToggle}
 				aria-label={ariaLabel}
-				className="ms-min-h-6 ms-min-w-6"
+				className={clsx('ms-min-h-6 ms-min-w-6', className)}
+				slotName="bottom-sheet-expand"
 				unstyled
 			/>
 		);
@@ -43,6 +48,8 @@ export function BottomSheetExpandButton({
 			variant="subtle"
 			size="sm"
 			radius="full"
+			className={className}
+			slotName="bottom-sheet-expand"
 		/>
 	);
 }

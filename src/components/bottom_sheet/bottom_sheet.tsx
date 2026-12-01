@@ -1,13 +1,14 @@
 import { type ReactNode, type RefObject } from 'react';
 
+import { type BottomSheetDefaults } from '#components/bottom_sheet/bottom_sheet_defaults';
 import { BottomSheetDialog } from '#components/bottom_sheet/bottom_sheet_dialog';
-import { type BottomSheetHeight } from '#components/bottom_sheet/bottom_sheet_styles';
-import { type Radius } from '#components/shared/radius';
 import { useExitMount } from '#components/shared/use_exit_mount';
+import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 
 export type { BottomSheetHeight } from '#components/bottom_sheet/bottom_sheet_styles';
+export type { BottomSheetDefaults } from '#components/bottom_sheet/bottom_sheet_defaults';
 
-export interface BottomSheetProps {
+export interface BottomSheetProps extends BottomSheetDefaults {
 	isOpen: boolean;
 	onClose: () => void;
 	/** Names the dialog. */
@@ -15,24 +16,10 @@ export interface BottomSheetProps {
 	children: ReactNode;
 	/** Pinned below the body; a `ModalFooter` inside `children` renders in the same place. */
 	footer?: ReactNode;
-	/**
-	 * `auto` fits the content, up to `var(--ms-sheet-height, 85svh)`; `fixed` is exactly that height. Set `--ms-sheet-height` per sheet, e.g. `panelClassName="[--ms-sheet-height:76svh]"`. The body scrolls inside.
-	 */
-	height?: BottomSheetHeight;
 	/** Adds a header button that toggles full screen (the full dynamic viewport height, no top radius, no handle). The state is internal and starts collapsed on every open. Escape, the close button and the backdrop close the sheet even when expanded; a drag past the threshold only collapses it. Dragging the sheet up expands it too: from the handle (mouse, pen) and, by touch, from the header only, so an upward move in the body stays a scroll. The panel grows with the finger and expands past a quarter of the room left or on an upward flick; otherwise it springs back. A sheet that is not `dismissible` has no handle, so the drag-up is by touch from the header only. The height change animates with `transition-property: height` and `interpolate-size: allow-keywords`, so it also animates from an `auto` height in browsers that support it, and jumps in the others. */
 	expandable?: boolean;
 	/** Called with the new state when the full-screen button is used, when a drag collapses the sheet, and with `false` when an expanded sheet closes. */
 	onExpandedChange?: (isExpanded: boolean) => void;
-	/** Applied to the top corners only. `full` caps at the panel scale. Absent, it reads the `dialog` family (`--ms-radius-dialog`). */
-	radius?: Radius;
-	/** Applied to the scrollable body. */
-	className?: string;
-	/** Applied to the `role=dialog` element. A `transform`, `filter` or `backdrop-filter` on the open panel makes it the containing block of `position: fixed` descendants, so Menus opened inside it get clipped. Keep these off the open state. Carries `data-bottom-sheet` and `data-state="open"` or `"closed"`, so `data-[state=closed]:` variants can animate it. Put your own transitions behind `motion-reduce:` variants, since `unstyled` drops the library's reduced-motion handling along with its animations. */
-	panelClassName?: string;
-	/** Applied to the backdrop element, which carries the click-to-dismiss. */
-	backdropClassName?: string;
-	/** Strips the library's visual styling (background, shadow, radius, slide transition, backdrop tint, handle colour, header and body typography and padding), keeping layout, `height`, drag, scrolling and behaviour. `radius` is ignored. The header buttons keep a 24px minimum target size. */
-	unstyled?: boolean;
 	/** `false` hides the close button and the handle, and blocks Escape, backdrop and drag dismissal. */
 	dismissible?: boolean;
 	closeLabel?: string;
@@ -49,16 +36,17 @@ export interface BottomSheetProps {
  * top) down to close it. While open it sits above the virtual keyboard, and
  * bottom toasts move to the top.
  */
-export function BottomSheet({
-	isOpen,
-	onClose,
-	height = 'auto',
-	radius,
-	dismissible = true,
-	expandable = false,
-	onExited,
-	...dialogProps
-}: Readonly<BottomSheetProps>) {
+export function BottomSheet(bottomSheetProps: Readonly<BottomSheetProps>) {
+	const {
+		isOpen,
+		onClose,
+		height = 'auto',
+		radius,
+		dismissible = true,
+		expandable = false,
+		onExited,
+		...dialogProps
+	} = useComponentDefaults('BottomSheet', bottomSheetProps);
 	const { isMounted, completeExit } = useExitMount(isOpen, onExited);
 
 	if (!isMounted) return null;

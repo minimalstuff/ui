@@ -75,10 +75,12 @@ export {
 export {
 	BottomSheet,
 	type BottomSheetHeight,
+	type BottomSheetDefaults,
 	type BottomSheetProps,
 } from './bottom_sheet/bottom_sheet';
 export {
 	Drawer,
+	type DrawerDefaults,
 	type DrawerProps,
 	type DrawerSide,
 	type DrawerSize,
@@ -158,7 +160,11 @@ export {
 export type { RadioOption } from './radio_options/radio_options';
 export { Select, type SelectDefaults, type SelectProps } from './select/select';
 export type { SelectOption } from './select/select';
-export { SidePanel, type SidePanelProps } from './side_panel/side_panel';
+export {
+	SidePanel,
+	type SidePanelDefaults,
+	type SidePanelProps,
+} from './side_panel/side_panel';
 export type {
 	SidePanelOverlayBelow,
 	SidePanelSide,

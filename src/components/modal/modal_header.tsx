@@ -7,7 +7,7 @@ import {
 	type ModalSlotPrefix,
 } from '#components/modal/modal_slot_prefix';
 import { DIALOG_HEADER_PADDING } from '#components/shared/dialog_styles';
-import { slotAttribute } from '#components/shared/ui_slot';
+import { slotAttribute, type UISlotName } from '#components/shared/ui_slot';
 import { useLabels } from '#components/ui_provider/use_labels';
 
 interface ModalHeaderProps {
@@ -21,6 +21,8 @@ interface ModalHeaderProps {
 	actions?: ReactNode;
 	/** The dialog the header is a part of, which names its slots. Without it the header has none. */
 	slotPrefix?: ModalSlotPrefix;
+	/** The slot of the wrapper around `actions` and the close button, for the dialogs that have actions. */
+	actionsSlot?: UISlotName;
 	className?: string;
 	closeButtonClassName?: string;
 }
@@ -35,6 +37,7 @@ export function ModalHeader({
 	unstyled = false,
 	actions,
 	slotPrefix,
+	actionsSlot,
 	className,
 	closeButtonClassName,
 }: Readonly<ModalHeaderProps>) {
@@ -92,6 +95,7 @@ export function ModalHeader({
 			{actions ? (
 				<div
 					className={clsx('ms-flex ms-items-center', !unstyled && 'ms-gap-1')}
+					{...(actionsSlot && slotAttribute(actionsSlot))}
 				>
 					{actions}
 					{closeButton}

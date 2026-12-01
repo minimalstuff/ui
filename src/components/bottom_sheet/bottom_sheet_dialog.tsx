@@ -32,6 +32,7 @@ import {
 } from '#components/shared/dialog_styles';
 import { getMainElement } from '#components/shared/get_main_element';
 import { THIN_SCROLLBAR_SCOPE } from '#components/shared/surface_tokens';
+import { slotAttribute } from '#components/shared/ui_slot';
 import { ToastAnnouncerSlot } from '#components/toast/toast_announcer_slot';
 import { useDisableHotkeysWhileMounted } from '#hooks/use_disable_hotkeys_while_mounted/use_disable_hotkeys_while_mounted';
 import { mergeRefs } from '#lib/merge_refs';
@@ -62,6 +63,10 @@ export function BottomSheetDialog({
 	className,
 	panelClassName,
 	backdropClassName,
+	headerClassName,
+	footerClassName,
+	closeButtonClassName,
+	expandButtonClassName,
 	unstyled = false,
 	dismissible,
 	closeLabel,
@@ -135,6 +140,7 @@ export function BottomSheetDialog({
 			isExpanded={isExpanded}
 			onToggle={toggle}
 			unstyled={unstyled}
+			className={expandButtonClassName}
 		/>
 	);
 	const topRadiusClasses = isExpanded
@@ -153,6 +159,7 @@ export function BottomSheetDialog({
 					)}
 					onClick={handleBackdropClick}
 					onMouseDown={handleBackdropMouseDown}
+					{...slotAttribute('bottom-sheet')}
 				>
 					<div
 						className={clsx(
@@ -161,6 +168,7 @@ export function BottomSheetDialog({
 							backdropClassName
 						)}
 						aria-hidden="true"
+						{...slotAttribute('bottom-sheet-backdrop')}
 					/>
 					<div
 						ref={dialogRef}
@@ -188,6 +196,7 @@ export function BottomSheetDialog({
 							panelClassName
 						)}
 						onClick={(event) => event.stopPropagation()}
+						{...slotAttribute('bottom-sheet-panel')}
 					>
 						{dismissible && !isExpanded && (
 							<BottomSheetHandle core={core} unstyled={unstyled} />
@@ -201,6 +210,10 @@ export function BottomSheetDialog({
 							closeLabel={closeLabel}
 							unstyled={unstyled}
 							actions={expandButton}
+							slotPrefix="bottom-sheet"
+							actionsSlot="bottom-sheet-actions"
+							className={headerClassName}
+							closeButtonClassName={closeButtonClassName}
 						/>
 						<div
 							ref={mergedContentRef}
@@ -211,12 +224,18 @@ export function BottomSheetDialog({
 								focusClassName,
 								className
 							)}
+							{...slotAttribute('bottom-sheet-content')}
 						>
 							<ModalFooterSlotContext.Provider value={footerSlot}>
 								{children}
 							</ModalFooterSlotContext.Provider>
 						</div>
-						<ModalFooterSlot onSlotChange={setFooterSlot} unstyled={unstyled}>
+						<ModalFooterSlot
+							onSlotChange={setFooterSlot}
+							unstyled={unstyled}
+							slotPrefix="bottom-sheet"
+							className={footerClassName}
+						>
 							{footer}
 						</ModalFooterSlot>
 					</div>

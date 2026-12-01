@@ -12,6 +12,7 @@ import {
 	DIALOG_FOOTER,
 } from '#components/shared/dialog_styles';
 import { THIN_SCROLLBAR_SCOPE } from '#components/shared/surface_tokens';
+import { slotAttribute } from '#components/shared/ui_slot';
 import { useWatchExit } from '#components/shared/use_watch_exit';
 import { SidePanelHeader } from '#components/side_panel/side_panel_header';
 import type { SidePanelProps } from '#components/side_panel/side_panel_props';
@@ -53,6 +54,9 @@ export function SidePanelAside({
 	radius,
 	className,
 	panelClassName,
+	headerClassName,
+	footerClassName,
+	collapseButtonClassName,
 	unstyled = false,
 }: Readonly<SidePanelAsideProps>) {
 	const titleId = useId();
@@ -107,6 +111,7 @@ export function SidePanelAside({
 				],
 				panelClassName
 			)}
+			{...slotAttribute('side-panel')}
 		>
 			<SidePanelHeader
 				titleId={titleId}
@@ -117,6 +122,8 @@ export function SidePanelAside({
 				onCollapse={onClose}
 				collapseLabel={collapseLabel}
 				unstyled={unstyled}
+				className={headerClassName}
+				collapseButtonClassName={collapseButtonClassName}
 			/>
 			<div
 				ref={scrollRegionRef}
@@ -127,11 +134,19 @@ export function SidePanelAside({
 					focusClassName,
 					className
 				)}
+				{...slotAttribute('side-panel-content')}
 			>
 				{children}
 			</div>
 			{footer && (
-				<div className={clsx('ms-flex-shrink-0', !unstyled && DIALOG_FOOTER)}>
+				<div
+					className={clsx(
+						'ms-flex-shrink-0',
+						!unstyled && DIALOG_FOOTER,
+						footerClassName
+					)}
+					{...slotAttribute('side-panel-footer')}
+				>
 					{footer}
 				</div>
 			)}

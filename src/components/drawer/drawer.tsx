@@ -2,6 +2,7 @@ import clsx from 'clsx';
 import { type ReactNode, type RefObject, useId, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 
+import { type DrawerDefaults } from '#components/drawer/drawer_defaults';
 import {
 	BORDER_CLASSES,
 	INNER_EDGE_RADIUS_CLASSES,
@@ -9,8 +10,6 @@ import {
 	SAFE_AREA_CLASSES,
 	SIDE_CLASSES,
 	SIZE_CLASSES,
-	type DrawerSide,
-	type DrawerSize,
 } from '#components/drawer/drawer_styles';
 import { DismissGuardContext } from '#components/modal/dismiss_guard_context';
 import { ModalFooterSlot } from '#components/modal/modal_footer_slot';
@@ -25,16 +24,18 @@ import {
 	DIALOG_CONTENT,
 } from '#components/shared/dialog_styles';
 import { getMainElement } from '#components/shared/get_main_element';
-import { type Radius } from '#components/shared/radius';
 import { THIN_SCROLLBAR_SCOPE } from '#components/shared/surface_tokens';
+import { slotAttribute } from '#components/shared/ui_slot';
 import { useExitMount } from '#components/shared/use_exit_mount';
 import { ToastAnnouncerSlot } from '#components/toast/toast_announcer_slot';
+import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 import { useDisableHotkeysWhileMounted } from '#hooks/use_disable_hotkeys_while_mounted/use_disable_hotkeys_while_mounted';
 import { mergeRefs } from '#lib/merge_refs';
 
 export type { DrawerSide, DrawerSize } from '#components/drawer/drawer_styles';
+export type { DrawerDefaults } from '#components/drawer/drawer_defaults';
 
-export interface DrawerProps {
+export interface DrawerProps extends DrawerDefaults {
 	isOpen: boolean;
 	onClose: () => void;
 	/** Names the dialog. */
@@ -42,19 +43,6 @@ export interface DrawerProps {
 	children: ReactNode;
 	/** Pinned below the body; a `ModalFooter` inside `children` renders in the same place. */
 	footer?: ReactNode;
-	size?: DrawerSize;
-	/** The edge of the viewport the panel is attached to. */
-	side?: DrawerSide;
-	/** Applied to the corners on the edge facing the page only. Absent, it reads the `edge` family (`--ms-radius-edge`). */
-	radius?: Radius;
-	/** Applied to the scrollable body. */
-	className?: string;
-	/** Applied to the `role=dialog` element. A `transform`, `filter` or `backdrop-filter` on the open panel makes it the containing block of `position: fixed` descendants, so Menus opened inside it get clipped. Keep these off the open state. Carries `data-state="open"` or `"closed"`, so `data-[state=closed]:` variants can animate it. Put your own transitions behind `motion-reduce:` variants, since `unstyled` drops the library's reduced-motion handling along with its animations. */
-	panelClassName?: string;
-	/** Applied to the backdrop element, which carries the click-to-dismiss. */
-	backdropClassName?: string;
-	/** Strips the library's visual styling (background, shadow, radius, slide transition, backdrop tint, header and body typography and padding), keeping layout, `side`, `size`, scrolling and behaviour. `radius` is ignored. The close button keeps a 24px minimum target size. */
-	unstyled?: boolean;
 	/** `false` hides the close button and blocks Escape and backdrop dismissal. */
 	dismissible?: boolean;
 	closeLabel?: string;
@@ -85,6 +73,9 @@ function DrawerDialog({
 	className,
 	panelClassName,
 	backdropClassName,
+	headerClassName,
+	footerClassName,
+	closeButtonClassName,
 	unstyled = false,
 	dismissible,
 	closeLabel,
@@ -137,6 +128,7 @@ function DrawerDialog({
 					)}
 					onClick={handleBackdropClick}
 					onMouseDown={handleBackdropMouseDown}
+					{...slotAttribute('drawer')}
 				>
 					<div
 						className={clsx(
@@ -145,6 +137,7 @@ function DrawerDialog({
 							backdropClassName
 						)}
 						aria-hidden="true"
+						{...slotAttribute('drawer-backdrop')}
 					/>
 					<div
 						ref={dialogRef}
@@ -174,6 +167,7 @@ function DrawerDialog({
 							panelClassName
 						)}
 						onClick={(event) => event.stopPropagation()}
+						{...slotAttribute('drawer-panel')}
 					>
 						<ToastAnnouncerSlot />
 						<ModalHeader
@@ -183,6 +177,9 @@ function DrawerDialog({
 							dismissible={dismissible}
 							closeLabel={closeLabel}
 							unstyled={unstyled}
+							slotPrefix="drawer"
+							className={headerClassName}
+							closeButtonClassName={closeButtonClassName}
 						/>
 						<div
 							ref={mergedContentRef}
@@ -193,12 +190,18 @@ function DrawerDialog({
 								focusClassName,
 								className
 							)}
+							{...slotAttribute('drawer-content')}
 						>
 							<ModalFooterSlotContext.Provider value={footerSlot}>
 								{children}
 							</ModalFooterSlotContext.Provider>
 						</div>
-						<ModalFooterSlot onSlotChange={setFooterSlot} unstyled={unstyled}>
+						<ModalFooterSlot
+							onSlotChange={setFooterSlot}
+							unstyled={unstyled}
+							slotPrefix="drawer"
+							className={footerClassName}
+						>
 							{footer}
 						</ModalFooterSlot>
 					</div>
@@ -210,15 +213,16 @@ function DrawerDialog({
 }
 
 /** A modal side panel with the same focus handling, stacking and footer slot as `Modal`. */
-export function Drawer({
-	isOpen,
-	onClose,
-	size = 'md',
-	side = 'right',
-	dismissible = true,
-	onExited,
-	...dialogProps
-}: Readonly<DrawerProps>) {
+export function Drawer(drawerProps: Readonly<DrawerProps>) {
+	const {
+		isOpen,
+		onClose,
+		size = 'md',
+		side = 'right',
+		dismissible = true,
+		onExited,
+		...dialogProps
+	} = useComponentDefaults('Drawer', drawerProps);
 	const { isMounted, completeExit } = useExitMount(isOpen, onExited);
 
 	if (!isMounted) return null;

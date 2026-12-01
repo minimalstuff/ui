@@ -1,13 +1,8 @@
 import type { ReactNode, RefObject } from 'react';
 
-import type { Radius } from '#components/shared/radius';
-import type {
-	SidePanelOverlayBelow,
-	SidePanelSide,
-	SidePanelSize,
-} from '#components/side_panel/side_panel_styles';
+import type { SidePanelDefaults } from '#components/side_panel/side_panel_defaults';
 
-export type SidePanelProps = {
+export type SidePanelProps = SidePanelDefaults & {
 	isOpen: boolean;
 	/** Called by the collapse button and by Escape pressed inside the panel. */
 	onClose: () => void;
@@ -19,12 +14,6 @@ export type SidePanelProps = {
 	footer?: ReactNode;
 	/** Header content between the title and the collapse button, for example a count of items to review. */
 	actions?: ReactNode;
-	/** The edge of the page the panel is docked to. */
-	side?: SidePanelSide;
-	/** Fixed width: `sm` 360px, `md` 420px, `lg` 520px, never wider than its container. */
-	size?: SidePanelSize;
-	/** The width below which the panel covers the page (fixed, with a shadow, sliding in) instead of sitting in the layout flow: `xl` is 1280px, `lg` 1024px, `never` keeps it in the flow at every width. It has no backdrop, so below the breakpoint it hides part of the page: do not open it by default there. */
-	overlayBelow?: SidePanelOverlayBelow;
 	/** Moves focus into the panel when it opens: to `initialFocusRef`, else the heading. Leave it `false` (the default) when the panel opens by itself, on page load or a route change: focus then never moves. Read at the moment the panel opens. */
 	focusOnOpen?: boolean;
 	/** Where focus lands when the panel opens with `focusOnOpen`. */
@@ -33,12 +22,4 @@ export type SidePanelProps = {
 	returnFocusRef?: RefObject<HTMLElement | null>;
 	/** Accessible name of the collapse button. */
 	collapseLabel?: string;
-	/** Applied to the corners on the edge facing the page only. Absent, it reads the `edge` family (`--ms-radius-edge`). */
-	radius?: Radius;
-	/** Applied to the scrollable body. */
-	className?: string;
-	/** Applied to the `<aside>`. It carries `data-state="open"` or `"closed"`, so `data-[state=closed]:` variants can style the exit. A `transform` on the open panel makes it the containing block of `position: fixed` descendants: keep it off the open state. */
-	panelClassName?: string;
-	/** Strips the library's visual styling (surface, border, shadow, radius, slide transition, header and body typography and padding), keeping the layout, `side`, `size`, `overlayBelow`, scrolling and behaviour. `radius` is ignored. */
-	unstyled?: boolean;
 };

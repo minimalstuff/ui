@@ -6,6 +6,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
+import { BottomSheet } from '#components/bottom_sheet/bottom_sheet';
 import { Button } from '#components/button/button';
 import { Card } from '#components/card/card';
 import { CharacterCount } from '#components/character_count/character_count';
@@ -14,6 +15,7 @@ import { CheckboxOptions } from '#components/checkbox_options/checkbox_options';
 import { Combobox } from '#components/combobox/combobox';
 import { ContextMenu } from '#components/context_menu/context_menu';
 import { CopyButton } from '#components/copy_button/copy_button';
+import { Drawer } from '#components/drawer/drawer';
 import { IconButton } from '#components/icon_button/icon_button';
 import { Input } from '#components/input/input';
 import { Menu } from '#components/menu/menu';
@@ -29,6 +31,7 @@ import { RadioOptions } from '#components/radio_options/radio_options';
 import { Select } from '#components/select/select';
 import { installExitTransition } from '#components/shared/exit_test_style';
 import { type UISlotName } from '#components/shared/ui_slot';
+import { SidePanel } from '#components/side_panel/side_panel';
 import { SplitButton } from '#components/split_button/split_button';
 import { Switch } from '#components/switch/switch';
 import { Tabs } from '#components/tabs/tabs';
@@ -1103,6 +1106,192 @@ const ROWS: readonly ErasedRow[] = [
 			className: {
 				defaults: { MenuSeparator: { className: 'from-provider' } },
 				slot: 'menu-separator',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'Drawer',
+		mount: (defaults) =>
+			mountInProvider(
+				defaults,
+				<Drawer isOpen onClose={noop} title="Title">
+					Body
+				</Drawer>
+			),
+		checks: {
+			radius: {
+				defaults: { Drawer: { radius: 'none' } },
+				slot: 'drawer-panel',
+				hasClasses: ['ms-rounded-l-none'],
+			},
+			className: {
+				defaults: { Drawer: { className: 'from-provider' } },
+				slot: 'drawer-content',
+				hasClasses: ['from-provider'],
+			},
+			panelClassName: {
+				defaults: { Drawer: { panelClassName: 'from-provider' } },
+				slot: 'drawer-panel',
+				hasClasses: ['from-provider'],
+			},
+			headerClassName: {
+				defaults: { Drawer: { headerClassName: 'from-provider' } },
+				slot: 'drawer-header',
+				hasClasses: ['from-provider'],
+			},
+			footerClassName: {
+				defaults: { Drawer: { footerClassName: 'from-provider' } },
+				slot: 'drawer-footer',
+				hasClasses: ['from-provider'],
+			},
+			unstyled: {
+				defaults: { Drawer: { unstyled: true } },
+				slot: 'drawer-panel',
+				lacksClasses: ['ms-scheme'],
+			},
+			size: {
+				defaults: { Drawer: { size: 'lg' } },
+				slot: 'drawer-panel',
+				hasClasses: ['ms-drawer-width-lg'],
+			},
+			side: {
+				defaults: { Drawer: { side: 'left' } },
+				slot: 'drawer-panel',
+				hasClasses: ['ms-left-0'],
+			},
+			backdropClassName: {
+				defaults: { Drawer: { backdropClassName: 'from-provider' } },
+				slot: 'drawer-backdrop',
+				hasClasses: ['from-provider'],
+			},
+			closeButtonClassName: {
+				defaults: { Drawer: { closeButtonClassName: 'from-provider' } },
+				slot: 'drawer-close',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'BottomSheet',
+		mount: (defaults) =>
+			mountInProvider(
+				defaults,
+				<BottomSheet isOpen onClose={noop} title="Title" expandable>
+					Body
+				</BottomSheet>
+			),
+		checks: {
+			radius: {
+				defaults: { BottomSheet: { radius: 'none' } },
+				slot: 'bottom-sheet-panel',
+				hasClasses: ['ms-rounded-t-none'],
+			},
+			className: {
+				defaults: { BottomSheet: { className: 'from-provider' } },
+				slot: 'bottom-sheet-content',
+				hasClasses: ['from-provider'],
+			},
+			panelClassName: {
+				defaults: { BottomSheet: { panelClassName: 'from-provider' } },
+				slot: 'bottom-sheet-panel',
+				hasClasses: ['from-provider'],
+			},
+			headerClassName: {
+				defaults: { BottomSheet: { headerClassName: 'from-provider' } },
+				slot: 'bottom-sheet-header',
+				hasClasses: ['from-provider'],
+			},
+			footerClassName: {
+				defaults: { BottomSheet: { footerClassName: 'from-provider' } },
+				slot: 'bottom-sheet-footer',
+				hasClasses: ['from-provider'],
+			},
+			unstyled: {
+				defaults: { BottomSheet: { unstyled: true } },
+				slot: 'bottom-sheet-panel',
+				lacksClasses: ['ms-scheme'],
+			},
+			height: {
+				defaults: { BottomSheet: { height: 'fixed' } },
+				slot: 'bottom-sheet-panel',
+				hasClasses: ['ms-bottom-sheet-height-fixed'],
+			},
+			backdropClassName: {
+				defaults: { BottomSheet: { backdropClassName: 'from-provider' } },
+				slot: 'bottom-sheet-backdrop',
+				hasClasses: ['from-provider'],
+			},
+			closeButtonClassName: {
+				defaults: { BottomSheet: { closeButtonClassName: 'from-provider' } },
+				slot: 'bottom-sheet-close',
+				hasClasses: ['from-provider'],
+			},
+			expandButtonClassName: {
+				defaults: { BottomSheet: { expandButtonClassName: 'from-provider' } },
+				slot: 'bottom-sheet-expand',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'SidePanel',
+		mount: (defaults) =>
+			mountInProvider(
+				defaults,
+				<SidePanel isOpen onClose={noop} title="Title" footer="Foot">
+					Body
+				</SidePanel>
+			),
+		checks: {
+			radius: {
+				defaults: { SidePanel: { radius: 'none' } },
+				slot: 'side-panel',
+				hasClasses: ['ms-rounded-l-none'],
+			},
+			className: {
+				defaults: { SidePanel: { className: 'from-provider' } },
+				slot: 'side-panel-content',
+				hasClasses: ['from-provider'],
+			},
+			panelClassName: {
+				defaults: { SidePanel: { panelClassName: 'from-provider' } },
+				slot: 'side-panel',
+				hasClasses: ['from-provider'],
+			},
+			headerClassName: {
+				defaults: { SidePanel: { headerClassName: 'from-provider' } },
+				slot: 'side-panel-header',
+				hasClasses: ['from-provider'],
+			},
+			footerClassName: {
+				defaults: { SidePanel: { footerClassName: 'from-provider' } },
+				slot: 'side-panel-footer',
+				hasClasses: ['from-provider'],
+			},
+			unstyled: {
+				defaults: { SidePanel: { unstyled: true } },
+				slot: 'side-panel',
+				lacksClasses: ['ms-scheme'],
+			},
+			size: {
+				defaults: { SidePanel: { size: 'lg' } },
+				slot: 'side-panel',
+				hasClasses: ['ms-w-[32.5rem]'],
+			},
+			side: {
+				defaults: { SidePanel: { side: 'left' } },
+				slot: 'side-panel',
+				hasClasses: ['ms-rounded-r-edge'],
+			},
+			overlayBelow: {
+				defaults: { SidePanel: { overlayBelow: 'never' } },
+				slot: 'side-panel',
+				hasClasses: ['ms-sticky'],
+			},
+			collapseButtonClassName: {
+				defaults: { SidePanel: { collapseButtonClassName: 'from-provider' } },
+				slot: 'side-panel-collapse',
 				hasClasses: ['from-provider'],
 			},
 		},

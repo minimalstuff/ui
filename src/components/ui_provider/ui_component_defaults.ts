@@ -1,3 +1,4 @@
+import { type BottomSheetDefaults } from '#components/bottom_sheet/bottom_sheet_defaults';
 import { type ButtonDefaults } from '#components/button/button_defaults';
 import { type CardDefaults } from '#components/card/card_defaults';
 import { type CharacterCountDefaults } from '#components/character_count/character_count_defaults';
@@ -6,6 +7,7 @@ import { type CheckboxOptionsDefaults } from '#components/checkbox_options/check
 import { type ComboboxDefaults } from '#components/combobox/combobox_defaults';
 import { type ContextMenuDefaults } from '#components/context_menu/context_menu_defaults';
 import { type CopyButtonDefaults } from '#components/copy_button/copy_button_defaults';
+import { type DrawerDefaults } from '#components/drawer/drawer_defaults';
 import { type IconButtonDefaults } from '#components/icon_button/icon_button_defaults';
 import { type InputDefaults } from '#components/input/input_defaults';
 import { type MenuDefaults } from '#components/menu/menu_defaults';
@@ -18,6 +20,7 @@ import { type MultiComboboxDefaults } from '#components/multi_combobox/multi_com
 import { type PopoverDefaults } from '#components/popover/popover_defaults';
 import { type RadioOptionsDefaults } from '#components/radio_options/radio_options_defaults';
 import { type SelectDefaults } from '#components/select/select_defaults';
+import { type SidePanelDefaults } from '#components/side_panel/side_panel_defaults';
 import { type SplitButtonDefaults } from '#components/split_button/split_button_defaults';
 import { type SwitchDefaults } from '#components/switch/switch_defaults';
 import { type TabsDefaults } from '#components/tabs/tabs_defaults';
@@ -32,6 +35,9 @@ import { type TooltipDefaults } from '#components/tooltip/tooltip_defaults';
  * `as const satisfies UIComponentDefaults`.
  */
 export type UIComponentDefaults = {
+	SidePanel?: SidePanelDefaults;
+	BottomSheet?: BottomSheetDefaults;
+	Drawer?: DrawerDefaults;
 	Popover?: PopoverDefaults;
 	MenuSeparator?: MenuSeparatorDefaults;
 	MenuGroup?: MenuGroupDefaults;

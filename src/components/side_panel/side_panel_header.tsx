@@ -4,6 +4,7 @@ import type { ReactNode, RefObject } from 'react';
 import { IconButtonBase } from '#components/icon_button/icon_button_base';
 import { DIALOG_HEADER_PADDING } from '#components/shared/dialog_styles';
 import { ACTIVE_ITEM_FOCUS_OUTLINE } from '#components/shared/focus_styles';
+import { slotAttribute } from '#components/shared/ui_slot';
 import type { SidePanelSide } from '#components/side_panel/side_panel_styles';
 import { DEFAULT_COLLAPSE_PANEL_LABEL } from '#components/ui_provider/ui_labels';
 import { useLabels } from '#components/ui_provider/use_labels';
@@ -22,6 +23,8 @@ type SidePanelHeaderProps = {
 	onCollapse: () => void;
 	collapseLabel: string | undefined;
 	unstyled: boolean;
+	className?: string;
+	collapseButtonClassName?: string;
 };
 
 /** @internal the title row (heading, actions and collapse button) of `SidePanel`, not part of the public API. */
@@ -34,6 +37,8 @@ export function SidePanelHeader({
 	onCollapse,
 	collapseLabel,
 	unstyled,
+	className,
+	collapseButtonClassName,
 }: Readonly<SidePanelHeaderProps>) {
 	const labels = useLabels();
 	const collapseAriaLabel =
@@ -43,8 +48,10 @@ export function SidePanelHeader({
 		<div
 			className={clsx(
 				'ms-flex ms-items-center ms-justify-between ms-flex-shrink-0',
-				!unstyled && ['ms-gap-3', DIALOG_HEADER_PADDING]
+				!unstyled && ['ms-gap-3', DIALOG_HEADER_PADDING],
+				className
 			)}
+			{...slotAttribute('side-panel-header')}
 		>
 			<h2
 				ref={headingRef}
@@ -56,6 +63,7 @@ export function SidePanelHeader({
 					!unstyled &&
 						'ms-text-heading ms-font-heading ms-tracking-heading ms-text-ink'
 				)}
+				{...slotAttribute('side-panel-title')}
 			>
 				{title}
 			</h2>
@@ -65,7 +73,8 @@ export function SidePanelHeader({
 					icon={COLLAPSE_ICONS[side]}
 					onClick={onCollapse}
 					aria-label={collapseAriaLabel}
-					className="ms-min-h-6 ms-min-w-6"
+					className={clsx('ms-min-h-6 ms-min-w-6', collapseButtonClassName)}
+					slotName="side-panel-collapse"
 					unstyled
 				/>
 			) : (
@@ -76,7 +85,8 @@ export function SidePanelHeader({
 					variant="subtle"
 					size="sm"
 					radius="full"
-					className="-ms-mr-1"
+					className={clsx('-ms-mr-1', collapseButtonClassName)}
+					slotName="side-panel-collapse"
 				/>
 			)}
 		</div>

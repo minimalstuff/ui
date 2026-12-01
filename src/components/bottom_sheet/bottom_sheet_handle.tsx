@@ -2,6 +2,7 @@ import clsx from 'clsx';
 
 import { getSheetHandleDragHandlers } from '#components/bottom_sheet/get_sheet_handle_drag_handlers';
 import { type SheetDragCore } from '#components/bottom_sheet/use_sheet_drag_core';
+import { slotAttribute } from '#components/shared/ui_slot';
 
 interface BottomSheetHandleProps {
 	core: SheetDragCore;
@@ -24,12 +25,14 @@ export function BottomSheetHandle({
 			data-sheet-handle=""
 			className="ms-flex ms-flex-shrink-0 ms-items-center ms-justify-center ms-h-6 ms-touch-none"
 			{...getSheetHandleDragHandlers(core)}
+			{...slotAttribute('bottom-sheet-handle')}
 		>
 			<span
 				className={clsx(
 					'ms-block ms-w-9 ms-h-1 ms-rounded-pill',
 					!unstyled && 'ms-bg-border-strong'
 				)}
+				{...slotAttribute('bottom-sheet-handle-bar')}
 			/>
 		</div>
 	);

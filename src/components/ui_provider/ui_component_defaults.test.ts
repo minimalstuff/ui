@@ -1,5 +1,6 @@
 import { describe, expect, expectTypeOf, test } from 'vitest';
 
+import { type BottomSheetProps } from '#components/bottom_sheet/bottom_sheet';
 import { type ButtonProps } from '#components/button/button_base';
 import { type ButtonDefaults } from '#components/button/button_defaults';
 import { type CardProps } from '#components/card/card';
@@ -9,6 +10,7 @@ import { type CheckboxOptionsProps } from '#components/checkbox_options/checkbox
 import { type ComboboxProps } from '#components/combobox/combobox';
 import { type ContextMenuProps } from '#components/context_menu/context_menu';
 import { type CopyButtonProps } from '#components/copy_button/copy_button';
+import { type DrawerProps } from '#components/drawer/drawer';
 import { type IconButtonProps } from '#components/icon_button/icon_button';
 import { type InputProps } from '#components/input/input';
 import { type MenuProps } from '#components/menu/menu';
@@ -20,6 +22,7 @@ import { type MultiComboboxProps } from '#components/multi_combobox/multi_combob
 import { type PopoverProps } from '#components/popover/popover';
 import { type RadioOptionsProps } from '#components/radio_options/radio_options';
 import { type SelectProps } from '#components/select/select';
+import { type SidePanelProps } from '#components/side_panel/side_panel';
 import { type SplitButtonProps } from '#components/split_button/split_button';
 import { type SwitchProps } from '#components/switch/switch';
 import { type TabsProps } from '#components/tabs/tabs';
@@ -166,6 +169,15 @@ describe('UIComponentDefaults', () => {
 		>();
 		expectTypeOf<MenuSeparatorProps>().toExtend<
 			NonNullable<UIComponentDefaults['MenuSeparator']>
+		>();
+		expectTypeOf<DrawerProps>().toExtend<
+			NonNullable<UIComponentDefaults['Drawer']>
+		>();
+		expectTypeOf<BottomSheetProps>().toExtend<
+			NonNullable<UIComponentDefaults['BottomSheet']>
+		>();
+		expectTypeOf<SidePanelProps>().toExtend<
+			NonNullable<UIComponentDefaults['SidePanel']>
 		>();
 		expectTypeOf<TooltipProps>().toExtend<
 			NonNullable<UIComponentDefaults['Tooltip']>

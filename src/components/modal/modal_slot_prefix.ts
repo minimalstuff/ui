@@ -1,7 +1,11 @@
 import { type UISlotName } from '#components/shared/ui_slot';
 
 /** The component whose slots a dialog shell renders: its parts are named `<prefix>-<part>`. */
-export type ModalSlotPrefix = 'modal' | 'confirm-modal';
+export type ModalSlotPrefix =
+	| 'modal'
+	| 'confirm-modal'
+	| 'drawer'
+	| 'bottom-sheet';
 
 type ModalSlotPart =
 	| 'backdrop'

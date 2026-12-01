@@ -3,6 +3,7 @@ import '@testing-library/jest-dom/vitest';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, test } from 'vitest';
 
+import { BottomSheet } from '#components/bottom_sheet/bottom_sheet';
 import { Button } from '#components/button/button';
 import { Card } from '#components/card/card';
 import { CharacterCount } from '#components/character_count/character_count';
@@ -11,6 +12,7 @@ import { CheckboxOptions } from '#components/checkbox_options/checkbox_options';
 import { Combobox } from '#components/combobox/combobox';
 import { ContextMenu } from '#components/context_menu/context_menu';
 import { CopyButton } from '#components/copy_button/copy_button';
+import { Drawer } from '#components/drawer/drawer';
 import { IconButton } from '#components/icon_button/icon_button';
 import { Input } from '#components/input/input';
 import { Menu } from '#components/menu/menu';
@@ -26,6 +28,7 @@ import { RadioOptions } from '#components/radio_options/radio_options';
 import { Select } from '#components/select/select';
 import { installExitTransition } from '#components/shared/exit_test_style';
 import { UI_SLOT_NAMES } from '#components/shared/ui_slot';
+import { SidePanel } from '#components/side_panel/side_panel';
 import { SplitButton } from '#components/split_button/split_button';
 import { Switch } from '#components/switch/switch';
 import { Tabs } from '#components/tabs/tabs';
@@ -245,6 +248,36 @@ describe('data-ms-slot', () => {
 			fireEvent.click(screen.getByRole('button', { name: 'Open popover' }));
 			fireEvent.click(screen.getByRole('button', { name: 'More menu' }));
 		});
+
+		expect(recordRenderedSlotNames()).toBeGreaterThan(0);
+	});
+
+	test('should name the parts of the drawer, the bottom sheet and the side panel', () => {
+		render(
+			<>
+				<Drawer isOpen onClose={noop} title="Drawer" footer="Foot">
+					Body
+				</Drawer>
+				<BottomSheet
+					isOpen
+					onClose={noop}
+					title="Sheet"
+					expandable
+					footer="Foot"
+				>
+					Body
+				</BottomSheet>
+				<SidePanel
+					isOpen
+					onClose={noop}
+					title="Panel"
+					footer="Foot"
+					actions={<span>Count</span>}
+				>
+					Body
+				</SidePanel>
+			</>
+		);
 
 		expect(recordRenderedSlotNames()).toBeGreaterThan(0);
 	});
