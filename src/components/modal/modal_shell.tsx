@@ -176,6 +176,7 @@ export function ModalShell({
 				aria-describedby={hasDescribedByContent ? contentId : undefined}
 				tabIndex={-1}
 				data-state={isVisible ? 'open' : 'closed'}
+				inert={isEnded}
 				data-phone-layout={isSheet ? 'sheet' : undefined}
 				className={clsx(
 					'ms-relative ms-w-full',

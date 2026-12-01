@@ -17,6 +17,8 @@ interface PopoverSurfaceProps {
 	setFloating: (node: HTMLElement | null) => void;
 	floatingStyles: CSSProperties;
 	isVisible: boolean;
+	/** The popover is fading out: it is inert. */
+	isClosing?: boolean;
 	isPositioned: boolean;
 	radius: Radius | undefined;
 	unstyled: boolean;
@@ -41,6 +43,7 @@ export function PopoverSurface({
 	setFloating,
 	floatingStyles,
 	isVisible,
+	isClosing = false,
 	isPositioned,
 	radius,
 	unstyled,
@@ -83,6 +86,7 @@ export function PopoverSurface({
 				aria-labelledby={ariaLabelledBy}
 				tabIndex={-1}
 				data-state={isVisible ? 'open' : 'closed'}
+				inert={isClosing}
 				onKeyDown={handleKeyDown}
 				className={clsx(
 					'ms-w-max ms-floating-panel-scroll',

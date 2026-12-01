@@ -1,12 +1,50 @@
 import '@testing-library/jest-dom/vitest';
 
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import {
 	ConfirmModal,
 	type ConfirmModalResponse,
 } from '#components/modal/confirm_modal';
+import { installExitTransition } from '#components/shared/exit_test_style';
+
+describe('ConfirmModal during its exit', () => {
+	let removeExitTransition: () => void;
+
+	beforeEach(() => {
+		removeExitTransition = installExitTransition();
+	});
+
+	afterEach(() => {
+		removeExitTransition();
+	});
+
+	test('should be inert, ignore a click on Confirm and give focus back to the opener', async () => {
+		const onConfirm = vi.fn<() => void>();
+		render(
+			<>
+				<button type="button">Open</button>
+				<ConfirmModal />
+			</>
+		);
+		const opener = screen.getByRole('button', { name: 'Open' });
+		opener.focus();
+		act(() => {
+			void ConfirmModal.call({ title: 'Delete item?', onConfirm });
+		});
+		await screen.findByText('Delete item?');
+		const dialog = screen.getByRole('alertdialog');
+
+		fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+		fireEvent.click(screen.getByRole('button', { name: 'Confirm' }));
+
+		expect(screen.getByRole('alertdialog', { hidden: true })).toBe(dialog);
+		expect(dialog).toHaveAttribute('inert');
+		expect(onConfirm).not.toHaveBeenCalled();
+		expect(opener).toHaveFocus();
+	});
+});
 
 describe('ConfirmModal', () => {
 	test('renders title and default labels', async () => {

@@ -22,6 +22,8 @@ interface MenuSurfaceProps {
 	panelRef: RefObject<HTMLDivElement | null>;
 	floatingStyles: CSSProperties;
 	isVisible: boolean;
+	/** The menu is fading out: it is inert and ignores clicks, so an item cannot run twice. */
+	isClosing?: boolean;
 	isPositioned: boolean;
 	radius: Radius | undefined;
 	unstyled?: boolean;
@@ -124,11 +126,17 @@ function focusTypeaheadMatch(
  * menu itself closes; Tab closes without preventing the default so native
  * focus movement still happens.
  */
+function ignoreClick(event: React.MouseEvent): void {
+	event.preventDefault();
+	event.stopPropagation();
+}
+
 export function MenuSurface({
 	setFloating,
 	panelRef,
 	floatingStyles,
 	isVisible,
+	isClosing = false,
 	isPositioned,
 	radius,
 	unstyled = false,
@@ -195,6 +203,8 @@ export function MenuSurface({
 					aria-labelledby={labelledBy}
 					tabIndex={-1}
 					data-state={isVisible ? 'open' : 'closed'}
+					inert={isClosing}
+					onClickCapture={isClosing ? ignoreClick : undefined}
 					onKeyDown={handleKeyDown}
 					className={clsx(
 						'ms-w-max ms-floating-panel-scroll',

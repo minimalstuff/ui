@@ -5,6 +5,7 @@ import { describe, expect, test, vi } from 'vitest';
 
 import { Menu } from '#components/menu/menu';
 import { MenuItem } from '#components/menu_item/menu_item';
+import { installExitTransition } from '#components/shared/exit_test_style';
 
 describe('Menu', () => {
 	test('is closed by default', () => {
@@ -86,6 +87,32 @@ describe('Menu', () => {
 
 		fireEvent.click(screen.getByText('Move up'));
 		expect(handleItemClick).toHaveBeenCalledTimes(1);
+	});
+
+	test('should make the fading menu inert, collapse the trigger and run an item once', async () => {
+		const removeExitTransition = installExitTransition();
+		const handleItem = vi.fn<() => void>();
+		render(
+			<Menu trigger={<button>Options</button>}>
+				<MenuItem onClick={handleItem}>Move up</MenuItem>
+			</Menu>
+		);
+		fireEvent.click(screen.getByText('Options'));
+		await waitFor(() =>
+			expect(screen.getByRole('menu')).toHaveAttribute('data-state', 'open')
+		);
+
+		fireEvent.click(screen.getByText('Move up'));
+		fireEvent.click(screen.getByText('Move up'));
+
+		expect(screen.getByRole('menu', { hidden: true })).toHaveAttribute('inert');
+		expect(screen.getByText('Options')).toHaveAttribute(
+			'aria-expanded',
+			'false'
+		);
+		expect(screen.getByText('Options')).not.toHaveAttribute('aria-controls');
+		expect(handleItem).toHaveBeenCalledTimes(1);
+		removeExitTransition();
 	});
 
 	test('closes when a menu item is clicked', async () => {

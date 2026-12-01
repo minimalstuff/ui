@@ -162,8 +162,15 @@ export function Popover({
 		defaultOpen,
 		onOpenChange,
 	});
-	const { isMounted, isVisible, setIsVisible, open, close, panelRef } =
-		useOverlayState();
+	const {
+		isMounted,
+		isVisible,
+		isClosing,
+		setIsVisible,
+		open,
+		close,
+		panelRef,
+	} = useOverlayState();
 
 	const { refs, floatingStyles, isPositioned } = useFloating({
 		placement: toPlacement(side, align),
@@ -270,7 +277,7 @@ export function Popover({
 		onClick: handleTriggerClick,
 		'aria-haspopup': 'dialog',
 		'aria-expanded': isOpen,
-		'aria-controls': isMounted ? panelId : undefined,
+		'aria-controls': isMounted && !isClosing ? panelId : undefined,
 	};
 
 	const clonedTrigger = isValidElement<TriggerProps>(trigger)
@@ -291,6 +298,7 @@ export function Popover({
 					setFloating={refs.setFloating}
 					floatingStyles={floatingStyles}
 					isVisible={isVisible}
+					isClosing={isClosing}
 					isPositioned={isPositioned}
 					radius={radius}
 					unstyled={unstyled}

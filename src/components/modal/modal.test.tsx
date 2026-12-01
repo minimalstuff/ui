@@ -220,6 +220,22 @@ describe('Modal', () => {
 		expect(trigger).toHaveFocus();
 	});
 
+	test('should be inert while it exits', async () => {
+		const removeExitTransition = installExitTransition();
+		render(<Modal />);
+		act(() => {
+			void Modal.call({ title: 'Hello', children: 'Body' });
+		});
+		await screen.findByText('Hello');
+
+		fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+
+		expect(screen.getByRole('dialog', { hidden: true })).toHaveAttribute(
+			'inert'
+		);
+		removeExitTransition();
+	});
+
 	test('renders a ModalFooter as a pinned footer, outside the scrollable content region', async () => {
 		render(<Modal />);
 

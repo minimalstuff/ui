@@ -11,7 +11,8 @@ import { useWatchExit } from '#components/shared/use_watch_exit';
  * constructor argument would be circular.
  *
  * Closing hides the overlay at once and unmounts it when its own exit
- * transition ends: attach `panelRef` to the element that fades (see
+ * transition ends (`isClosing` is `true` meanwhile: the overlay is inert and
+ * no longer counts as expanded): attach `panelRef` to the element that fades (see
  * `useWatchExit`); without it, or without a transition, it unmounts at once.
  *
  * Re-showing before the unmount must re-apply `isVisible` directly (via the
@@ -44,7 +45,15 @@ export function useOverlayState() {
 		setIsClosing(true);
 	}, []);
 
-	return { isMounted, isVisible, setIsVisible, open, close, panelRef };
+	return {
+		isMounted,
+		isVisible,
+		isClosing,
+		setIsVisible,
+		open,
+		close,
+		panelRef,
+	};
 }
 
 /**

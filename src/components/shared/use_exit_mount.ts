@@ -2,7 +2,7 @@ import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 
 type ExitMount = {
 	isMounted: boolean;
-	/** Unmounts the content and calls `onExited`: the content calls it once its exit has ended. */
+	/** Unmounts the content and calls `onExited`: the content calls it once its exit has ended. Ignored when a reopen is already requested. */
 	completeExit: () => void;
 };
 
@@ -18,14 +18,17 @@ export function useExitMount(
 ): ExitMount {
 	const [hasExited, setHasExited] = useState(!isOpen);
 	const onExitedRef = useRef(onExited);
+	const isOpenRef = useRef(isOpen);
 
 	useLayoutEffect(() => {
 		onExitedRef.current = onExited;
+		isOpenRef.current = isOpen;
 	});
 
 	if (isOpen && hasExited) setHasExited(false);
 
 	const completeExit = useCallback(() => {
+		if (isOpenRef.current) return;
 		setHasExited(true);
 		onExitedRef.current?.();
 	}, []);

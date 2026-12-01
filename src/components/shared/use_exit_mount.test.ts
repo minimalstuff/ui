@@ -35,6 +35,18 @@ describe('useExitMount', () => {
 		expect(onExited).toHaveBeenCalledTimes(1);
 	});
 
+	test('should ignore completeExit once a reopen is requested', () => {
+		const onExited = vi.fn<() => void>();
+		const { result, rerender } = renderExitMount({ isOpen: true, onExited });
+
+		rerender({ isOpen: false, onExited });
+		rerender({ isOpen: true, onExited });
+		act(() => result.current.completeExit());
+
+		expect(result.current.isMounted).toBe(true);
+		expect(onExited).not.toHaveBeenCalled();
+	});
+
 	test('should stay mounted when it reopens during the exit', () => {
 		const onExited = vi.fn<() => void>();
 		const { result, rerender } = renderExitMount({ isOpen: true, onExited });

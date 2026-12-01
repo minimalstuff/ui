@@ -324,6 +324,7 @@ export const NoSlideUnderReducedMotion: Story = {
 
 		await userEvent.click(canvas.getByRole('button', { name: 'Open drawer' }));
 		const panel = await body.findByRole('dialog', { name: 'Settings' });
+		await waitFor(() => expect(panel).toHaveAttribute('data-state', 'open'));
 		const translatesWhenClosed: string[] = [];
 		const closedObserver = new MutationObserver(() => {
 			if (panel.getAttribute('data-state') !== 'closed') return;

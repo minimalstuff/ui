@@ -123,8 +123,15 @@ export function Menu({
 		null
 	);
 	const [initialFocus, setInitialFocus] = useState<'first' | 'last'>('first');
-	const { isMounted, isVisible, setIsVisible, open, close, panelRef } =
-		useOverlayState();
+	const {
+		isMounted,
+		isVisible,
+		isClosing,
+		setIsVisible,
+		open,
+		close,
+		panelRef,
+	} = useOverlayState();
 
 	const { refs, floatingStyles, isPositioned } = useFloating({
 		placement: toPlacement(side, align),
@@ -210,8 +217,8 @@ export function Menu({
 		onClick: handleTriggerClick,
 		onKeyDown: handleTriggerKeyDown,
 		'aria-haspopup': 'menu',
-		'aria-expanded': isMounted,
-		'aria-controls': isMounted ? menuId : undefined,
+		'aria-expanded': isMounted && !isClosing,
+		'aria-controls': isMounted && !isClosing ? menuId : undefined,
 	};
 
 	const clonedTrigger = isValidElement<TriggerProps>(trigger)
@@ -229,6 +236,7 @@ export function Menu({
 					panelRef={panelRef}
 					floatingStyles={floatingStyles}
 					isVisible={isVisible}
+					isClosing={isClosing}
 					isPositioned={isPositioned}
 					radius={radius}
 					unstyled={unstyled}

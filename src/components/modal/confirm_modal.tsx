@@ -50,9 +50,13 @@ export const ConfirmModal = createCallable<
 		const [isConfirming, setIsConfirming] = useState(false);
 		const cancelButtonRef = useRef<HTMLButtonElement>(null);
 
-		const handleCancel = () => call.end(false);
+		const handleCancel = () => {
+			if (call.ended) return;
+			call.end(false);
+		};
 
 		const handleConfirm = async () => {
+			if (call.ended) return;
 			if (!onConfirm) {
 				call.end(true);
 				return;
