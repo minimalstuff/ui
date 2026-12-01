@@ -17,7 +17,7 @@ A project dresses the library with one stylesheet of `--ms-*` custom properties.
 2. **Local scope.** Redefine a resolved token (`--ms-color-primary`) on an element. With `derive.css` loaded, add `data-ms-theme="primary"` (a space separated list of groups) to recompute the derived colours of that tone there, and only those.
 3. **State of one component.** Override the token on the element (`[--ms-color-primary-hover:...]`), not with a `hover:` class.
 4. **Base of one element.** A class from your app, through `className`, the provider or a slot class, always wins, provided your stylesheet loads after `style.css`.
-5. **Content rendered elsewhere.** `Modal` renders where its `ModalProvider` is mounted. `Tooltip` portals into the closest landmark or dialog of its trigger, `Menu`, `ContextMenu` and `Popover` into the closest dialog, and `Drawer`, `BottomSheet` and `Toaster` into the page body. A local override reaches them only when your scope contains that portal target: the Local scope stories of the Theme group show both cases.
+5. **Content rendered elsewhere.** `Modal`, `ConfirmModal`, `Drawer`, `BottomSheet` and `Toaster` render in the page body. `Menu`, `ContextMenu` and `Popover` portal into the closest dialog of their trigger, and `Tooltip` into the closest landmark or dialog, else the page body. A local override reaches them only when your scope contains that portal target: the Local scope stories of the Theme group show both cases.
 6. **A resolved token on `:root`** beats the `.dark` mapping and so applies in both modes. Write only sources on `:root`, as the example themes do.
 
 ## Contract

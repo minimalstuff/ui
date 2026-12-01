@@ -2,7 +2,7 @@
 
 [README](../README.md)
 
-A project gives `@minimalstuff/ui` its visual identity with CSS custom properties, called tokens, set in a stylesheet of its own. This page is the guide to writing that stylesheet and to the other ways of changing a component. The Theme page of the Storybook lists every token and component hook, with the slots that read them. To move an app from v5, see [migration-v6.md](migration-v6.md).
+A project gives `@minimalstuff/ui` its visual identity with CSS custom properties, called tokens, set in a stylesheet of its own. This page is the guide to writing that stylesheet and to the other ways of changing a component. The Theme reference page of the Storybook lists every token and component hook, with the slots that read them. To move an app from v5, see [migration_v6.md](migration_v6.md).
 
 ## How a theme is built
 

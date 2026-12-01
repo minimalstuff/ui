@@ -145,7 +145,7 @@ The hash changes if a release changes the script: recompute it when you upgrade.
 
 ### Theme
 
-A project gives the library its look with CSS custom properties (tokens) set in a stylesheet of its own. Without one, the library keeps its stock look. The full guide is [docs/theming.md](docs/theming.md); the Theme page of the Storybook lists every token and component hook. Moving an app from v5? Follow [docs/migration-v6.md](docs/migration-v6.md).
+A project gives the library its look with CSS custom properties (tokens) set in a stylesheet of its own. Without one, the library keeps its stock look. The full guide is [docs/theming.md](docs/theming.md); the Theme reference page of the Storybook lists every token and component hook. Moving an app from v5? Follow [docs/migration_v6.md](docs/migration_v6.md).
 
 **Write sources on `:root`, never resolved tokens.** A colour exists in three forms: `--ms-light-color-primary` and `--ms-dark-color-primary` are the sources a theme writes, and `--ms-color-primary` is the resolved token the components read, which the library points at the light or the dark source. A resolved token set on `:root` beats that switch and applies to both modes. Set resolved tokens only on a local element (see below).
 
