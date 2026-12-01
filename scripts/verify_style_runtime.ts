@@ -9,14 +9,16 @@ import { findUncoveredRules } from '#node-scripts/find_uncovered_rules.ts';
 import { findUnreadTokens } from '#node-scripts/find_unread_tokens.ts';
 import { listLibraryRules } from '#node-scripts/list_library_rules.ts';
 import { loadStyleCheckReports } from '#node-scripts/load_style_check_reports.ts';
-import { findPendingReason } from '#node-scripts/pending_coverage.ts';
 import { TOKEN_MANIFEST } from '#theme/token_manifest.ts';
 
 const STYLESHEET_PATH = 'dist/minimalstuff-ui.css';
 const DEFAULT_REPORT_DIRECTORY = '.cache/style-check/run';
 const DEFAULT_TOKEN_MAP_PATH = '.cache/style-check/token_map.json';
-const USAGE =
-	'Usage: node scripts/verify_style_runtime.ts [--out <dir>] [--map <token_map.json>] [vitest filters...]';
+const USAGE = [
+	'Usage: node scripts/verify_style_runtime.ts [--out <dir>] [--map <token_map.json>] [vitest filters...]',
+	'       node scripts/verify_style_runtime.ts --out <dir> --shard <index>/<count>',
+	'       node scripts/verify_style_runtime.ts --merge <dir> [--merge <dir>...]',
+].join('\n');
 
 class StyleRuntimeError extends Error {
 	readonly code = 'E_STYLE_RUNTIME';
@@ -28,23 +30,27 @@ function readArguments() {
 		options: {
 			out: { type: 'string', default: DEFAULT_REPORT_DIRECTORY },
 			map: { type: 'string', default: DEFAULT_TOKEN_MAP_PATH },
+			shard: { type: 'string' },
+			merge: { type: 'string', multiple: true, default: [] },
 		},
 		strict: true,
 	});
 	return {
 		reportDirectory: path.resolve(values.out),
 		tokenMapPath: path.resolve(values.map),
+		shard: values.shard,
+		mergeDirectories: values.merge.map((directory) => path.resolve(directory)),
 		filters: positionals,
 	};
 }
 
 function runStoriesInBrowser(
 	reportDirectory: string,
-	filters: readonly string[]
+	vitestArguments: readonly string[]
 ): number {
 	const result = spawnSync(
 		'pnpm',
-		['exec', 'vitest', 'run', '--project', 'style-check', ...filters],
+		['exec', 'vitest', 'run', '--project', 'style-check', ...vitestArguments],
 		{
 			stdio: 'inherit',
 			env: {
@@ -67,21 +73,24 @@ function describeRule(rule: {
 		: `${rule.selector} (${rule.mediaText})`;
 }
 
-async function checkRun(
-	reportDirectory: string,
-	tokenMapPath: string,
-	isCompleteRun: boolean
+/**
+ * What only a complete set of reports can say: the rules no story applied and
+ * the tokens no slot reads. Writes the token to slot to property map.
+ */
+async function checkReports(
+	reportDirectories: readonly string[],
+	tokenMapPath: string
 ): Promise<string[]> {
-	const reports = await loadStyleCheckReports(reportDirectory);
+	const reports = (
+		await Promise.all(reportDirectories.map(loadStyleCheckReports))
+	).flat();
 	if (reports.length === 0) {
-		throw new StyleRuntimeError(`No style check report in ${reportDirectory}`);
+		throw new StyleRuntimeError('No style check report to read');
 	}
-	const problems: string[] = [];
 	const tokenMap = buildTokenMap(
 		reports.flatMap(({ tokenReads }) => tokenReads),
 		TOKEN_MANIFEST
 	);
-	if (!isCompleteRun) return problems;
 	await mkdir(path.dirname(tokenMapPath), { recursive: true });
 	await writeFile(tokenMapPath, `${JSON.stringify(tokenMap, null, '\t')}\n`);
 
@@ -91,42 +100,41 @@ async function checkRun(
 		reports,
 		createHash('sha1').update(css).digest('hex')
 	);
-	if (staleReports > 0) {
-		problems.push(
-			`${staleReports} rule usage reports come from another stylesheet than ${STYLESHEET_PATH}`
-		);
-	}
-	const pending = uncovered.filter((rule) =>
-		findPendingReason(describeRule(rule))
-	);
-	pending.forEach((rule) =>
-		console.warn(
-			`pending, no story yet: ${describeRule(rule)} (${findPendingReason(describeRule(rule))})`
-		)
-	);
-	problems.push(
-		...uncovered
-			.filter((rule) => !pending.includes(rule))
-			.map((rule) => `rule never applied: ${describeRule(rule)}`),
+	const staleProblems =
+		staleReports > 0
+			? [
+					`${staleReports} rule usage reports come from another stylesheet than ${STYLESHEET_PATH}`,
+				]
+			: [];
+	return [
+		...staleProblems,
+		...uncovered.map((rule) => `rule never applied: ${describeRule(rule)}`),
 		...findUnreadTokens(tokenMap, TOKEN_MANIFEST).map(
 			(name) => `token read by no slot and not listed as invisible: ${name}`
-		)
-	);
-	return problems;
+		),
+	];
 }
 
 async function run(): Promise<number> {
-	const { reportDirectory, tokenMapPath, filters } = readArguments();
+	const { reportDirectory, tokenMapPath, shard, mergeDirectories, filters } =
+		readArguments();
+	if (mergeDirectories.length > 0) {
+		const problems = await checkReports(mergeDirectories, tokenMapPath);
+		problems.forEach((problem) => console.error(problem));
+		return problems.length === 0 ? 0 : 1;
+	}
 	await rm(reportDirectory, { recursive: true, force: true });
 	await mkdir(reportDirectory, { recursive: true });
-	const status = runStoriesInBrowser(reportDirectory, filters);
-	const problems = await checkRun(
-		reportDirectory,
-		tokenMapPath,
-		filters.length === 0
-	);
+	const shardArguments = shard ? [`--shard=${shard}`] : [];
+	const status = runStoriesInBrowser(reportDirectory, [
+		...shardArguments,
+		...filters,
+	]);
+	const isComplete = filters.length === 0 && shard === undefined;
+	if (!isComplete) return status;
+	const problems = await checkReports([reportDirectory], tokenMapPath);
 	problems.forEach((problem) => console.error(problem));
-	if (filters.length === 0) console.log(`Token map written to ${tokenMapPath}`);
+	console.log(`Token map written to ${tokenMapPath}`);
 	return status === 0 && problems.length === 0 ? 0 : 1;
 }
 
