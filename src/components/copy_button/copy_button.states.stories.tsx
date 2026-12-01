@@ -7,6 +7,8 @@ import { expectStatesRendered } from '#storybook/states/expect_states_rendered.t
 import { StatesGallery } from '#storybook/states/states_gallery';
 
 const COPIED_STATE_SELECTOR = '[data-ms-state="copied"]';
+const COPIED_INDICATOR_TIMEOUT_MS = 2_000;
+function ignoreTimer(): void {}
 
 const meta = {
 	title: 'Components/CopyButton/States',
@@ -16,7 +18,17 @@ const meta = {
 			navigator.clipboard,
 			'writeText'
 		).mockResolvedValue();
-		return () => writeText.mockRestore();
+		const originalSetTimeout = globalThis.setTimeout;
+		const setTimeoutSpy = spyOn(globalThis, 'setTimeout').mockImplementation(
+			(handler, delay) =>
+				delay === COPIED_INDICATOR_TIMEOUT_MS
+					? originalSetTimeout(ignoreTimer, 0)
+					: originalSetTimeout(handler, delay)
+		);
+		return () => {
+			setTimeoutSpy.mockRestore();
+			writeText.mockRestore();
+		};
 	},
 } satisfies Meta;
 
