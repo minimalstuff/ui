@@ -5,12 +5,18 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 
 import { buildTokenMap } from '#node-scripts/build_token_map.ts';
+import { buildTokenSlots } from '#node-scripts/build_token_slots.ts';
+import { findStaleTokenSlots } from '#node-scripts/find_stale_token_slots.ts';
 import { findUncoveredRules } from '#node-scripts/find_uncovered_rules.ts';
 import { findUnreadTokens } from '#node-scripts/find_unread_tokens.ts';
 import { listLibraryRules } from '#node-scripts/list_library_rules.ts';
 import { listStoryFiles } from '#node-scripts/list_story_files.ts';
 import { loadStyleCheckReports } from '#node-scripts/load_style_check_reports.ts';
 import { partitionStoryFiles } from '#node-scripts/partition_story_files.ts';
+import {
+	readTokenSlots,
+	TOKEN_SLOTS_PATH,
+} from '#node-scripts/read_token_slots.ts';
 import { TOKEN_MANIFEST } from '#theme/token_manifest.ts';
 
 const STYLESHEET_PATH = 'dist/minimalstuff-ui.css';
@@ -75,6 +81,21 @@ function describeRule(rule: {
 		: `${rule.selector} (${rule.mediaText})`;
 }
 
+/** The Theme page lists the slots that read each token from a committed file: it must say what the complete check measured. */
+async function findStaleSlotProblems(
+	tokenMap: ReturnType<typeof buildTokenMap>
+): Promise<string[]> {
+	const staleTokens = findStaleTokenSlots(
+		await readTokenSlots(),
+		buildTokenSlots(tokenMap)
+	);
+	if (staleTokens.length === 0) return [];
+	return [
+		...staleTokens.map((problem) => `${TOKEN_SLOTS_PATH}: ${problem}`),
+		`${TOKEN_SLOTS_PATH} is stale: run pnpm style:slots to refresh it from the token map just written, and commit it`,
+	];
+}
+
 /**
  * What only a complete set of reports can say: the rules no story applied and
  * the tokens no slot reads. Writes the token to slot to property map.
@@ -110,6 +131,7 @@ async function checkReports(
 			: [];
 	return [
 		...staleProblems,
+		...(await findStaleSlotProblems(tokenMap)),
 		...uncovered.map((rule) => `rule never applied: ${describeRule(rule)}`),
 		...findUnreadTokens(tokenMap, TOKEN_MANIFEST).map(
 			(name) => `token read by no slot and not listed as invisible: ${name}`

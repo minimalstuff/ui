@@ -67,6 +67,7 @@
 		"style:snapshot": "node scripts/style_snapshot.ts",
 		"style:diff": "node scripts/style_snapshot_diff.ts",
 		"style:check": "node scripts/verify_style_runtime.ts",
+		"style:slots": "node scripts/write_token_slots.ts",
 		"style:check:fast": "node scripts/verify_style_runtime.ts /button/button.stories /input/input.stories /tabs/tabs.stories /toast/toaster.stories /button/button.states",
 		"verify": "pnpm check && pnpm test && pnpm test:stories && pnpm build && pnpm test:derive:chromium && pnpm style:check:fast",
 		"check": "pnpm run lint && pnpm run format:check && pnpm run typecheck && pnpm run knip && node scripts/verify_media_variants.ts && node scripts/verify_class_names.ts"
