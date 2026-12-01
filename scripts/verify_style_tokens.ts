@@ -27,10 +27,10 @@ const STYLESHEET_PATH = 'dist/minimalstuff-ui.css';
 const UN_PROPERTY_SNAPSHOT_PATH = 'scripts/un_property_snapshot.json';
 const DETAILS_FLAG = '--details';
 const UPDATE_SNAPSHOT_FLAG = '--update-snapshot';
-/** The stylesheet size with the radius families, the width rules and the icon table (88.75 KB, 13.87 KB gzipped) plus about 1.5 %. */
+/** The stylesheet size with the radius families, the width rules, the icon table and the dialog hooks (90.15 KB, 13.92 KB gzipped) plus about 1.5 %. */
 const STYLESHEET_BUDGET = {
-	maximumRawBytes: 90_100,
-	maximumGzipBytes: 14_100,
+	maximumRawBytes: 91_500,
+	maximumGzipBytes: 14_150,
 };
 
 const RULE_EXPLANATIONS: Readonly<Record<StyleTokenRule, string>> = {

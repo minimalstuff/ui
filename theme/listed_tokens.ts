@@ -44,6 +44,80 @@ const LISTED_TOKEN_DEFINITIONS: readonly ListedTokenDefinition[] = [
 		description: 'Minimum height of a control (touch target).',
 	},
 	{
+		name: '--ms-dialog-bg',
+		kind: 'hook',
+		component: 'Modal, ConfirmModal, Drawer, BottomSheet and SidePanel',
+		fallback: 'var(--ms-color-surface-overlay)',
+		description: 'Background of a dialog panel.',
+	},
+	{
+		name: '--ms-dialog-border-width',
+		kind: 'hook',
+		component: 'Modal, ConfirmModal, Drawer, BottomSheet and SidePanel',
+		fallback: '0',
+		description:
+			'Border width of a dialog panel (var(--ms-border-width) for SidePanel, which already has one). A Drawer and a SidePanel draw it on the edge facing the page, a BottomSheet and a Modal sheet on the top edge only.',
+	},
+	{
+		name: '--ms-dialog-border-color',
+		kind: 'hook',
+		component: 'Modal, ConfirmModal, Drawer, BottomSheet and SidePanel',
+		fallback: 'var(--ms-color-border-overlay)',
+		description:
+			'Border colour of a dialog panel (var(--ms-color-border) for SidePanel).',
+	},
+	{
+		name: '--ms-dialog-padding-x',
+		kind: 'hook',
+		component: 'Modal, ConfirmModal, Drawer, BottomSheet and SidePanel',
+		fallback: 'calc(var(--ms-spacing) * 6)',
+		description:
+			'Horizontal padding of the title row and of the body of a dialog.',
+	},
+	{
+		name: '--ms-dialog-padding-top',
+		kind: 'hook',
+		component: 'Modal, ConfirmModal, Drawer, BottomSheet and SidePanel',
+		fallback: 'calc(var(--ms-spacing) * 5)',
+		description:
+			'Top padding of the title row of a dialog; the body of a Modal without a title reads it too, and falls back to 6 steps there.',
+	},
+	{
+		name: '--ms-dialog-padding-bottom',
+		kind: 'hook',
+		component: 'Modal, ConfirmModal, Drawer, BottomSheet and SidePanel',
+		fallback: 'calc(var(--ms-spacing) * 6)',
+		description: 'Bottom padding of the body of a dialog.',
+	},
+	{
+		name: '--ms-dialog-content-color',
+		kind: 'hook',
+		component: 'Modal, ConfirmModal, Drawer, BottomSheet and SidePanel',
+		fallback: 'var(--ms-color-ink-subtle)',
+		description: 'Text colour of the body of a dialog.',
+	},
+	{
+		name: '--ms-dialog-footer-padding-x',
+		kind: 'hook',
+		component: 'Modal, ConfirmModal, Drawer, BottomSheet and SidePanel',
+		fallback: 'calc(var(--ms-spacing) * 6)',
+		description: 'Horizontal padding of the footer of a dialog.',
+	},
+	{
+		name: '--ms-dialog-footer-padding-y',
+		kind: 'hook',
+		component: 'Modal, ConfirmModal, Drawer, BottomSheet and SidePanel',
+		fallback: 'calc(var(--ms-spacing) * 4)',
+		description: 'Vertical padding of the footer of a dialog.',
+	},
+	{
+		name: '--ms-dialog-footer-border-color',
+		kind: 'hook',
+		component: 'Modal, ConfirmModal, Drawer, BottomSheet and SidePanel',
+		fallback: 'var(--ms-color-border-overlay)',
+		description: 'Colour of the line above the footer of a dialog.',
+	},
+	{
 		name: '--ms-keyboard-inset',
 		kind: 'runtime',
 		component: 'BottomSheet',

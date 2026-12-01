@@ -10,6 +10,11 @@ import { Drawer, type DrawerProps } from '#components/drawer/drawer';
 import { ConfirmModal } from '#components/modal/confirm_modal';
 import { ModalFooter } from '#components/modal/modal_footer';
 import {
+	DIALOG_BG,
+	DIALOG_BORDER_COLOR,
+	DIALOG_CONTENT,
+} from '#components/shared/dialog_styles';
+import {
 	installExitTransition,
 	TEST_EXIT_SETTLE_MS,
 } from '#components/shared/exit_test_style';
@@ -482,9 +487,10 @@ describe('Drawer', () => {
 				'ms-drawer-transition'
 			);
 			expect(backdrop).not.toHaveClass('ms-bg-backdrop', 'ms-backdrop-overlay');
-			expect(content).not.toHaveClass('ms-px-6', 'ms-text-sm');
+			expect(dialog.className).not.toContain('ms-dialog-');
+			expect(content.className).not.toContain('ms-dialog-');
 			expect(heading).not.toHaveClass('ms-text-base');
-			expect(heading.parentElement).not.toHaveClass('ms-px-6');
+			expect(heading.parentElement?.className).not.toContain('ms-dialog-');
 		});
 
 		test('should keep the layout classes when unstyled', () => {
@@ -535,9 +541,13 @@ describe('Drawer', () => {
 		test('should keep the visual classes by default', () => {
 			renderDrawer();
 			const { dialog, backdrop, content } = getParts();
-			expect(dialog).toHaveClass('ms-bg-surface-overlay', 'ms-shadow-dialog');
+			expect(dialog).toHaveClass(
+				DIALOG_BG,
+				DIALOG_BORDER_COLOR,
+				'ms-shadow-dialog'
+			);
 			expect(backdrop).toHaveClass('ms-bg-backdrop');
-			expect(content).toHaveClass('ms-px-6');
+			expect(content).toHaveClass(DIALOG_CONTENT);
 		});
 
 		test('should drop the wrapper transition and strip the footer slot when unstyled', () => {
@@ -547,12 +557,8 @@ describe('Drawer', () => {
 			expect(getParts().dialog.parentElement).not.toHaveClass(
 				'ms-transition-opacity'
 			);
-			expect(slot).not.toHaveClass(
-				'ms-px-6',
-				'ms-py-4',
-				'ms-border-t',
-				'ms-gap-3'
-			);
+			expect(slot.className).not.toContain('ms-dialog-');
+			expect(slot).not.toHaveClass('ms-border-t', 'ms-gap-3');
 			expect(slot).toHaveClass('ms-flex', 'ms-items-center', 'ms-justify-end');
 		});
 

@@ -2,6 +2,7 @@ import clsx from 'clsx';
 import { type ReactNode } from 'react';
 
 import { IconButtonBase } from '#components/icon_button/icon_button_base';
+import { DIALOG_HEADER_PADDING } from '#components/shared/dialog_styles';
 import { useLabels } from '#components/ui_provider/use_labels';
 
 interface ModalHeaderProps {
@@ -57,7 +58,7 @@ export function ModalHeader({
 		<div
 			className={clsx(
 				'ms-flex ms-items-center ms-justify-between ms-flex-shrink-0',
-				!unstyled && 'ms-gap-4 ms-px-6 ms-pt-5 ms-pb-4'
+				!unstyled && ['ms-gap-4', DIALOG_HEADER_PADDING]
 			)}
 		>
 			<h2

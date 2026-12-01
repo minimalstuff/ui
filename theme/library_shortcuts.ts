@@ -120,6 +120,8 @@ export const LIBRARY_SHORTCUTS: Readonly<Record<string, string>> = {
 		'ms-rounded-t-dialog ms-rounded-b-none sm:ms-rounded-dialog',
 	'ms-modal-sheet-radius-full':
 		'ms-rounded-t-full ms-rounded-b-none sm:ms-rounded-full',
+	'ms-modal-sheet-border':
+		'ms-dialog-border max-sm:ms-[border-right-width:0] max-sm:ms-[border-bottom-width:0] max-sm:ms-[border-left-width:0]',
 	'ms-modal-sheet-panel':
 		'max-sm:ms-max-h-[85svh] max-sm:ms-pb-[env(safe-area-inset-bottom)]',
 	'ms-modal-sheet-height-fixed': 'max-sm:ms-h-[85svh]',

@@ -24,11 +24,14 @@ import { ModalHeader } from '#components/modal/modal_header';
 import { useGuardedDismiss } from '#components/modal/use_guarded_dismiss';
 import { useKeyboardScrollRegion } from '#components/modal/use_keyboard_scroll_region';
 import { useModalDialog } from '#components/modal/use_modal_dialog';
-import { getMainElement } from '#components/shared/get_main_element';
 import {
-	OVERLAY_BG,
-	THIN_SCROLLBAR_SCOPE,
-} from '#components/shared/surface_tokens';
+	DIALOG_BG,
+	DIALOG_BORDER_COLOR,
+	DIALOG_BORDER_TOP_WIDTH,
+	DIALOG_CONTENT,
+} from '#components/shared/dialog_styles';
+import { getMainElement } from '#components/shared/get_main_element';
+import { THIN_SCROLLBAR_SCOPE } from '#components/shared/surface_tokens';
 import { ToastAnnouncerSlot } from '#components/toast/toast_announcer_slot';
 import { useDisableHotkeysWhileMounted } from '#hooks/use_disable_hotkeys_while_mounted/use_disable_hotkeys_while_mounted';
 import { mergeRefs } from '#lib/merge_refs';
@@ -173,7 +176,9 @@ export function BottomSheetDialog({
 							isExpanded ? EXPANDED_CLASSES : HEIGHT_CLASSES[height],
 							!unstyled && [
 								'ms-scheme ms-font-base',
-								OVERLAY_BG,
+								DIALOG_BG,
+								DIALOG_BORDER_COLOR,
+								DIALOG_BORDER_TOP_WIDTH,
 								THIN_SCROLLBAR_SCOPE,
 								'ms-shadow-dialog',
 								topRadiusClasses,
@@ -202,8 +207,7 @@ export function BottomSheetDialog({
 							{...scrollableProps}
 							className={clsx(
 								'ms-flex-1 ms-overflow-y-auto ms-min-h-0 ms-overscroll-y-contain',
-								!unstyled &&
-									'ms-px-6 ms-pb-6 ms-text-sm ms-leading-relaxed ms-text-ink-subtle',
+								!unstyled && DIALOG_CONTENT,
 								focusClassName,
 								className
 							)}

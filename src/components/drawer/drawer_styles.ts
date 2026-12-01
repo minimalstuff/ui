@@ -1,3 +1,7 @@
+import {
+	DIALOG_BORDER_LEFT_WIDTH,
+	DIALOG_BORDER_RIGHT_WIDTH,
+} from '#components/shared/dialog_styles';
 import { type Radius } from '#components/shared/radius';
 
 export type DrawerSize = 'sm' | 'md' | 'lg';
@@ -20,6 +24,12 @@ export const SAFE_AREA_CLASSES: Record<DrawerSide, string> = {
 	right:
 		'ms-pt-[env(safe-area-inset-top)] ms-pb-[env(safe-area-inset-bottom)] ms-pr-[env(safe-area-inset-right)]',
 	left: 'ms-pt-[env(safe-area-inset-top)] ms-pb-[env(safe-area-inset-bottom)] ms-pl-[env(safe-area-inset-left)]',
+};
+
+/** The border sits on the edge facing the page, like the radius. */
+export const BORDER_CLASSES: Record<DrawerSide, string> = {
+	right: DIALOG_BORDER_LEFT_WIDTH,
+	left: DIALOG_BORDER_RIGHT_WIDTH,
 };
 
 /** Reduced motion keeps the panel in place so it only fades with its wrapper. */

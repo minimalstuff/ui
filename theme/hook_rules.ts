@@ -1,0 +1,120 @@
+import type { Rule } from 'unocss';
+
+import { LISTED_TOKENS } from '#theme/listed_tokens.ts';
+import { MissingHookFallbackError } from '#theme/missing_hook_fallback_error.ts';
+
+/**
+ * A property that reads a hook. The fallback is the one of the manifest
+ * unless the component keeps a value of its own (a Modal without a title
+ * pads its body by 6 steps, a SidePanel keeps its 1px border).
+ */
+type HookDeclaration = readonly [
+	property: string,
+	hook: string,
+	fallback?: string,
+];
+
+type HookRuleDefinition = readonly [
+	className: string,
+	declarations: readonly HookDeclaration[],
+];
+
+const SIDE_PANEL_BORDER_WIDTH = 'var(--ms-border-width)';
+const SIDE_PANEL_BORDER_COLOR = 'var(--ms-color-border)';
+const UNTITLED_MODAL_PADDING_TOP = 'calc(var(--ms-spacing) * 6)';
+
+const HOOK_RULE_DEFINITIONS: readonly HookRuleDefinition[] = [
+	['ms-dialog-bg', [['background-color', '--ms-dialog-bg']]],
+	['ms-dialog-border-color', [['border-color', '--ms-dialog-border-color']]],
+	[
+		'ms-dialog-border-color-panel',
+		[['border-color', '--ms-dialog-border-color', SIDE_PANEL_BORDER_COLOR]],
+	],
+	['ms-dialog-border', [['border-width', '--ms-dialog-border-width']]],
+	['ms-dialog-border-top', [['border-top-width', '--ms-dialog-border-width']]],
+	[
+		'ms-dialog-border-left',
+		[['border-left-width', '--ms-dialog-border-width']],
+	],
+	[
+		'ms-dialog-border-right',
+		[['border-right-width', '--ms-dialog-border-width']],
+	],
+	[
+		'ms-dialog-border-left-panel',
+		[
+			[
+				'border-left-width',
+				'--ms-dialog-border-width',
+				SIDE_PANEL_BORDER_WIDTH,
+			],
+		],
+	],
+	[
+		'ms-dialog-border-right-panel',
+		[
+			[
+				'border-right-width',
+				'--ms-dialog-border-width',
+				SIDE_PANEL_BORDER_WIDTH,
+			],
+		],
+	],
+	[
+		'ms-dialog-header',
+		[
+			['padding-inline', '--ms-dialog-padding-x'],
+			['padding-top', '--ms-dialog-padding-top'],
+		],
+	],
+	[
+		'ms-dialog-content',
+		[
+			['padding-inline', '--ms-dialog-padding-x'],
+			['padding-bottom', '--ms-dialog-padding-bottom'],
+			['color', '--ms-dialog-content-color'],
+		],
+	],
+	[
+		'ms-dialog-content-untitled',
+		[['padding-top', '--ms-dialog-padding-top', UNTITLED_MODAL_PADDING_TOP]],
+	],
+	[
+		'ms-dialog-footer',
+		[
+			['padding-inline', '--ms-dialog-footer-padding-x'],
+			['padding-block', '--ms-dialog-footer-padding-y'],
+			['border-color', '--ms-dialog-footer-border-color'],
+		],
+	],
+];
+
+function readFallback(hook: string, override: string | undefined): string {
+	if (override !== undefined) return override;
+	const fallback = LISTED_TOKENS.find(({ name }) => name === hook)?.fallback;
+	if (fallback === undefined) throw new MissingHookFallbackError(hook);
+	return fallback;
+}
+
+function buildHookRule([
+	className,
+	declarations,
+]: Readonly<HookRuleDefinition>): Rule {
+	return [
+		className,
+		Object.fromEntries(
+			declarations.map(([property, hook, fallback]) => [
+				property,
+				`var(${hook}, ${readFallback(hook, fallback)})`,
+			])
+		),
+	];
+}
+
+/**
+ * Utilities that read a component hook: `var(--ms-<hook>, <fallback>)`. A
+ * hook is never declared by the stylesheet, so the fallback resolves on the
+ * element itself and follows a local override of the token it points at.
+ */
+export const HOOK_RULES: readonly Rule[] =
+	HOOK_RULE_DEFINITIONS.map(buildHookRule);

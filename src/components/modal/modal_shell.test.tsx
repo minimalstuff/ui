@@ -8,6 +8,13 @@ import { axe } from 'vitest-axe';
 
 import { ModalFooter } from '#components/modal/modal_footer';
 import { ModalShell } from '#components/modal/modal_shell';
+import {
+	DIALOG_BG,
+	DIALOG_BORDER_COLOR,
+	DIALOG_BORDER_WIDTH,
+	DIALOG_CONTENT,
+	DIALOG_FOOTER,
+} from '#components/shared/dialog_styles';
 
 const noop = () => undefined;
 
@@ -866,9 +873,10 @@ describe('ModalShell unstyled and styling hooks', () => {
 			'ms-transition-all'
 		);
 		expect(backdrop).not.toHaveClass('ms-bg-backdrop', 'ms-backdrop-overlay');
-		expect(content).not.toHaveClass('ms-px-6', 'ms-text-sm');
+		expect(dialog.className).not.toContain('ms-dialog-');
+		expect(content.className).not.toContain('ms-dialog-');
 		expect(heading).not.toHaveClass('ms-text-base');
-		expect(heading.parentElement).not.toHaveClass('ms-px-6');
+		expect(heading.parentElement?.className).not.toContain('ms-dialog-');
 	});
 
 	test('should keep the layout classes when unstyled', () => {
@@ -906,9 +914,14 @@ describe('ModalShell unstyled and styling hooks', () => {
 
 	test('should keep the visual classes by default', () => {
 		const { dialog, backdrop, content } = renderShell({});
-		expect(dialog).toHaveClass('ms-bg-surface-overlay', 'ms-shadow-dialog');
+		expect(dialog).toHaveClass(
+			DIALOG_BG,
+			DIALOG_BORDER_COLOR,
+			DIALOG_BORDER_WIDTH,
+			'ms-shadow-dialog'
+		);
 		expect(backdrop).toHaveClass('ms-bg-backdrop');
-		expect(content).toHaveClass('ms-px-6');
+		expect(content).toHaveClass(DIALOG_CONTENT);
 	});
 
 	test('should apply panelClassName to the dialog and backdropClassName to the backdrop', () => {
@@ -991,12 +1004,8 @@ describe('ModalShell unstyled and styling hooks', () => {
 		renderShell({ unstyled: true, footer: <button>Save</button> });
 		const slot = screen.getByRole('button', { name: 'Save' })
 			.parentElement as HTMLElement;
-		expect(slot).not.toHaveClass(
-			'ms-px-6',
-			'ms-py-4',
-			'ms-border-t',
-			'ms-gap-3'
-		);
+		expect(slot.className).not.toContain('ms-dialog-');
+		expect(slot).not.toHaveClass('ms-border-t', 'ms-gap-3');
 		expect(slot).toHaveClass('ms-flex', 'ms-items-center', 'ms-justify-end');
 	});
 
@@ -1004,7 +1013,7 @@ describe('ModalShell unstyled and styling hooks', () => {
 		renderShell({ footer: <button>Save</button> });
 		const slot = screen.getByRole('button', { name: 'Save' })
 			.parentElement as HTMLElement;
-		expect(slot).toHaveClass('ms-px-6', 'ms-py-4', 'ms-border-t', 'ms-gap-3');
+		expect(slot).toHaveClass(DIALOG_FOOTER, 'ms-gap-3');
 	});
 
 	test('should set data-state to open then closed once ended', async () => {

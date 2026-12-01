@@ -2,6 +2,7 @@ import clsx from 'clsx';
 import type { ReactNode, RefObject } from 'react';
 
 import { IconButtonBase } from '#components/icon_button/icon_button_base';
+import { DIALOG_HEADER_PADDING } from '#components/shared/dialog_styles';
 import { ACTIVE_ITEM_FOCUS_OUTLINE } from '#components/shared/focus_styles';
 import type { SidePanelSide } from '#components/side_panel/side_panel_styles';
 import { DEFAULT_COLLAPSE_PANEL_LABEL } from '#components/ui_provider/ui_labels';
@@ -42,7 +43,7 @@ export function SidePanelHeader({
 		<div
 			className={clsx(
 				'ms-flex ms-items-center ms-justify-between ms-flex-shrink-0',
-				!unstyled && 'ms-gap-3 ms-px-6 ms-pt-5 ms-pb-4'
+				!unstyled && ['ms-gap-3', DIALOG_HEADER_PADDING]
 			)}
 		>
 			<h2

@@ -58,8 +58,15 @@ export const CLOSED_CLASSES: Record<SidePanelOverlayBelow, string> = {
 	never: 'data-[state=closed]:ms-hidden',
 };
 
-/** The border sits on the edge facing the page. */
+/**
+ * The border sits on the edge facing the page, and a side panel already draws
+ * one: it keeps the border width and the plain border colour as its own
+ * fallbacks, where the other dialogs fall back to no border and the overlay
+ * border colour.
+ */
 export const PAGE_FACING_BORDER_CLASSES: Record<SidePanelSide, string> = {
-	right: 'ms-border-l',
-	left: 'ms-border-r',
+	right: 'ms-dialog-border-left-panel',
+	left: 'ms-dialog-border-right-panel',
 };
+
+export const PANEL_BORDER_COLOR = 'ms-dialog-border-color-panel';

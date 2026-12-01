@@ -11,11 +11,15 @@ import {
 } from '#components/modal/modal_sheet_classes';
 import { useKeyboardScrollRegion } from '#components/modal/use_keyboard_scroll_region';
 import { useModalDialog } from '#components/modal/use_modal_dialog';
-import { getRadiusClass, type Radius } from '#components/shared/radius';
 import {
-	OVERLAY_BG,
-	THIN_SCROLLBAR_SCOPE,
-} from '#components/shared/surface_tokens';
+	DIALOG_BG,
+	DIALOG_BORDER_COLOR,
+	DIALOG_BORDER_WIDTH,
+	DIALOG_CONTENT,
+	DIALOG_CONTENT_TOP_PADDING,
+} from '#components/shared/dialog_styles';
+import { getRadiusClass, type Radius } from '#components/shared/radius';
+import { THIN_SCROLLBAR_SCOPE } from '#components/shared/surface_tokens';
 import { useWarnUnnamed } from '#components/shared/use_warn_unnamed';
 import { ToastAnnouncerSlot } from '#components/toast/toast_announcer_slot';
 import { mergeRefs } from '#lib/merge_refs';
@@ -188,7 +192,9 @@ export function ModalShell({
 					'focus:ms-outline-none',
 					!unstyled && [
 						'ms-scheme ms-font-base',
-						OVERLAY_BG,
+						DIALOG_BG,
+						DIALOG_BORDER_COLOR,
+						isSheet ? 'ms-modal-sheet-border' : DIALOG_BORDER_WIDTH,
 						THIN_SCROLLBAR_SCOPE,
 						'ms-shadow-dialog',
 						isSheet
@@ -222,10 +228,9 @@ export function ModalShell({
 					{...(isAutoHeight ? scrollableProps : undefined)}
 					className={clsx(
 						'ms-flex-1 ms-min-h-0',
-						!unstyled &&
-							'ms-px-6 ms-pb-6 ms-text-sm ms-leading-relaxed ms-text-ink-subtle',
+						!unstyled && DIALOG_CONTENT,
 						CONTENT_OVERFLOW_CLASSES[height],
-						!unstyled && !title && 'ms-pt-6',
+						!unstyled && !title && DIALOG_CONTENT_TOP_PADDING,
 						isAutoHeight && focusClassName,
 						className
 					)}

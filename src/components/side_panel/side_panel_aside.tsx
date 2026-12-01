@@ -7,11 +7,11 @@ import {
 } from '#components/drawer/drawer_styles';
 import { useKeyboardScrollRegion } from '#components/modal/use_keyboard_scroll_region';
 import {
-	OVERLAY_BG,
-	OVERLAY_BORDER,
-	SURFACE_BORDER,
-	THIN_SCROLLBAR_SCOPE,
-} from '#components/shared/surface_tokens';
+	DIALOG_BG,
+	DIALOG_CONTENT,
+	DIALOG_FOOTER,
+} from '#components/shared/dialog_styles';
+import { THIN_SCROLLBAR_SCOPE } from '#components/shared/surface_tokens';
 import { useWatchExit } from '#components/shared/use_watch_exit';
 import { SidePanelHeader } from '#components/side_panel/side_panel_header';
 import type { SidePanelProps } from '#components/side_panel/side_panel_props';
@@ -21,6 +21,7 @@ import {
 	LAYOUT_CLASSES,
 	OFFSCREEN_CLASSES,
 	PAGE_FACING_BORDER_CLASSES,
+	PANEL_BORDER_COLOR,
 	SIZE_CLASSES,
 } from '#components/side_panel/side_panel_styles';
 import { useSidePanelEntered } from '#components/side_panel/use_side_panel_entered';
@@ -97,8 +98,8 @@ export function SidePanelAside({
 				isOffscreen && OFFSCREEN_CLASSES[overlayBelow][side],
 				!unstyled && [
 					'ms-scheme ms-font-base',
-					OVERLAY_BG,
-					SURFACE_BORDER,
+					DIALOG_BG,
+					PANEL_BORDER_COLOR,
 					PAGE_FACING_BORDER_CLASSES[side],
 					THIN_SCROLLBAR_SCOPE,
 					INNER_EDGE_RADIUS_CLASSES[side][radius ?? 'family'],
@@ -122,8 +123,7 @@ export function SidePanelAside({
 				{...scrollableProps}
 				className={clsx(
 					'ms-flex-1 ms-overflow-y-auto ms-min-h-0',
-					!unstyled &&
-						'ms-px-6 ms-pb-6 ms-text-sm ms-leading-relaxed ms-text-ink-subtle',
+					!unstyled && DIALOG_CONTENT,
 					focusClassName,
 					className
 				)}
@@ -131,12 +131,7 @@ export function SidePanelAside({
 				{children}
 			</div>
 			{footer && (
-				<div
-					className={clsx(
-						'ms-flex-shrink-0',
-						!unstyled && ['ms-px-6 ms-py-4 ms-border-t', OVERLAY_BORDER]
-					)}
-				>
+				<div className={clsx('ms-flex-shrink-0', !unstyled && DIALOG_FOOTER)}>
 					{footer}
 				</div>
 			)}

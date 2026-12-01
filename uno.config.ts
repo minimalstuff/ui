@@ -5,6 +5,7 @@ import { BORDER_FOCUS_RULES } from '#theme/border_focus_rules.ts';
 import { buildTokenPreflight } from '#theme/build_token_preflight.ts';
 import { buildUnRegistrations } from '#theme/build_un_registrations.ts';
 import { EFFECT_RULES } from '#theme/effect_rules.ts';
+import { HOOK_RULES } from '#theme/hook_rules.ts';
 import { ICON_LAYER, ICON_RULES } from '#theme/icon_rules.ts';
 import { isolatePresetRules } from '#theme/isolate_preset_rules.ts';
 import { LIBRARY_ANIMATION } from '#theme/library_animation.ts';
@@ -54,6 +55,7 @@ export default defineConfig<Theme>({
 		...EFFECT_RULES,
 		...MOTION_RULES,
 		...ICON_RULES,
+		...HOOK_RULES,
 	],
 	layers: { [ICON_LAYER]: -30 },
 	extendTheme: (theme) => {
