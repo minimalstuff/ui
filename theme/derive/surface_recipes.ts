@@ -132,7 +132,7 @@ export const SURFACE_RECIPES: Readonly<
 		source: 'selected',
 		recipes: {
 			light: relativeRecipe({
-				lightness: { maximum: 0.488 },
+				lightness: { maximum: 0.478 },
 				chroma: { scale: 0.992, maximum: 0.243 },
 			}),
 			dark: relativeRecipe({
