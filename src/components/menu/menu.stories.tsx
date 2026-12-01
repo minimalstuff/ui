@@ -9,7 +9,6 @@ import { Menu, type MenuSide } from '#components/menu/menu';
 import { MenuItem } from '#components/menu_item/menu_item';
 import { MenuSeparator } from '#components/menu_separator/menu_separator';
 import { Modal } from '#components/modal/modal';
-import { clickWithPointer } from '#storybook/browser_page';
 import {
 	expectDialogCreatesNoContainingBlock,
 	expectFocusOn,
@@ -240,7 +239,7 @@ function CountingMenu() {
 	);
 }
 
-export const FadingMenuRunsAnItemOnce: Story = {
+export const FadingMenuIsUnreachableByThePointer: Story = {
 	globals: { motion: 'full' },
 	render: () => <CountingMenu />,
 	play: async ({ canvasElement }) => {
@@ -255,10 +254,15 @@ export const FadingMenuRunsAnItemOnce: Story = {
 				);
 				const item = within(menu).getByRole('menuitem', { name: 'Run' });
 
-				await clickWithPointer(item);
-				await clickWithPointer(item);
+				await userEvent.click(item);
 
 				await expect(menu).toHaveAttribute('inert');
+				const { left, top, width, height } = item.getBoundingClientRect();
+				const hit = document.elementFromPoint(
+					left + width / 2,
+					top + height / 2
+				);
+				await expect(item.contains(hit)).toBe(false);
 				await expect(canvas.getByLabelText('Run count')).toHaveTextContent('1');
 				await waitForRemoval(() => body.queryByRole('menu', { hidden: true }));
 			})

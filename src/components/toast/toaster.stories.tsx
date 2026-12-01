@@ -9,7 +9,7 @@ import { toast } from '#components/toast/toast';
 import { Toaster, type ToasterProps } from '#components/toast/toaster';
 import { useToastStore } from '#stores/toast_store/toast_store';
 import { setViewport } from '#storybook/browser_page';
-import { getPortalScope } from '#storybook/play_helpers';
+import { getPortalScope, waitForOverlayOpen } from '#storybook/play_helpers';
 
 const DESKTOP_VIEWPORT = { width: 1024, height: 768 };
 const PHONE_VIEWPORT = { width: 390, height: 700 };
@@ -285,6 +285,7 @@ export const OverAModalKeepsItsCloseButtonClickable: Story = {
 		const body = getPortalScope(canvasElement);
 		await clickButton(canvasElement, 'Open modal');
 		const dialog = await body.findByRole('dialog', { name: 'Settings' });
+		await waitForOverlayOpen(dialog);
 		await userEvent.click(
 			within(dialog).getByRole('button', { name: 'Toast from the modal' })
 		);
