@@ -1,0 +1,7 @@
+[
+	{
+		"storyFile": "src/components/ui_provider/ui_provider.stories.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Phase 5a: the ComponentDefaults story, which shows the components entry of UIProvider, added after the baseline"
+	}
+]
