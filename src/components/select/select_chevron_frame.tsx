@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 
+import { slotAttribute } from '#components/shared/ui_slot';
+
 type SelectChevronFrameProps = {
 	/** The native `select`, which must carry the `ms-peer` class. */
 	children: ReactNode;
@@ -20,6 +22,7 @@ export const SelectChevronFrame = ({
 		<span
 			aria-hidden="true"
 			className="ms-icon-select-chevron ms-h-4 ms-w-4 ms-shrink-0 -ms-ms-6 ms-pointer-events-none ms-text-ink-subtle peer-disabled:ms-opacity-disabled"
+			{...slotAttribute('select-chevron')}
 		/>
 	</div>
 );

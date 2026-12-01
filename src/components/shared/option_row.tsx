@@ -8,8 +8,13 @@ import {
 	type ChoiceOption,
 } from '#components/shared/option_card_styles';
 import { type Radius } from '#components/shared/radius';
+import { slotAttribute } from '#components/shared/ui_slot';
+
+/** The group component an option row belongs to, which names its slots. */
+export type OptionRowSlotPrefix = 'checkbox-options' | 'radio-options';
 
 interface OptionRowProps {
+	slotPrefix: OptionRowSlotPrefix;
 	item: ChoiceOption;
 	htmlFor: string;
 	descriptionId: string;
@@ -30,6 +35,7 @@ interface OptionRowProps {
  * render different inputs.
  */
 export function OptionRow({
+	slotPrefix,
 	item,
 	htmlFor,
 	descriptionId,
@@ -64,17 +70,25 @@ export function OptionRow({
 				orientation === 'horizontal' && 'ms-flex-1',
 				className
 			)}
+			{...slotAttribute(`${slotPrefix}-option`)}
 		>
 			{control}
 			{indicator}
 
 			<span className="ms-flex ms-min-w-0 ms-flex-col">
-				<span className="ms-flex ms-items-center ms-gap-1.5">
+				<span
+					className="ms-flex ms-items-center ms-gap-1.5"
+					{...slotAttribute(`${slotPrefix}-option-heading`)}
+				>
 					{item.icon && (
-						<IconColorSlot colorClassName={iconColorClassName}>
+						<IconColorSlot
+							colorClassName={iconColorClassName}
+							slot={`${slotPrefix}-option-icon-color`}
+						>
 							<span
 								className={clsx(item.icon, 'ms-h-4 ms-w-4 ms-shrink-0')}
 								aria-hidden
+								{...slotAttribute(`${slotPrefix}-option-icon`)}
 							/>
 						</IconColorSlot>
 					)}
@@ -88,6 +102,7 @@ export function OptionRow({
 									: 'ms-text-selected-ink'
 								: 'ms-text-ink-muted'
 						)}
+						{...slotAttribute(`${slotPrefix}-option-label`)}
 					>
 						{item.label}
 					</span>
@@ -98,6 +113,7 @@ export function OptionRow({
 						lang={item.lang}
 						className={clsx(FIELD_DESCRIPTION_TEXT, 'ms-mt-0.5')}
 						aria-hidden="true"
+						{...slotAttribute(`${slotPrefix}-option-description`)}
 					>
 						{item.description}
 					</span>

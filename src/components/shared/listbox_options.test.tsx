@@ -29,6 +29,7 @@ function renderListbox(
 	const onOptionClick = vi.fn<(option: ListboxOptionData) => void>();
 	const view = render(
 		<ListboxOptions
+			slotPrefix="combobox"
 			id={LISTBOX_ID}
 			options={options}
 			activeIndex={-1}
@@ -141,6 +142,7 @@ describe('ListboxOptions scrolling when not windowed', () => {
 		const view = renderListbox({ activeIndex: -1 });
 		view.rerender(
 			<ListboxOptions
+				slotPrefix="combobox"
 				id={LISTBOX_ID}
 				options={options}
 				activeIndex={3}

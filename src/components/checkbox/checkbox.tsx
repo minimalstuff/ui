@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 import { useEffect, useMemo, useRef, type ComponentPropsWithRef } from 'react';
 
+import { type CheckboxDefaults } from '#components/checkbox/checkbox_defaults';
 import { CheckmarkIcon } from '#components/shared/checkmark_icon';
 import { DashIcon } from '#components/shared/dash_icon';
 import { FieldDescription } from '#components/shared/field_description';
@@ -17,16 +18,18 @@ import {
 } from '#components/shared/focus_styles';
 import { joinIds } from '#components/shared/join_ids';
 import { optionCardClasses } from '#components/shared/option_card_styles';
-import { getRadiusClass, type Radius } from '#components/shared/radius';
+import { getRadiusClass } from '#components/shared/radius';
 import { RequiredMark } from '#components/shared/required_mark';
 import {
 	CONTROL_BG,
 	CONTROL_BORDER,
 	SELECTED_FILL,
 } from '#components/shared/surface_tokens';
+import { slotAttribute } from '#components/shared/ui_slot';
 import { useControlledState } from '#components/shared/use_controlled_state';
 import { useFieldIds } from '#components/shared/use_field_ids';
 import { useWarnUnnamedInput } from '#components/shared/use_warn_unnamed';
+import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 import { mergeRefs } from '#lib/merge_refs';
 
 /**
@@ -44,9 +47,12 @@ function renderLabelContent(
 
 	if (typeof label === 'string') {
 		return (
-			<span className={labelTextClassName}>
+			<span
+				className={labelTextClassName}
+				{...slotAttribute('checkbox-label-text')}
+			>
 				{label}
-				{isRequired && <RequiredMark />}
+				{isRequired && <RequiredMark slot="checkbox-required" />}
 			</span>
 		);
 	}
@@ -54,7 +60,7 @@ function renderLabelContent(
 	return (
 		<>
 			{label}
-			{isRequired && <RequiredMark />}
+			{isRequired && <RequiredMark slot="checkbox-required" />}
 		</>
 	);
 }
@@ -94,54 +100,60 @@ function ControlRow({
 	className: string;
 	children: React.ReactNode;
 }>) {
-	if (htmlFor === undefined) return <div className={className}>{children}</div>;
+	if (htmlFor === undefined) {
+		return (
+			<div className={className} {...slotAttribute('checkbox-row')}>
+				{children}
+			</div>
+		);
+	}
 
 	return (
-		<label htmlFor={htmlFor} className={className}>
+		<label
+			htmlFor={htmlFor}
+			className={className}
+			{...slotAttribute('checkbox-row')}
+		>
 			{children}
 		</label>
 	);
 }
 
-export interface CheckboxProps extends Omit<
-	ComponentPropsWithRef<'input'>,
-	'type' | 'className'
-> {
+export interface CheckboxProps
+	extends
+		Omit<ComponentPropsWithRef<'input'>, 'type' | 'className'>,
+		CheckboxDefaults {
 	label?: string | React.ReactNode;
 	/** Shows a dash instead of the checkmark and exposes the mixed state to assistive technology. */
 	indeterminate?: boolean;
 	description?: string | React.ReactNode;
 	error?: string;
-	/** Corner radius. Absent, it reads the `selector` family (`--ms-radius-selector`); a step reads `--ms-radius-<step>`. */
-	radius?: Radius;
-	unstyled?: boolean;
-	fullWidth?: boolean;
-	variant?: 'inline' | 'card';
-	className?: string;
-	wrapperClassName?: string;
 }
 
-export function Checkbox({
-	label,
-	indeterminate = false,
-	description,
-	error,
-	radius,
-	unstyled = false,
-	fullWidth = false,
-	variant = 'inline',
-	className,
-	wrapperClassName,
-	checked,
-	defaultChecked = false,
-	onChange,
-	id,
-	'aria-describedby': callerDescribedBy,
-	'aria-label': ariaLabel,
-	'aria-labelledby': ariaLabelledBy,
-	ref,
-	...props
-}: Readonly<CheckboxProps>) {
+export type { CheckboxDefaults } from '#components/checkbox/checkbox_defaults';
+
+export function Checkbox(checkboxProps: Readonly<CheckboxProps>) {
+	const {
+		label,
+		indeterminate = false,
+		description,
+		error,
+		radius,
+		unstyled = false,
+		fullWidth = false,
+		variant = 'inline',
+		className,
+		wrapperClassName,
+		checked,
+		defaultChecked = false,
+		onChange,
+		id,
+		'aria-describedby': callerDescribedBy,
+		'aria-label': ariaLabel,
+		'aria-labelledby': ariaLabelledBy,
+		ref,
+		...props
+	} = useComponentDefaults('Checkbox', checkboxProps);
 	const { fieldId: checkboxId, errorId, descriptionId } = useFieldIds(id);
 	const [isChecked, setIsChecked] = useControlledState(checked, defaultChecked);
 	const inputRef = useRef<HTMLInputElement>(null);
@@ -225,12 +237,16 @@ export function Checkbox({
 				fullWidth ? 'ms-w-full' : 'ms-w-fit',
 				wrapperClassName
 			)}
+			{...slotAttribute('checkbox')}
 		>
 			<ControlRow
 				htmlFor={hasLabel ? checkboxId : undefined}
 				className={labelClassName}
 			>
-				<span className={checkboxWrapperClassName}>
+				<span
+					className={checkboxWrapperClassName}
+					{...slotAttribute('checkbox-frame')}
+				>
 					<input
 						type="checkbox"
 						ref={mergedInputRef}
@@ -249,6 +265,7 @@ export function Checkbox({
 						{...props}
 					/>
 					<span
+						{...slotAttribute('checkbox-box')}
 						className={clsx(
 							'ms-flex ms-h-5 ms-w-5 ms-items-center ms-justify-center ms-transition-all ms-duration-normal',
 							!unstyled && [
@@ -265,7 +282,11 @@ export function Checkbox({
 						)}
 						aria-hidden
 					>
-						{indeterminate ? <DashIcon /> : isChecked && <CheckmarkIcon />}
+						{indeterminate ? (
+							<DashIcon slot="checkbox-icon" />
+						) : (
+							isChecked && <CheckmarkIcon slot="checkbox-icon" />
+						)}
 					</span>
 				</span>
 				{isCardVariant ? (
@@ -276,6 +297,7 @@ export function Checkbox({
 								id={descriptionId}
 								className={clsx(FIELD_DESCRIPTION_TEXT, 'ms-mt-0.5')}
 								aria-hidden="true"
+								{...slotAttribute('checkbox-description')}
 							>
 								{description}
 							</span>
@@ -290,12 +312,14 @@ export function Checkbox({
 					id={descriptionId}
 					description={description}
 					className="ms-mt-1 ms-ml-8"
+					slot="checkbox-description"
 				/>
 			)}
 			<FieldError
 				id={errorId}
 				error={error}
 				className={isCardVariant ? 'ms-mt-1' : 'ms-mt-1 ms-ml-8'}
+				slot="checkbox-error"
 			/>
 		</div>
 	);

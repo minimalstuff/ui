@@ -15,10 +15,14 @@ import {
 import { getMountedIndices } from '#components/shared/listbox_window';
 import type { OptionLabelOverflow } from '#components/shared/option_label_overflow';
 import { THIN_SCROLLBAR } from '#components/shared/surface_tokens';
+import { slotAttribute } from '#components/shared/ui_slot';
 import type { ListboxMetrics } from '#components/shared/use_listbox_metrics';
 import { useListboxWindow } from '#components/shared/use_listbox_window';
 import { useScrollToActiveOption } from '#components/shared/use_scroll_to_active_option';
 import { mergeRefs } from '#lib/merge_refs';
+
+/** The combobox component a listbox belongs to, which names its slots. */
+export type ListboxSlotPrefix = 'combobox' | 'multi-combobox';
 
 export type ListboxOptionState = {
 	isSelected: boolean;
@@ -28,6 +32,7 @@ export type ListboxOptionState = {
 
 type ListboxOptionsProps = {
 	ref?: Ref<HTMLUListElement>;
+	slotPrefix: ListboxSlotPrefix;
 	id: string;
 	options: readonly ListboxOptionData[];
 	activeIndex: number;
@@ -88,6 +93,7 @@ function useStatusReady(): boolean {
  */
 export function ListboxOptions({
 	ref,
+	slotPrefix,
 	id,
 	options,
 	activeIndex,
@@ -144,6 +150,7 @@ export function ListboxOptions({
 			<ListboxOption
 				key={option.value}
 				listboxId={id}
+				slotName={`${slotPrefix}-option`}
 				option={option}
 				index={index}
 				setSize={options.length}
@@ -187,12 +194,14 @@ export function ListboxOptions({
 					THIN_SCROLLBAR
 				)}
 				onScroll={isWindowed ? refreshWindow : undefined}
+				{...slotAttribute(`${slotPrefix}-listbox`)}
 			>
 				{renderRows()}
 			</ul>
 			<div
 				role="status"
 				className={isEmpty ? 'ms-px-3 ms-py-2 ms-text-ink-subtle' : undefined}
+				{...slotAttribute(`${slotPrefix}-status`)}
 			>
 				{isEmpty && isStatusReady ? noResultsText : ''}
 			</div>

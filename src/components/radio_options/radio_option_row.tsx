@@ -5,6 +5,7 @@ import { optionIndicatorBorderClasses } from '#components/shared/option_card_sty
 import { OptionRow } from '#components/shared/option_row';
 import { type Radius } from '#components/shared/radius';
 import { SELECTED_FILL } from '#components/shared/surface_tokens';
+import { slotAttribute } from '#components/shared/ui_slot';
 
 interface RadioOptionRowProps {
 	option: RadioOption;
@@ -44,6 +45,7 @@ export function RadioOptionRow({
 
 	return (
 		<OptionRow
+			slotPrefix="radio-options"
 			item={option}
 			htmlFor={optionId}
 			descriptionId={descriptionId}
@@ -75,6 +77,7 @@ export function RadioOptionRow({
 						optionIndicatorBorderClasses({ isSelected, isError })
 					)}
 					aria-hidden
+					{...slotAttribute('radio-options-option-indicator')}
 				>
 					{isSelected && (
 						<span
@@ -82,6 +85,7 @@ export function RadioOptionRow({
 								'ms-h-2 ms-w-2 ms-rounded-pill',
 								error ? 'ms-bg-danger' : SELECTED_FILL
 							)}
+							{...slotAttribute('radio-options-option-dot')}
 						/>
 					)}
 				</span>

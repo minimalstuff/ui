@@ -14,6 +14,7 @@ import {
 } from 'react';
 
 import { MultiComboboxCheckbox } from '#components/multi_combobox/multi_combobox_checkbox';
+import { type MultiComboboxDefaults } from '#components/multi_combobox/multi_combobox_defaults';
 import { BUTTON_COLOR_TOKENS } from '#components/shared/button_styles';
 import { CONTROL_MIN_HEIGHT_FROM_2_5_REM } from '#components/shared/control_min_size';
 import { Field } from '#components/shared/field';
@@ -36,22 +37,21 @@ import {
 } from '#components/shared/listbox_options';
 import { readListboxPageSize } from '#components/shared/listbox_page_size';
 import { isWindowedListbox } from '#components/shared/listbox_window';
-import type { OptionLabelOverflow } from '#components/shared/option_label_overflow';
-import {
-	getPanelRadiusClass,
-	getRadiusClass,
-	type Radius,
-} from '#components/shared/radius';
+import { getPanelRadiusClass, getRadiusClass } from '#components/shared/radius';
 import {
 	FLOATING_BG,
 	FLOATING_BORDER,
 } from '#components/shared/surface_tokens';
+import { slotAttribute } from '#components/shared/ui_slot';
 import { useActiveOption } from '#components/shared/use_active_option';
 import { useControlledState } from '#components/shared/use_controlled_state';
 import { useDropdownViewportFit } from '#components/shared/use_dropdown_viewport_fit';
 import { useFieldIds } from '#components/shared/use_field_ids';
 import { useStableCallback } from '#components/shared/use_stable_callback';
+import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 import { useLabels } from '#components/ui_provider/use_labels';
+
+export type { MultiComboboxDefaults } from '#components/multi_combobox/multi_combobox_defaults';
 
 const DEFAULT_MAX_DISPLAYED_VALUES = 2;
 const OPTION_ROW_CLASSES = 'ms-flex ms-items-center ms-gap-2';
@@ -61,7 +61,7 @@ export interface MultiComboboxOption {
 	label: string;
 }
 
-export interface MultiComboboxProps {
+export interface MultiComboboxProps extends MultiComboboxDefaults {
 	/** Long lists render faster when the array keeps the same identity between renders (memoize it), and when `optionLabelOverflow` is not `'wrap'`. */
 	options: readonly MultiComboboxOption[];
 	/**
@@ -88,26 +88,8 @@ export interface MultiComboboxProps {
 	formatOverflowCount?: (hiddenCount: number) => string;
 	formatSelectedCount?: (selectedCount: number) => string;
 	formatMaxSelectedHint?: (maxSelectedValues: number) => string;
-	/** Corner radius. Absent, it reads the `control` family (`--ms-radius-control`); a step reads `--ms-radius-<step>`. */
-	radius?: Radius;
-	unstyled?: boolean;
 	disabled?: boolean;
 	required?: boolean;
-	className?: string;
-	wrapperClassName?: string;
-	/**
-	 * Classes for the dropdown panel, applied last so they can override its
-	 * defaults, for example a width wider than the field when option labels are
-	 * long (`w-96`, `min-w-80`). The panel is kept inside the viewport.
-	 */
-	dropdownClassName?: string;
-	/**
-	 * How option labels that do not fit on one line are shown.
-	 * - `'wrap'` (default): labels wrap; every option is rendered, so lists of thousands of options open slower.
-	 * - `'wrap-active'`: labels are truncated with a native tooltip, except the active option, which wraps in full; long lists only render the visible options. Recommended for long lists.
-	 * - `'truncate'`: every label is truncated with a native tooltip, the active one included; keyboard and zoom users can no longer read long labels (WCAG 1.4.10), use only for labels known to be short.
-	 */
-	optionLabelOverflow?: OptionLabelOverflow;
 	values?: readonly string[];
 	defaultValues?: readonly string[];
 	onChange?: (values: readonly string[]) => void;
@@ -193,38 +175,41 @@ const PILL_CLASSES =
  * pills opens a searchable dropdown of checkbox-style options. Selecting an
  * option never closes the dropdown, unlike the single-select `Combobox`.
  */
-export function MultiCombobox({
-	options,
-	filterOption,
-	label,
-	description,
-	'aria-label': ariaLabel,
-	error,
-	placeholder,
-	searchPlaceholder,
-	noResultsText,
-	clearLabel,
-	clearText,
-	maxSelectedValues,
-	isOptionDisabled,
-	maxDisplayedValues = DEFAULT_MAX_DISPLAYED_VALUES,
-	formatOverflowCount,
-	formatSelectedCount,
-	formatMaxSelectedHint,
-	radius,
-	unstyled = false,
-	disabled = false,
-	required = false,
-	className,
-	wrapperClassName,
-	dropdownClassName,
-	optionLabelOverflow = 'wrap',
-	values,
-	defaultValues = [],
-	onChange,
-	onDropdownClose,
-	id,
-}: Readonly<MultiComboboxProps>): ReactElement {
+export function MultiCombobox(
+	multiComboboxProps: Readonly<MultiComboboxProps>
+): ReactElement {
+	const {
+		options,
+		filterOption,
+		label,
+		description,
+		'aria-label': ariaLabel,
+		error,
+		placeholder,
+		searchPlaceholder,
+		noResultsText,
+		clearLabel,
+		clearText,
+		maxSelectedValues,
+		isOptionDisabled,
+		maxDisplayedValues = DEFAULT_MAX_DISPLAYED_VALUES,
+		formatOverflowCount,
+		formatSelectedCount,
+		formatMaxSelectedHint,
+		radius,
+		unstyled = false,
+		disabled = false,
+		required = false,
+		className,
+		wrapperClassName,
+		dropdownClassName,
+		optionLabelOverflow = 'wrap',
+		values,
+		defaultValues = [],
+		onChange,
+		onDropdownClose,
+		id,
+	} = useComponentDefaults('MultiCombobox', multiComboboxProps);
 	const labels = useLabels();
 	const { fieldId, errorId, descriptionId, labelId } = useFieldIds(id);
 	const listboxId = `${fieldId}-listbox`;
@@ -480,6 +465,7 @@ export function MultiCombobox({
 			error={error}
 			required={required}
 			wrapperClassName={wrapperClassName}
+			slotPrefix="multi-combobox"
 		>
 			<div ref={wrapperRef} className="ms-relative" onBlur={handleWrapperBlur}>
 				{hasSelectionSummary && (
@@ -518,9 +504,13 @@ export function MultiCombobox({
 						!unstyled && getFieldStateClasses(Boolean(error)),
 						className
 					)}
+					{...slotAttribute('multi-combobox-field')}
 				>
 					{selectedOptions.length === 0 ? (
-						<span className={clsx(!unstyled && 'ms-text-ink-subtle')}>
+						<span
+							className={clsx(!unstyled && 'ms-text-ink-subtle')}
+							{...slotAttribute('multi-combobox-placeholder')}
+						>
 							{placeholder}
 						</span>
 					) : (
@@ -529,12 +519,16 @@ export function MultiCombobox({
 								<span
 									key={option.value}
 									className={clsx(!unstyled && PILL_CLASSES)}
+									{...slotAttribute('multi-combobox-chip')}
 								>
 									{option.label}
 								</span>
 							))}
 							{hiddenCount > 0 && (
-								<span className={clsx(!unstyled && PILL_CLASSES)}>
+								<span
+									className={clsx(!unstyled && PILL_CLASSES)}
+									{...slotAttribute('multi-combobox-chip')}
+								>
 									{(formatOverflowCount ?? labels.overflowCount)(hiddenCount)}
 								</span>
 							)}
@@ -552,10 +546,12 @@ export function MultiCombobox({
 							BUTTON_FOCUS_OUTLINE,
 							BUTTON_COLOR_TOKENS.primary.focusOutline
 						)}
+						{...slotAttribute('multi-combobox-clear')}
 					>
 						<span
 							className="ms-icon-close ms-block ms-w-4 ms-h-4"
 							aria-hidden
+							{...slotAttribute('multi-combobox-clear-icon')}
 						/>
 					</button>
 				)}
@@ -576,6 +572,7 @@ export function MultiCombobox({
 							],
 							dropdownClassName
 						)}
+						{...slotAttribute('multi-combobox-dropdown')}
 					>
 						<input
 							ref={searchInputRef}
@@ -609,6 +606,7 @@ export function MultiCombobox({
 									FLOATING_BORDER,
 								]
 							)}
+							{...slotAttribute('multi-combobox-search')}
 						/>
 						{maxSelectedValues !== undefined && (
 							<div
@@ -618,6 +616,7 @@ export function MultiCombobox({
 									!unstyled && ['ms-border-b', FLOATING_BORDER],
 									!unstyled && 'ms-text-ink-subtle'
 								)}
+								{...slotAttribute('multi-combobox-hint')}
 							>
 								{(formatMaxSelectedHint ?? labels.maxSelectedHint)(
 									maxSelectedValues
@@ -626,6 +625,7 @@ export function MultiCombobox({
 						)}
 						<ListboxOptions
 							ref={listboxRef}
+							slotPrefix="multi-combobox"
 							id={listboxId}
 							options={filteredOptions}
 							activeIndex={activeIndex}
@@ -648,8 +648,12 @@ export function MultiCombobox({
 									'ms-flex ms-items-center ms-justify-between ms-px-3 ms-py-2',
 									!unstyled && ['ms-border-t', FLOATING_BORDER]
 								)}
+								{...slotAttribute('multi-combobox-footer')}
 							>
-								<span className="ms-text-xs ms-text-ink-subtle">
+								<span
+									className="ms-text-xs ms-text-ink-subtle"
+									{...slotAttribute('multi-combobox-count')}
+								>
 									{(formatSelectedCount ?? labels.selectedCount)(
 										selectedValues.length
 									)}
@@ -659,6 +663,7 @@ export function MultiCombobox({
 									disabled={selectedValues.length === 0}
 									onClick={handleFooterClearClick}
 									className="ms-text-xs ms-font-medium ms-text-primary-ink disabled:ms-opacity-disabled disabled:ms-cursor-not-allowed"
+									{...slotAttribute('multi-combobox-clear-all')}
 								>
 									{clearText ?? labels.clear}
 								</button>

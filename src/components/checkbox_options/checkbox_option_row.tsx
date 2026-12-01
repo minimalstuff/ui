@@ -6,6 +6,7 @@ import { optionIndicatorBorderClasses } from '#components/shared/option_card_sty
 import { OptionRow } from '#components/shared/option_row';
 import { type Radius } from '#components/shared/radius';
 import { SELECTED_FILL } from '#components/shared/surface_tokens';
+import { slotAttribute } from '#components/shared/ui_slot';
 
 interface CheckboxOptionRowProps {
 	option: CheckboxOption;
@@ -41,6 +42,7 @@ export function CheckboxOptionRow({
 
 	return (
 		<OptionRow
+			slotPrefix="checkbox-options"
 			item={option}
 			htmlFor={optionId}
 			descriptionId={descriptionId}
@@ -74,8 +76,9 @@ export function CheckboxOptionRow({
 						isSelected && (isError ? 'ms-bg-danger' : SELECTED_FILL)
 					)}
 					aria-hidden
+					{...slotAttribute('checkbox-options-option-indicator')}
 				>
-					{isSelected && <CheckmarkIcon />}
+					{isSelected && <CheckmarkIcon slot="checkbox-options-option-check" />}
 				</span>
 			}
 		/>

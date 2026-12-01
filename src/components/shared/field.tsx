@@ -10,7 +10,12 @@ import {
 import { slotAttribute } from '#components/shared/ui_slot';
 
 /** The field components that name the slots of their `Field`: its parts are `<prefix>-label`, `-description` and `-error`. */
-export type FieldSlotPrefix = 'input';
+export type FieldSlotPrefix =
+	| 'input'
+	| 'textarea'
+	| 'select'
+	| 'combobox'
+	| 'multi-combobox';
 
 interface FieldProps {
 	fieldId: string;

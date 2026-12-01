@@ -2,24 +2,25 @@ import clsx from 'clsx';
 import { type ComponentPropsWithRef } from 'react';
 
 import { CheckboxOptionRow } from '#components/checkbox_options/checkbox_option_row';
+import { type CheckboxOptionsDefaults } from '#components/checkbox_options/checkbox_options_defaults';
 import { FieldError } from '#components/shared/field_error';
 import { FIELD_LABEL_TEXT } from '#components/shared/field_styles';
 import { joinIds } from '#components/shared/join_ids';
 import { type ChoiceOption } from '#components/shared/option_card_styles';
-import { type Radius } from '#components/shared/radius';
 import { RequiredMark } from '#components/shared/required_mark';
+import { slotAttribute } from '#components/shared/ui_slot';
 import { useControlledState } from '#components/shared/use_controlled_state';
 import { useFieldIds } from '#components/shared/use_field_ids';
+import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 import { useLabels } from '#components/ui_provider/use_labels';
 
 export type CheckboxOption = ChoiceOption;
 
-export interface CheckboxOptionsProps extends Omit<
-	ComponentPropsWithRef<'fieldset'>,
-	'onChange'
-> {
+export interface CheckboxOptionsProps
+	extends
+		Omit<ComponentPropsWithRef<'fieldset'>, 'onChange'>,
+		CheckboxOptionsDefaults {
 	options: readonly string[] | readonly CheckboxOption[];
-	orientation?: 'vertical' | 'horizontal';
 	values?: readonly string[];
 	defaultValues?: readonly string[];
 	onChange?: (values: readonly string[]) => void;
@@ -28,13 +29,10 @@ export interface CheckboxOptionsProps extends Omit<
 	error?: string;
 	required?: boolean;
 	requiredLabel?: string;
-	/** Corner radius. Absent, it reads the `panel` family (`--ms-radius-panel`); a step reads `--ms-radius-<step>`. */
-	radius?: Radius;
-	unstyled?: boolean;
-	className?: string;
-	wrapperClassName?: string;
 	id?: string;
 }
+
+export type { CheckboxOptionsDefaults } from '#components/checkbox_options/checkbox_options_defaults';
 
 /**
  * Toggles `optionValue` in `selectedValues` and reorders the result to match
@@ -55,26 +53,29 @@ function toggleOptionValue(
 		.filter((value) => nextSelectedValues.includes(value));
 }
 
-export function CheckboxOptions({
-	options,
-	orientation = 'vertical',
-	values,
-	defaultValues,
-	onChange,
-	name: nameProp,
-	label,
-	error,
-	required,
-	requiredLabel,
-	disabled,
-	radius,
-	unstyled = false,
-	className,
-	wrapperClassName,
-	id,
-	'aria-describedby': callerDescribedBy,
-	...props
-}: Readonly<CheckboxOptionsProps>) {
+export function CheckboxOptions(
+	checkboxOptionsProps: Readonly<CheckboxOptionsProps>
+) {
+	const {
+		options,
+		orientation = 'vertical',
+		values,
+		defaultValues,
+		onChange,
+		name: nameProp,
+		label,
+		error,
+		required,
+		requiredLabel,
+		disabled,
+		radius,
+		unstyled = false,
+		className,
+		wrapperClassName,
+		id,
+		'aria-describedby': callerDescribedBy,
+		...props
+	} = useComponentDefaults('CheckboxOptions', checkboxOptionsProps);
 	const labels = useLabels();
 	const { fieldId: groupId, errorId } = useFieldIds(id);
 	const name = nameProp ?? groupId;
@@ -107,13 +108,17 @@ export function CheckboxOptions({
 			disabled={disabled}
 			aria-describedby={joinIds(callerDescribedBy, error && errorId)}
 			{...props}
+			{...slotAttribute('checkbox-options')}
 		>
 			{label && (
-				<legend className={clsx(FIELD_LABEL_TEXT, 'ms-mb-2')}>
+				<legend
+					className={clsx(FIELD_LABEL_TEXT, 'ms-mb-2')}
+					{...slotAttribute('checkbox-options-legend')}
+				>
 					{label}
 					{required && (
 						<>
-							<RequiredMark />
+							<RequiredMark slot="checkbox-options-required" />
 							<span className="ms-sr-only">{` (${requiredLabel ?? labels.required})`}</span>
 						</>
 					)}
@@ -126,6 +131,7 @@ export function CheckboxOptions({
 						? 'ms-flex ms-flex-row ms-gap-2'
 						: 'ms-flex ms-flex-col ms-gap-2'
 				)}
+				{...slotAttribute('checkbox-options-list')}
 			>
 				{normalizedOptions.map((option, index) => (
 					<CheckboxOptionRow
@@ -146,7 +152,12 @@ export function CheckboxOptions({
 				))}
 			</div>
 
-			<FieldError id={errorId} error={error} className="ms-mt-2" />
+			<FieldError
+				id={errorId}
+				error={error}
+				className="ms-mt-2"
+				slot="checkbox-options-error"
+			/>
 		</fieldset>
 	);
 }

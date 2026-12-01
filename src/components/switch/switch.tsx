@@ -16,9 +16,12 @@ import {
 import { joinIds } from '#components/shared/join_ids';
 import { RequiredMark } from '#components/shared/required_mark';
 import { SELECTED_FILL } from '#components/shared/surface_tokens';
+import { slotAttribute } from '#components/shared/ui_slot';
 import { useControlledState } from '#components/shared/use_controlled_state';
 import { useFieldIds } from '#components/shared/use_field_ids';
 import { useWarnUnnamedInput } from '#components/shared/use_warn_unnamed';
+import { type SwitchDefaults } from '#components/switch/switch_defaults';
+import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 import { mergeRefs } from '#lib/merge_refs';
 
 const UNLABELLED_INPUT_CLASSES =
@@ -44,46 +47,55 @@ function ControlRow({
 	className: string;
 	children: ReactNode;
 }>) {
-	if (htmlFor === undefined) return <div className={className}>{children}</div>;
+	if (htmlFor === undefined) {
+		return (
+			<div className={className} {...slotAttribute('switch-row')}>
+				{children}
+			</div>
+		);
+	}
 
 	return (
-		<label htmlFor={htmlFor} className={className}>
+		<label
+			htmlFor={htmlFor}
+			className={className}
+			{...slotAttribute('switch-row')}
+		>
 			{children}
 		</label>
 	);
 }
 
-export interface SwitchProps extends Omit<
-	ComponentPropsWithRef<'input'>,
-	'type' | 'className'
-> {
+export interface SwitchProps
+	extends
+		Omit<ComponentPropsWithRef<'input'>, 'type' | 'className'>,
+		SwitchDefaults {
 	label?: string | ReactNode;
 	description?: string | ReactNode;
 	error?: string;
-	unstyled?: boolean;
-	fullWidth?: boolean;
-	className?: string;
-	wrapperClassName?: string;
 }
 
-export function Switch({
-	label,
-	description,
-	error,
-	unstyled = false,
-	fullWidth = false,
-	className,
-	wrapperClassName,
-	checked,
-	defaultChecked = false,
-	onChange,
-	id,
-	'aria-describedby': callerDescribedBy,
-	'aria-label': ariaLabel,
-	'aria-labelledby': ariaLabelledBy,
-	ref,
-	...props
-}: Readonly<SwitchProps>) {
+export type { SwitchDefaults } from '#components/switch/switch_defaults';
+
+export function Switch(switchProps: Readonly<SwitchProps>) {
+	const {
+		label,
+		description,
+		error,
+		unstyled = false,
+		fullWidth = false,
+		className,
+		wrapperClassName,
+		checked,
+		defaultChecked = false,
+		onChange,
+		id,
+		'aria-describedby': callerDescribedBy,
+		'aria-label': ariaLabel,
+		'aria-labelledby': ariaLabelledBy,
+		ref,
+		...props
+	} = useComponentDefaults('Switch', switchProps);
 	const { fieldId: switchId, errorId, descriptionId } = useFieldIds(id);
 	const [isChecked, setIsChecked] = useControlledState(checked, defaultChecked);
 	const inputRef = useRef<HTMLInputElement>(null);
@@ -116,6 +128,7 @@ export function Switch({
 				fullWidth ? 'ms-w-full' : 'ms-w-fit',
 				wrapperClassName
 			)}
+			{...slotAttribute('switch')}
 		>
 			<ControlRow
 				htmlFor={hasLabel ? switchId : undefined}
@@ -140,6 +153,7 @@ export function Switch({
 						],
 						className
 					)}
+					{...slotAttribute('switch-track')}
 				>
 					<input
 						type="checkbox"
@@ -162,19 +176,23 @@ export function Switch({
 							isChecked ? 'ms-translate-x-5.25' : 'ms-translate-x-0'
 						)}
 						aria-hidden
+						{...slotAttribute('switch-thumb')}
 					/>
 				</span>
 				{label && (
 					<>
 						{typeof label === 'string' ? (
-							<span className={clsx(FIELD_LABEL_TEXT, 'ms-select-none')}>
+							<span
+								className={clsx(FIELD_LABEL_TEXT, 'ms-select-none')}
+								{...slotAttribute('switch-label-text')}
+							>
 								{label}
-								{props.required && <RequiredMark />}
+								{props.required && <RequiredMark slot="switch-required" />}
 							</span>
 						) : (
 							<>
 								{label}
-								{props.required && <RequiredMark />}
+								{props.required && <RequiredMark slot="switch-required" />}
 							</>
 						)}
 					</>
@@ -184,8 +202,14 @@ export function Switch({
 				id={descriptionId}
 				description={description}
 				className="ms-mt-1 ms-ml-14"
+				slot="switch-description"
 			/>
-			<FieldError id={errorId} error={error} className="ms-mt-1 ms-ml-14" />
+			<FieldError
+				id={errorId}
+				error={error}
+				className="ms-mt-1 ms-ml-14"
+				slot="switch-error"
+			/>
 		</div>
 	);
 }

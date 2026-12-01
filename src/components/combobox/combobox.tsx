@@ -8,6 +8,7 @@ import {
 	useState,
 } from 'react';
 
+import { type ComboboxDefaults } from '#components/combobox/combobox_defaults';
 import { BUTTON_COLOR_TOKENS } from '#components/shared/button_styles';
 import { CONTROL_MIN_HEIGHT } from '#components/shared/control_min_size';
 import { Field } from '#components/shared/field';
@@ -26,18 +27,19 @@ import {
 } from '#components/shared/listbox_options';
 import { readListboxPageSize } from '#components/shared/listbox_page_size';
 import { isWindowedListbox } from '#components/shared/listbox_window';
-import type { OptionLabelOverflow } from '#components/shared/option_label_overflow';
-import { getRadiusClass, type Radius } from '#components/shared/radius';
+import { getRadiusClass } from '#components/shared/radius';
 import { resolveNodeLabelledBy } from '#components/shared/resolve_node_labelled_by';
 import {
 	FLOATING_BG,
 	FLOATING_BORDER,
 } from '#components/shared/surface_tokens';
+import { slotAttribute } from '#components/shared/ui_slot';
 import { useActiveOption } from '#components/shared/use_active_option';
 import { useControlledState } from '#components/shared/use_controlled_state';
 import { useDropdownViewportFit } from '#components/shared/use_dropdown_viewport_fit';
 import { useFieldIds } from '#components/shared/use_field_ids';
 import { useStableCallback } from '#components/shared/use_stable_callback';
+import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 import { useLabels } from '#components/ui_provider/use_labels';
 
 export type { OptionLabelOverflow } from '#components/shared/option_label_overflow';
@@ -47,7 +49,7 @@ export interface ComboboxOption {
 	label: string;
 }
 
-export interface ComboboxProps {
+export interface ComboboxProps extends ComboboxDefaults {
 	/** Long lists render faster when the array keeps the same identity between renders (memoize it), and when `optionLabelOverflow` is not `'wrap'`. */
 	options: readonly ComboboxOption[];
 	/**
@@ -63,59 +65,44 @@ export interface ComboboxProps {
 	placeholder?: string;
 	noResultsText?: string;
 	clearLabel?: string;
-	/** Corner radius. Absent, it reads the `control` family (`--ms-radius-control`); a step reads `--ms-radius-<step>`. */
-	radius?: Radius;
-	unstyled?: boolean;
 	disabled?: boolean;
 	required?: boolean;
-	className?: string;
-	wrapperClassName?: string;
-	/**
-	 * Classes for the dropdown panel, applied last so they can override its
-	 * defaults, for example a width wider than the field when option labels are
-	 * long (`w-96`, `min-w-80`). The panel is kept inside the viewport.
-	 */
-	dropdownClassName?: string;
-	/**
-	 * How option labels that do not fit on one line are shown.
-	 * - `'wrap'` (default): labels wrap; every option is rendered, so lists of thousands of options open slower.
-	 * - `'wrap-active'`: labels are truncated with a native tooltip, except the active option, which wraps in full; long lists only render the visible options. Recommended for long lists.
-	 * - `'truncate'`: every label is truncated with a native tooltip, the active one included; keyboard and zoom users can no longer read long labels (WCAG 1.4.10), use only for labels known to be short.
-	 */
-	optionLabelOverflow?: OptionLabelOverflow;
 	value?: string;
 	defaultValue?: string;
 	onChange?: (value: string) => void;
 	id?: string;
 }
 
+export type { ComboboxDefaults } from '#components/combobox/combobox_defaults';
+
 function renderOptionLabel(option: ListboxOptionData): string {
 	return option.label;
 }
 
-export function Combobox({
-	options,
-	filterOption,
-	label,
-	description,
-	'aria-label': ariaLabel,
-	error,
-	placeholder,
-	noResultsText,
-	clearLabel,
-	radius,
-	unstyled = false,
-	disabled = false,
-	required = false,
-	className,
-	wrapperClassName,
-	dropdownClassName,
-	optionLabelOverflow = 'wrap',
-	value,
-	defaultValue = '',
-	onChange,
-	id,
-}: Readonly<ComboboxProps>) {
+export function Combobox(comboboxProps: Readonly<ComboboxProps>) {
+	const {
+		options,
+		filterOption,
+		label,
+		description,
+		'aria-label': ariaLabel,
+		error,
+		placeholder,
+		noResultsText,
+		clearLabel,
+		radius,
+		unstyled = false,
+		disabled = false,
+		required = false,
+		className,
+		wrapperClassName,
+		dropdownClassName,
+		optionLabelOverflow = 'wrap',
+		value,
+		defaultValue = '',
+		onChange,
+		id,
+	} = useComponentDefaults('Combobox', comboboxProps);
 	const labels = useLabels();
 	const {
 		fieldId: comboboxId,
@@ -301,12 +288,14 @@ export function Combobox({
 			error={error}
 			required={required}
 			wrapperClassName={wrapperClassName}
+			slotPrefix="combobox"
 		>
 			<div className="ms-relative">
 				{!unstyled && (
 					<span
 						className="ms-icon-search ms-absolute ms-left-2.5 ms-top-1/2 -ms-translate-y-1/2 ms-w-4 ms-h-4 ms-text-ink-subtle ms-pointer-events-none"
 						aria-hidden
+						{...slotAttribute('combobox-search-icon')}
 					/>
 				)}
 				<input
@@ -345,6 +334,7 @@ export function Combobox({
 						!unstyled && getFieldStateClasses(Boolean(error)),
 						className
 					)}
+					{...slotAttribute('combobox-field')}
 				/>
 				{!unstyled && selectedOption && !disabled && (
 					<button
@@ -357,10 +347,12 @@ export function Combobox({
 							BUTTON_FOCUS_OUTLINE,
 							BUTTON_COLOR_TOKENS.primary.focusOutline
 						)}
+						{...slotAttribute('combobox-clear')}
 					>
 						<span
 							className="ms-icon-close ms-block ms-w-4 ms-h-4"
 							aria-hidden
+							{...slotAttribute('combobox-clear-icon')}
 						/>
 					</button>
 				)}
@@ -380,9 +372,11 @@ export function Combobox({
 							],
 							dropdownClassName
 						)}
+						{...slotAttribute('combobox-dropdown')}
 					>
 						<ListboxOptions
 							ref={listboxRef}
+							slotPrefix="combobox"
 							id={listboxId}
 							options={filteredOptions}
 							activeIndex={activeIndex}

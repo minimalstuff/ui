@@ -1,9 +1,13 @@
 import clsx from 'clsx';
 import type { ReactNode } from 'react';
 
+import { slotAttribute, type UISlotName } from '#components/shared/ui_slot';
+
 type IconColorSlotProps = {
 	/** Library colour utility, for example `ms-text-ink-subtle`. */
 	colorClassName?: string;
+	/** The slot of the wrapper, when its owner names it. */
+	slot?: UISlotName;
 	children: ReactNode;
 };
 
@@ -17,7 +21,13 @@ type IconColorSlotProps = {
  */
 export const IconColorSlot = ({
 	colorClassName,
+	slot,
 	children,
 }: Readonly<IconColorSlotProps>) => (
-	<span className={clsx('ms-contents', colorClassName)}>{children}</span>
+	<span
+		className={clsx('ms-contents', colorClassName)}
+		{...(slot && slotAttribute(slot))}
+	>
+		{children}
+	</span>
 );

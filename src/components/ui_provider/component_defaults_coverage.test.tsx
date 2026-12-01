@@ -6,6 +6,10 @@ import { beforeEach, describe, expect, test } from 'vitest';
 
 import { Button } from '#components/button/button';
 import { Card } from '#components/card/card';
+import { CharacterCount } from '#components/character_count/character_count';
+import { Checkbox } from '#components/checkbox/checkbox';
+import { CheckboxOptions } from '#components/checkbox_options/checkbox_options';
+import { Combobox } from '#components/combobox/combobox';
 import { CopyButton } from '#components/copy_button/copy_button';
 import { IconButton } from '#components/icon_button/icon_button';
 import { Input } from '#components/input/input';
@@ -13,10 +17,15 @@ import { MenuItem } from '#components/menu_item/menu_item';
 import { ConfirmModal } from '#components/modal/confirm_modal';
 import { Modal } from '#components/modal/modal';
 import { ModalProvider } from '#components/modal_provider/modal_provider';
+import { MultiCombobox } from '#components/multi_combobox/multi_combobox';
+import { RadioOptions } from '#components/radio_options/radio_options';
+import { Select } from '#components/select/select';
 import { installExitTransition } from '#components/shared/exit_test_style';
 import { type UISlotName } from '#components/shared/ui_slot';
 import { SplitButton } from '#components/split_button/split_button';
+import { Switch } from '#components/switch/switch';
 import { Tabs } from '#components/tabs/tabs';
+import { Textarea } from '#components/textarea/textarea';
 import { Tooltip } from '#components/tooltip/tooltip';
 import { type UIComponentDefaults } from '#components/ui_provider/ui_component_defaults';
 import { UIProvider } from '#components/ui_provider/ui_provider';
@@ -89,6 +98,11 @@ function findSlot(root: HTMLElement, slotName: string): HTMLElement {
 	if (!element) throw new Error(`No element has the slot ${slotName}.`);
 	return element;
 }
+
+const FRUITS = [
+	{ value: 'a', label: 'Apple' },
+	{ value: 'b', label: 'Banana' },
+];
 
 function TabsSubject({
 	variant,
@@ -584,6 +598,299 @@ const ROWS: readonly ErasedRow[] = [
 				defaults: { Card: { headerClassName: 'from-provider' } },
 				slot: 'card-header',
 				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'Textarea',
+		mount: (defaults) => mountInProvider(defaults, <Textarea label="Notes" />),
+		checks: {
+			radius: {
+				defaults: { Textarea: { radius: 'full' } },
+				slot: 'textarea-field',
+				hasClasses: ['ms-rounded-full'],
+			},
+			unstyled: {
+				defaults: { Textarea: { unstyled: true } },
+				slot: 'textarea-field',
+				lacksClasses: ['ms-px-3'],
+			},
+			className: {
+				defaults: { Textarea: { className: 'from-provider' } },
+				slot: 'textarea-field',
+				hasClasses: ['from-provider'],
+			},
+			wrapperClassName: {
+				defaults: { Textarea: { wrapperClassName: 'from-provider' } },
+				slot: 'textarea',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'Select',
+		mount: (defaults) =>
+			mountInProvider(
+				defaults,
+				<Select label="Fruit" options={[{ value: 'a', label: 'A' }]} />
+			),
+		checks: {
+			radius: {
+				defaults: { Select: { radius: 'full' } },
+				slot: 'select-field',
+				hasClasses: ['ms-rounded-full'],
+			},
+			unstyled: {
+				defaults: { Select: { unstyled: true } },
+				slot: 'select-field',
+				lacksClasses: ['ms-px-3'],
+			},
+			className: {
+				defaults: { Select: { className: 'from-provider' } },
+				slot: 'select-field',
+				hasClasses: ['from-provider'],
+			},
+			wrapperClassName: {
+				defaults: { Select: { wrapperClassName: 'from-provider' } },
+				slot: 'select',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'CharacterCount',
+		mount: (defaults) =>
+			mountInProvider(defaults, <CharacterCount current={5} max={20} />),
+		checks: {
+			unstyled: {
+				defaults: { CharacterCount: { unstyled: true } },
+				slot: 'character-count',
+				lacksClasses: ['ms-text-xs'],
+			},
+			className: {
+				defaults: { CharacterCount: { className: 'from-provider' } },
+				slot: 'character-count',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'Checkbox',
+		mount: (defaults) => mountInProvider(defaults, <Checkbox label="Accept" />),
+		checks: {
+			radius: {
+				defaults: { Checkbox: { radius: 'full' } },
+				slot: 'checkbox-box',
+				hasClasses: ['ms-rounded-full'],
+			},
+			unstyled: {
+				defaults: { Checkbox: { unstyled: true } },
+				slot: 'checkbox',
+				lacksClasses: ['ms-scheme'],
+			},
+			fullWidth: {
+				defaults: { Checkbox: { fullWidth: true } },
+				slot: 'checkbox',
+				hasClasses: ['ms-w-full'],
+			},
+			variant: {
+				defaults: { Checkbox: { variant: 'card' } },
+				slot: 'checkbox-row',
+				hasClasses: ['ms-px-3'],
+			},
+			className: {
+				defaults: { Checkbox: { className: 'from-provider' } },
+				slot: 'checkbox-box',
+				hasClasses: ['from-provider'],
+			},
+			wrapperClassName: {
+				defaults: { Checkbox: { wrapperClassName: 'from-provider' } },
+				slot: 'checkbox',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'Switch',
+		mount: (defaults) => mountInProvider(defaults, <Switch label="Wifi" />),
+		checks: {
+			unstyled: {
+				defaults: { Switch: { unstyled: true } },
+				slot: 'switch',
+				lacksClasses: ['ms-scheme'],
+			},
+			fullWidth: {
+				defaults: { Switch: { fullWidth: true } },
+				slot: 'switch',
+				hasClasses: ['ms-w-full'],
+			},
+			className: {
+				defaults: { Switch: { className: 'from-provider' } },
+				slot: 'switch-track',
+				hasClasses: ['from-provider'],
+			},
+			wrapperClassName: {
+				defaults: { Switch: { wrapperClassName: 'from-provider' } },
+				slot: 'switch',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'CheckboxOptions',
+		mount: (defaults) =>
+			mountInProvider(
+				defaults,
+				<CheckboxOptions label="Pick" options={['a', 'b']} />
+			),
+		checks: {
+			orientation: {
+				defaults: { CheckboxOptions: { orientation: 'horizontal' } },
+				slot: 'checkbox-options-list',
+				hasClasses: ['ms-flex-row'],
+			},
+			radius: {
+				defaults: { CheckboxOptions: { radius: 'none' } },
+				slot: 'checkbox-options-option',
+				hasClasses: ['ms-rounded-none'],
+			},
+			unstyled: {
+				defaults: { CheckboxOptions: { unstyled: true } },
+				slot: 'checkbox-options-option',
+				lacksClasses: ['ms-scheme'],
+			},
+			className: {
+				defaults: { CheckboxOptions: { className: 'from-provider' } },
+				slot: 'checkbox-options-option',
+				hasClasses: ['from-provider'],
+			},
+			wrapperClassName: {
+				defaults: { CheckboxOptions: { wrapperClassName: 'from-provider' } },
+				slot: 'checkbox-options',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'RadioOptions',
+		mount: (defaults) =>
+			mountInProvider(
+				defaults,
+				<RadioOptions label="Pick" options={['a', 'b']} />
+			),
+		checks: {
+			orientation: {
+				defaults: { RadioOptions: { orientation: 'horizontal' } },
+				slot: 'radio-options-list',
+				hasClasses: ['ms-flex-row'],
+			},
+			radius: {
+				defaults: { RadioOptions: { radius: 'none' } },
+				slot: 'radio-options-option',
+				hasClasses: ['ms-rounded-none'],
+			},
+			unstyled: {
+				defaults: { RadioOptions: { unstyled: true } },
+				slot: 'radio-options-option',
+				lacksClasses: ['ms-scheme'],
+			},
+			className: {
+				defaults: { RadioOptions: { className: 'from-provider' } },
+				slot: 'radio-options-option',
+				hasClasses: ['from-provider'],
+			},
+			wrapperClassName: {
+				defaults: { RadioOptions: { wrapperClassName: 'from-provider' } },
+				slot: 'radio-options',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'Combobox',
+		mount: (defaults) => {
+			mountInProvider(
+				defaults,
+				<Combobox label="Fruit" options={FRUITS} defaultValue="a" />
+			);
+			act(() => {
+				fireEvent.click(findSlot(document.body, 'combobox-field'));
+			});
+		},
+		checks: {
+			radius: {
+				defaults: { Combobox: { radius: 'none' } },
+				slot: 'combobox-field',
+				hasClasses: ['ms-rounded-none'],
+			},
+			unstyled: {
+				defaults: { Combobox: { unstyled: true } },
+				slot: 'combobox-field',
+				lacksClasses: ['ms-py-2'],
+			},
+			className: {
+				defaults: { Combobox: { className: 'from-provider' } },
+				slot: 'combobox-field',
+				hasClasses: ['from-provider'],
+			},
+			wrapperClassName: {
+				defaults: { Combobox: { wrapperClassName: 'from-provider' } },
+				slot: 'combobox',
+				hasClasses: ['from-provider'],
+			},
+			dropdownClassName: {
+				defaults: { Combobox: { dropdownClassName: 'from-provider' } },
+				slot: 'combobox-dropdown',
+				hasClasses: ['from-provider'],
+			},
+			optionLabelOverflow: {
+				defaults: { Combobox: { optionLabelOverflow: 'truncate' } },
+				slot: 'combobox-listbox',
+				hasClasses: ['ms-w-0'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'MultiCombobox',
+		mount: (defaults) => {
+			mountInProvider(
+				defaults,
+				<MultiCombobox label="Fruit" options={FRUITS} defaultValues={['a']} />
+			);
+			act(() => {
+				fireEvent.click(findSlot(document.body, 'multi-combobox-field'));
+			});
+		},
+		checks: {
+			radius: {
+				defaults: { MultiCombobox: { radius: 'none' } },
+				slot: 'multi-combobox-field',
+				hasClasses: ['ms-rounded-none'],
+			},
+			unstyled: {
+				defaults: { MultiCombobox: { unstyled: true } },
+				slot: 'multi-combobox-field',
+				lacksClasses: ['ms-py-2'],
+			},
+			className: {
+				defaults: { MultiCombobox: { className: 'from-provider' } },
+				slot: 'multi-combobox-field',
+				hasClasses: ['from-provider'],
+			},
+			wrapperClassName: {
+				defaults: { MultiCombobox: { wrapperClassName: 'from-provider' } },
+				slot: 'multi-combobox',
+				hasClasses: ['from-provider'],
+			},
+			dropdownClassName: {
+				defaults: { MultiCombobox: { dropdownClassName: 'from-provider' } },
+				slot: 'multi-combobox-dropdown',
+				hasClasses: ['from-provider'],
+			},
+			optionLabelOverflow: {
+				defaults: { MultiCombobox: { optionLabelOverflow: 'truncate' } },
+				slot: 'multi-combobox-listbox',
+				hasClasses: ['ms-w-0'],
 			},
 		},
 	}),

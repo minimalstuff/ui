@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 
-import { CharacterCount } from '#components/character_count/character_count';
+import { CharacterCountBase } from '#components/character_count/character_count_base';
 import { type InputDefaults } from '#components/input/input_defaults';
 import { CONTROL_MIN_HEIGHT } from '#components/shared/control_min_size';
 import { Field } from '#components/shared/field';
@@ -103,7 +103,8 @@ export function Input(inputProps: Readonly<InputProps>) {
 				{...slotAttribute('input-field')}
 			/>
 			{hasCharCount && (
-				<CharacterCount
+				<CharacterCountBase
+					slotName="input-character-count"
 					id={characterCountId}
 					current={length}
 					min={minLength}

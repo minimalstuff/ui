@@ -5,6 +5,10 @@ import { beforeEach, describe, expect, test } from 'vitest';
 
 import { Button } from '#components/button/button';
 import { Card } from '#components/card/card';
+import { CharacterCount } from '#components/character_count/character_count';
+import { Checkbox } from '#components/checkbox/checkbox';
+import { CheckboxOptions } from '#components/checkbox_options/checkbox_options';
+import { Combobox } from '#components/combobox/combobox';
 import { CopyButton } from '#components/copy_button/copy_button';
 import { IconButton } from '#components/icon_button/icon_button';
 import { Input } from '#components/input/input';
@@ -12,24 +16,53 @@ import { MenuItem } from '#components/menu_item/menu_item';
 import { ConfirmModal } from '#components/modal/confirm_modal';
 import { Modal } from '#components/modal/modal';
 import { ModalProvider } from '#components/modal_provider/modal_provider';
+import { MultiCombobox } from '#components/multi_combobox/multi_combobox';
+import { RadioOptions } from '#components/radio_options/radio_options';
+import { Select } from '#components/select/select';
 import { installExitTransition } from '#components/shared/exit_test_style';
 import { UI_SLOT_NAMES } from '#components/shared/ui_slot';
 import { SplitButton } from '#components/split_button/split_button';
+import { Switch } from '#components/switch/switch';
 import { Tabs } from '#components/tabs/tabs';
+import { Textarea } from '#components/textarea/textarea';
 import { Tooltip } from '#components/tooltip/tooltip';
+
+const FRUITS = [
+	{ value: 'a', label: 'Apple', icon: 'ms-icon-check', description: 'Red' },
+	{ value: 'b', label: 'Banana' },
+];
+const PLAIN_FRUITS = [
+	{ value: 'a', label: 'Apple' },
+	{ value: 'b', label: 'Banana' },
+];
+const SLOT_NAME_PATTERN = /^[a-z]+(-[a-z]+)*$/;
+const renderedSlotNames = new Set<string>();
 
 beforeEach(() => installExitTransition());
 
 function noop() {}
 
-function collectRenderedSlotNames(): string[] {
-	return Array.from(document.querySelectorAll('[data-ms-slot]'))
-		.map((element) => element.getAttribute('data-ms-slot') ?? '')
-		.sort();
+function findSlotElement(slotName: string): HTMLElement {
+	const element = document.querySelector<HTMLElement>(
+		`[data-ms-slot="${slotName}"]`
+	);
+	if (!element) throw new Error(`No element has the slot ${slotName}.`);
+	return element;
+}
+
+function recordRenderedSlotNames(): number {
+	const elements = document.querySelectorAll('[data-ms-slot]');
+	for (const element of elements) {
+		const slotName = element.getAttribute('data-ms-slot') ?? '';
+		expect(slotName).toMatch(SLOT_NAME_PATTERN);
+		expect(UI_SLOT_NAMES).toContain(slotName);
+		renderedSlotNames.add(slotName);
+	}
+	return elements.length;
 }
 
 describe('data-ms-slot', () => {
-	test('should render exactly the slot names of the list, with every optional part shown', async () => {
+	test('should name the parts of the buttons, the tooltip, the tabs, the input and the card', async () => {
 		render(
 			<>
 				<ModalProvider />
@@ -55,34 +88,126 @@ describe('data-ms-slot', () => {
 						{ title: 'Two', content: 'Second' },
 					]}
 				/>
-				<Input label="Name" description="Your name" error="Required" />
+				<Input
+					label="Name"
+					description="Your name"
+					error="Required"
+					showCharCount
+					maxLength={20}
+				/>
 				<Card title="Title" description="About">
 					Body
 				</Card>
 			</>
 		);
 		act(() => {
-			fireEvent.pointerEnter(
-				document.querySelector('[data-ms-slot="tooltip"]') as HTMLElement
-			);
+			fireEvent.pointerEnter(findSlotElement('tooltip'));
 			void Modal.call({ title: 'Hello', children: 'Body' });
 			void ConfirmModal.call({ title: 'Sure?' });
 		});
 		await screen.findByRole('dialog');
 		await screen.findByRole('alertdialog');
 
-		const renderedNames = new Set(collectRenderedSlotNames());
-
-		expect(Array.from(renderedNames).sort()).toEqual([...UI_SLOT_NAMES].sort());
+		expect(recordRenderedSlotNames()).toBeGreaterThan(0);
 	});
 
-	test('should render at most one slot per element and no empty slot', () => {
-		render(<Button>Go</Button>);
+	test('should name the parts of the text fields and the character count', () => {
+		render(
+			<>
+				<Textarea
+					label="Notes"
+					description="Free text"
+					error="Required"
+					showCharCount
+					maxLength={20}
+				/>
+				<Select
+					label="Fruit"
+					description="Pick one"
+					error="Required"
+					options={PLAIN_FRUITS}
+				/>
+				<CharacterCount current={5} min={2} max={20} showMin showMax />
+			</>
+		);
 
-		for (const element of document.querySelectorAll('[data-ms-slot]')) {
-			expect(element.getAttribute('data-ms-slot')).toMatch(
-				/^[a-z]+(-[a-z]+)*$/
-			);
-		}
+		expect(recordRenderedSlotNames()).toBeGreaterThan(0);
+	});
+
+	test('should name the parts of the checkbox, the switch and the option groups', () => {
+		render(
+			<>
+				<Checkbox
+					label="Accept"
+					required
+					description="Needed"
+					error="Required"
+					defaultChecked
+				/>
+				<Checkbox
+					label="Mixed"
+					variant="card"
+					description="Card"
+					indeterminate
+				/>
+				<Switch label="Wifi" required description="Radio" error="Off" />
+				<CheckboxOptions
+					label="Fruits"
+					required
+					error="Pick"
+					defaultValues={['a']}
+					options={FRUITS}
+				/>
+				<RadioOptions
+					label="Fruit"
+					required
+					error="Pick"
+					defaultValue="a"
+					options={FRUITS}
+				/>
+			</>
+		);
+
+		expect(recordRenderedSlotNames()).toBeGreaterThan(0);
+	});
+
+	test('should name the parts of the comboboxes, their dropdown and their options', () => {
+		render(
+			<>
+				<Combobox
+					label="Fruit"
+					description="Pick"
+					error="Required"
+					options={PLAIN_FRUITS}
+					defaultValue="a"
+				/>
+				<MultiCombobox
+					label="Fruits"
+					description="Pick"
+					error="Required"
+					options={PLAIN_FRUITS}
+					defaultValues={['a']}
+					maxSelectedValues={3}
+					maxDisplayedValues={1}
+				/>
+				<MultiCombobox
+					label="Empty"
+					placeholder="Pick"
+					options={PLAIN_FRUITS}
+				/>
+			</>
+		);
+		act(() => {
+			fireEvent.click(findSlotElement('combobox-field'));
+			fireEvent.click(findSlotElement('multi-combobox-field'));
+		});
+
+		expect(recordRenderedSlotNames()).toBeGreaterThan(0);
+	});
+
+	test('should have rendered exactly the slot names of the list', () => {
+		expect(Array.from(renderedSlotNames).sort()).toEqual(
+			[...UI_SLOT_NAMES].sort()
+		);
 	});
 });

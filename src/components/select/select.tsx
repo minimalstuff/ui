@@ -2,6 +2,7 @@ import clsx from 'clsx';
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 
 import { SelectChevronFrame } from '#components/select/select_chevron_frame';
+import { type SelectDefaults } from '#components/select/select_defaults';
 import { CONTROL_MIN_HEIGHT } from '#components/shared/control_min_size';
 import { Field } from '#components/shared/field';
 import {
@@ -9,49 +10,47 @@ import {
 	getFieldStateClasses,
 } from '#components/shared/field_styles';
 import { joinIds } from '#components/shared/join_ids';
-import { getRadiusClass, type Radius } from '#components/shared/radius';
+import { getRadiusClass } from '#components/shared/radius';
 import { resolveNodeLabelledBy } from '#components/shared/resolve_node_labelled_by';
+import { slotAttribute } from '#components/shared/ui_slot';
 import { useFieldIds } from '#components/shared/use_field_ids';
+import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 
 export interface SelectOption {
 	value: string;
 	label: string;
 }
 
-export interface SelectProps extends Omit<
-	ComponentPropsWithRef<'select'>,
-	'children'
-> {
+export interface SelectProps
+	extends Omit<ComponentPropsWithRef<'select'>, 'children'>, SelectDefaults {
 	options: readonly SelectOption[];
 	label?: string | ReactNode;
 	description?: string | ReactNode;
 	error?: string;
 	placeholder?: string;
-	/** Corner radius. Absent, it reads the `control` family (`--ms-radius-control`); a step reads `--ms-radius-<step>`. */
-	radius?: Radius;
-	unstyled?: boolean;
-	className?: string;
-	wrapperClassName?: string;
 }
 
-export function Select({
-	options,
-	label,
-	description,
-	error,
-	placeholder,
-	radius,
-	unstyled = false,
-	className,
-	wrapperClassName,
-	value,
-	defaultValue,
-	onChange,
-	id,
-	'aria-describedby': callerDescribedBy,
-	'aria-label': ariaLabel,
-	...props
-}: Readonly<SelectProps>) {
+export type { SelectDefaults } from '#components/select/select_defaults';
+
+export function Select(selectProps: Readonly<SelectProps>) {
+	const {
+		options,
+		label,
+		description,
+		error,
+		placeholder,
+		radius,
+		unstyled = false,
+		className,
+		wrapperClassName,
+		value,
+		defaultValue,
+		onChange,
+		id,
+		'aria-describedby': callerDescribedBy,
+		'aria-label': ariaLabel,
+		...props
+	} = useComponentDefaults('Select', selectProps);
 	const { fieldId, errorId, descriptionId, labelId } = useFieldIds(id);
 
 	const selectElement = (
@@ -80,6 +79,7 @@ export function Select({
 				error && errorId
 			)}
 			{...props}
+			{...slotAttribute('select-field')}
 		>
 			{placeholder !== undefined && <option value="">{placeholder}</option>}
 			{options.map((option) => (
@@ -100,6 +100,7 @@ export function Select({
 			error={error}
 			required={props.required}
 			wrapperClassName={wrapperClassName}
+			slotPrefix="select"
 		>
 			{unstyled ? (
 				selectElement

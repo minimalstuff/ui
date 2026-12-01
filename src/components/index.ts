@@ -35,17 +35,27 @@ export {
 } from './card/card';
 export {
 	CharacterCount,
+	type CharacterCountDefaults,
 	type CharacterCountProps,
 } from './character_count/character_count';
-export { Checkbox, type CheckboxProps } from './checkbox/checkbox';
+export {
+	Checkbox,
+	type CheckboxDefaults,
+	type CheckboxProps,
+} from './checkbox/checkbox';
 export {
 	CheckboxOptions,
+	type CheckboxOptionsDefaults,
 	type CheckboxOptionsProps,
 } from './checkbox_options/checkbox_options';
 export type { CheckboxOption } from './checkbox_options/checkbox_options';
 export type { ChoiceOption } from '#components/shared/option_card_styles';
 export { ClientOnly, type ClientOnlyProps } from './client_only/client_only';
-export { Combobox, type ComboboxProps } from './combobox/combobox';
+export {
+	Combobox,
+	type ComboboxDefaults,
+	type ComboboxProps,
+} from './combobox/combobox';
 export type { ComboboxOption, OptionLabelOverflow } from './combobox/combobox';
 export {
 	ContextMenu,
@@ -120,6 +130,7 @@ export { useDismissGuard, type DismissGuard } from './modal/use_dismiss_guard';
 export { ModalProvider } from './modal_provider/modal_provider';
 export {
 	MultiCombobox,
+	type MultiComboboxDefaults,
 	type MultiComboboxProps,
 } from './multi_combobox/multi_combobox';
 export type { MultiComboboxOption } from './multi_combobox/multi_combobox';
@@ -133,10 +144,11 @@ export {
 } from './popover/popover';
 export {
 	RadioOptions,
+	type RadioOptionsDefaults,
 	type RadioOptionsProps,
 } from './radio_options/radio_options';
 export type { RadioOption } from './radio_options/radio_options';
-export { Select, type SelectProps } from './select/select';
+export { Select, type SelectDefaults, type SelectProps } from './select/select';
 export type { SelectOption } from './select/select';
 export { SidePanel, type SidePanelProps } from './side_panel/side_panel';
 export type {
@@ -150,7 +162,7 @@ export {
 	type SplitButtonProps,
 } from './split_button/split_button';
 export { Spinner, type SpinnerProps } from './spinner/spinner';
-export { Switch, type SwitchProps } from './switch/switch';
+export { Switch, type SwitchDefaults, type SwitchProps } from './switch/switch';
 export { TabBar, type TabBarProps } from './tab_bar/tab_bar';
 export { TabBarLink, type TabBarLinkProps } from './tab_bar/tab_bar_link';
 export { Tabs, type TabsDefaults, type TabsProps } from './tabs/tabs';
@@ -159,7 +171,11 @@ export type {
 	TabsOrientation,
 	TabsVariant,
 } from '#components/tabs/tabs_styles';
-export { Textarea, type TextareaProps } from './textarea/textarea';
+export {
+	Textarea,
+	type TextareaDefaults,
+	type TextareaProps,
+} from './textarea/textarea';
 export {
 	ThemeToggle,
 	type ThemeToggleProps,

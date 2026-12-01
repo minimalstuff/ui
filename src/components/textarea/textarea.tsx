@@ -1,51 +1,53 @@
 import clsx from 'clsx';
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 
-import { CharacterCount } from '#components/character_count/character_count';
+import { CharacterCountBase } from '#components/character_count/character_count_base';
 import { Field } from '#components/shared/field';
 import {
 	BASE_INPUT_STYLES,
 	getFieldStateClasses,
 } from '#components/shared/field_styles';
 import { joinIds } from '#components/shared/join_ids';
-import { getRadiusClass, type Radius } from '#components/shared/radius';
+import { getRadiusClass } from '#components/shared/radius';
 import { resolveNodeLabelledBy } from '#components/shared/resolve_node_labelled_by';
+import { slotAttribute } from '#components/shared/ui_slot';
 import { useControlledLength } from '#components/shared/use_controlled_length';
 import { useFieldIds } from '#components/shared/use_field_ids';
+import { type TextareaDefaults } from '#components/textarea/textarea_defaults';
+import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 
-export interface TextareaProps extends ComponentPropsWithRef<'textarea'> {
+export interface TextareaProps
+	extends ComponentPropsWithRef<'textarea'>, TextareaDefaults {
 	label?: string | ReactNode;
 	description?: string | ReactNode;
 	error?: string;
 	showCharCount?: boolean;
 	minLength?: number;
 	maxLength?: number;
-	/** Corner radius. Absent, it reads the `control` family (`--ms-radius-control`); a step reads `--ms-radius-<step>`. */
-	radius?: Radius;
-	unstyled?: boolean;
-	className?: string;
-	wrapperClassName?: string;
 }
 
-export function Textarea({
-	label,
-	description,
-	error,
-	showCharCount = false,
-	minLength,
-	maxLength,
-	radius,
-	unstyled = false,
-	className,
-	wrapperClassName,
-	value,
-	defaultValue,
-	onChange,
-	id,
-	'aria-describedby': callerDescribedBy,
-	'aria-label': ariaLabel,
-	...props
-}: Readonly<TextareaProps>) {
+export type { TextareaDefaults } from '#components/textarea/textarea_defaults';
+
+export function Textarea(textareaProps: Readonly<TextareaProps>) {
+	const {
+		label,
+		description,
+		error,
+		showCharCount = false,
+		minLength,
+		maxLength,
+		radius,
+		unstyled = false,
+		className,
+		wrapperClassName,
+		value,
+		defaultValue,
+		onChange,
+		id,
+		'aria-describedby': callerDescribedBy,
+		'aria-label': ariaLabel,
+		...props
+	} = useComponentDefaults('Textarea', textareaProps);
 	const { fieldId, errorId, descriptionId, labelId, characterCountId } =
 		useFieldIds(id);
 	const { length, trackLength } = useControlledLength(value, defaultValue);
@@ -68,6 +70,7 @@ export function Textarea({
 			error={error}
 			required={props.required}
 			wrapperClassName={wrapperClassName}
+			slotPrefix="textarea"
 		>
 			<textarea
 				id={fieldId}
@@ -95,9 +98,11 @@ export function Textarea({
 					hasCharCount && characterCountId
 				)}
 				{...props}
+				{...slotAttribute('textarea-field')}
 			/>
 			{hasCharCount && (
-				<CharacterCount
+				<CharacterCountBase
+					slotName="textarea-character-count"
 					id={characterCountId}
 					current={length}
 					min={minLength}

@@ -2,23 +2,24 @@ import clsx from 'clsx';
 import { type ComponentPropsWithRef } from 'react';
 
 import { RadioOptionRow } from '#components/radio_options/radio_option_row';
+import { type RadioOptionsDefaults } from '#components/radio_options/radio_options_defaults';
 import { FieldError } from '#components/shared/field_error';
 import { FIELD_LABEL_TEXT } from '#components/shared/field_styles';
 import { joinIds } from '#components/shared/join_ids';
 import { type ChoiceOption } from '#components/shared/option_card_styles';
-import { type Radius } from '#components/shared/radius';
 import { RequiredMark } from '#components/shared/required_mark';
+import { slotAttribute } from '#components/shared/ui_slot';
 import { useControlledState } from '#components/shared/use_controlled_state';
 import { useFieldIds } from '#components/shared/use_field_ids';
+import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 
 export type RadioOption = ChoiceOption;
 
-export interface RadioOptionsProps extends Omit<
-	ComponentPropsWithRef<'fieldset'>,
-	'onChange'
-> {
+export interface RadioOptionsProps
+	extends
+		Omit<ComponentPropsWithRef<'fieldset'>, 'onChange'>,
+		RadioOptionsDefaults {
 	options: readonly string[] | readonly RadioOption[];
-	orientation?: 'vertical' | 'horizontal';
 	value?: string;
 	defaultValue?: string;
 	onChange?: (value: string) => void;
@@ -26,33 +27,31 @@ export interface RadioOptionsProps extends Omit<
 	label?: string | React.ReactNode;
 	error?: string;
 	required?: boolean;
-	/** Corner radius. Absent, it reads the `panel` family (`--ms-radius-panel`); a step reads `--ms-radius-<step>`. */
-	radius?: Radius;
-	unstyled?: boolean;
-	className?: string;
-	wrapperClassName?: string;
 	id?: string;
 }
 
-export function RadioOptions({
-	options,
-	orientation = 'vertical',
-	value,
-	defaultValue,
-	onChange,
-	name: nameProp,
-	label,
-	error,
-	required,
-	disabled,
-	radius,
-	unstyled = false,
-	className,
-	wrapperClassName,
-	id,
-	'aria-describedby': callerDescribedBy,
-	...props
-}: Readonly<RadioOptionsProps>) {
+export type { RadioOptionsDefaults } from '#components/radio_options/radio_options_defaults';
+
+export function RadioOptions(radioOptionsProps: Readonly<RadioOptionsProps>) {
+	const {
+		options,
+		orientation = 'vertical',
+		value,
+		defaultValue,
+		onChange,
+		name: nameProp,
+		label,
+		error,
+		required,
+		disabled,
+		radius,
+		unstyled = false,
+		className,
+		wrapperClassName,
+		id,
+		'aria-describedby': callerDescribedBy,
+		...props
+	} = useComponentDefaults('RadioOptions', radioOptionsProps);
 	const { fieldId: groupId, errorId } = useFieldIds(id);
 	const name = nameProp ?? groupId;
 
@@ -81,11 +80,15 @@ export function RadioOptions({
 			aria-invalid={error ? true : undefined}
 			aria-describedby={joinIds(callerDescribedBy, error && errorId)}
 			{...props}
+			{...slotAttribute('radio-options')}
 		>
 			{label && (
-				<legend className={clsx(FIELD_LABEL_TEXT, 'ms-mb-2')}>
+				<legend
+					className={clsx(FIELD_LABEL_TEXT, 'ms-mb-2')}
+					{...slotAttribute('radio-options-legend')}
+				>
 					{label}
-					{required && <RequiredMark />}
+					{required && <RequiredMark slot="radio-options-required" />}
 				</legend>
 			)}
 
@@ -95,6 +98,7 @@ export function RadioOptions({
 						? 'ms-flex ms-flex-row ms-gap-2'
 						: 'ms-flex ms-flex-col ms-gap-2'
 				)}
+				{...slotAttribute('radio-options-list')}
 			>
 				{normalizedOptions.map((option, index) => (
 					<RadioOptionRow
@@ -117,7 +121,12 @@ export function RadioOptions({
 				))}
 			</div>
 
-			<FieldError id={errorId} error={error} className="ms-mt-2" />
+			<FieldError
+				id={errorId}
+				error={error}
+				className="ms-mt-2"
+				slot="radio-options-error"
+			/>
 		</fieldset>
 	);
 }

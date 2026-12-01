@@ -8,6 +8,7 @@ import {
 
 import { ACTIVE_OPTION_OUTLINE } from '#components/shared/focus_styles';
 import { getListboxOptionId } from '#components/shared/listbox_option_id';
+import { slotAttribute, type UISlotName } from '#components/shared/ui_slot';
 
 export type ListboxOptionData = {
 	value: string;
@@ -16,6 +17,8 @@ export type ListboxOptionData = {
 
 type ListboxOptionProps = {
 	listboxId: string;
+	/** The slot of the row, named by the combobox that owns the listbox. */
+	slotName: UISlotName;
 	option: ListboxOptionData;
 	index: number;
 	setSize: number;
@@ -88,6 +91,7 @@ function getRowStyle(
  */
 export const ListboxOption = /* @__PURE__ */ memo(function ListboxOption({
 	listboxId,
+	slotName,
 	option,
 	index,
 	setSize,
@@ -125,6 +129,7 @@ export const ListboxOption = /* @__PURE__ */ memo(function ListboxOption({
 				isTruncated
 			)}
 			style={getRowStyle(absoluteTop, marginTop, marginBottom)}
+			{...slotAttribute(slotName)}
 		>
 			{renderContent(option, isSelected, isTruncated)}
 		</li>

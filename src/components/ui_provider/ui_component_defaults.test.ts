@@ -3,13 +3,22 @@ import { describe, expect, expectTypeOf, test } from 'vitest';
 import { type ButtonProps } from '#components/button/button_base';
 import { type ButtonDefaults } from '#components/button/button_defaults';
 import { type CardProps } from '#components/card/card';
+import { type CharacterCountProps } from '#components/character_count/character_count';
+import { type CheckboxProps } from '#components/checkbox/checkbox';
+import { type CheckboxOptionsProps } from '#components/checkbox_options/checkbox_options';
+import { type ComboboxProps } from '#components/combobox/combobox';
 import { type CopyButtonProps } from '#components/copy_button/copy_button';
 import { type IconButtonProps } from '#components/icon_button/icon_button';
 import { type InputProps } from '#components/input/input';
 import { type ConfirmModalProps } from '#components/modal/confirm_modal';
 import { type ModalProps } from '#components/modal/modal';
+import { type MultiComboboxProps } from '#components/multi_combobox/multi_combobox';
+import { type RadioOptionsProps } from '#components/radio_options/radio_options';
+import { type SelectProps } from '#components/select/select';
 import { type SplitButtonProps } from '#components/split_button/split_button';
+import { type SwitchProps } from '#components/switch/switch';
 import { type TabsProps } from '#components/tabs/tabs';
+import { type TextareaProps } from '#components/textarea/textarea';
 import { type TooltipProps } from '#components/tooltip/tooltip';
 import { type UIComponentDefaults } from '#components/ui_provider/ui_component_defaults';
 
@@ -110,6 +119,33 @@ describe('UIComponentDefaults', () => {
 		>();
 		expectTypeOf<CardProps>().toExtend<
 			NonNullable<UIComponentDefaults['Card']>
+		>();
+		expectTypeOf<CharacterCountProps>().toExtend<
+			NonNullable<UIComponentDefaults['CharacterCount']>
+		>();
+		expectTypeOf<CheckboxProps>().toExtend<
+			NonNullable<UIComponentDefaults['Checkbox']>
+		>();
+		expectTypeOf<CheckboxOptionsProps>().toExtend<
+			NonNullable<UIComponentDefaults['CheckboxOptions']>
+		>();
+		expectTypeOf<ComboboxProps>().toExtend<
+			NonNullable<UIComponentDefaults['Combobox']>
+		>();
+		expectTypeOf<MultiComboboxProps>().toExtend<
+			NonNullable<UIComponentDefaults['MultiCombobox']>
+		>();
+		expectTypeOf<RadioOptionsProps>().toExtend<
+			NonNullable<UIComponentDefaults['RadioOptions']>
+		>();
+		expectTypeOf<SelectProps>().toExtend<
+			NonNullable<UIComponentDefaults['Select']>
+		>();
+		expectTypeOf<SwitchProps>().toExtend<
+			NonNullable<UIComponentDefaults['Switch']>
+		>();
+		expectTypeOf<TextareaProps>().toExtend<
+			NonNullable<UIComponentDefaults['Textarea']>
 		>();
 		expectTypeOf<TooltipProps>().toExtend<
 			NonNullable<UIComponentDefaults['Tooltip']>

@@ -6,6 +6,7 @@ import {
 	CONTROL_BORDER,
 	SELECTED_FILL,
 } from '#components/shared/surface_tokens';
+import { slotAttribute } from '#components/shared/ui_slot';
 
 type MultiComboboxCheckboxProps = {
 	isSelected: boolean;
@@ -31,6 +32,7 @@ export function MultiComboboxCheckbox({
 						: clsx(CONTROL_BORDER, CONTROL_BG),
 				]
 			)}
+			{...slotAttribute('multi-combobox-option-checkbox')}
 		>
 			{isSelected && (
 				<svg
@@ -41,6 +43,7 @@ export function MultiComboboxCheckbox({
 					strokeWidth="2.5"
 					strokeLinecap="round"
 					strokeLinejoin="round"
+					{...slotAttribute('multi-combobox-option-check')}
 				>
 					<polyline points="2 6 5 9 10 3" />
 				</svg>
