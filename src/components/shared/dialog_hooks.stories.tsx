@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, within } from 'storybook/test';
+import { expect, waitFor, within } from 'storybook/test';
 
 import { BottomSheet } from '#components/bottom_sheet/bottom_sheet';
 import { Button } from '#components/button/button';
@@ -248,5 +248,191 @@ export const SidePanelFallsBackToItsOwnBorder: Story = {
 	play: async ({ canvasElement }) => {
 		const panel = within(canvasElement).getByRole('complementary');
 		await expect(readStyle(panel, 'border-left-color')).toBe('rgb(3, 2, 1)');
+	},
+};
+
+function SizedModal({
+	size,
+	panelClassName,
+	phoneLayout,
+}: Readonly<{
+	size?: React.ComponentProps<typeof ModalShell>['size'];
+	panelClassName?: string;
+	phoneLayout?: 'sheet';
+}>) {
+	return (
+		<ModalShell
+			isEnded={false}
+			onExitComplete={noop}
+			onDismiss={noop}
+			title="Heading"
+			size={size}
+			panelClassName={panelClassName}
+			phoneLayout={phoneLayout}
+		>
+			Body
+		</ModalShell>
+	);
+}
+
+export const ModalWidthAndHeightHooks: Story = {
+	render: () => <SizedModal size="md" />,
+	play: async ({ canvasElement }) => {
+		const dialog = getPortalScope(canvasElement).getByRole('dialog');
+		await waitForDialogOpen(dialog);
+		await setViewport(DESKTOP_WIDTH, DESKTOP_HEIGHT);
+		await withTokens(
+			{
+				'--ms-modal-width': '300px',
+				'--ms-modal-max-width-md': '333px',
+				'--ms-modal-max-height': '222px',
+			},
+			async () => {
+				await expect(readStyle(dialog, 'width')).toBe('300px');
+				await expect(readStyle(dialog, 'max-width')).toBe('333px');
+				await expect(readStyle(dialog, 'max-height')).toBe('222px');
+			}
+		);
+	},
+};
+
+export const ModalMaxWidthHooksAreOnePerSize: Story = {
+	render: () => <SizedModal size="sm" />,
+	play: async ({ canvasElement }) => {
+		const dialog = getPortalScope(canvasElement).getByRole('dialog');
+		await waitForDialogOpen(dialog);
+		await setViewport(DESKTOP_WIDTH, DESKTOP_HEIGHT);
+		await withTokens({ '--ms-modal-max-width-md': '333px' }, async () => {
+			await expect(readStyle(dialog, 'max-width')).toBe('448px');
+		});
+		await withTokens({ '--ms-modal-max-width-sm': '333px' }, async () => {
+			await expect(readStyle(dialog, 'max-width')).toBe('333px');
+		});
+	},
+};
+
+export const ModalFitContentWidth: Story = {
+	render: () => (
+		<SizedModal size="xl" panelClassName="[--ms-modal-width:fit-content]" />
+	),
+	play: async ({ canvasElement }) => {
+		const dialog = getPortalScope(canvasElement).getByRole('dialog');
+		await waitForDialogOpen(dialog);
+		await setViewport(DESKTOP_WIDTH, DESKTOP_HEIGHT);
+		await expect(dialog.getBoundingClientRect().width).toBeLessThan(
+			DESKTOP_WIDTH / 2
+		);
+	},
+};
+
+export const ModalMaxWidthFollowsALocalContainerToken: Story = {
+	render: () => (
+		<SizedModal size="sm" panelClassName="[--ms-container-md:111px]" />
+	),
+	play: async ({ canvasElement }) => {
+		const dialog = getPortalScope(canvasElement).getByRole('dialog');
+		await waitForDialogOpen(dialog);
+		await expect(readStyle(dialog, 'max-width')).toBe('111px');
+	},
+};
+
+async function expectFillsViewport(
+	dialog: HTMLElement,
+	width: number,
+	height: number
+): Promise<void> {
+	await setViewport(width, height);
+	await waitFor(async () => {
+		const rect = dialog.getBoundingClientRect();
+		await expect(rect.width).toBe(document.documentElement.clientWidth);
+		await expect(rect.height).toBe(window.innerHeight);
+	});
+}
+
+export const ModalFullFillsTheViewport: Story = {
+	render: () => <SizedModal size="full" phoneLayout="sheet" />,
+	play: async ({ canvasElement }) => {
+		const previousWidth = window.innerWidth;
+		const previousHeight = window.innerHeight;
+		const dialog = getPortalScope(canvasElement).getByRole('dialog');
+		await waitForDialogOpen(dialog);
+		try {
+			await withTokens(
+				{ '--ms-modal-width': '300px', '--ms-modal-max-width-xl': '300px' },
+				async () => {
+					await expectFillsViewport(dialog, DESKTOP_WIDTH, DESKTOP_HEIGHT);
+					await expectFillsViewport(dialog, PHONE_WIDTH, PHONE_HEIGHT);
+				}
+			);
+		} finally {
+			await setViewport(previousWidth, previousHeight);
+		}
+	},
+};
+
+function EndedUnstyledModal() {
+	return (
+		<ModalShell
+			isEnded
+			onExitComplete={noop}
+			onDismiss={noop}
+			title="Heading"
+			unstyled
+		>
+			Body
+		</ModalShell>
+	);
+}
+
+export const UnstyledModalKeepsItsExitAnimation: Story = {
+	globals: { motion: 'full' },
+	render: () => <EndedUnstyledModal />,
+	play: async ({ canvasElement }) => {
+		const dialog = getPortalScope(canvasElement).getByRole('dialog', {
+			hidden: true,
+		});
+		await expect(readStyle(dialog, 'opacity')).toBe('0');
+		await expect(readStyle(dialog, 'scale')).not.toBe('none');
+	},
+};
+
+export const UnstyledModalKeepsItsReducedMotionHandling: Story = {
+	globals: { motion: 'reduced' },
+	render: () => <EndedUnstyledModal />,
+	play: async ({ canvasElement }) => {
+		const dialog = getPortalScope(canvasElement).getByRole('dialog', {
+			hidden: true,
+		});
+		await expect(['none', '1']).toContain(readStyle(dialog, 'scale'));
+		await expect(['none', '0px']).toContain(
+			readStyle(dialog, 'translate').split(' ').at(-1) ?? 'none'
+		);
+	},
+};
+
+export const ModalSheetKeepsItsWidth: Story = {
+	render: () => <SizedModal phoneLayout="sheet" />,
+	play: async ({ canvasElement }) => {
+		const previousWidth = window.innerWidth;
+		const previousHeight = window.innerHeight;
+		const dialog = getPortalScope(canvasElement).getByRole('dialog');
+		await waitForDialogOpen(dialog);
+		try {
+			await setViewport(DESKTOP_WIDTH, DESKTOP_HEIGHT);
+			await expect(readStyle(dialog, 'width')).toBe('512px');
+			await setViewport(PHONE_WIDTH, PHONE_HEIGHT);
+			await waitFor(() =>
+				expect(dialog.getBoundingClientRect().width).toBe(
+					document.documentElement.clientWidth
+				)
+			);
+			await withTokens({ '--ms-modal-width': '300px' }, () =>
+				expect(dialog.getBoundingClientRect().width).toBe(
+					document.documentElement.clientWidth
+				)
+			);
+		} finally {
+			await setViewport(previousWidth, previousHeight);
+		}
 	},
 };

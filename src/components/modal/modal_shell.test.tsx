@@ -869,8 +869,7 @@ describe('ModalShell unstyled and styling hooks', () => {
 		expect(dialog).not.toHaveClass(
 			'ms-bg-surface',
 			'ms-shadow-dialog',
-			'ms-rounded-xl',
-			'ms-transition-all'
+			'ms-rounded-xl'
 		);
 		expect(backdrop).not.toHaveClass('ms-bg-backdrop', 'ms-backdrop-overlay');
 		expect(dialog.className).not.toContain('ms-dialog-');
@@ -890,7 +889,8 @@ describe('ModalShell unstyled and styling hooks', () => {
 			'ms-modal-max-height',
 			'ms-overflow-hidden',
 			'focus:ms-outline-none',
-			'ms-max-w-2xl'
+			'ms-modal-width',
+			'ms-modal-max-width-lg'
 		);
 		expect(backdrop).toHaveClass('ms-fixed', 'ms-inset-0');
 		expect(dialog.parentElement).toHaveClass(
@@ -987,12 +987,17 @@ describe('ModalShell unstyled and styling hooks', () => {
 		trigger.remove();
 	});
 
-	test('should drop the wrapper transition but keep its visibility when unstyled', async () => {
+	test('should keep the wrapper fade when unstyled', async () => {
 		const { dialog } = renderShell({ unstyled: true });
-		expect(dialog.parentElement).not.toHaveClass('ms-transition-opacity');
+		expect(dialog.parentElement).toHaveClass('ms-transition-opacity');
 		await waitFor(() =>
 			expect(dialog.parentElement).toHaveClass('ms-opacity-100')
 		);
+	});
+
+	test('should keep the panel transition and its reduced-motion closed state when unstyled and ended', () => {
+		const { dialog } = renderShell({ unstyled: true, isEnded: true });
+		expect(dialog).toHaveClass('ms-transition-all', 'ms-modal-panel-closed');
 	});
 
 	test('should keep the wrapper transition by default', () => {
@@ -1085,17 +1090,30 @@ describe('ModalShell phoneLayout', () => {
 		expect(dialog).not.toHaveClass('ms-modal-panel-closed');
 	});
 
-	test('should keep the sheet position but drop radius and slide when sheet is unstyled', () => {
+	test('should keep the sheet position and slide but drop the radius when sheet is unstyled', () => {
 		const { dialog } = renderShell({
 			phoneLayout: 'sheet',
 			unstyled: true,
 			isEnded: true,
 		});
-		expect(dialog).toHaveClass('ms-modal-sheet-panel');
+		expect(dialog).toHaveClass('ms-modal-sheet-panel', 'ms-modal-sheet-closed');
+		expect(dialog).not.toHaveClass('ms-modal-sheet-radius-xl');
+	});
+
+	test('should fill the viewport and ignore the sheet layout when the size is full', () => {
+		const { dialog, backdrop } = renderShell({
+			size: 'full',
+			phoneLayout: 'sheet',
+		});
+		expect(backdrop).toHaveClass('ms-modal-backdrop-full');
+		expect(backdrop).not.toHaveClass('ms-modal-sheet-backdrop');
+		expect(dialog).toHaveClass('ms-w-full', 'ms-h-full', 'ms-max-w-none');
 		expect(dialog).not.toHaveClass(
-			'ms-modal-sheet-radius-xl',
-			'ms-modal-sheet-closed'
+			'ms-modal-width',
+			'ms-modal-max-height',
+			'ms-modal-sheet-panel'
 		);
+		expect(dialog).not.toHaveAttribute('data-phone-layout');
 	});
 
 	test('should apply the fixed sheet height when height is fixed', () => {

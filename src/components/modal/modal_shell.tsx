@@ -6,9 +6,10 @@ import { ModalFooterSlot } from '#components/modal/modal_footer_slot';
 import { ModalFooterSlotContext } from '#components/modal/modal_footer_slot_context';
 import { ModalHeader } from '#components/modal/modal_header';
 import {
+	getModalSizeClasses,
 	MODAL_SHEET_RADIUS_CLASSES,
-	MODAL_SHEET_SIZE_CLASSES,
 } from '#components/modal/modal_sheet_classes';
+import type { ModalSize } from '#components/modal/modal_size';
 import { useKeyboardScrollRegion } from '#components/modal/use_keyboard_scroll_region';
 import { useModalDialog } from '#components/modal/use_modal_dialog';
 import {
@@ -27,7 +28,7 @@ import { mergeRefs } from '#lib/merge_refs';
 const MODAL_UNNAMED_GUIDANCE =
 	'a dialog needs an accessible name. Provide a non-empty `title` or `aria-label` prop.';
 
-export type ModalSize = 'sm' | 'md' | 'lg' | 'xl';
+export type { ModalSize } from '#components/modal/modal_size';
 
 export type ModalHeight = 'auto' | 'fixed';
 
@@ -43,18 +44,19 @@ interface ModalShellProps {
 	title?: ReactNode;
 	children: ReactNode;
 	footer?: ReactNode;
+	/** Width of the dialog: `sm`, `md`, `lg` and `xl` read `--ms-modal-max-width-<size>` and `--ms-modal-width`; `full` fills the viewport minus the safe areas, on phones too (a `phoneLayout` of `sheet` has no effect with it), ignoring those hooks and `--ms-modal-max-height`. */
 	size?: ModalSize;
 	/** `auto` sizes the dialog to its content up to the viewport; `fixed` gives it a stable height and leaves scrolling to the content, so a child with `flex-1 min-h-0 overflow-y-auto` scrolls on its own between the pinned header and footer. */
 	height?: ModalHeight;
-	/** `sheet` turns the dialog into a bottom sheet below the `sm` breakpoint (full width, flush with the bottom edge, only the top corners rounded, at most 85svh tall, bottom padding clearing the safe area, sliding up on open and down on close; plain fade under reduced motion). From `sm` up it renders as `center`. With `height="fixed"` the sheet is 85svh tall on phones. `unstyled` keeps the sheet position and size but drops radius and the slide. */
+	/** `sheet` turns the dialog into a bottom sheet below the `sm` breakpoint (full width, flush with the bottom edge, only the top corners rounded, at most 85svh tall, bottom padding clearing the safe area, sliding up on open and down on close; plain fade under reduced motion). From `sm` up it renders as `center`. With `height="fixed"` the sheet is 85svh tall on phones. `unstyled` keeps the sheet position, size and slide but drops the radius. */
 	phoneLayout?: ModalPhoneLayout;
 	radius?: Radius;
 	className?: string;
-	/** Applied to the `role=dialog` element. A `transform`, `filter` or `backdrop-filter` on the open panel makes it the containing block of `position: fixed` descendants, so Menus opened inside it get clipped. Keep these off the open state. Carries `data-state="open"` or `"closed"`, so `data-[state=closed]:` variants can animate it. Put your own transitions behind `motion-reduce:` variants, since `unstyled` drops the library's reduced-motion handling along with its animations. */
+	/** Applied to the `role=dialog` element. A `transform`, `filter` or `backdrop-filter` on the open panel makes it the containing block of `position: fixed` descendants, so Menus opened inside it get clipped. Keep these off the open state. Carries `data-state="open"` or `"closed"`, so `data-[state=closed]:` variants can animate it. */
 	panelClassName?: string;
 	/** Applied to the backdrop element, which carries the click-to-dismiss. */
 	backdropClassName?: string;
-	/** Strips the library's visual styling (background, shadow, radius, transitions, backdrop tint, header and content typography and padding), keeping layout, sizing, scrolling and behaviour. `radius` is ignored. The close button keeps a 24px minimum target size. */
+	/** Strips the library's visual styling (background, border, shadow, radius, backdrop tint, header and content typography and padding), keeping layout, sizing, scrolling, behaviour and the open and close animation, reduced-motion handling included (the fade of the backdrop, the scale or slide of the panel). `radius` is ignored. The close button keeps a 24px minimum target size. */
 	unstyled?: boolean;
 	dismissible?: boolean;
 	closeLabel?: string;
@@ -66,12 +68,15 @@ interface ModalShellProps {
 	'aria-label'?: string;
 }
 
-const SIZE_CLASSES = {
-	sm: 'ms-max-w-md',
-	md: 'ms-max-w-lg',
-	lg: 'ms-max-w-2xl',
-	xl: 'ms-max-w-4xl',
-} as const;
+function getBackdropLayoutClasses(isSheet: boolean, isFull: boolean): string {
+	if (isFull) return 'ms-items-stretch ms-modal-backdrop-full';
+	if (isSheet) return 'ms-modal-sheet-backdrop';
+	return 'ms-items-start ms-modal-backdrop-padding';
+}
+
+function getClosedClasses(isSheet: boolean): string {
+	return isSheet ? 'ms-modal-sheet-closed' : 'ms-modal-panel-closed';
+}
 
 const HEIGHT_CLASSES = {
 	auto: '',
@@ -141,7 +146,8 @@ export function ModalShell({
 		[contentRef, scrollRegionRef]
 	);
 	const isAutoHeight = height === 'auto';
-	const isSheet = phoneLayout === 'sheet';
+	const isFull = size === 'full';
+	const isSheet = phoneLayout === 'sheet' && !isFull;
 
 	const hasDescribedByContent = role === 'alertdialog' && Boolean(children);
 
@@ -150,10 +156,8 @@ export function ModalShell({
 			ref={rootRef}
 			className={clsx(
 				'ms-fixed ms-inset-0 ms-z-50 ms-flex ms-justify-center',
-				isSheet
-					? 'ms-modal-sheet-backdrop'
-					: 'ms-items-start ms-modal-backdrop-padding',
-				!unstyled && 'ms-transition-opacity ms-duration-normal ms-ease-out',
+				getBackdropLayoutClasses(isSheet, isFull),
+				'ms-transition-opacity ms-duration-normal ms-ease-out',
 				isVisible ? 'ms-opacity-100' : 'ms-opacity-0'
 			)}
 			onClick={handleBackdropClick}
@@ -183,13 +187,16 @@ export function ModalShell({
 				inert={isEnded}
 				data-phone-layout={isSheet ? 'sheet' : undefined}
 				className={clsx(
-					'ms-relative ms-w-full',
-					isSheet ? MODAL_SHEET_SIZE_CLASSES[size] : SIZE_CLASSES[size],
-					HEIGHT_CLASSES[height],
+					'ms-relative',
+					getModalSizeClasses(size, isSheet),
+					!isFull && HEIGHT_CLASSES[height],
 					isSheet && 'ms-modal-sheet-panel',
 					isSheet && height === 'fixed' && 'ms-modal-sheet-height-fixed',
-					'ms-modal-max-height ms-overflow-hidden ms-flex ms-flex-col',
+					!isFull && 'ms-modal-max-height',
+					'ms-overflow-hidden ms-flex ms-flex-col',
 					'focus:ms-outline-none',
+					'ms-transition-all ms-duration-normal ms-ease-out',
+					isVisible ? 'ms-opacity-100' : getClosedClasses(isSheet),
 					!unstyled && [
 						'ms-scheme ms-font-base',
 						DIALOG_BG,
@@ -200,12 +207,6 @@ export function ModalShell({
 						isSheet
 							? MODAL_SHEET_RADIUS_CLASSES[radius ?? 'family']
 							: getRadiusClass(radius, 'dialog'),
-						'ms-transition-all ms-duration-normal ms-ease-out',
-						isVisible
-							? 'ms-opacity-100'
-							: isSheet
-								? 'ms-modal-sheet-closed'
-								: 'ms-modal-panel-closed',
 					],
 					panelClassName
 				)}

@@ -103,10 +103,14 @@ export const LIBRARY_SHORTCUTS: Readonly<Record<string, string>> = {
 		'ms-h-[calc(100vh_-_calc(var(--ms-spacing)_*_16)_-_env(safe-area-inset-top)_-_env(safe-area-inset-bottom))] sm:ms-h-[min(calc(var(--ms-spacing)_*_160),calc(100vh_-_calc(var(--ms-spacing)_*_40)_-_env(safe-area-inset-top)_-_env(safe-area-inset-bottom)))]',
 	'ms-modal-sheet-backdrop':
 		'ms-items-end ms-p-0 sm:ms-items-start sm:ms-pl-[calc(calc(var(--ms-spacing)_*_2)_+_env(safe-area-inset-left))] sm:ms-pr-[calc(calc(var(--ms-spacing)_*_2)_+_env(safe-area-inset-right))] sm:ms-pt-[calc(calc(var(--ms-spacing)_*_12)_+_env(safe-area-inset-top))] sm:ms-pb-[calc(calc(var(--ms-spacing)_*_12)_+_env(safe-area-inset-bottom))] lg:ms-pt-[calc(calc(var(--ms-spacing)_*_20)_+_env(safe-area-inset-top))] lg:ms-pb-[calc(calc(var(--ms-spacing)_*_20)_+_env(safe-area-inset-bottom))]',
-	'ms-modal-sheet-size-sm': 'ms-max-w-none sm:ms-max-w-md',
-	'ms-modal-sheet-size-md': 'ms-max-w-none sm:ms-max-w-lg',
-	'ms-modal-sheet-size-lg': 'ms-max-w-none sm:ms-max-w-2xl',
-	'ms-modal-sheet-size-xl': 'ms-max-w-none sm:ms-max-w-4xl',
+	'ms-modal-sheet-size-sm':
+		'ms-modal-width ms-max-w-none sm:ms-modal-max-width-sm',
+	'ms-modal-sheet-size-md':
+		'ms-modal-width ms-max-w-none sm:ms-modal-max-width-md',
+	'ms-modal-sheet-size-lg':
+		'ms-modal-width ms-max-w-none sm:ms-modal-max-width-lg',
+	'ms-modal-sheet-size-xl':
+		'ms-modal-width ms-max-w-none sm:ms-modal-max-width-xl',
 	'ms-modal-sheet-radius-none': 'ms-rounded-none',
 	'ms-modal-sheet-radius-sm':
 		'ms-rounded-t-sm ms-rounded-b-none sm:ms-rounded-sm',
@@ -123,12 +127,14 @@ export const LIBRARY_SHORTCUTS: Readonly<Record<string, string>> = {
 	'ms-modal-sheet-border':
 		'ms-dialog-border max-sm:ms-[border-right-width:0] max-sm:ms-[border-bottom-width:0] max-sm:ms-[border-left-width:0]',
 	'ms-modal-sheet-panel':
-		'max-sm:ms-max-h-[85svh] max-sm:ms-pb-[env(safe-area-inset-bottom)]',
+		'max-sm:ms-w-full max-sm:ms-max-h-[85svh] max-sm:ms-pb-[env(safe-area-inset-bottom)]',
 	'ms-modal-sheet-height-fixed': 'max-sm:ms-h-[85svh]',
 	'ms-modal-sheet-closed':
 		'ms-opacity-0 ms-scale-enter ms-enter-offset-y max-sm:ms-scale-100 max-sm:motion-safe:ms-translate-y-full motion-reduce:ms-scale-100 motion-reduce:ms-translate-y-0',
 	'ms-modal-max-height':
-		'ms-max-h-[calc(100vh_-_calc(var(--ms-spacing)_*_16)_-_env(safe-area-inset-top)_-_env(safe-area-inset-bottom))] sm:ms-max-h-[calc(100vh_-_calc(var(--ms-spacing)_*_40)_-_env(safe-area-inset-top)_-_env(safe-area-inset-bottom))]',
+		'ms-modal-max-height-phone sm:ms-modal-max-height-wide',
+	'ms-modal-backdrop-full':
+		'ms-pt-[env(safe-area-inset-top)] ms-pr-[env(safe-area-inset-right)] ms-pb-[env(safe-area-inset-bottom)] ms-pl-[env(safe-area-inset-left)]',
 	'ms-side-panel-transition':
 		'ms-transition-transform ms-duration-normal ms-ease-out motion-reduce:ms-transition-none',
 	...buildSidePanelShortcuts('lg'),

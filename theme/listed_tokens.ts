@@ -118,6 +118,55 @@ const LISTED_TOKEN_DEFINITIONS: readonly ListedTokenDefinition[] = [
 		description: 'Colour of the line above the footer of a dialog.',
 	},
 	{
+		name: '--ms-modal-width',
+		kind: 'hook',
+		component: 'Modal and ConfirmModal',
+		fallback: '100%',
+		description:
+			'Width of the dialog panel, up to the max width of its size. `fit-content` sizes it to its content. The size `full` ignores it.',
+	},
+	{
+		name: '--ms-modal-max-width-sm',
+		kind: 'hook',
+		component: 'Modal and ConfirmModal',
+		fallback: 'var(--ms-container-md)',
+		description:
+			'Largest width of a Modal of size sm (one hook per size, so a single value on :root cannot flatten them). The size `full` ignores it.',
+	},
+	{
+		name: '--ms-modal-max-width-md',
+		kind: 'hook',
+		component: 'Modal and ConfirmModal',
+		fallback: 'var(--ms-container-lg)',
+		description:
+			'Largest width of a Modal of size md (one hook per size, so a single value on :root cannot flatten them). The size `full` ignores it.',
+	},
+	{
+		name: '--ms-modal-max-width-lg',
+		kind: 'hook',
+		component: 'Modal and ConfirmModal',
+		fallback: 'var(--ms-container-2xl)',
+		description:
+			'Largest width of a Modal of size lg (one hook per size, so a single value on :root cannot flatten them). The size `full` ignores it.',
+	},
+	{
+		name: '--ms-modal-max-width-xl',
+		kind: 'hook',
+		component: 'Modal and ConfirmModal',
+		fallback: 'var(--ms-container-4xl)',
+		description:
+			'Largest width of a Modal of size xl (one hook per size, so a single value on :root cannot flatten them). The size `full` ignores it.',
+	},
+	{
+		name: '--ms-modal-max-height',
+		kind: 'hook',
+		component: 'Modal and ConfirmModal',
+		fallback:
+			'calc(100vh - calc(var(--ms-spacing) * 16) - env(safe-area-inset-top) - env(safe-area-inset-bottom))',
+		description:
+			'Largest height of the dialog panel. Without it, the viewport minus 16 steps and the safe areas below the sm breakpoint, minus 40 steps from it. The size `full` ignores it.',
+	},
+	{
 		name: '--ms-keyboard-inset',
 		kind: 'runtime',
 		component: 'BottomSheet',

@@ -22,6 +22,8 @@ type HookRuleDefinition = readonly [
 const SIDE_PANEL_BORDER_WIDTH = 'var(--ms-border-width)';
 const SIDE_PANEL_BORDER_COLOR = 'var(--ms-color-border)';
 const UNTITLED_MODAL_PADDING_TOP = 'calc(var(--ms-spacing) * 6)';
+const MODAL_MAX_HEIGHT_FROM_SM =
+	'calc(100vh - calc(var(--ms-spacing) * 40) - env(safe-area-inset-top) - env(safe-area-inset-bottom))';
 
 const HOOK_RULE_DEFINITIONS: readonly HookRuleDefinition[] = [
 	['ms-dialog-bg', [['background-color', '--ms-dialog-bg']]],
@@ -86,6 +88,16 @@ const HOOK_RULE_DEFINITIONS: readonly HookRuleDefinition[] = [
 			['padding-block', '--ms-dialog-footer-padding-y'],
 			['border-color', '--ms-dialog-footer-border-color'],
 		],
+	],
+	['ms-modal-width', [['width', '--ms-modal-width']]],
+	['ms-modal-max-width-sm', [['max-width', '--ms-modal-max-width-sm']]],
+	['ms-modal-max-width-md', [['max-width', '--ms-modal-max-width-md']]],
+	['ms-modal-max-width-lg', [['max-width', '--ms-modal-max-width-lg']]],
+	['ms-modal-max-width-xl', [['max-width', '--ms-modal-max-width-xl']]],
+	['ms-modal-max-height-phone', [['max-height', '--ms-modal-max-height']]],
+	[
+		'ms-modal-max-height-wide',
+		[['max-height', '--ms-modal-max-height', MODAL_MAX_HEIGHT_FROM_SM]],
 	],
 ];
 
