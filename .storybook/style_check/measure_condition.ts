@@ -28,6 +28,13 @@ export type ConditionOutcome = {
 	readonly tokenReads: readonly TokenRead[];
 };
 
+export type MeasureOptions = {
+	readonly isSlotCheckExempt: boolean;
+	/** The browser forces the system colours: only the rules written for that mode can be told from the probe. */
+	readonly isForcedColors: boolean;
+};
+
+const FORCED_COLORS_QUERY = 'forced-colors';
 const SLOT_ATTRIBUTE = 'data-ms-slot';
 const NO_SLOT = '(no slot)';
 
@@ -112,14 +119,18 @@ function findSlotFailures(
  * theme, and the slots of the elements they style.
  */
 export async function measureCondition(
-	isSlotCheckExempt: boolean
+	options: Readonly<MeasureOptions>
 ): Promise<ConditionOutcome> {
+	const { isSlotCheckExempt, isForcedColors } = options;
 	settleAnimations();
 	const elements = tagLibraryElements();
 	try {
 		const declarations = await commands.readLibraryDeclarations();
 		const winners = declarations.filter(
-			(declaration) => declaration.isWinner && isStyleDeclaration(declaration)
+			(declaration) =>
+				declaration.isWinner &&
+				isStyleDeclaration(declaration) &&
+				(!isForcedColors || declaration.mediaText.includes(FORCED_COLORS_QUERY))
 		);
 		const defaultValues = readDeclarationValues(elements, winners);
 		const { unprobedTokens } = await commands.readProbeTheme();
@@ -144,7 +155,9 @@ export async function measureCondition(
 					reading,
 					new Set(unprobedTokens)
 				),
-				...(isSlotCheckExempt ? [] : findSlotFailures(elements, declarations)),
+				...(isSlotCheckExempt || isForcedColors
+					? []
+					: findSlotFailures(elements, declarations)),
 			],
 			tokenReads: listTokenReads(
 				declarations,

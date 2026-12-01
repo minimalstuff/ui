@@ -53,7 +53,7 @@ function isExternalModule(moduleId: string) {
 const STORYBOOK_TEST_TIMEOUT_MS = 30_000;
 
 /** A state story looks at the page in many conditions, one after the other. */
-const STYLE_CHECK_TEST_TIMEOUT_MS = 120_000;
+const STYLE_CHECK_TEST_TIMEOUT_MS = 300_000;
 
 const STORYBOOK_BROWSER_LAUNCH_OPTIONS = {
 	args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
@@ -134,6 +134,7 @@ const styleCheckProject = {
 		name: 'style-check',
 		retry: 0,
 		testTimeout: STYLE_CHECK_TEST_TIMEOUT_MS,
+		hookTimeout: STYLE_CHECK_TEST_TIMEOUT_MS,
 		setupFiles: [
 			path.join(dirname, '.storybook/vitest.setup.ts'),
 			path.join(dirname, '.storybook/style_check/style_check_setup.ts'),

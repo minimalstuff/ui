@@ -10,9 +10,23 @@ import type { ForcedState } from '#node-scripts/style_snapshot_types.ts';
 const ALL_ELEMENTS_SELECTOR = '*';
 
 const forcedNodeIdsBySession = new WeakMap<CDPSession, number[]>();
+const forcedDocumentNodeIdBySession = new WeakMap<CDPSession, number>();
+
+/**
+ * The node id of the story document while a pseudo-class is forced, or
+ * `undefined`. `DOM.getDocument` discards every node id the session handed out
+ * and the browser drops the forced pseudo-classes with them, so whoever reads
+ * the document in that state has to reuse this id instead of asking again.
+ */
+export function readForcedDocumentNodeId(
+	session: CDPSession
+): number | undefined {
+	return forcedDocumentNodeIdBySession.get(session);
+}
 
 async function listStoryElementNodeIds(session: CDPSession): Promise<number[]> {
 	const testerDocument = await readTesterDocument(session);
+	forcedDocumentNodeIdBySession.set(session, testerDocument.nodeId);
 	const { nodeIds } = await session.send('DOM.querySelectorAll', {
 		nodeId: testerDocument.nodeId,
 		selector: ALL_ELEMENTS_SELECTOR,
@@ -69,5 +83,6 @@ export async function clearPseudoStatesOnStory(
 	const forcedNodeIds = forcedNodeIdsBySession.get(session);
 	if (!forcedNodeIds) return;
 	forcedNodeIdsBySession.delete(session);
+	forcedDocumentNodeIdBySession.delete(session);
 	await setForcedPseudoClasses(session, forcedNodeIds, []);
 }

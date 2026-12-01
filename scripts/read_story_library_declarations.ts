@@ -10,6 +10,7 @@ import {
 	StoryCdpSessionError,
 	type CdpDomNode,
 } from '#node-scripts/story_cdp_session.ts';
+import { readForcedDocumentNodeId } from '#node-scripts/story_pseudo_state_session.ts';
 import {
 	CHECK_ID_ATTRIBUTE,
 	type LibraryDeclaration,
@@ -30,6 +31,42 @@ function collectCheckedNodes(
 	if (node.contentDocument) {
 		collectCheckedNodes(node.contentDocument, nodeIdByCheckId);
 	}
+}
+
+async function listCheckedNodesInForcedDocument(
+	session: CDPSession,
+	documentNodeId: number
+): Promise<Map<number, number>> {
+	const { nodeIds } = await session.send('DOM.querySelectorAll', {
+		nodeId: documentNodeId,
+		selector: `[${CHECK_ID_ATTRIBUTE}]`,
+	});
+	const entries = await Promise.all(
+		nodeIds.map(async (nodeId) => {
+			const { attributes } = await session.send('DOM.getAttributes', {
+				nodeId,
+			});
+			const checkId = readAttribute(
+				{ nodeId, nodeName: '', attributes },
+				CHECK_ID_ATTRIBUTE
+			);
+			return [Number(checkId), nodeId] as const;
+		})
+	);
+	return new Map(entries);
+}
+
+/** The tagged elements, by check id. While a pseudo-class is forced the document is not read again: that would drop the forced state. */
+async function listCheckedNodes(
+	session: CDPSession
+): Promise<Map<number, number>> {
+	const forcedDocumentNodeId = readForcedDocumentNodeId(session);
+	if (forcedDocumentNodeId !== undefined) {
+		return listCheckedNodesInForcedDocument(session, forcedDocumentNodeId);
+	}
+	const nodeIdByCheckId = new Map<number, number>();
+	collectCheckedNodes(await readTesterDocument(session), nodeIdByCheckId);
+	return nodeIdByCheckId;
 }
 
 async function readMatchedStyles(
@@ -78,8 +115,7 @@ export async function readStoryLibraryDeclarations(
 			'The library stylesheet is not in the page: run with MS_STORY_CSS=dist after a library build'
 		);
 	}
-	const nodeIdByCheckId = new Map<number, number>();
-	collectCheckedNodes(await readTesterDocument(session), nodeIdByCheckId);
+	const nodeIdByCheckId = await listCheckedNodes(session);
 	const checkedNodes = Array.from(nodeIdByCheckId);
 	const batches = Array.from(
 		{ length: Math.ceil(checkedNodes.length / MATCH_BATCH_SIZE) },

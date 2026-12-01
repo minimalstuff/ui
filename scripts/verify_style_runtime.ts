@@ -80,9 +80,9 @@ async function checkRun(
 		reports.flatMap(({ tokenReads }) => tokenReads),
 		TOKEN_MANIFEST
 	);
+	if (!isCompleteRun) return problems;
 	await mkdir(path.dirname(tokenMapPath), { recursive: true });
 	await writeFile(tokenMapPath, `${JSON.stringify(tokenMap, null, '\t')}\n`);
-	if (!isCompleteRun) return problems;
 
 	const css = await readFile(STYLESHEET_PATH, 'utf8');
 	const { uncovered, staleReports } = findUncoveredRules(
@@ -115,7 +115,7 @@ async function run(): Promise<number> {
 		filters.length === 0
 	);
 	problems.forEach((problem) => console.error(problem));
-	console.log(`Token map written to ${tokenMapPath}`);
+	if (filters.length === 0) console.log(`Token map written to ${tokenMapPath}`);
 	return status === 0 && problems.length === 0 ? 0 : 1;
 }
 

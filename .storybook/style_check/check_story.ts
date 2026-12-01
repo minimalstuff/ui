@@ -29,7 +29,10 @@ async function measureInCondition(
 ) {
 	await applyCondition(condition, viewport);
 	try {
-		return await measureCondition(isSlotCheckExempt);
+		return await measureCondition({
+			isSlotCheckExempt,
+			isForcedColors: condition.media.forcedColors === 'active',
+		});
 	} finally {
 		await clearCondition(viewport);
 	}
