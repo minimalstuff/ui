@@ -6,6 +6,8 @@ import { type IconButtonTooltip } from '#components/icon_button/icon_button_tool
 import { IconButtonWithTooltip } from '#components/icon_button/icon_button_with_tooltip';
 import { type ButtonVariant } from '#components/shared/button_styles';
 import { type Radius } from '#components/shared/radius';
+import { type ThemeToggleDefaults } from '#components/theme_toggle/theme_toggle_defaults';
+import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 import { useLabels } from '#components/ui_provider/use_labels';
 import { useIsClient } from '#hooks/use_is_client/use_is_client';
 import { isWebKitGtk } from '#lib/is_webkit_gtk';
@@ -41,7 +43,7 @@ function resolveIconButtonStyle(
 	return { radius, variant };
 }
 
-export interface ThemeToggleProps {
+export interface ThemeToggleProps extends ThemeToggleDefaults {
 	/**
 	 * Animate the theme change with the View Transition API.
 	 * Defaults to automatic: enabled, except on WebKitGTK where
@@ -51,18 +53,11 @@ export interface ThemeToggleProps {
 	isTransitionEnabled?: boolean;
 	transitionDuration?: number;
 	transitionEasing?: string;
-	size?: 'sm' | 'md' | 'lg';
-	/** Corner radius. Absent, it reads the `control` family (`--ms-radius-control`); a step reads `--ms-radius-<step>`. */
-	radius?: Radius;
-	variant?: ButtonVariant;
-	/**
-	 * Strips the library's styling, including the icon colours. `variant` and
-	 * `radius` are ignored when it is set. The view transition still runs.
-	 */
-	unstyled?: boolean;
 	getAriaLabel?: (theme: Theme) => string;
 	tooltip?: IconButtonTooltip;
 }
+
+export type { ThemeToggleDefaults } from '#components/theme_toggle/theme_toggle_defaults';
 
 function resolveIconClass(
 	theme: Theme,
@@ -77,17 +72,19 @@ function resolveIconClass(
 	return isClient ? THEME_ICON_CLASSES[theme] : FALLBACK_ICON_CLASS;
 }
 
-export function ThemeToggle({
-	isTransitionEnabled,
-	transitionDuration,
-	transitionEasing,
-	size = 'md',
-	unstyled = false,
-	radius,
-	variant,
-	getAriaLabel,
-	tooltip,
-}: Readonly<ThemeToggleProps>) {
+export function ThemeToggle(themeToggleProps: Readonly<ThemeToggleProps>) {
+	const {
+		isTransitionEnabled,
+		transitionDuration,
+		transitionEasing,
+		size = 'md',
+		unstyled = false,
+		radius,
+		variant,
+		className,
+		getAriaLabel,
+		tooltip,
+	} = useComponentDefaults('ThemeToggle', themeToggleProps);
 	const theme = useThemeStore((state) => state.theme);
 	const setTheme = useThemeStore((state) => state.setTheme);
 	const labels = useLabels();
@@ -130,6 +127,8 @@ export function ThemeToggle({
 			aria-label={(getAriaLabel ?? labels.currentTheme)(theme)}
 			size={size}
 			{...styleProps}
+			className={className}
+			slotName="theme-toggle"
 			tooltip={tooltip}
 			onClick={() => {
 				void toggleTheme();

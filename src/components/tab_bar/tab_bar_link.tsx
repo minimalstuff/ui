@@ -2,7 +2,10 @@ import clsx from 'clsx';
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 
 import { ACTIVE_ITEM_FOCUS_OUTLINE } from '#components/shared/focus_styles';
-import { getRadiusClass, type Radius } from '#components/shared/radius';
+import { getRadiusClass } from '#components/shared/radius';
+import { slotAttribute } from '#components/shared/ui_slot';
+import { type TabBarLinkDefaults } from '#components/tab_bar/tab_bar_link_defaults';
+import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 
 const LINK_LAYOUT_CLASSES =
 	'ms-group ms-flex ms-min-w-0 ms-flex-1 ms-flex-col ms-items-center ms-justify-center ms-gap-1 ms-text-center';
@@ -28,11 +31,9 @@ export type TabBarLinkProps = Omit<ComponentPropsWithRef<'a'>, 'children'> & {
 	icon: string;
 	/** The short label. It wraps onto a second line instead of being cut off. */
 	children: ReactNode;
-	/** Corners of the pill behind the icon. Absent, it reads the `pill` family (`--ms-radius-pill`). */
-	radius?: Radius;
-	/** Strips colours, pill and typography, keeping the column layout and the icon size. */
-	unstyled?: boolean;
-};
+} & TabBarLinkDefaults;
+
+export type { TabBarLinkDefaults } from '#components/tab_bar/tab_bar_link_defaults';
 
 /**
  * One destination of a `TabBar`: a list item holding a link, with an icon in a
@@ -49,7 +50,10 @@ export function TabBarLink(tabBarLinkProps: Readonly<TabBarLinkProps>) {
 		unstyled = false,
 		className,
 		...rest
-	} = tabBarLinkProps;
+	} = useComponentDefaults<typeof tabBarLinkProps>(
+		'TabBarLink',
+		tabBarLinkProps
+	);
 
 	return (
 		<li className="ms-flex ms-min-w-0">
@@ -60,14 +64,20 @@ export function TabBarLink(tabBarLinkProps: Readonly<TabBarLinkProps>) {
 					!unstyled && LINK_STYLE_CLASSES,
 					className
 				)}
+				{...slotAttribute('tab-bar-link')}
 			>
 				<span
 					className={clsx(
 						PILL_LAYOUT_CLASSES,
 						!unstyled && [PILL_STYLE_CLASSES, getRadiusClass(radius, 'pill')]
 					)}
+					{...slotAttribute('tab-bar-link-pill')}
 				>
-					<span className={clsx(icon, 'ms-h-6 ms-w-6')} aria-hidden="true" />
+					<span
+						className={clsx(icon, 'ms-h-6 ms-w-6')}
+						aria-hidden="true"
+						{...slotAttribute('tab-bar-link-icon')}
+					/>
 				</span>
 				<span className="ms-min-w-0 ms-[overflow-wrap:anywhere]">
 					{children}

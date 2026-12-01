@@ -1,5 +1,9 @@
 export { Alert, type AlertProps, type AlertTone } from './alert/alert';
-export { AppBar, type AppBarProps } from './app_bar/app_bar';
+export {
+	AppBar,
+	type AppBarDefaults,
+	type AppBarProps,
+} from './app_bar/app_bar';
 export {
 	Avatar,
 	type AvatarColor,
@@ -177,8 +181,16 @@ export {
 } from './split_button/split_button';
 export { Spinner, type SpinnerProps } from './spinner/spinner';
 export { Switch, type SwitchDefaults, type SwitchProps } from './switch/switch';
-export { TabBar, type TabBarProps } from './tab_bar/tab_bar';
-export { TabBarLink, type TabBarLinkProps } from './tab_bar/tab_bar_link';
+export {
+	TabBar,
+	type TabBarDefaults,
+	type TabBarProps,
+} from './tab_bar/tab_bar';
+export {
+	TabBarLink,
+	type TabBarLinkDefaults,
+	type TabBarLinkProps,
+} from './tab_bar/tab_bar_link';
 export { Tabs, type TabsDefaults, type TabsProps } from './tabs/tabs';
 export type { TabItem } from './tabs/tabs';
 export type {
@@ -192,6 +204,7 @@ export {
 } from './textarea/textarea';
 export {
 	ThemeToggle,
+	type ThemeToggleDefaults,
 	type ThemeToggleProps,
 } from './theme_toggle/theme_toggle';
 export { ToastProvider, type ToastProviderProps } from './toast/toast_provider';
@@ -210,7 +223,11 @@ export type {
 	ToastOptions,
 	ToastTone,
 } from '#components/toast/toast_types';
-export { Toolbar, type ToolbarProps } from './toolbar/toolbar';
+export {
+	Toolbar,
+	type ToolbarDefaults,
+	type ToolbarProps,
+} from './toolbar/toolbar';
 export { FRENCH_UI_LABELS } from './ui_provider/french_ui_labels';
 export {
 	UIProvider,

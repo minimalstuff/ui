@@ -202,6 +202,16 @@ export const UI_SLOT_NAMES = [
 	'side-panel-collapse',
 	'side-panel-content',
 	'side-panel-footer',
+	'toolbar',
+	'app-bar',
+	'app-bar-start',
+	'app-bar-title',
+	'app-bar-end',
+	'tab-bar',
+	'tab-bar-link',
+	'tab-bar-link-pill',
+	'tab-bar-link-icon',
+	'theme-toggle',
 ] as const;
 
 export type UISlotName = (typeof UI_SLOT_NAMES)[number];

@@ -2,6 +2,9 @@ import clsx from 'clsx';
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 
 import { OVERLAY_BG, SURFACE_BORDER } from '#components/shared/surface_tokens';
+import { slotAttribute } from '#components/shared/ui_slot';
+import { type TabBarDefaults } from '#components/tab_bar/tab_bar_defaults';
+import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 
 const BAR_CLASSES = clsx(
 	'ms-scheme ms-font-base ms-border-t ms-pt-1.5 ms-pb-[env(safe-area-inset-bottom)]',
@@ -18,9 +21,9 @@ export type TabBarProps = Omit<
 	'aria-label': string;
 	/** `TabBarLink`s. */
 	children: ReactNode;
-	/** Strips the surface, border and padding, keeping the equal-width column layout. */
-	unstyled?: boolean;
-};
+} & TabBarDefaults;
+
+export type { TabBarDefaults } from '#components/tab_bar/tab_bar_defaults';
 
 /**
  * A bottom navigation bar for a handful of top-level destinations on a phone.
@@ -33,10 +36,19 @@ export type TabBarProps = Omit<
  * bar has no corners, so it takes no `radius`.
  */
 export function TabBar(tabBarProps: Readonly<TabBarProps>) {
-	const { children, unstyled = false, className, ...rest } = tabBarProps;
+	const {
+		children,
+		unstyled = false,
+		className,
+		...rest
+	} = useComponentDefaults<typeof tabBarProps>('TabBar', tabBarProps);
 
 	return (
-		<nav {...rest} className={clsx(!unstyled && BAR_CLASSES, className)}>
+		<nav
+			{...rest}
+			className={clsx(!unstyled && BAR_CLASSES, className)}
+			{...slotAttribute('tab-bar')}
+		>
 			{/* oxlint-disable-next-line jsx-a11y/no-redundant-roles -- Safari with VoiceOver drops list semantics from a list styled with `list-style: none` unless the role is explicit */}
 			<ul role="list" className="ms-grid ms-grid-flow-col ms-auto-cols-fr">
 				{children}

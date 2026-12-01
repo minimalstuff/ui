@@ -1,5 +1,6 @@
 import { describe, expect, expectTypeOf, test } from 'vitest';
 
+import { type AppBarProps } from '#components/app_bar/app_bar';
 import { type BottomSheetProps } from '#components/bottom_sheet/bottom_sheet';
 import { type ButtonProps } from '#components/button/button_base';
 import { type ButtonDefaults } from '#components/button/button_defaults';
@@ -25,8 +26,12 @@ import { type SelectProps } from '#components/select/select';
 import { type SidePanelProps } from '#components/side_panel/side_panel';
 import { type SplitButtonProps } from '#components/split_button/split_button';
 import { type SwitchProps } from '#components/switch/switch';
+import { type TabBarProps } from '#components/tab_bar/tab_bar';
+import { type TabBarLinkProps } from '#components/tab_bar/tab_bar_link';
 import { type TabsProps } from '#components/tabs/tabs';
 import { type TextareaProps } from '#components/textarea/textarea';
+import { type ThemeToggleProps } from '#components/theme_toggle/theme_toggle';
+import { type ToolbarProps } from '#components/toolbar/toolbar';
 import { type TooltipProps } from '#components/tooltip/tooltip';
 import { type UIComponentDefaults } from '#components/ui_provider/ui_component_defaults';
 
@@ -178,6 +183,21 @@ describe('UIComponentDefaults', () => {
 		>();
 		expectTypeOf<SidePanelProps>().toExtend<
 			NonNullable<UIComponentDefaults['SidePanel']>
+		>();
+		expectTypeOf<ToolbarProps>().toExtend<
+			NonNullable<UIComponentDefaults['Toolbar']>
+		>();
+		expectTypeOf<AppBarProps>().toExtend<
+			NonNullable<UIComponentDefaults['AppBar']>
+		>();
+		expectTypeOf<TabBarProps>().toExtend<
+			NonNullable<UIComponentDefaults['TabBar']>
+		>();
+		expectTypeOf<TabBarLinkProps>().toExtend<
+			NonNullable<UIComponentDefaults['TabBarLink']>
+		>();
+		expectTypeOf<ThemeToggleProps>().toExtend<
+			NonNullable<UIComponentDefaults['ThemeToggle']>
 		>();
 		expectTypeOf<TooltipProps>().toExtend<
 			NonNullable<UIComponentDefaults['Tooltip']>

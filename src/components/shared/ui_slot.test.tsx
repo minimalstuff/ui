@@ -3,6 +3,7 @@ import '@testing-library/jest-dom/vitest';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, test } from 'vitest';
 
+import { AppBar } from '#components/app_bar/app_bar';
 import { BottomSheet } from '#components/bottom_sheet/bottom_sheet';
 import { Button } from '#components/button/button';
 import { Card } from '#components/card/card';
@@ -31,8 +32,12 @@ import { UI_SLOT_NAMES } from '#components/shared/ui_slot';
 import { SidePanel } from '#components/side_panel/side_panel';
 import { SplitButton } from '#components/split_button/split_button';
 import { Switch } from '#components/switch/switch';
+import { TabBar } from '#components/tab_bar/tab_bar';
+import { TabBarLink } from '#components/tab_bar/tab_bar_link';
 import { Tabs } from '#components/tabs/tabs';
 import { Textarea } from '#components/textarea/textarea';
+import { ThemeToggle } from '#components/theme_toggle/theme_toggle';
+import { Toolbar } from '#components/toolbar/toolbar';
 import { Tooltip } from '#components/tooltip/tooltip';
 
 const FRUITS = [
@@ -276,6 +281,25 @@ describe('data-ms-slot', () => {
 				>
 					Body
 				</SidePanel>
+			</>
+		);
+
+		expect(recordRenderedSlotNames()).toBeGreaterThan(0);
+	});
+
+	test('should name the parts of the toolbar, the bars and the theme toggle', () => {
+		render(
+			<>
+				<Toolbar aria-label="Tools">
+					<button>One</button>
+				</Toolbar>
+				<AppBar start="Start" title="Title" end="End" />
+				<TabBar aria-label="Main">
+					<TabBarLink href="/" icon="ms-icon-check">
+						Home
+					</TabBarLink>
+				</TabBar>
+				<ThemeToggle />
 			</>
 		);
 

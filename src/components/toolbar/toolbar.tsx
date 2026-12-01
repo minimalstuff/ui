@@ -1,8 +1,11 @@
 import clsx from 'clsx';
 import { useRef, type ComponentPropsWithRef } from 'react';
 
+import { slotAttribute } from '#components/shared/ui_slot';
+import { type ToolbarDefaults } from '#components/toolbar/toolbar_defaults';
 import type { ToolbarOrientation } from '#components/toolbar/toolbar_navigation';
 import { useToolbarRovingFocus } from '#components/toolbar/use_toolbar_roving_focus';
+import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 import { mergeRefs } from '#lib/merge_refs';
 
 const LAYOUT_CLASSES: Record<ToolbarOrientation, string> = {
@@ -17,10 +20,10 @@ type ToolbarAccessibleName =
 export type ToolbarProps = Omit<
 	ComponentPropsWithRef<'div'>,
 	'role' | 'aria-label' | 'aria-labelledby' | 'aria-orientation'
-> & {
-	orientation?: ToolbarOrientation;
-	unstyled?: boolean;
-} & ToolbarAccessibleName;
+> & {} & ToolbarDefaults &
+	ToolbarAccessibleName;
+
+export type { ToolbarDefaults } from '#components/toolbar/toolbar_defaults';
 
 /**
  * A group of related controls with a single tab stop (WAI-ARIA toolbar).
@@ -40,7 +43,7 @@ export function Toolbar(toolbarProps: Readonly<ToolbarProps>) {
 		onFocus,
 		onKeyDown,
 		...rest
-	} = toolbarProps;
+	} = useComponentDefaults<typeof toolbarProps>('Toolbar', toolbarProps);
 	const toolbarRef = useRef<HTMLDivElement>(null);
 	const { handleFocus, handleKeyDown } = useToolbarRovingFocus(
 		toolbarRef,
@@ -52,6 +55,7 @@ export function Toolbar(toolbarProps: Readonly<ToolbarProps>) {
 			{...rest}
 			ref={mergeRefs(toolbarRef, ref)}
 			role="toolbar"
+			{...slotAttribute('toolbar')}
 			aria-orientation={orientation}
 			className={clsx(
 				!unstyled && ['ms-scheme ms-font-base', LAYOUT_CLASSES[orientation]],

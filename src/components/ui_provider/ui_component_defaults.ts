@@ -1,3 +1,4 @@
+import { type AppBarDefaults } from '#components/app_bar/app_bar_defaults';
 import { type BottomSheetDefaults } from '#components/bottom_sheet/bottom_sheet_defaults';
 import { type ButtonDefaults } from '#components/button/button_defaults';
 import { type CardDefaults } from '#components/card/card_defaults';
@@ -23,8 +24,12 @@ import { type SelectDefaults } from '#components/select/select_defaults';
 import { type SidePanelDefaults } from '#components/side_panel/side_panel_defaults';
 import { type SplitButtonDefaults } from '#components/split_button/split_button_defaults';
 import { type SwitchDefaults } from '#components/switch/switch_defaults';
+import { type TabBarDefaults } from '#components/tab_bar/tab_bar_defaults';
+import { type TabBarLinkDefaults } from '#components/tab_bar/tab_bar_link_defaults';
 import { type TabsDefaults } from '#components/tabs/tabs_defaults';
 import { type TextareaDefaults } from '#components/textarea/textarea_defaults';
+import { type ThemeToggleDefaults } from '#components/theme_toggle/theme_toggle_defaults';
+import { type ToolbarDefaults } from '#components/toolbar/toolbar_defaults';
 import { type TooltipDefaults } from '#components/tooltip/tooltip_defaults';
 
 /**
@@ -35,6 +40,11 @@ import { type TooltipDefaults } from '#components/tooltip/tooltip_defaults';
  * `as const satisfies UIComponentDefaults`.
  */
 export type UIComponentDefaults = {
+	ThemeToggle?: ThemeToggleDefaults;
+	TabBarLink?: TabBarLinkDefaults;
+	TabBar?: TabBarDefaults;
+	AppBar?: AppBarDefaults;
+	Toolbar?: ToolbarDefaults;
 	SidePanel?: SidePanelDefaults;
 	BottomSheet?: BottomSheetDefaults;
 	Drawer?: DrawerDefaults;

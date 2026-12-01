@@ -6,6 +6,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
+import { AppBar } from '#components/app_bar/app_bar';
 import { BottomSheet } from '#components/bottom_sheet/bottom_sheet';
 import { Button } from '#components/button/button';
 import { Card } from '#components/card/card';
@@ -34,8 +35,12 @@ import { type UISlotName } from '#components/shared/ui_slot';
 import { SidePanel } from '#components/side_panel/side_panel';
 import { SplitButton } from '#components/split_button/split_button';
 import { Switch } from '#components/switch/switch';
+import { TabBar } from '#components/tab_bar/tab_bar';
+import { TabBarLink } from '#components/tab_bar/tab_bar_link';
 import { Tabs } from '#components/tabs/tabs';
 import { Textarea } from '#components/textarea/textarea';
+import { ThemeToggle } from '#components/theme_toggle/theme_toggle';
+import { Toolbar } from '#components/toolbar/toolbar';
 import { Tooltip } from '#components/tooltip/tooltip';
 import { type UIComponentDefaults } from '#components/ui_provider/ui_component_defaults';
 import { UIProvider } from '#components/ui_provider/ui_provider';
@@ -1292,6 +1297,149 @@ const ROWS: readonly ErasedRow[] = [
 			collapseButtonClassName: {
 				defaults: { SidePanel: { collapseButtonClassName: 'from-provider' } },
 				slot: 'side-panel-collapse',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'Toolbar',
+		mount: (defaults) =>
+			mountInProvider(
+				defaults,
+				<Toolbar aria-label="Tools">
+					<button>One</button>
+				</Toolbar>
+			),
+		checks: {
+			orientation: {
+				defaults: { Toolbar: { orientation: 'vertical' } },
+				slot: 'toolbar',
+				hasClasses: ['ms-flex-col'],
+			},
+			unstyled: {
+				defaults: { Toolbar: { unstyled: true } },
+				slot: 'toolbar',
+				lacksClasses: ['ms-scheme'],
+			},
+			className: {
+				defaults: { Toolbar: { className: 'from-provider' } },
+				slot: 'toolbar',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'AppBar',
+		mount: (defaults) =>
+			mountInProvider(defaults, <AppBar start="S" title="T" end="E" />),
+		checks: {
+			startClassName: {
+				defaults: { AppBar: { startClassName: 'from-provider' } },
+				slot: 'app-bar-start',
+				hasClasses: ['from-provider'],
+			},
+			titleClassName: {
+				defaults: { AppBar: { titleClassName: 'from-provider' } },
+				slot: 'app-bar-title',
+				hasClasses: ['from-provider'],
+			},
+			endClassName: {
+				defaults: { AppBar: { endClassName: 'from-provider' } },
+				slot: 'app-bar-end',
+				hasClasses: ['from-provider'],
+			},
+			unstyled: {
+				defaults: { AppBar: { unstyled: true } },
+				slot: 'app-bar',
+				lacksClasses: ['ms-scheme'],
+			},
+			className: {
+				defaults: { AppBar: { className: 'from-provider' } },
+				slot: 'app-bar',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'TabBar',
+		mount: (defaults) =>
+			mountInProvider(
+				defaults,
+				<TabBar aria-label="Main">
+					<TabBarLink href="/" icon="ms-icon-check">
+						Home
+					</TabBarLink>
+				</TabBar>
+			),
+		checks: {
+			unstyled: {
+				defaults: { TabBar: { unstyled: true } },
+				slot: 'tab-bar',
+				lacksClasses: ['ms-scheme'],
+			},
+			className: {
+				defaults: { TabBar: { className: 'from-provider' } },
+				slot: 'tab-bar',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'TabBarLink',
+		mount: (defaults) =>
+			mountInProvider(
+				defaults,
+				<TabBar aria-label="Main">
+					<TabBarLink href="/" icon="ms-icon-check">
+						Home
+					</TabBarLink>
+				</TabBar>
+			),
+		checks: {
+			radius: {
+				defaults: { TabBarLink: { radius: 'none' } },
+				slot: 'tab-bar-link-pill',
+				hasClasses: ['ms-rounded-none'],
+			},
+			unstyled: {
+				defaults: { TabBarLink: { unstyled: true } },
+				slot: 'tab-bar-link',
+				lacksClasses: ['ms-text-xs'],
+			},
+			className: {
+				defaults: { TabBarLink: { className: 'from-provider' } },
+				slot: 'tab-bar-link',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'ThemeToggle',
+		mount: (defaults) => mountInProvider(defaults, <ThemeToggle />),
+		checks: {
+			size: {
+				defaults: { ThemeToggle: { size: 'lg' } },
+				slot: 'theme-toggle',
+				hasClasses: ['ms-p-3'],
+			},
+			radius: {
+				defaults: { ThemeToggle: { radius: 'none' } },
+				slot: 'theme-toggle',
+				hasClasses: ['ms-rounded-none'],
+			},
+			variant: {
+				defaults: { ThemeToggle: { variant: 'solid' } },
+				slot: 'theme-toggle',
+				hasClasses: ['ms-bg-neutral'],
+			},
+			unstyled: {
+				defaults: { ThemeToggle: { unstyled: true } },
+				slot: 'theme-toggle',
+				lacksClasses: ['ms-scheme'],
+			},
+			className: {
+				defaults: { ThemeToggle: { className: 'from-provider' } },
+				slot: 'theme-toggle',
 				hasClasses: ['from-provider'],
 			},
 		},

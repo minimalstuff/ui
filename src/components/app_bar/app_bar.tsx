@@ -1,7 +1,10 @@
 import clsx from 'clsx';
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 
+import { type AppBarDefaults } from '#components/app_bar/app_bar_defaults';
 import { OVERLAY_BG, SURFACE_BORDER } from '#components/shared/surface_tokens';
+import { slotAttribute } from '#components/shared/ui_slot';
+import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 
 const BAR_CLASSES = clsx(
 	'ms-scheme ms-font-base ms-grid ms-min-h-8 ms-grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] ms-items-center ms-gap-3 ms-border-b ms-text-xs',
@@ -15,11 +18,9 @@ export type AppBarProps = Omit<ComponentPropsWithRef<'header'>, 'title'> & {
 	start?: ReactNode;
 	title?: ReactNode;
 	end?: ReactNode;
-	startClassName?: string;
-	titleClassName?: string;
-	endClassName?: string;
-	unstyled?: boolean;
-};
+} & AppBarDefaults;
+
+export type { AppBarDefaults } from '#components/app_bar/app_bar_defaults';
 
 /**
  * A thin application bar with a `start` slot on the left, a centered `title`
@@ -41,15 +42,20 @@ export function AppBar(appBarProps: Readonly<AppBarProps>) {
 		unstyled = false,
 		className,
 		...rest
-	} = appBarProps;
+	} = useComponentDefaults<typeof appBarProps>('AppBar', appBarProps);
 
 	return (
-		<header {...rest} className={clsx(!unstyled && BAR_CLASSES, className)}>
+		<header
+			{...rest}
+			className={clsx(!unstyled && BAR_CLASSES, className)}
+			{...slotAttribute('app-bar')}
+		>
 			<div
 				className={clsx(
 					'ms-flex ms-min-w-0 ms-items-center ms-justify-start',
 					startClassName
 				)}
+				{...slotAttribute('app-bar-start')}
 			>
 				{start}
 			</div>
@@ -58,6 +64,7 @@ export function AppBar(appBarProps: Readonly<AppBarProps>) {
 					'ms-min-w-0 ms-truncate ms-text-center',
 					titleClassName
 				)}
+				{...slotAttribute('app-bar-title')}
 			>
 				{title}
 			</div>
@@ -66,6 +73,7 @@ export function AppBar(appBarProps: Readonly<AppBarProps>) {
 					'ms-flex ms-min-w-0 ms-items-center ms-justify-end',
 					endClassName
 				)}
+				{...slotAttribute('app-bar-end')}
 			>
 				{end}
 			</div>
