@@ -1,13 +1,17 @@
 import '@testing-library/jest-dom/vitest';
 
-import { act, fireEvent, render } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
-import { describe, expect, test } from 'vitest';
+import { beforeEach, describe, expect, test } from 'vitest';
 
 import { Button } from '#components/button/button';
 import { CopyButton } from '#components/copy_button/copy_button';
 import { IconButton } from '#components/icon_button/icon_button';
 import { MenuItem } from '#components/menu_item/menu_item';
+import { ConfirmModal } from '#components/modal/confirm_modal';
+import { Modal } from '#components/modal/modal';
+import { ModalProvider } from '#components/modal_provider/modal_provider';
+import { installExitTransition } from '#components/shared/exit_test_style';
 import { type UISlotName } from '#components/shared/ui_slot';
 import { SplitButton } from '#components/split_button/split_button';
 import { Tooltip } from '#components/tooltip/tooltip';
@@ -55,6 +59,20 @@ function mountInProvider(
 	subject: ReactNode
 ): void {
 	render(<UIProvider components={defaults}>{subject}</UIProvider>);
+}
+
+async function mountModal(
+	defaults: UIComponentDefaults,
+	open: () => void,
+	role: 'dialog' | 'alertdialog'
+): Promise<void> {
+	render(
+		<UIProvider components={defaults}>
+			<ModalProvider />
+		</UIProvider>
+	);
+	act(open);
+	await screen.findByRole(role);
 }
 
 function findSlot(root: HTMLElement, slotName: string): HTMLElement {
@@ -279,7 +297,140 @@ const ROWS: readonly ErasedRow[] = [
 			},
 		},
 	}),
+	defineRow({
+		name: 'Modal',
+		mount: (defaults) =>
+			mountModal(
+				defaults,
+				() => {
+					void Modal.call({ title: 'Hello', children: 'Body' });
+				},
+				'dialog'
+			),
+		checks: {
+			size: {
+				defaults: { Modal: { size: 'lg' } },
+				slot: 'modal-panel',
+				hasClasses: ['ms-modal-max-width-lg'],
+			},
+			height: {
+				defaults: { Modal: { height: 'fixed' } },
+				slot: 'modal-panel',
+				hasClasses: ['ms-modal-height-fixed'],
+			},
+			phoneLayout: {
+				defaults: { Modal: { phoneLayout: 'sheet' } },
+				slot: 'modal-panel',
+				hasAttributes: { 'data-phone-layout': 'sheet' },
+			},
+			radius: {
+				defaults: { Modal: { radius: 'full' } },
+				slot: 'modal-panel',
+				hasClasses: ['ms-rounded-full'],
+			},
+			className: {
+				defaults: { Modal: { className: 'from-provider' } },
+				slot: 'modal-content',
+				hasClasses: ['from-provider'],
+			},
+			panelClassName: {
+				defaults: { Modal: { panelClassName: 'from-provider' } },
+				slot: 'modal-panel',
+				hasClasses: ['from-provider'],
+			},
+			backdropClassName: {
+				defaults: { Modal: { backdropClassName: 'from-provider' } },
+				slot: 'modal-backdrop',
+				hasClasses: ['from-provider'],
+			},
+			headerClassName: {
+				defaults: { Modal: { headerClassName: 'from-provider' } },
+				slot: 'modal-header',
+				hasClasses: ['from-provider'],
+			},
+			footerClassName: {
+				defaults: { Modal: { footerClassName: 'from-provider' } },
+				slot: 'modal-footer',
+				hasClasses: ['from-provider'],
+			},
+			closeButtonClassName: {
+				defaults: { Modal: { closeButtonClassName: 'from-provider' } },
+				slot: 'modal-close',
+				hasClasses: ['from-provider'],
+			},
+			unstyled: {
+				defaults: { Modal: { unstyled: true } },
+				slot: 'modal-panel',
+				lacksClasses: ['ms-scheme'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'ConfirmModal',
+		mount: (defaults) =>
+			mountModal(
+				defaults,
+				() => {
+					void ConfirmModal.call({ title: 'Sure?' });
+				},
+				'alertdialog'
+			),
+		checks: {
+			confirmColor: {
+				defaults: { ConfirmModal: { confirmColor: 'danger' } },
+				slot: 'confirm-modal-confirm',
+				hasClasses: ['ms-bg-danger'],
+			},
+			radius: {
+				defaults: { ConfirmModal: { radius: 'full' } },
+				slot: 'confirm-modal-panel',
+				hasClasses: ['ms-rounded-full'],
+			},
+			className: {
+				defaults: { ConfirmModal: { className: 'from-provider' } },
+				slot: 'confirm-modal-content',
+				hasClasses: ['from-provider'],
+			},
+			panelClassName: {
+				defaults: { ConfirmModal: { panelClassName: 'from-provider' } },
+				slot: 'confirm-modal-panel',
+				hasClasses: ['from-provider'],
+			},
+			backdropClassName: {
+				defaults: { ConfirmModal: { backdropClassName: 'from-provider' } },
+				slot: 'confirm-modal-backdrop',
+				hasClasses: ['from-provider'],
+			},
+			headerClassName: {
+				defaults: { ConfirmModal: { headerClassName: 'from-provider' } },
+				slot: 'confirm-modal-header',
+				hasClasses: ['from-provider'],
+			},
+			footerClassName: {
+				defaults: { ConfirmModal: { footerClassName: 'from-provider' } },
+				slot: 'confirm-modal-footer',
+				hasClasses: ['from-provider'],
+			},
+			closeButtonClassName: {
+				defaults: { ConfirmModal: { closeButtonClassName: 'from-provider' } },
+				slot: 'confirm-modal-close',
+				hasClasses: ['from-provider'],
+			},
+			confirmButtonClassName: {
+				defaults: { ConfirmModal: { confirmButtonClassName: 'from-provider' } },
+				slot: 'confirm-modal-confirm',
+				hasClasses: ['from-provider'],
+			},
+			cancelButtonClassName: {
+				defaults: { ConfirmModal: { cancelButtonClassName: 'from-provider' } },
+				slot: 'confirm-modal-cancel',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
 ];
+
+beforeEach(() => installExitTransition());
 
 describe('component defaults reach the component', () => {
 	describe.each(ROWS)('$name', (row) => {

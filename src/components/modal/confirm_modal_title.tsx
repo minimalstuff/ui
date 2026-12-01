@@ -1,7 +1,8 @@
 import clsx from 'clsx';
 import { type ReactNode } from 'react';
 
-import type { ConfirmModalColor } from '#components/modal/confirm_modal';
+import type { ConfirmModalColor } from '#components/modal/confirm_modal_defaults';
+import { slotAttribute } from '#components/shared/ui_slot';
 
 const BADGE_ICON: Record<ConfirmModalColor, string> = {
 	danger: 'ms-icon-danger',
@@ -31,6 +32,7 @@ export function ConfirmModalTitle({
 					BADGE_COLOR_CLASSES[color]
 				)}
 				aria-hidden="true"
+				{...slotAttribute('confirm-modal-icon')}
 			>
 				<span className={clsx(BADGE_ICON[color], 'ms-h-5 ms-w-5')} />
 			</span>

@@ -1,6 +1,8 @@
 import { type ButtonDefaults } from '#components/button/button_defaults';
 import { type CopyButtonDefaults } from '#components/copy_button/copy_button_defaults';
 import { type IconButtonDefaults } from '#components/icon_button/icon_button_defaults';
+import { type ConfirmModalDefaults } from '#components/modal/confirm_modal_defaults';
+import { type ModalDefaults } from '#components/modal/modal_defaults';
 import { type SplitButtonDefaults } from '#components/split_button/split_button_defaults';
 import { type TooltipDefaults } from '#components/tooltip/tooltip_defaults';
 
@@ -13,8 +15,10 @@ import { type TooltipDefaults } from '#components/tooltip/tooltip_defaults';
  */
 export type UIComponentDefaults = {
 	Button?: ButtonDefaults;
+	ConfirmModal?: ConfirmModalDefaults;
 	CopyButton?: CopyButtonDefaults;
 	IconButton?: IconButtonDefaults;
+	Modal?: ModalDefaults;
 	SplitButton?: SplitButtonDefaults;
 	Tooltip?: TooltipDefaults;
 };

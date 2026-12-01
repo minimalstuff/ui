@@ -82,6 +82,11 @@ const KNOWN_NON_CLASS_LITERALS: readonly KnownNonClassLiteral[] = [
 		reason: VARIANT_VALUE,
 	},
 	{
+		filePath: 'src/components/modal/modal_layout.ts',
+		value: 'fixed',
+		reason: VARIANT_VALUE,
+	},
+	{
 		filePath: 'src/components/bottom_sheet/use_sheet_drag_core.ts',
 		value: 'grow',
 		reason: 'value of the data-dragging attribute',

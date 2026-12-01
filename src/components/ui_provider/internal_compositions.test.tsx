@@ -1,14 +1,20 @@
 import '@testing-library/jest-dom/vitest';
 
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, test } from 'vitest';
+import { beforeEach, describe, expect, test } from 'vitest';
 
 import { Button } from '#components/button/button';
 import { IconButton } from '#components/icon_button/icon_button';
 import { MenuItem } from '#components/menu_item/menu_item';
+import { ConfirmModal } from '#components/modal/confirm_modal';
+import { Modal } from '#components/modal/modal';
+import { ModalProvider } from '#components/modal_provider/modal_provider';
+import { installExitTransition } from '#components/shared/exit_test_style';
 import { SplitButton } from '#components/split_button/split_button';
 import { ThemeToggle } from '#components/theme_toggle/theme_toggle';
 import { UIProvider } from '#components/ui_provider/ui_provider';
+
+beforeEach(() => installExitTransition());
 
 const LEAK = 'leaked-default';
 
@@ -102,5 +108,70 @@ describe('internal compositions ignore the defaults of their own type', () => {
 		);
 
 		expect(screen.getByRole('button', { name: 'Alone' })).toHaveClass(LEAK);
+	});
+
+	test('should not apply the IconButton defaults to the close button of a Modal', async () => {
+		render(
+			<UIProvider components={{ IconButton: { className: LEAK, size: 'lg' } }}>
+				<ModalProvider />
+			</UIProvider>
+		);
+		act(() => {
+			void Modal.call({ title: 'Hello', children: 'Body' });
+		});
+		await screen.findByRole('dialog');
+
+		expect(findSlot('modal-close')).not.toHaveClass(LEAK);
+		expect(findSlot('modal-close')).not.toHaveClass('ms-p-3');
+	});
+
+	test('should not apply the Button or IconButton defaults to the parts of a ConfirmModal', async () => {
+		render(
+			<UIProvider
+				components={{
+					Button: { className: LEAK, size: 'lg' },
+					IconButton: { className: LEAK },
+				}}
+			>
+				<ModalProvider />
+			</UIProvider>
+		);
+		act(() => {
+			void ConfirmModal.call({ title: 'Sure?' });
+		});
+		await screen.findByRole('alertdialog');
+
+		for (const slotName of [
+			'confirm-modal-confirm',
+			'confirm-modal-cancel',
+			'confirm-modal-close',
+		]) {
+			expect(findSlot(slotName)).not.toHaveClass(LEAK);
+		}
+		expect(findSlot('confirm-modal-confirm')).not.toHaveClass('ms-py-3');
+	});
+
+	test('should style the buttons of a ConfirmModal with the ConfirmModal defaults', async () => {
+		render(
+			<UIProvider
+				components={{
+					ConfirmModal: {
+						confirmButtonClassName: 'confirm-class',
+						cancelButtonClassName: 'cancel-class',
+						closeButtonClassName: 'close-class',
+					},
+				}}
+			>
+				<ModalProvider />
+			</UIProvider>
+		);
+		act(() => {
+			void ConfirmModal.call({ title: 'Sure?' });
+		});
+		await screen.findByRole('alertdialog');
+
+		expect(findSlot('confirm-modal-confirm')).toHaveClass('confirm-class');
+		expect(findSlot('confirm-modal-cancel')).toHaveClass('cancel-class');
+		expect(findSlot('confirm-modal-close')).toHaveClass('close-class');
 	});
 });

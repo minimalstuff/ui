@@ -2,7 +2,12 @@ import clsx from 'clsx';
 import { type ReactNode } from 'react';
 
 import { IconButtonBase } from '#components/icon_button/icon_button_base';
+import {
+	getModalSlotName,
+	type ModalSlotPrefix,
+} from '#components/modal/modal_slot_prefix';
 import { DIALOG_HEADER_PADDING } from '#components/shared/dialog_styles';
+import { slotAttribute } from '#components/shared/ui_slot';
 import { useLabels } from '#components/ui_provider/use_labels';
 
 interface ModalHeaderProps {
@@ -14,6 +19,10 @@ interface ModalHeaderProps {
 	unstyled?: boolean;
 	/** Rendered right before the close button, in the same group. */
 	actions?: ReactNode;
+	/** The dialog the header is a part of, which names its slots. Without it the header has none. */
+	slotPrefix?: ModalSlotPrefix;
+	className?: string;
+	closeButtonClassName?: string;
 }
 
 /** @internal the title row (heading, optional actions and close button) shared by `Modal`, `Drawer` and `BottomSheet` — not part of the public API. */
@@ -25,9 +34,13 @@ export function ModalHeader({
 	closeLabel,
 	unstyled = false,
 	actions,
+	slotPrefix,
+	className,
+	closeButtonClassName,
 }: Readonly<ModalHeaderProps>) {
 	const labels = useLabels();
 	const closeAriaLabel = closeLabel ?? labels.close;
+	const closeSlotName = slotPrefix && getModalSlotName(slotPrefix, 'close');
 
 	const closeButton = (
 		<>
@@ -36,7 +49,8 @@ export function ModalHeader({
 					icon="ms-icon-close"
 					onClick={onDismiss}
 					aria-label={closeAriaLabel}
-					className="ms-min-h-6 ms-min-w-6"
+					className={clsx('ms-min-h-6 ms-min-w-6', closeButtonClassName)}
+					slotName={closeSlotName}
 					unstyled
 				/>
 			)}
@@ -48,7 +62,8 @@ export function ModalHeader({
 					variant="subtle"
 					size="sm"
 					radius="full"
-					className="-ms-mr-1"
+					className={clsx('-ms-mr-1', closeButtonClassName)}
+					slotName={closeSlotName}
 				/>
 			)}
 		</>
@@ -58,8 +73,10 @@ export function ModalHeader({
 		<div
 			className={clsx(
 				'ms-flex ms-items-center ms-justify-between ms-flex-shrink-0',
-				!unstyled && ['ms-gap-4', DIALOG_HEADER_PADDING]
+				!unstyled && ['ms-gap-4', DIALOG_HEADER_PADDING],
+				className
 			)}
+			{...(slotPrefix && slotAttribute(getModalSlotName(slotPrefix, 'header')))}
 		>
 			<h2
 				id={titleId}
@@ -67,6 +84,8 @@ export function ModalHeader({
 					!unstyled &&
 						'ms-text-heading ms-font-heading ms-tracking-heading ms-text-ink'
 				)}
+				{...(slotPrefix &&
+					slotAttribute(getModalSlotName(slotPrefix, 'title')))}
 			>
 				{title}
 			</h2>

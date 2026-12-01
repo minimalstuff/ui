@@ -5,11 +5,19 @@ import { createPortal } from 'react-dom';
 import { ModalFooterSlot } from '#components/modal/modal_footer_slot';
 import { ModalFooterSlotContext } from '#components/modal/modal_footer_slot_context';
 import { ModalHeader } from '#components/modal/modal_header';
+import type {
+	ModalHeight,
+	ModalPhoneLayout,
+} from '#components/modal/modal_layout';
 import {
 	getModalSizeClasses,
 	MODAL_SHEET_RADIUS_CLASSES,
 } from '#components/modal/modal_sheet_classes';
 import type { ModalSize } from '#components/modal/modal_size';
+import {
+	getModalSlotName,
+	type ModalSlotPrefix,
+} from '#components/modal/modal_slot_prefix';
 import { useKeyboardScrollRegion } from '#components/modal/use_keyboard_scroll_region';
 import { useModalDialog } from '#components/modal/use_modal_dialog';
 import {
@@ -21,6 +29,7 @@ import {
 } from '#components/shared/dialog_styles';
 import { getRadiusClass, type Radius } from '#components/shared/radius';
 import { THIN_SCROLLBAR_SCOPE } from '#components/shared/surface_tokens';
+import { slotAttribute } from '#components/shared/ui_slot';
 import { useWarnUnnamed } from '#components/shared/use_warn_unnamed';
 import { ToastAnnouncerSlot } from '#components/toast/toast_announcer_slot';
 import { mergeRefs } from '#lib/merge_refs';
@@ -30,9 +39,10 @@ const MODAL_UNNAMED_GUIDANCE =
 
 export type { ModalSize } from '#components/modal/modal_size';
 
-export type ModalHeight = 'auto' | 'fixed';
-
-export type ModalPhoneLayout = 'center' | 'sheet';
+export type {
+	ModalHeight,
+	ModalPhoneLayout,
+} from '#components/modal/modal_layout';
 
 export type ModalRole = 'dialog' | 'alertdialog';
 
@@ -56,6 +66,14 @@ interface ModalShellProps {
 	panelClassName?: string;
 	/** Applied to the backdrop element, which carries the click-to-dismiss. */
 	backdropClassName?: string;
+	/** Class on the title row. */
+	headerClassName?: string;
+	/** Class on the pinned footer element. */
+	footerClassName?: string;
+	/** Class on the close button. */
+	closeButtonClassName?: string;
+	/** The dialog this shell renders, which names its slots. Defaults to `modal`. */
+	slotPrefix?: ModalSlotPrefix;
 	/** Strips the library's visual styling (background, border, shadow, radius, backdrop tint, header and content typography and padding), keeping layout, sizing, scrolling, behaviour and the open and close animation, reduced-motion handling included (the fade of the backdrop, the scale or slide of the panel). `radius` is ignored. The close button keeps a 24px minimum target size. */
 	unstyled?: boolean;
 	dismissible?: boolean;
@@ -116,6 +134,10 @@ export function ModalShell({
 	className,
 	panelClassName,
 	backdropClassName,
+	headerClassName,
+	footerClassName,
+	closeButtonClassName,
+	slotPrefix = 'modal',
 	unstyled = false,
 	dismissible = true,
 	closeLabel,
@@ -176,6 +198,7 @@ export function ModalShell({
 			)}
 			onClick={handleBackdropClick}
 			onMouseDown={handleBackdropMouseDown}
+			{...slotAttribute(getModalSlotName(slotPrefix))}
 		>
 			<div
 				className={clsx(
@@ -188,6 +211,7 @@ export function ModalShell({
 					backdropClassName
 				)}
 				aria-hidden="true"
+				{...slotAttribute(getModalSlotName(slotPrefix, 'backdrop'))}
 			/>
 			<div
 				ref={dialogRef}
@@ -224,6 +248,7 @@ export function ModalShell({
 					panelClassName
 				)}
 				onClick={(e) => e.stopPropagation()}
+				{...slotAttribute(getModalSlotName(slotPrefix, 'panel'))}
 			>
 				<ToastAnnouncerSlot />
 				{title && (
@@ -234,6 +259,9 @@ export function ModalShell({
 						dismissible={dismissible}
 						closeLabel={closeLabel}
 						unstyled={unstyled}
+						slotPrefix={slotPrefix}
+						className={headerClassName}
+						closeButtonClassName={closeButtonClassName}
 					/>
 				)}
 				<div
@@ -248,12 +276,18 @@ export function ModalShell({
 						isAutoHeight && focusClassName,
 						className
 					)}
+					{...slotAttribute(getModalSlotName(slotPrefix, 'content'))}
 				>
 					<ModalFooterSlotContext.Provider value={footerSlot}>
 						{children}
 					</ModalFooterSlotContext.Provider>
 				</div>
-				<ModalFooterSlot onSlotChange={setFooterSlot} unstyled={unstyled}>
+				<ModalFooterSlot
+					onSlotChange={setFooterSlot}
+					unstyled={unstyled}
+					slotPrefix={slotPrefix}
+					className={footerClassName}
+				>
 					{footer}
 				</ModalFooterSlot>
 			</div>
