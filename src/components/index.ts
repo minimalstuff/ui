@@ -27,6 +27,7 @@ export {
 export { useButtonClassName } from './button/use_button_class_name';
 export {
 	Card,
+	type CardDefaults,
 	type CardHeadingLevel,
 	type CardPadding,
 	type CardProps,
@@ -50,7 +51,11 @@ export {
 	ContextMenu,
 	type ContextMenuProps,
 } from './context_menu/context_menu';
-export { CopyButton, type CopyButtonProps } from './copy_button/copy_button';
+export {
+	CopyButton,
+	type CopyButtonDefaults,
+	type CopyButtonProps,
+} from './copy_button/copy_button';
 export { Highlight, type HighlightProps } from './highlight/highlight';
 export {
 	type HighlightSegment,
@@ -69,10 +74,11 @@ export {
 } from './drawer/drawer';
 export {
 	IconButton,
+	type IconButtonDefaults,
 	type IconButtonProps,
 	type IconButtonTooltip,
 } from './icon_button/icon_button';
-export { Input, type InputProps } from './input/input';
+export { Input, type InputDefaults, type InputProps } from './input/input';
 export { BASE_INPUT_STYLES } from './shared/field_styles';
 export { Kbd, type KbdProps, type KbdSize } from './kbd/kbd';
 export {
@@ -95,11 +101,13 @@ export {
 export {
 	ConfirmModal,
 	type ConfirmModalColor,
+	type ConfirmModalDefaults,
 	type ConfirmModalProps,
 	type ConfirmModalResponse,
 } from './modal/confirm_modal';
 export {
 	Modal,
+	type ModalDefaults,
 	type ModalHeight,
 	type ModalPhoneLayout,
 	type ModalProps,
@@ -138,13 +146,14 @@ export type {
 } from './side_panel/side_panel';
 export {
 	SplitButton,
+	type SplitButtonDefaults,
 	type SplitButtonProps,
 } from './split_button/split_button';
 export { Spinner, type SpinnerProps } from './spinner/spinner';
 export { Switch, type SwitchProps } from './switch/switch';
 export { TabBar, type TabBarProps } from './tab_bar/tab_bar';
 export { TabBarLink, type TabBarLinkProps } from './tab_bar/tab_bar_link';
-export { Tabs, type TabsProps } from './tabs/tabs';
+export { Tabs, type TabsDefaults, type TabsProps } from './tabs/tabs';
 export type { TabItem } from './tabs/tabs';
 export type {
 	TabsOrientation,
@@ -181,6 +190,7 @@ export {
 } from './ui_provider/ui_provider';
 export {
 	Tooltip,
+	type TooltipDefaults,
 	type TooltipPosition,
 	type TooltipProps,
 } from './tooltip/tooltip';

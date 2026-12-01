@@ -24,6 +24,10 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 - `--ms-button-font-weight` (medium) sets the font weight of every button.
 - ThemeToggle hooks: `--ms-theme-toggle-light-color`, `--ms-theme-toggle-dark-color` and `--ms-theme-toggle-system-color` colour the icon of each mode (warning, muted text and primary text by default).
 - `--ms-split-button-quiet-divider-opacity` (25 %) sets the divider of a ghost or subtle `SplitButton`; the solid one keeps `--ms-divider-opacity`.
+- `UIProvider` takes `components`, the default props of a component type: `components={{ Button: { size: 'sm' }, Tabs: { tabListClassName: 'scrollable' }, Modal: { phoneLayout: 'sheet' } }}`. A prop of the instance wins, `className` and every `*ClassName` are added to the instance's, nested providers merge per component, and `unstyled={false}` on an instance cancels a provider's `unstyled`. It covers `Button`, `IconButton`, `SplitButton`, `CopyButton`, `Modal`, `ConfirmModal` (both also through `.call`), `Tabs`, `Input`, `Card` and `Tooltip`; only their appearance and layout props are accepted (`ButtonDefaults`... and `UIComponentDefaults` are exported). Parts the library builds inside another component, such as the close button of a `Modal`, follow the defaults of their parent, not those of `IconButton` or `Button`.
+- `useButtonClassName(options)` is `buttonClassName` with the `Button` defaults of the provider applied.
+- Slots: the styled elements of these components carry `data-ms-slot` (`button`, `modal-panel`, `tabs-list`, `input-field`...), a stable hook for CSS such as `[data-ms-slot="modal-panel"]`. It stays when the component is `unstyled`.
+- New class props: `headerClassName`, `footerClassName` and `closeButtonClassName` on `Modal` and `ConfirmModal`; `className`, `panelClassName`, `backdropClassName`, `confirmButtonClassName` and `cancelButtonClassName` on `ConfirmModal`; `mainButtonClassName` and `menuButtonClassName` on `SplitButton`; `tabClassName` on `Tabs`; `headerClassName` on `Card`. `CopyButton` takes `size`, `variant`, `color`, `radius`, `unstyled` and `className` for its icon button.
 
 ### Changed
 

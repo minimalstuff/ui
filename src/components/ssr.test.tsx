@@ -143,4 +143,26 @@ describe('server-side rendering', () => {
 		expect(buttonClassName()).toContain('inline-flex');
 		expect(THEME_INIT_SCRIPT).toContain('localStorage');
 	});
+
+	test('applies the UIProvider component defaults and renders the slots', () => {
+		const html = renderToString(
+			<UIProvider
+				components={{
+					Button: { className: 'from-provider' },
+					Tabs: { tabListClassName: 'tab-list-scrollable' },
+				}}
+			>
+				<Button>Go</Button>
+				<Tabs
+					aria-label="Sections"
+					items={[{ title: 'One', content: 'First panel' }]}
+				/>
+			</UIProvider>
+		);
+
+		expect(html).toContain('from-provider');
+		expect(html).toContain('tab-list-scrollable');
+		expect(html).toContain('data-ms-slot="button"');
+		expect(html).toContain('data-ms-slot="tabs-list"');
+	});
 });
