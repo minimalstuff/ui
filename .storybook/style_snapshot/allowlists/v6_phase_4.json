@@ -112,6 +112,13 @@
 		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
 	},
 	{
+		"storyFile": "src/components/context_menu/context_menu.stories.tsx",
+		"property": "max-width",
+		"before": "512px",
+		"after": "min(512px, 100%)",
+		"reason": "Review fix: the max width of a Modal size is capped at the viewport, min(<width>, 100%), so a fixed --ms-modal-width cannot overflow a narrow screen; the computed value now keeps the min() text, the width of the panel is unchanged"
+	},
+	{
 		"storyFile": "src/components/drawer/drawer.stories.tsx",
 		"property": "border-bottom-color",
 		"before": null,
@@ -222,6 +229,13 @@
 		"before": "rgb(255, 255, 255)",
 		"after": "oklch(0.278 0.033 256.848)",
 		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/menu/menu.stories.tsx",
+		"property": "max-width",
+		"before": "512px",
+		"after": "min(512px, 100%)",
+		"reason": "Review fix: the max width of a Modal size is capped at the viewport, min(<width>, 100%), so a fixed --ms-modal-width cannot overflow a narrow screen; the computed value now keeps the min() text, the width of the panel is unchanged"
 	},
 	{
 		"storyFile": "src/components/menu/menu.stories.tsx",
@@ -283,6 +297,13 @@
 		"before": "rgb(255, 255, 255)",
 		"after": "oklch(0.278 0.033 256.848)",
 		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/modal/modal.stories.tsx",
+		"property": "max-width",
+		"before": "512px",
+		"after": "min(512px, 100%)",
+		"reason": "Review fix: the max width of a Modal size is capped at the viewport, min(<width>, 100%), so a fixed --ms-modal-width cannot overflow a narrow screen; the computed value now keeps the min() text, the width of the panel is unchanged"
 	},
 	{
 		"storyFile": "src/components/modal/modal.stories.tsx",
@@ -360,6 +381,13 @@
 		"before": "rgb(255, 255, 255)",
 		"after": "oklch(0.278 0.033 256.848)",
 		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/popover/popover.stories.tsx",
+		"property": "max-width",
+		"before": "512px",
+		"after": "min(512px, 100%)",
+		"reason": "Review fix: the max width of a Modal size is capped at the viewport, min(<width>, 100%), so a fixed --ms-modal-width cannot overflow a narrow screen; the computed value now keeps the min() text, the width of the panel is unchanged"
 	},
 	{
 		"storyFile": "src/components/shared/card_hooks.stories.tsx",
@@ -499,6 +527,13 @@
 		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
 	},
 	{
+		"storyFile": "src/components/shared/style_tokens.stories.tsx",
+		"property": "max-width",
+		"before": "512px",
+		"after": "min(512px, 100%)",
+		"reason": "Review fix: the max width of a Modal size is capped at the viewport, min(<width>, 100%), so a fixed --ms-modal-width cannot overflow a narrow screen; the computed value now keeps the min() text, the width of the panel is unchanged"
+	},
+	{
 		"storyFile": "src/components/toast/toaster.stories.tsx",
 		"property": "border-bottom-color",
 		"before": null,
@@ -553,5 +588,12 @@
 		"before": "rgb(255, 255, 255)",
 		"after": "oklch(0.278 0.033 256.848)",
 		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/toast/toaster.stories.tsx",
+		"property": "max-width",
+		"before": "512px",
+		"after": "min(512px, 100%)",
+		"reason": "Review fix: the max width of a Modal size is capped at the viewport, min(<width>, 100%), so a fixed --ms-modal-width cannot overflow a narrow screen; the computed value now keeps the min() text, the width of the panel is unchanged"
 	}
 ]
