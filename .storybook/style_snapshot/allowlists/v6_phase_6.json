@@ -1,0 +1,12 @@
+[
+	{
+		"storyFile": "src/components/**/*.states.stories.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Phase 6: the state story of each visual component, added after the baseline"
+	},
+	{
+		"storyFile": "src/components/shared/library_keyframes.stories.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Phase 6: the story that reads the keyframes of the library, added after the baseline"
+	}
+]
