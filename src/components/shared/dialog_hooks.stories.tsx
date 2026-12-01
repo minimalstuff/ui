@@ -6,6 +6,8 @@ import { Button } from '#components/button/button';
 import { Drawer } from '#components/drawer/drawer';
 import { ModalShell } from '#components/modal/modal_shell';
 import { SidePanel } from '#components/side_panel/side_panel';
+import { toast } from '#components/toast/toast';
+import { Toaster } from '#components/toast/toaster';
 import { setViewport } from '#storybook/browser_page';
 import { getPortalScope, waitForDialogOpen } from '#storybook/play_helpers';
 import { readStyle, withTokens } from '#storybook/play_tokens';
@@ -21,6 +23,7 @@ type Story = StoryObj<typeof meta>;
 const noop = () => undefined;
 const ARBITRARY_TEST_COLOURS = { a11y: { test: 'off' } } as const;
 const PHONE_WIDTH = 375;
+const NARROW_WIDTH = 320;
 const PHONE_HEIGHT = 700;
 const DESKTOP_WIDTH = 1024;
 const DESKTOP_HEIGHT = 768;
@@ -289,7 +292,7 @@ export const ModalWidthAndHeightHooks: Story = {
 			},
 			async () => {
 				await expect(readStyle(dialog, 'width')).toBe('300px');
-				await expect(readStyle(dialog, 'max-width')).toBe('333px');
+				await expect(readStyle(dialog, 'max-width')).toBe('min(333px, 100%)');
 				await expect(readStyle(dialog, 'max-height')).toBe('222px');
 			}
 		);
@@ -303,10 +306,10 @@ export const ModalMaxWidthHooksAreOnePerSize: Story = {
 		await waitForDialogOpen(dialog);
 		await setViewport(DESKTOP_WIDTH, DESKTOP_HEIGHT);
 		await withTokens({ '--ms-modal-max-width-md': '333px' }, async () => {
-			await expect(readStyle(dialog, 'max-width')).toBe('448px');
+			await expect(readStyle(dialog, 'max-width')).toBe('min(448px, 100%)');
 		});
 		await withTokens({ '--ms-modal-max-width-sm': '333px' }, async () => {
-			await expect(readStyle(dialog, 'max-width')).toBe('333px');
+			await expect(readStyle(dialog, 'max-width')).toBe('min(333px, 100%)');
 		});
 	},
 };
@@ -332,7 +335,7 @@ export const ModalMaxWidthFollowsALocalContainerToken: Story = {
 	play: async ({ canvasElement }) => {
 		const dialog = getPortalScope(canvasElement).getByRole('dialog');
 		await waitForDialogOpen(dialog);
-		await expect(readStyle(dialog, 'max-width')).toBe('111px');
+		await expect(readStyle(dialog, 'max-width')).toBe('min(111px, 100%)');
 	},
 };
 
@@ -431,6 +434,59 @@ export const ModalSheetKeepsItsWidth: Story = {
 					document.documentElement.clientWidth
 				)
 			);
+		} finally {
+			await setViewport(previousWidth, previousHeight);
+		}
+	},
+};
+
+function FullModalWithToaster() {
+	return (
+		<>
+			<SizedModal size="full" />
+			<Toaster />
+		</>
+	);
+}
+
+export const ModalFullHasSquareCornersAndMovesTheToasts: Story = {
+	render: () => <FullModalWithToaster />,
+	play: async ({ canvasElement }) => {
+		const dialog = getPortalScope(canvasElement).getByRole('dialog');
+		await waitForDialogOpen(dialog);
+		await expect(readStyle(dialog, 'border-top-left-radius')).toBe('0px');
+		toast('Saved');
+		const item = await waitFor(() => {
+			const found = document.querySelector<HTMLElement>('[data-ms-toast-id]');
+			if (!found) throw new Error('the toast is not shown yet');
+			return found;
+		});
+		await waitFor(() =>
+			expect(item.getBoundingClientRect().top).toBeLessThan(
+				window.innerHeight / 2
+			)
+		);
+	},
+};
+
+export const ModalWidthHookNeverOverflowsANarrowViewport: Story = {
+	render: () => <SizedModal size="xl" />,
+	play: async ({ canvasElement }) => {
+		const previousWidth = window.innerWidth;
+		const previousHeight = window.innerHeight;
+		const dialog = getPortalScope(canvasElement).getByRole('dialog');
+		await waitForDialogOpen(dialog);
+		try {
+			await setViewport(NARROW_WIDTH, PHONE_HEIGHT);
+			await withTokens({ '--ms-modal-width': '600px' }, async () => {
+				await waitFor(() =>
+					expect(dialog.getBoundingClientRect().width).toBeLessThanOrEqual(
+						NARROW_WIDTH
+					)
+				);
+				const root = document.documentElement;
+				await expect(root.scrollWidth).toBeLessThanOrEqual(root.clientWidth);
+			});
 		} finally {
 			await setViewport(previousWidth, previousHeight);
 		}

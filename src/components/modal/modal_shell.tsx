@@ -44,7 +44,7 @@ interface ModalShellProps {
 	title?: ReactNode;
 	children: ReactNode;
 	footer?: ReactNode;
-	/** Width of the dialog: `sm`, `md`, `lg` and `xl` read `--ms-modal-max-width-<size>` and `--ms-modal-width`; `full` fills the viewport minus the safe areas, on phones too (a `phoneLayout` of `sheet` has no effect with it), ignoring those hooks and `--ms-modal-max-height`. */
+	/** Width of the dialog: `sm`, `md`, `lg` and `xl` read `--ms-modal-max-width-<size>` and `--ms-modal-width`; `full` fills the viewport minus the safe areas, on phones too (a `phoneLayout` of `sheet` has no effect with it), ignoring those hooks and `--ms-modal-max-height`; its corners are square unless `radius` is set, and an open one moves the toasts to the top like a bottom sheet does, since its footer sits on the bottom edge. An on-screen keyboard can still cover a pinned footer on iOS, as with the other sizes. */
 	size?: ModalSize;
 	/** `auto` sizes the dialog to its content up to the viewport; `fixed` gives it a stable height and leaves scrolling to the content, so a child with `flex-1 min-h-0 overflow-y-auto` scrolls on its own between the pinned header and footer. */
 	height?: ModalHeight;
@@ -72,6 +72,20 @@ function getBackdropLayoutClasses(isSheet: boolean, isFull: boolean): string {
 	if (isFull) return 'ms-items-stretch ms-modal-backdrop-full';
 	if (isSheet) return 'ms-modal-sheet-backdrop';
 	return 'ms-items-start ms-modal-backdrop-padding';
+}
+
+function getPanelRadiusClasses({
+	radius,
+	isSheet,
+	isFull,
+}: Readonly<{
+	radius: Radius | undefined;
+	isSheet: boolean;
+	isFull: boolean;
+}>): string {
+	if (isFull && radius === undefined) return 'ms-rounded-none';
+	if (isSheet) return MODAL_SHEET_RADIUS_CLASSES[radius ?? 'family'];
+	return getRadiusClass(radius, 'dialog');
 }
 
 function getClosedClasses(isSheet: boolean): string {
@@ -186,6 +200,7 @@ export function ModalShell({
 				data-state={isVisible ? 'open' : 'closed'}
 				inert={isEnded}
 				data-phone-layout={isSheet ? 'sheet' : undefined}
+				data-modal-size={isFull ? 'full' : undefined}
 				className={clsx(
 					'ms-relative',
 					getModalSizeClasses(size, isSheet),
@@ -204,9 +219,7 @@ export function ModalShell({
 						isSheet ? 'ms-modal-sheet-border' : DIALOG_BORDER_WIDTH,
 						THIN_SCROLLBAR_SCOPE,
 						'ms-shadow-dialog',
-						isSheet
-							? MODAL_SHEET_RADIUS_CLASSES[radius ?? 'family']
-							: getRadiusClass(radius, 'dialog'),
+						getPanelRadiusClasses({ radius, isSheet, isFull }),
 					],
 					panelClassName
 				)}

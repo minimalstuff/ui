@@ -33,7 +33,7 @@ type ModalAccessibleName =
 
 export type ModalProps = {
 	children: ModalRenderProp;
-	/** Width of the dialog: `sm`, `md`, `lg` and `xl` read `--ms-modal-max-width-<size>` and `--ms-modal-width` (set `--ms-modal-width: fit-content` on the panel, through `panelClassName`, to size one dialog to its content); `full` fills the viewport minus the safe areas, on phones too (a `phoneLayout` of `sheet` has no effect with it), ignoring those hooks and `--ms-modal-max-height`. */
+	/** Width of the dialog: `sm`, `md`, `lg` and `xl` read `--ms-modal-max-width-<size>` and `--ms-modal-width` (set `--ms-modal-width: fit-content` on the panel, through `panelClassName`, to size one dialog to its content); `full` fills the viewport minus the safe areas, on phones too (a `phoneLayout` of `sheet` has no effect with it), ignoring those hooks and `--ms-modal-max-height`; its corners are square unless `radius` is set, and an open one moves the toasts to the top like a bottom sheet does, since its footer sits on the bottom edge. An on-screen keyboard can still cover a pinned footer on iOS, as with the other sizes. */
 	size?: ModalSize;
 	/** `fixed` gives the dialog a stable height so it does not jump when content changes; the content area stops scrolling and a child with `flex-1 min-h-0 overflow-y-auto` scrolls on its own. */
 	height?: ModalHeight;

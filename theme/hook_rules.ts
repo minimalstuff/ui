@@ -12,6 +12,7 @@ type HookDeclaration = readonly [
 	property: string,
 	hook: string,
 	fallback?: string,
+	upperBound?: string,
 ];
 
 type HookRuleDefinition = readonly [
@@ -19,7 +20,6 @@ type HookRuleDefinition = readonly [
 	declarations: readonly HookDeclaration[],
 ];
 
-const TOAST_TONES = ['info', 'success', 'warning', 'danger'] as const;
 const SIDE_PANEL_BORDER_WIDTH = 'var(--ms-border-width)';
 const SIDE_PANEL_BORDER_COLOR = 'var(--ms-color-border)';
 const UNTITLED_MODAL_PADDING_TOP = 'calc(var(--ms-spacing) * 6)';
@@ -92,16 +92,6 @@ const HOOK_RULE_DEFINITIONS: readonly HookRuleDefinition[] = [
 	],
 	['ms-floating-bg', [['background-color', '--ms-floating-bg']]],
 	['ms-floating-border', [['border-color', '--ms-floating-border-color']]],
-	...TOAST_TONES.map((tone): HookRuleDefinition => [
-		`ms-toast-border-${tone}`,
-		[
-			[
-				'border-color',
-				'--ms-floating-border-color',
-				`var(--ms-color-${tone}-border)`,
-			],
-		],
-	]),
 	['ms-card-bg', [['background-color', '--ms-card-bg']]],
 	['ms-card-border', [['border-color', '--ms-card-border-color']]],
 	[
@@ -141,16 +131,32 @@ const HOOK_RULE_DEFINITIONS: readonly HookRuleDefinition[] = [
 	['ms-theme-toggle-dark', [['color', '--ms-theme-toggle-dark-color']]],
 	['ms-theme-toggle-system', [['color', '--ms-theme-toggle-system-color']]],
 	['ms-modal-width', [['width', '--ms-modal-width']]],
-	['ms-modal-max-width-sm', [['max-width', '--ms-modal-max-width-sm']]],
-	['ms-modal-max-width-md', [['max-width', '--ms-modal-max-width-md']]],
-	['ms-modal-max-width-lg', [['max-width', '--ms-modal-max-width-lg']]],
-	['ms-modal-max-width-xl', [['max-width', '--ms-modal-max-width-xl']]],
+	[
+		'ms-modal-max-width-sm',
+		[['max-width', '--ms-modal-max-width-sm', undefined, '100%']],
+	],
+	[
+		'ms-modal-max-width-md',
+		[['max-width', '--ms-modal-max-width-md', undefined, '100%']],
+	],
+	[
+		'ms-modal-max-width-lg',
+		[['max-width', '--ms-modal-max-width-lg', undefined, '100%']],
+	],
+	[
+		'ms-modal-max-width-xl',
+		[['max-width', '--ms-modal-max-width-xl', undefined, '100%']],
+	],
 	['ms-modal-max-height-phone', [['max-height', '--ms-modal-max-height']]],
 	[
 		'ms-modal-max-height-wide',
 		[['max-height', '--ms-modal-max-height', MODAL_MAX_HEIGHT_FROM_SM]],
 	],
 ];
+
+function bound(value: string, upperBound: string | undefined): string {
+	return upperBound === undefined ? value : `min(${value}, ${upperBound})`;
+}
 
 function readFallback(hook: string, override: string | undefined): string {
 	if (override !== undefined) return override;
@@ -166,9 +172,9 @@ function buildHookRule([
 	return [
 		className,
 		Object.fromEntries(
-			declarations.map(([property, hook, fallback]) => [
+			declarations.map(([property, hook, fallback, upperBound]) => [
 				property,
-				`var(${hook}, ${readFallback(hook, fallback)})`,
+				bound(`var(${hook}, ${readFallback(hook, fallback)})`, upperBound),
 			])
 		),
 	];

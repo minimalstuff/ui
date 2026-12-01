@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import type { ComponentPropsWithRef } from 'react';
+import type { ComponentPropsWithRef, ReactNode } from 'react';
 
 import { getRadiusClass, type Radius } from '#components/shared/radius';
 import { type ControlSize } from '#components/shared/sizes';
@@ -27,14 +27,17 @@ const TEXT_CLASSES: Record<KbdSize, string> = {
 	lg: 'ms-kbd-text-base ms-[line-height:var(--ms-line-height-base)]',
 };
 
-export type KbdProps = Omit<ComponentPropsWithRef<'kbd'>, 'children'> & {
-	children: React.ReactNode;
+export interface KbdProps extends Omit<
+	ComponentPropsWithRef<'kbd'>,
+	'children'
+> {
+	children: ReactNode;
 	size?: KbdSize;
 	/** Corner radius. Absent, it reads `--ms-kbd-radius`, which falls back to the `selector` family (`--ms-radius-selector`); a step reads `--ms-radius-<step>`. */
 	radius?: Radius;
 	/** Strips the surface, border, text colour, weight, case and radius; the size (padding and text size) and the monospace font of the reset stay. */
 	unstyled?: boolean;
-};
+}
 
 /**
  * A keyboard key. It forwards the native attributes of `<kbd>`, such as

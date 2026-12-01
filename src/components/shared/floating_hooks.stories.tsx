@@ -105,7 +105,7 @@ export const MultiComboboxHooks: Story = {
 	},
 };
 
-export const ToastKeepsItsToneUnlessTheBorderHookIsSet: Story = {
+export const ToastKeepsItsToneWhateverTheFloatingHooksAre: Story = {
 	render: () => <Toaster />,
 	play: async ({ canvasElement }) => {
 		toast.success('Saved');
@@ -121,14 +121,11 @@ export const ToastKeepsItsToneUnlessTheBorderHookIsSet: Story = {
 		const toneFill = readStyle(content, 'background-color');
 		const toneBorder = readStyle(content, 'border-top-color');
 
-		await withTokens({ '--ms-floating-bg': 'rgb(1, 2, 3)' }, async () => {
+		await withTokens(FLOATING_HOOKS, async () => {
 			await expect(readStyle(item, 'background-color')).toBe('rgb(1, 2, 3)');
 			await expect(readStyle(content, 'background-color')).toBe(toneFill);
 			await expect(readStyle(content, 'border-top-color')).toBe(toneBorder);
 		});
-		await withTokens({ '--ms-floating-border-color': 'rgb(4, 5, 6)' }, () =>
-			expect(readStyle(content, 'border-top-color')).toBe('rgb(4, 5, 6)')
-		);
 	},
 };
 

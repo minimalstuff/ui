@@ -73,7 +73,7 @@ const LISTED_TOKEN_DEFINITIONS: readonly ListedTokenDefinition[] = [
 		component: 'Modal, ConfirmModal, Drawer, BottomSheet and SidePanel',
 		fallback: 'calc(var(--ms-spacing) * 6)',
 		description:
-			'Horizontal padding of the title row and of the body of a dialog.',
+			'Horizontal padding of the title row and of the body of a dialog. The panel clips its overflow: keep about 4px free for the focus outline of what sits next to the edge.',
 	},
 	{
 		name: '--ms-dialog-padding-top',
@@ -81,14 +81,15 @@ const LISTED_TOKEN_DEFINITIONS: readonly ListedTokenDefinition[] = [
 		component: 'Modal, ConfirmModal, Drawer, BottomSheet and SidePanel',
 		fallback: 'calc(var(--ms-spacing) * 5)',
 		description:
-			'Top padding of the title row of a dialog; the body of a Modal without a title reads it too, and falls back to 6 steps there.',
+			'Top padding of the title row of a dialog; the body of a Modal without a title reads it too, and falls back to 6 steps there. The panel clips its overflow: keep about 4px free for the focus outline of what sits next to the edge.',
 	},
 	{
 		name: '--ms-dialog-padding-bottom',
 		kind: 'hook',
 		component: 'Modal, ConfirmModal, Drawer, BottomSheet and SidePanel',
 		fallback: 'calc(var(--ms-spacing) * 6)',
-		description: 'Bottom padding of the body of a dialog.',
+		description:
+			'Bottom padding of the body of a dialog. The panel clips its overflow: keep about 4px free for the focus outline of what sits next to the edge.',
 	},
 	{
 		name: '--ms-dialog-content-color',
@@ -102,14 +103,16 @@ const LISTED_TOKEN_DEFINITIONS: readonly ListedTokenDefinition[] = [
 		kind: 'hook',
 		component: 'Modal, ConfirmModal, Drawer, BottomSheet and SidePanel',
 		fallback: 'calc(var(--ms-spacing) * 6)',
-		description: 'Horizontal padding of the footer of a dialog.',
+		description:
+			'Horizontal padding of the footer of a dialog. The panel clips its overflow: keep about 4px free for the focus outline of what sits next to the edge.',
 	},
 	{
 		name: '--ms-dialog-footer-padding-y',
 		kind: 'hook',
 		component: 'Modal, ConfirmModal, Drawer, BottomSheet and SidePanel',
 		fallback: 'calc(var(--ms-spacing) * 4)',
-		description: 'Vertical padding of the footer of a dialog.',
+		description:
+			'Vertical padding of the footer of a dialog. The panel clips its overflow: keep about 4px free for the focus outline of what sits next to the edge.',
 	},
 	{
 		name: '--ms-dialog-footer-border-color',
@@ -132,7 +135,7 @@ const LISTED_TOKEN_DEFINITIONS: readonly ListedTokenDefinition[] = [
 		component: 'Modal and ConfirmModal',
 		fallback: 'var(--ms-container-md)',
 		description:
-			'Largest width of a Modal of size sm (one hook per size, so a single value on :root cannot flatten them). The size `full` ignores it.',
+			'Largest width of a Modal of size sm (one hook per size, so a single value on :root cannot flatten them). Never wider than the viewport. The size `full` ignores it.',
 	},
 	{
 		name: '--ms-modal-max-width-md',
@@ -140,7 +143,7 @@ const LISTED_TOKEN_DEFINITIONS: readonly ListedTokenDefinition[] = [
 		component: 'Modal and ConfirmModal',
 		fallback: 'var(--ms-container-lg)',
 		description:
-			'Largest width of a Modal of size md (one hook per size, so a single value on :root cannot flatten them). The size `full` ignores it.',
+			'Largest width of a Modal of size md (one hook per size, so a single value on :root cannot flatten them). Never wider than the viewport. The size `full` ignores it.',
 	},
 	{
 		name: '--ms-modal-max-width-lg',
@@ -148,7 +151,7 @@ const LISTED_TOKEN_DEFINITIONS: readonly ListedTokenDefinition[] = [
 		component: 'Modal and ConfirmModal',
 		fallback: 'var(--ms-container-2xl)',
 		description:
-			'Largest width of a Modal of size lg (one hook per size, so a single value on :root cannot flatten them). The size `full` ignores it.',
+			'Largest width of a Modal of size lg (one hook per size, so a single value on :root cannot flatten them). Never wider than the viewport. The size `full` ignores it.',
 	},
 	{
 		name: '--ms-modal-max-width-xl',
@@ -156,7 +159,7 @@ const LISTED_TOKEN_DEFINITIONS: readonly ListedTokenDefinition[] = [
 		component: 'Modal and ConfirmModal',
 		fallback: 'var(--ms-container-4xl)',
 		description:
-			'Largest width of a Modal of size xl (one hook per size, so a single value on :root cannot flatten them). The size `full` ignores it.',
+			'Largest width of a Modal of size xl (one hook per size, so a single value on :root cannot flatten them). Never wider than the viewport. The size `full` ignores it.',
 	},
 	{
 		name: '--ms-modal-max-height',
@@ -179,11 +182,10 @@ const LISTED_TOKEN_DEFINITIONS: readonly ListedTokenDefinition[] = [
 	{
 		name: '--ms-floating-border-color',
 		kind: 'hook',
-		component:
-			'Menu, ContextMenu, Popover, Combobox, MultiCombobox and Toaster',
+		component: 'Menu, ContextMenu, Popover, Combobox and MultiCombobox',
 		fallback: 'var(--ms-color-border-overlay)',
 		description:
-			'Border colour of a menu, a popover and a list, and of the lines inside them. A toast keeps the border colour of its tone until this is set, which then replaces it.',
+			'Border colour of a menu, a popover and a list, and of the lines inside them. A toast keeps the border colour of its tone: theme it with the --ms-color-<tone>-border tokens.',
 	},
 	{
 		name: '--ms-card-bg',

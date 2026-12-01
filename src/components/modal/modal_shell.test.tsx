@@ -1114,6 +1114,24 @@ describe('ModalShell phoneLayout', () => {
 			'ms-modal-sheet-panel'
 		);
 		expect(dialog).not.toHaveAttribute('data-phone-layout');
+		expect(dialog).toHaveAttribute('data-modal-size', 'full');
+	});
+
+	test('should have square corners when the size is full and the radius is absent', () => {
+		const { dialog } = renderShell({ size: 'full' });
+		expect(dialog).toHaveClass('ms-rounded-none');
+		expect(dialog).not.toHaveClass('ms-rounded-dialog');
+	});
+
+	test('should respect an explicit radius when the size is full', () => {
+		const { dialog } = renderShell({ size: 'full', radius: 'lg' });
+		expect(dialog).toHaveClass('ms-rounded-lg');
+		expect(dialog).not.toHaveClass('ms-rounded-none');
+	});
+
+	test('should not mark the other sizes as full', () => {
+		const { dialog } = renderShell({ size: 'xl' });
+		expect(dialog).not.toHaveAttribute('data-modal-size');
 	});
 
 	test('should apply the fixed sheet height when height is fixed', () => {

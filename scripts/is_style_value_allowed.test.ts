@@ -79,6 +79,13 @@ test('should allow a dimension made of viewport measures and spacing steps, and 
 	expect(
 		isStyleValueAllowed(
 			'dimension',
+			'min(var(--ms-modal-max-width-sm, var(--ms-container-md)), 100%)'
+		)
+	).toBe(true);
+	expect(isStyleValueAllowed('spacing', 'min(100%, 1px)')).toBe(false);
+	expect(
+		isStyleValueAllowed(
+			'dimension',
 			'max(calc(var(--ms-spacing) * 10), var(--ms-control-min-height,0px))'
 		)
 	).toBe(true);
