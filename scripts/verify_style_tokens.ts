@@ -58,10 +58,10 @@ const RULE_EXPLANATIONS: Readonly<Record<StyleTokenRule, string>> = {
 		'a declaration holds a literal style value instead of a token',
 };
 
-/** `derive.css` at 28.5 KB (2.6 KB gzipped): one formula per derived colour token, in each mode on `html` and again in each group's two local rules, plus about 1.5 %. */
+/** `derive.css` at 29.1 KB (2.65 KB gzipped): one formula per derived colour token, in each mode on `html` and again in each group's two local rules, plus about 1.5 %. */
 const DERIVE_STYLESHEET_BUDGET = {
-	maximumRawBytes: 28_900,
-	maximumGzipBytes: 2_660,
+	maximumRawBytes: 29_600,
+	maximumGzipBytes: 2_720,
 };
 
 function countByRule(

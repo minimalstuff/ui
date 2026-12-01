@@ -44,6 +44,7 @@ const MAXIMUM_SOFT_DISTANCE: Readonly<Record<ColorMode, number>> = {
 };
 const MINIMUM_BORDER_DISTANCE = 0.05;
 const MINIMUM_TEXT_CONTRAST = 4.5;
+const CONTRAST_TOLERANCE = 0.005;
 const MAXIMUM_HUE_DRIFT_DEGREES = 12;
 
 const SCENARIOS: readonly Scenario[] = TONES.flatMap((tone) =>
@@ -91,10 +92,19 @@ test.each(CASES)(
 );
 
 test.each(CASES)(
-	'should keep the %s ink at 4.5:1 on its soft fill in %s mode, %s',
+	'should keep the %s ink at 4.5:1 on its soft fill in %s mode, %s, outside the window around the default hue',
 	(_tone, _mode, _surface, measures) => {
-		expect(measures.inkContrastMinimum).toBeGreaterThanOrEqual(
+		expect(measures.inkContrastOutsideWindow).toBeGreaterThanOrEqual(
 			MINIMUM_TEXT_CONTRAST
+		);
+	}
+);
+
+test.each(CASES)(
+	'should keep the %s ink inside the window around the default hue at 4.5:1 or what the default ink gives in %s mode, %s',
+	(_tone, _mode, _surface, measures) => {
+		expect(measures.inkContrastShortfallInsideWindow).toBeLessThanOrEqual(
+			CONTRAST_TOLERANCE
 		);
 	}
 );

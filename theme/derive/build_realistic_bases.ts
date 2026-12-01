@@ -4,7 +4,7 @@ import { oklabToLinearSrgb } from '#theme/derive/oklab_to_linear_srgb.ts';
 
 const LIGHTNESSES = [0.45, 0.55, 0.65, 0.75, 0.85] as const;
 const CHROMAS = [0.05, 0.15, 0.25] as const;
-const HUE_STEP_DEGREES = 30;
+const HUE_STEP_DEGREES = 10;
 const FULL_TURN_DEGREES = 360;
 const GAMUT_MARGIN = 0.001;
 const BISECTION_STEPS = 24;
@@ -34,7 +34,7 @@ function fitChromaToGamut(
 
 /**
  * Brand colours a theme could bring: lightness 0.45 to 0.85, chroma 0.05 to
- * 0.25 (reduced to what sRGB holds at that lightness and hue), twelve hues
+ * 0.25 (reduced to what sRGB holds at that lightness and hue), thirty-six hues
  * around the wheel.
  */
 export function buildRealisticBases(): readonly OklabColor[] {

@@ -11,7 +11,6 @@ import { readDerivedColors } from '#storybook/derive/read_derived_colors.ts';
 import { readTokenColor } from '#storybook/derive/read_token_color.ts';
 import { removeStyleSheets } from '#storybook/derive/remove_style_sheets.ts';
 import { THEME_BASES } from '#storybook/derive/theme_bases.ts';
-import { READABILITY_EXCEPTIONS } from '#theme/derive/readability_exceptions.ts';
 import { getModeSourceName, type ColorMode } from '#theme/token_names.ts';
 
 const COLOR_MODES: readonly ColorMode[] = ['light', 'dark'];
@@ -24,14 +23,6 @@ describe.each(COLOR_MODES)('derive.css over a whole theme, %s mode', (mode) => {
 
 	function readPageColors() {
 		return readDerivedColors(document.body, readFixture());
-	}
-
-	function readExceptions(): Readonly<Record<string, number>> {
-		return Object.fromEntries(
-			Object.entries(READABILITY_EXCEPTIONS)
-				.filter(([key]) => key.endsWith(` ${mode}`))
-				.map(([key, tolerance]) => [key.replace(` ${mode}`, ''), tolerance])
-		);
 	}
 
 	function readNames(): readonly string[] {
@@ -52,8 +43,7 @@ describe.each(COLOR_MODES)('derive.css over a whole theme, %s mode', (mode) => {
 				derived,
 				stock,
 				readNames(),
-				readTokenColor(document.body, SURFACE),
-				readExceptions()
+				readTokenColor(document.body, SURFACE)
 			)
 		).toEqual([]);
 	});

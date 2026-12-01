@@ -16,7 +16,11 @@ function adjustColor(
 	alpha: number | undefined
 ): OklabColor {
 	const origin = toOklch(source);
-	const lightness = applyChannelTransform(origin.lightness, adjusted.lightness);
+	const lightness = applyChannelTransform(
+		origin.lightness,
+		adjusted.lightness,
+		origin.hue
+	);
 	return fromOklch({
 		lightness: Math.min(Math.max(lightness, 0), 1),
 		chroma: Math.max(applyChannelTransform(origin.chroma, adjusted.chroma), 0),

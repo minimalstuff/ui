@@ -10,6 +10,15 @@ export type ChannelTransform = {
 	readonly offset?: number;
 	readonly minimum?: number;
 	readonly maximum?: number;
+	/** A maximum that depends on the hue of the source: `high` at the `center` hue, `low` `width` degrees or more away. */
+	readonly fadingMaximum?: FadingMaximum;
+};
+
+export type FadingMaximum = {
+	readonly high: number;
+	readonly low: number;
+	readonly center: number;
+	readonly width: number;
 };
 
 /** The colour of another token, as it is. */

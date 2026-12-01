@@ -11,8 +11,7 @@ export function findColorsOutOfTolerance(
 	actual: ColorsByName,
 	expected: ColorsByName,
 	tokenNames: readonly string[],
-	backdrop: Readonly<OklabColor>,
-	tolerances: Readonly<Record<string, number>> = {}
+	backdrop: Readonly<OklabColor>
 ): readonly string[] {
 	return tokenNames.flatMap((name) => {
 		const distance = measureSeenDistance(
@@ -20,7 +19,7 @@ export function findColorsOutOfTolerance(
 			expected[name],
 			backdrop
 		);
-		return distance > (tolerances[name] ?? SAME_COLOR_TOLERANCE)
+		return distance > SAME_COLOR_TOLERANCE
 			? [`${name} ${distance.toFixed(4)}`]
 			: [];
 	});

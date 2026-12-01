@@ -5,6 +5,7 @@ import {
 	type ModeRecipes,
 } from '#theme/derive/derivation_recipes.ts';
 import type { AdjustedColor } from '#theme/derive/derivation_types.ts';
+import { INK_FADE_DEGREES } from '#theme/derive/ink_fade_degrees.ts';
 
 const BASE_HUE = 66.4;
 
@@ -48,7 +49,14 @@ export const WARNING_RECIPES: Readonly<Record<AccentRole, ModeRecipes>> = {
 	active: { light: ACTIVE, dark: ACTIVE },
 	ink: {
 		light: relativeRecipe({
-			lightness: { maximum: 0.505 },
+			lightness: {
+				fadingMaximum: {
+					high: 0.554,
+					low: 0.505,
+					center: 66.4,
+					width: INK_FADE_DEGREES,
+				},
+			},
 			chroma: { maximum: 0.135 },
 		}),
 		dark: relativeRecipe({

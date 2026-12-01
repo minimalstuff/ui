@@ -5,6 +5,7 @@ import {
 	relativeRecipe,
 	type ModeRecipes,
 } from '#theme/derive/derivation_recipes.ts';
+import { INK_FADE_DEGREES } from '#theme/derive/ink_fade_degrees.ts';
 
 export type SurfaceDerivedRole =
 	| 'ink-muted'
@@ -132,7 +133,14 @@ export const SURFACE_RECIPES: Readonly<
 		source: 'selected',
 		recipes: {
 			light: relativeRecipe({
-				lightness: { maximum: 0.478 },
+				lightness: {
+					fadingMaximum: {
+						high: 0.488,
+						low: 0.478,
+						center: 262.9,
+						width: INK_FADE_DEGREES,
+					},
+				},
 				chroma: { scale: 0.992, maximum: 0.243 },
 			}),
 			dark: relativeRecipe({

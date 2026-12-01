@@ -28,7 +28,12 @@ export function renderChannel(
 		return formatNumber(transform.constant);
 	}
 	const linear = renderLinearExpression(channelKeyword, transform);
-	const { minimum, maximum } = transform;
+	const { minimum, maximum, fadingMaximum } = transform;
+	if (fadingMaximum !== undefined) {
+		const { high, low, center, width } = fadingMaximum;
+		const weight = `max(0, 1 - max(h - ${formatNumber(center)}, ${formatNumber(center)} - h) / ${formatNumber(width)})`;
+		return `min(${linear}, calc(${formatNumber(low)} + ${formatNumber(high - low)} * ${weight}))`;
+	}
 	if (minimum === undefined && maximum === undefined) {
 		return linear === channelKeyword ? linear : `calc(${linear})`;
 	}

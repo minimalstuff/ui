@@ -3,7 +3,6 @@ import { expect, test } from 'vitest';
 import { deriveTokenColor } from '#theme/derive/derive_token_color.ts';
 import { measureVisibleDistance } from '#theme/derive/measure_visible_distance.ts';
 import { readDefaultColor } from '#theme/derive/read_default_color.ts';
-import { READABILITY_EXCEPTIONS } from '#theme/derive/readability_exceptions.ts';
 import { TOKEN_MANIFEST } from '#theme/token_manifest.ts';
 import type { ColorMode } from '#theme/token_names.ts';
 import type { DerivedColorToken } from '#theme/token_types.ts';
@@ -45,8 +44,6 @@ test.each(CASES)(
 			mode
 		);
 
-		expect(distance).toBeLessThanOrEqual(
-			READABILITY_EXCEPTIONS[`${tokenName} ${mode}`] ?? MAXIMUM_DELTA_E
-		);
+		expect(distance).toBeLessThanOrEqual(MAXIMUM_DELTA_E);
 	}
 );
