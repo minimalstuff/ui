@@ -1,0 +1,557 @@
+[
+	{
+		"storyFile": "src/components/bottom_sheet/bottom_sheet.stories.tsx",
+		"property": "border-bottom-color",
+		"before": null,
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/bottom_sheet/bottom_sheet.stories.tsx",
+		"property": "border-bottom-color",
+		"before": "rgb(255, 255, 255)",
+		"after": "oklch(0.278 0.033 256.848)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/bottom_sheet/bottom_sheet.stories.tsx",
+		"property": "border-left-color",
+		"before": null,
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/bottom_sheet/bottom_sheet.stories.tsx",
+		"property": "border-left-color",
+		"before": "rgb(255, 255, 255)",
+		"after": "oklch(0.278 0.033 256.848)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/bottom_sheet/bottom_sheet.stories.tsx",
+		"property": "border-right-color",
+		"before": null,
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/bottom_sheet/bottom_sheet.stories.tsx",
+		"property": "border-right-color",
+		"before": "rgb(255, 255, 255)",
+		"after": "oklch(0.278 0.033 256.848)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/bottom_sheet/bottom_sheet.stories.tsx",
+		"property": "border-top-color",
+		"before": null,
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/bottom_sheet/bottom_sheet.stories.tsx",
+		"property": "border-top-color",
+		"before": "rgb(255, 255, 255)",
+		"after": "oklch(0.278 0.033 256.848)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/context_menu/context_menu.stories.tsx",
+		"property": "border-bottom-color",
+		"before": null,
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/context_menu/context_menu.stories.tsx",
+		"property": "border-bottom-color",
+		"before": "rgb(255, 255, 255)",
+		"after": "oklch(0.278 0.033 256.848)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/context_menu/context_menu.stories.tsx",
+		"property": "border-left-color",
+		"before": null,
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/context_menu/context_menu.stories.tsx",
+		"property": "border-left-color",
+		"before": "rgb(255, 255, 255)",
+		"after": "oklch(0.278 0.033 256.848)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/context_menu/context_menu.stories.tsx",
+		"property": "border-right-color",
+		"before": null,
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/context_menu/context_menu.stories.tsx",
+		"property": "border-right-color",
+		"before": "rgb(255, 255, 255)",
+		"after": "oklch(0.278 0.033 256.848)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/context_menu/context_menu.stories.tsx",
+		"property": "border-top-color",
+		"before": null,
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/context_menu/context_menu.stories.tsx",
+		"property": "border-top-color",
+		"before": "rgb(255, 255, 255)",
+		"after": "oklch(0.278 0.033 256.848)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/drawer/drawer.stories.tsx",
+		"property": "border-bottom-color",
+		"before": null,
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/drawer/drawer.stories.tsx",
+		"property": "border-bottom-color",
+		"before": "rgb(255, 255, 255)",
+		"after": "oklch(0.278 0.033 256.848)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/drawer/drawer.stories.tsx",
+		"property": "border-left-color",
+		"before": null,
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/drawer/drawer.stories.tsx",
+		"property": "border-left-color",
+		"before": "rgb(255, 255, 255)",
+		"after": "oklch(0.278 0.033 256.848)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/drawer/drawer.stories.tsx",
+		"property": "border-right-color",
+		"before": null,
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/drawer/drawer.stories.tsx",
+		"property": "border-right-color",
+		"before": "rgb(255, 255, 255)",
+		"after": "oklch(0.278 0.033 256.848)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/drawer/drawer.stories.tsx",
+		"property": "border-top-color",
+		"before": null,
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/drawer/drawer.stories.tsx",
+		"property": "border-top-color",
+		"before": "rgb(255, 255, 255)",
+		"after": "oklch(0.278 0.033 256.848)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/menu/menu.stories.tsx",
+		"property": "border-bottom-color",
+		"before": null,
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/menu/menu.stories.tsx",
+		"property": "border-bottom-color",
+		"before": "rgb(255, 255, 255)",
+		"after": "oklch(0.278 0.033 256.848)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/menu/menu.stories.tsx",
+		"property": "border-left-color",
+		"before": null,
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/menu/menu.stories.tsx",
+		"property": "border-left-color",
+		"before": "rgb(255, 255, 255)",
+		"after": "oklch(0.278 0.033 256.848)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/menu/menu.stories.tsx",
+		"property": "border-right-color",
+		"before": null,
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/menu/menu.stories.tsx",
+		"property": "border-right-color",
+		"before": "rgb(255, 255, 255)",
+		"after": "oklch(0.278 0.033 256.848)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/menu/menu.stories.tsx",
+		"property": "border-top-color",
+		"before": null,
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/menu/menu.stories.tsx",
+		"property": "border-top-color",
+		"before": "rgb(255, 255, 255)",
+		"after": "oklch(0.278 0.033 256.848)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/menu/menu.stories.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Phase 4: the stories that check the component hooks, added after the baseline"
+	},
+	{
+		"storyFile": "src/components/modal/modal.stories.tsx",
+		"property": "border-bottom-color",
+		"before": null,
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/modal/modal.stories.tsx",
+		"property": "border-bottom-color",
+		"before": "rgb(255, 255, 255)",
+		"after": "oklch(0.278 0.033 256.848)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/modal/modal.stories.tsx",
+		"property": "border-left-color",
+		"before": null,
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/modal/modal.stories.tsx",
+		"property": "border-left-color",
+		"before": "rgb(255, 255, 255)",
+		"after": "oklch(0.278 0.033 256.848)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/modal/modal.stories.tsx",
+		"property": "border-right-color",
+		"before": null,
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/modal/modal.stories.tsx",
+		"property": "border-right-color",
+		"before": "rgb(255, 255, 255)",
+		"after": "oklch(0.278 0.033 256.848)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/modal/modal.stories.tsx",
+		"property": "border-top-color",
+		"before": null,
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/modal/modal.stories.tsx",
+		"property": "border-top-color",
+		"before": "rgb(255, 255, 255)",
+		"after": "oklch(0.278 0.033 256.848)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/modal/modal.stories.tsx",
+		"property": "transition-duration",
+		"before": null,
+		"after": "0.2s",
+		"reason": "Section 8 item 1: an unstyled Modal keeps its fade and slide (behaviour, not skin), so the wrapper and the panel carry the transition of the library again"
+	},
+	{
+		"storyFile": "src/components/modal/modal.stories.tsx",
+		"property": "transition-property",
+		"before": null,
+		"after": "opacity",
+		"reason": "Section 8 item 1: an unstyled Modal keeps its fade and slide (behaviour, not skin), so the wrapper and the panel carry the transition of the library again"
+	},
+	{
+		"storyFile": "src/components/modal/modal.stories.tsx",
+		"property": "transition-timing-function",
+		"before": null,
+		"after": "cubic-bezier(0, 0, 0.2, 1)",
+		"reason": "Section 8 item 1: an unstyled Modal keeps its fade and slide (behaviour, not skin), so the wrapper and the panel carry the transition of the library again"
+	},
+	{
+		"storyFile": "src/components/popover/popover.stories.tsx",
+		"property": "border-bottom-color",
+		"before": null,
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/popover/popover.stories.tsx",
+		"property": "border-bottom-color",
+		"before": "rgb(255, 255, 255)",
+		"after": "oklch(0.278 0.033 256.848)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/popover/popover.stories.tsx",
+		"property": "border-left-color",
+		"before": null,
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/popover/popover.stories.tsx",
+		"property": "border-left-color",
+		"before": "rgb(255, 255, 255)",
+		"after": "oklch(0.278 0.033 256.848)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/popover/popover.stories.tsx",
+		"property": "border-right-color",
+		"before": null,
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/popover/popover.stories.tsx",
+		"property": "border-right-color",
+		"before": "rgb(255, 255, 255)",
+		"after": "oklch(0.278 0.033 256.848)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/popover/popover.stories.tsx",
+		"property": "border-top-color",
+		"before": null,
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/popover/popover.stories.tsx",
+		"property": "border-top-color",
+		"before": "rgb(255, 255, 255)",
+		"after": "oklch(0.278 0.033 256.848)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/shared/card_hooks.stories.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Phase 4: the stories that check the component hooks, added after the baseline"
+	},
+	{
+		"storyFile": "src/components/shared/control_hooks.stories.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Phase 4: the stories that check the component hooks, added after the baseline"
+	},
+	{
+		"storyFile": "src/components/shared/dialog_hooks.stories.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Phase 4: the stories that check the component hooks, added after the baseline"
+	},
+	{
+		"storyFile": "src/components/shared/floating_hooks.stories.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Phase 4: the stories that check the component hooks, added after the baseline"
+	},
+	{
+		"storyFile": "src/components/shared/kbd_hooks.stories.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Phase 4: the stories that check the component hooks, added after the baseline"
+	},
+	{
+		"storyFile": "src/components/shared/radius_tokens.stories.tsx",
+		"property": "border-bottom-color",
+		"before": null,
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/shared/radius_tokens.stories.tsx",
+		"property": "border-bottom-color",
+		"before": "rgb(255, 255, 255)",
+		"after": "oklch(0.278 0.033 256.848)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/shared/radius_tokens.stories.tsx",
+		"property": "border-left-color",
+		"before": null,
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/shared/radius_tokens.stories.tsx",
+		"property": "border-left-color",
+		"before": "rgb(255, 255, 255)",
+		"after": "oklch(0.278 0.033 256.848)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/shared/radius_tokens.stories.tsx",
+		"property": "border-right-color",
+		"before": null,
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/shared/radius_tokens.stories.tsx",
+		"property": "border-right-color",
+		"before": "rgb(255, 255, 255)",
+		"after": "oklch(0.278 0.033 256.848)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/shared/radius_tokens.stories.tsx",
+		"property": "border-top-color",
+		"before": null,
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/shared/radius_tokens.stories.tsx",
+		"property": "border-top-color",
+		"before": "rgb(255, 255, 255)",
+		"after": "oklch(0.278 0.033 256.848)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/shared/style_tokens.stories.tsx",
+		"property": "border-bottom-color",
+		"before": null,
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/shared/style_tokens.stories.tsx",
+		"property": "border-bottom-color",
+		"before": "rgb(255, 255, 255)",
+		"after": "oklch(0.278 0.033 256.848)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/shared/style_tokens.stories.tsx",
+		"property": "border-left-color",
+		"before": null,
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/shared/style_tokens.stories.tsx",
+		"property": "border-left-color",
+		"before": "rgb(255, 255, 255)",
+		"after": "oklch(0.278 0.033 256.848)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/shared/style_tokens.stories.tsx",
+		"property": "border-right-color",
+		"before": null,
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/shared/style_tokens.stories.tsx",
+		"property": "border-right-color",
+		"before": "rgb(255, 255, 255)",
+		"after": "oklch(0.278 0.033 256.848)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/shared/style_tokens.stories.tsx",
+		"property": "border-top-color",
+		"before": null,
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/shared/style_tokens.stories.tsx",
+		"property": "border-top-color",
+		"before": "rgb(255, 255, 255)",
+		"after": "oklch(0.278 0.033 256.848)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/toast/toaster.stories.tsx",
+		"property": "border-bottom-color",
+		"before": null,
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/toast/toaster.stories.tsx",
+		"property": "border-bottom-color",
+		"before": "rgb(255, 255, 255)",
+		"after": "oklch(0.278 0.033 256.848)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/toast/toaster.stories.tsx",
+		"property": "border-left-color",
+		"before": null,
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/toast/toaster.stories.tsx",
+		"property": "border-left-color",
+		"before": "rgb(255, 255, 255)",
+		"after": "oklch(0.278 0.033 256.848)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/toast/toaster.stories.tsx",
+		"property": "border-right-color",
+		"before": null,
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/toast/toaster.stories.tsx",
+		"property": "border-right-color",
+		"before": "rgb(255, 255, 255)",
+		"after": "oklch(0.278 0.033 256.848)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/toast/toaster.stories.tsx",
+		"property": "border-top-color",
+		"before": null,
+		"after": "oklch(0.967 0.003 264.542)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	},
+	{
+		"storyFile": "src/components/toast/toaster.stories.tsx",
+		"property": "border-top-color",
+		"before": "rgb(255, 255, 255)",
+		"after": "oklch(0.278 0.033 256.848)",
+		"reason": "Section 4.11: a dialog panel reads --ms-dialog-border-color (border-overlay) on a border of width 0, so its computed colour is no longer the text colour; the width stays 0px and nothing is drawn"
+	}
+]

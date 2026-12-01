@@ -41,6 +41,7 @@ const LISTED_TOKEN_DEFINITIONS: readonly ListedTokenDefinition[] = [
 		name: '--ms-control-min-height',
 		kind: 'hook',
 		component: 'Button, IconButton, SplitButton, CopyButton and the fields',
+		fallback: '0px',
 		description: 'Minimum height of a control (touch target).',
 	},
 	{
