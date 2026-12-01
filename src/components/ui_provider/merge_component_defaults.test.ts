@@ -51,4 +51,13 @@ describe('mergeComponentDefaults', () => {
 		expect(parent).toEqual({ Button: { size: 'sm' } });
 		expect(child).toEqual({ Button: { size: 'lg' } });
 	});
+
+	test('should not let an undefined child entry erase the parent entry', () => {
+		const merged = mergeComponentDefaults(
+			{ Button: { size: 'sm' } },
+			{ Button: undefined }
+		);
+
+		expect(merged.Button).toEqual({ size: 'sm' });
+	});
 });

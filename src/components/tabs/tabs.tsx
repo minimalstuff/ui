@@ -33,7 +33,7 @@ export interface TabItem {
 	badge?: ReactNode;
 }
 
-export type TabsProps = {
+export interface TabsProps extends TabsDefaults {
 	items: readonly TabItem[];
 	value?: number;
 	defaultIndex?: number;
@@ -52,7 +52,7 @@ export type TabsProps = {
 	/** Id of the element that names the tablist. Takes precedence over `aria-label`. */
 	'aria-labelledby'?: string;
 	onChange?: (index: number) => void;
-} & TabsDefaults;
+}
 
 export type { TabsDefaults } from '#components/tabs/tabs_defaults';
 

@@ -205,6 +205,11 @@ const ROWS: readonly ErasedRow[] = [
 				slot: 'split-button-main',
 				hasClasses: ['ms-py-3'],
 			},
+			menuAlign: {
+				defaults: { SplitButton: { menuAlign: 'start' } },
+				slot: 'split-button-trigger',
+				hasAttributes: { 'aria-haspopup': 'menu' },
+			},
 			className: {
 				defaults: { SplitButton: { className: 'from-provider' } },
 				slot: 'split-button',

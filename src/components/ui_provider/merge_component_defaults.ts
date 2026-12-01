@@ -14,7 +14,11 @@ function mergeSharedKeys(
 	for (const componentName of Object.keys(childDefaults)) {
 		const parentEntry = parentDefaults[componentName];
 		const childEntry = childDefaults[componentName];
-		if (parentEntry === undefined || childEntry === undefined) continue;
+		if (parentEntry === undefined) continue;
+		if (childEntry === undefined) {
+			mergedEntries[componentName] = parentEntry;
+			continue;
+		}
 		mergedEntries[componentName] = mergeDefaultProps(parentEntry, childEntry);
 	}
 

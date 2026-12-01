@@ -4,7 +4,6 @@ import type { MouseEventHandler, ReactNode, Ref } from 'react';
 import { ButtonBase } from '#components/button/button_base';
 import { IconButtonWithTooltip } from '#components/icon_button/icon_button_with_tooltip';
 import { Menu } from '#components/menu/menu';
-import { type MenuAlign } from '#components/menu/menu_align';
 import { type ButtonStyle } from '#components/shared/button_style';
 import {
 	type ButtonColor,
@@ -31,7 +30,6 @@ export type SplitButtonProps = {
 	/** Accessible name of the chevron trigger, also shown as its tooltip. */
 	menuLabel: string;
 	menuIcon?: string;
-	menuAlign?: MenuAlign;
 	startIcon?: string;
 	/** Shows the main button's loading state and keeps the menu closed. */
 	loading?: boolean;

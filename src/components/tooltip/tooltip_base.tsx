@@ -68,7 +68,7 @@ interface TriggerProps {
 	'aria-describedby'?: string;
 }
 
-export type TooltipProps = {
+export interface TooltipProps extends TooltipDefaults {
 	content: ReactNode;
 	children: ReactNode;
 	showOnClick?: boolean;
@@ -99,7 +99,7 @@ export type TooltipProps = {
 	portalContainer?: HTMLElement | null;
 	/** Attaches to the wrapper `<span>` around `children`, alongside `Tooltip`'s own internal ref. */
 	ref?: Ref<HTMLSpanElement>;
-} & TooltipDefaults;
+}
 
 /**
  * @internal `Tooltip` without the `UIProvider` defaults of its type, for the

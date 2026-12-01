@@ -17,14 +17,15 @@ import { useControlledLength } from '#components/shared/use_controlled_length';
 import { useFieldIds } from '#components/shared/use_field_ids';
 import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 
-export type InputProps = ComponentPropsWithRef<'input'> & {
+export interface InputProps
+	extends ComponentPropsWithRef<'input'>, InputDefaults {
 	label?: string | ReactNode;
 	description?: string | ReactNode;
 	error?: string;
 	showCharCount?: boolean;
 	minLength?: number;
 	maxLength?: number;
-} & InputDefaults;
+}
 
 export type { InputDefaults } from '#components/input/input_defaults';
 

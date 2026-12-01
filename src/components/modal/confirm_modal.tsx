@@ -16,7 +16,7 @@ export type {
 	ConfirmModalDefaults,
 } from '#components/modal/confirm_modal_defaults';
 
-export type ConfirmModalProps = {
+export interface ConfirmModalProps extends ConfirmModalDefaults {
 	title: ReactNode;
 	children?: ReactNode;
 	confirmLabel?: ReactNode;
@@ -24,7 +24,7 @@ export type ConfirmModalProps = {
 	closeLabel?: string;
 	onConfirm?: () => void | Promise<void>;
 	onError?: (error: unknown) => void;
-} & ConfirmModalDefaults;
+}
 
 export type ConfirmModalResponse = boolean;
 

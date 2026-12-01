@@ -28,13 +28,13 @@ const PADDING_CLASSES: Record<CardPadding, string> = {
 	lg: 'ms-p-8',
 };
 
-export type CardProps = {
+export interface CardProps extends CardDefaults {
 	children: ReactNode;
 	title?: ReactNode;
 	description?: ReactNode;
 	actions?: ReactNode;
 	headingLevel?: CardHeadingLevel;
-} & CardDefaults;
+}
 
 /**
  * A section container: surface, border, radius, padding. Pass `title` (plus
