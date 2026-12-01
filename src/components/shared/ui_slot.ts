@@ -48,6 +48,7 @@ export const UI_SLOT_NAMES = [
 	'confirm-modal-panel',
 	'confirm-modal-header',
 	'confirm-modal-title',
+	'confirm-modal-title-row',
 	'confirm-modal-icon',
 	'confirm-modal-close',
 	'confirm-modal-content',

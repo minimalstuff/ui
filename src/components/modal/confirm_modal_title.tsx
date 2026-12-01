@@ -25,7 +25,10 @@ export function ConfirmModalTitle({
 	color: ConfirmModalColor;
 }) {
 	return (
-		<div className="ms-flex ms-items-center ms-gap-3">
+		<div
+			className="ms-flex ms-items-center ms-gap-3"
+			{...slotAttribute('confirm-modal-title-row')}
+		>
 			<span
 				className={clsx(
 					'ms-flex ms-h-9 ms-w-9 ms-shrink-0 ms-items-center ms-justify-center ms-rounded-pill',
