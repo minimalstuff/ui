@@ -1,3 +1,8 @@
+import type {
+	DeriveExpectation,
+	DeriveExpectationRequest,
+	DeriveFixture,
+} from '#node-scripts/derive_fixture_types.ts';
 import type { StoryMedia } from '#node-scripts/story_media.ts';
 import type { StyleCheckReport } from '#node-scripts/style_check_report.ts';
 import type {
@@ -35,6 +40,12 @@ declare module 'vitest/browser' {
 		takeRuleUsage: () => Promise<RuleUsageReport[]>;
 		/** Sets the reduced motion and forced colours the page sees. */
 		emulateStoryMedia: (media: StoryMedia) => Promise<void>;
+		/** The built stylesheets, the guard of `derive.css` and the derived tokens with their group. */
+		readDeriveFixture: () => Promise<DeriveFixture>;
+		/** What the formulas give every derived token for some base colours. */
+		deriveExpectedColors: (
+			request: DeriveExpectationRequest
+		) => Promise<DeriveExpectation>;
 		/** Writes the style check report of one story to the report directory. */
 		writeStyleCheckReport: (
 			storyName: string,

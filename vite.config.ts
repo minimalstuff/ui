@@ -10,10 +10,12 @@ import dts from 'vite-plugin-dts';
 
 import { clearStoryPseudoStates } from './scripts/clear_story_pseudo_states.ts';
 import { consumerStylesheetPlugin } from './scripts/consumer_stylesheet_plugin.ts';
+import { deriveExpectedColors } from './scripts/derive_expected_colors.ts';
 import { emulateStoryMedia } from './scripts/emulate_story_media.ts';
 import { forceStoryPseudoState } from './scripts/force_story_pseudo_state.ts';
 import { libraryStylesheetPlugin } from './scripts/library_stylesheet_plugin.ts';
 import { movePointerOutOfStory } from './scripts/move_pointer_out_of_story.ts';
+import { readDeriveFixture } from './scripts/read_derive_fixture.ts';
 import { readLibraryDeclarations } from './scripts/read_library_declarations.ts';
 import { readProbeTheme } from './scripts/read_probe_theme.ts';
 import { restartRuleUsageTracking } from './scripts/restart_rule_usage_tracking.ts';
@@ -170,6 +172,36 @@ const styleCheckProject = {
 	},
 };
 
+const isDeriveCheckRun = process.env.MS_DERIVE_CHECK === '1';
+
+/** The built `derive.css` is looked at in a real browser, in Chromium and in WebKit, which is the only other engine the guard of the relative colour syntax is tested on. */
+function createDeriveCheckProject(browser: 'chromium' | 'webkit') {
+	return {
+		extends: true,
+		test: {
+			name: `derive-${browser}`,
+			retry: 0,
+			testTimeout: STORYBOOK_TEST_TIMEOUT_MS,
+			include: ['.storybook/derive/**/*.check.{ts,tsx}'],
+			browser: {
+				enabled: true,
+				headless: true,
+				commands: { readDeriveFixture, deriveExpectedColors },
+				instances: [
+					{
+						browser,
+						provider: playwright(
+							browser === 'chromium'
+								? { launchOptions: STORYBOOK_BROWSER_LAUNCH_OPTIONS }
+								: {}
+						),
+					},
+				],
+			},
+		},
+	};
+}
+
 export default defineConfig({
 	plugins: [
 		libraryStylesheetPlugin(dirname),
@@ -261,6 +293,12 @@ export default defineConfig({
 			},
 			...(isStyleSnapshotRun ? [styleSnapshotProject] : []),
 			...(isStyleCheckRun ? [styleCheckProject] : []),
+			...(isDeriveCheckRun
+				? [
+						createDeriveCheckProject('chromium'),
+						createDeriveCheckProject('webkit'),
+					]
+				: []),
 		],
 	},
 });

@@ -51,6 +51,8 @@
 		"lint": "oxlint . --deny-warnings",
 		"test": "vitest run --config vitest.ci.config.ts",
 		"test:stories": "vitest run",
+		"test:derive": "MS_DERIVE_CHECK=1 vitest run --project derive-chromium --project derive-webkit",
+		"test:derive:chromium": "MS_DERIVE_CHECK=1 vitest run --project derive-chromium",
 		"dev:lib": "tsc -b && VITE_BUILD_LIB=1 vite build --watch",
 		"preview": "vite preview --outDir storybook-static --port ${STORYBOOK_PORT:-6006} --host 0.0.0.0",
 		"format": "oxfmt && oxlint --fix",
@@ -66,7 +68,7 @@
 		"style:diff": "node scripts/style_snapshot_diff.ts",
 		"style:check": "node scripts/verify_style_runtime.ts",
 		"style:check:fast": "node scripts/verify_style_runtime.ts /button/button.stories /input/input.stories /tabs/tabs.stories /toast/toaster.stories /button/button.states",
-		"verify": "pnpm check && pnpm test && pnpm test:stories && pnpm build && pnpm style:check:fast",
+		"verify": "pnpm check && pnpm test && pnpm test:stories && pnpm build && pnpm test:derive:chromium && pnpm style:check:fast",
 		"check": "pnpm run lint && pnpm run format:check && pnpm run typecheck && pnpm run knip && node scripts/verify_media_variants.ts && node scripts/verify_class_names.ts"
 	},
 	"dependencies": {
