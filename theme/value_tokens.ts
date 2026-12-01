@@ -33,7 +33,6 @@ const RADIUS_STEPS: readonly (readonly [string, string, TokenKind])[] = [
 	['lg', '0.5rem', 'contract'],
 	['xl', '0.75rem', 'contract'],
 	['none', '0', 'internal'],
-	['DEFAULT', '0.25rem', 'internal'],
 ];
 
 const RADIUS_TOKENS: readonly ValueTokenDefinition[] = RADIUS_STEPS.map(

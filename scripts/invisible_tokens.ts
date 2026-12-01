@@ -34,7 +34,7 @@ const INVISIBLE_FAMILIES: readonly InvisibleFamily[] = [
 
 /** One entry per token, one reason each. */
 const INFO_SOLID_REASON =
-	'no component paints the solid info fill: only its ink, border and soft tints are read';
+	'the info tone has the same shape as every other tone and its solid fill is the base the derived ones come from; no component paints it yet';
 
 const INVISIBLE_TOKENS: readonly InvisibleToken[] = [
 	{
@@ -60,11 +60,6 @@ const INVISIBLE_TOKENS: readonly InvisibleToken[] = [
 	{
 		name: '--ms-color-on-info',
 		reason: INFO_SOLID_REASON,
-	},
-	{
-		name: '--ms-radius-default',
-		reason:
-			'internal step of the scale that no utility reads: a bare rounded class is not used',
 	},
 ];
 

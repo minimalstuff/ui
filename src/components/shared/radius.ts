@@ -13,8 +13,7 @@ export type RadiusFamily =
 	| 'dialog'
 	| 'tag'
 	| 'mark'
-	| 'pill'
-	| 'edge';
+	| 'pill';
 
 const RADIUS_CLASSES: Record<Radius, string> = {
 	none: 'ms-rounded-none',
@@ -35,7 +34,6 @@ const RADIUS_FAMILY_CLASSES: Record<RadiusFamily, string> = {
 	tag: 'ms-rounded-tag',
 	mark: 'ms-rounded-mark',
 	pill: 'ms-rounded-pill',
-	edge: 'ms-rounded-edge',
 };
 
 /**
