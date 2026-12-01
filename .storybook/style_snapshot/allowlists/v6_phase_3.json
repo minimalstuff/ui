@@ -190,5 +190,26 @@
 		"storyFile": "src/components/radio_options/radio_options.stories.tsx",
 		"kind": "element-only-in-head",
 		"reason": "Section 4.10: the two inline checkbox SVGs (checkmark, dash) become the ms-icon-checkbox-check and ms-icon-checkbox-indeterminate masks on a span of the same 12px box and the same shape (the 18 other icons are pixel-identical, these two differ by at most 1/255 on 127 antialiased pixels)"
+	},
+	{
+		"storyFile": "src/components/tabs/tabs.stories.tsx",
+		"property": "animation-timing-function",
+		"before": "ease-out",
+		"after": "cubic-bezier(0, 0, 0.2, 1)",
+		"reason": "Section 4.8: the tab panel animation reads --ms-ease-out (cubic-bezier(0, 0, .2, 1)) instead of the CSS ease-out keyword, an intended default rendering change"
+	},
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"property": "animation-timing-function",
+		"before": "ease-out",
+		"after": "cubic-bezier(0, 0, 0.2, 1)",
+		"reason": "Section 4.8: the tab panel animation reads --ms-ease-out (cubic-bezier(0, 0, .2, 1)) instead of the CSS ease-out keyword, an intended default rendering change"
+	},
+	{
+		"storyFile": "src/components/shared/control_min_size.stories.tsx",
+		"property": "animation-timing-function",
+		"before": "ease-out",
+		"after": "cubic-bezier(0, 0, 0.2, 1)",
+		"reason": "Section 4.8: the tab panel animation reads --ms-ease-out (cubic-bezier(0, 0, .2, 1)) instead of the CSS ease-out keyword, an intended default rendering change"
 	}
 ]
