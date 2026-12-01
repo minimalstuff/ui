@@ -8,6 +8,7 @@ import {
 	type CheckCondition,
 } from '#storybook/style_check/check_conditions.ts';
 import { clearCondition } from '#storybook/style_check/clear_condition.ts';
+import { readDeclaredConditions } from '#storybook/style_check/declared_conditions.ts';
 import { measureCondition } from '#storybook/style_check/measure_condition.ts';
 import { waitForQuietDocument } from '#storybook/style_snapshot/wait_for_quiet_document.ts';
 
@@ -50,7 +51,9 @@ export async function checkStory(
 	await waitForQuietDocument();
 	await document.fonts.ready;
 	const viewport = { width: window.innerWidth, height: window.innerHeight };
-	const conditions = isStateStory ? STATE_CONDITIONS : REST_CONDITIONS;
+	const conditions =
+		readDeclaredConditions() ??
+		(isStateStory ? STATE_CONDITIONS : REST_CONDITIONS);
 	const outcomes = await conditions.reduce<Promise<LabelledOutcome[]>>(
 		async (previous, condition) => [
 			...(await previous),
