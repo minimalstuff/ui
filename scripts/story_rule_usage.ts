@@ -48,6 +48,15 @@ export async function startStoryRuleUsageTracking(
 	await session.send('CSS.startRuleUsageTracking');
 }
 
+/** Forgets what the page matched so far: the browser reports a rule once, so tracking starts over. */
+export async function restartStoryRuleUsageTracking(
+	context: BrowserCommandContext
+): Promise<void> {
+	const { session } = await getStoryCdpSession(context);
+	await session.send('CSS.stopRuleUsageTracking');
+	await session.send('CSS.startRuleUsageTracking');
+}
+
 /**
  * The rules of the library's stylesheet that matched an element since the
  * previous call, by position in the stylesheet.

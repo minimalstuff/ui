@@ -43,10 +43,17 @@ async function measureInCondition(
 /**
  * What matched while the story rendered and played includes the passing states
  * of an enter or an exit, which depend on timing: only what the settled page
- * matches counts, so that two runs report the same.
+ * matches counts, so that two runs report the same. The browser reports a rule
+ * once, when it first matches, so the tracking starts over and the whole page
+ * is matched again, which a new stylesheet forces.
  */
-async function discardRuleUsageOfThePlay(): Promise<void> {
-	await commands.takeRuleUsage();
+async function restartRuleUsageOnTheSettledPage(): Promise<void> {
+	await commands.restartRuleUsageTracking();
+	const style = document.createElement('style');
+	document.head.append(style);
+	getComputedStyle(document.body).getPropertyValue('color');
+	style.remove();
+	getComputedStyle(document.body).getPropertyValue('color');
 }
 
 /**
@@ -61,7 +68,7 @@ export async function checkStory(
 	await waitForQuietDocument();
 	await waitForStableDocument();
 	await document.fonts.ready;
-	await discardRuleUsageOfThePlay();
+	await restartRuleUsageOnTheSettledPage();
 	const viewport = { width: window.innerWidth, height: window.innerHeight };
 	const conditions =
 		readDeclaredConditions() ??

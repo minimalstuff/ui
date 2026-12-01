@@ -16,6 +16,7 @@ import { libraryStylesheetPlugin } from './scripts/library_stylesheet_plugin.ts'
 import { movePointerOutOfStory } from './scripts/move_pointer_out_of_story.ts';
 import { readLibraryDeclarations } from './scripts/read_library_declarations.ts';
 import { readProbeTheme } from './scripts/read_probe_theme.ts';
+import { restartRuleUsageTracking } from './scripts/restart_rule_usage_tracking.ts';
 import { startRuleUsageTracking } from './scripts/start_rule_usage_tracking.ts';
 import { takeRuleUsage } from './scripts/take_rule_usage.ts';
 import { writeStyleCheckReport } from './scripts/write_style_check_report.ts';
@@ -149,6 +150,7 @@ const styleCheckProject = {
 				readProbeTheme,
 				readLibraryDeclarations,
 				startRuleUsageTracking,
+				restartRuleUsageTracking,
 				takeRuleUsage,
 				emulateStoryMedia,
 				writeStyleCheckReport,

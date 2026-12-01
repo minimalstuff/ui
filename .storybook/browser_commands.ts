@@ -29,6 +29,8 @@ declare module 'vitest/browser' {
 		readLibraryDeclarations: () => Promise<LibraryDeclaration[]>;
 		/** Starts the CSS rule usage tracking of the page. */
 		startRuleUsageTracking: () => Promise<void>;
+		/** Starts the CSS rule usage tracking over: the rules matched so far are forgotten. */
+		restartRuleUsageTracking: () => Promise<void>;
 		/** The library rules that matched an element since the previous call. */
 		takeRuleUsage: () => Promise<RuleUsageReport[]>;
 		/** Sets the reduced motion and forced colours the page sees. */
