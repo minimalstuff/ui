@@ -9,6 +9,7 @@ type IconButtonState = IconButtonDefaults & {
 	'aria-disabled'?: boolean;
 	pressed?: boolean;
 	children?: string;
+	tooltip?: boolean;
 };
 
 const VARIANTS = ['solid', 'outline', 'ghost', 'subtle'] as const;
@@ -51,5 +52,6 @@ export const ICON_BUTTON_STATES: StateManifest<IconButtonState> = {
 		{ name: 'aria-disabled', props: { 'aria-disabled': true } },
 		{ name: 'with label', props: { children: 'Settings' } },
 		{ name: 'unstyled', props: { unstyled: true } },
+		{ name: 'with tooltip', props: { tooltip: true } },
 	],
 };

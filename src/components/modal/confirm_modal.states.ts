@@ -7,6 +7,7 @@ import type {
 type ConfirmModalState = ConfirmModalDefaults & {
 	label: string;
 	hasDescription?: boolean;
+	isLoading?: boolean;
 };
 
 function createState(
@@ -30,5 +31,6 @@ export const CONFIRM_MODAL_STATES: StateManifest<ConfirmModalState> = {
 			confirmColor: 'success',
 			radius: 'xl',
 		}),
+		createState('confirming', { isLoading: true }),
 	],
 };

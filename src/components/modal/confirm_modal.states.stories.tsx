@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useEffect } from 'react';
-import { expect, waitFor } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 import { ConfirmModal } from '#components/modal/confirm_modal';
 import { CONFIRM_MODAL_STATES } from '#components/modal/confirm_modal.states';
@@ -10,17 +10,29 @@ import { StatesGallery } from '#storybook/states/states_gallery';
 
 const OPEN_DIALOGS_SELECTOR = '[aria-modal="true"][data-state="open"]';
 const DIALOGS_OPEN_TIMEOUT_MS = 10_000;
+const CONFIRMING_STATE_NAME = 'confirming';
+const CONFIRM_BUTTON_NAME = 'Confirm';
 
 type ConfirmModalStateProps =
 	(typeof CONFIRM_MODAL_STATES.states)[number]['props'];
+
+function waitForever(): Promise<void> {
+	return new Promise(() => {});
+}
 
 function OpenedConfirmModal({
 	state,
 }: Readonly<{ state: ConfirmModalStateProps }>) {
 	useEffect(() => {
-		const { label, hasDescription = true, ...defaults } = state;
+		const {
+			label,
+			hasDescription = true,
+			isLoading = false,
+			...defaults
+		} = state;
 		void ConfirmModal.call({
 			...defaults,
+			onConfirm: isLoading ? waitForever : undefined,
 			title: label,
 			children: hasDescription ? 'This cannot be undone.' : undefined,
 		});
@@ -56,6 +68,13 @@ export const States: Story = {
 					CONFIRM_MODAL_STATES.states.length
 				),
 			{ timeout: DIALOGS_OPEN_TIMEOUT_MS }
+		);
+		const dialog = within(canvasElement.ownerDocument.body).getByRole(
+			'alertdialog',
+			{ name: CONFIRMING_STATE_NAME }
+		);
+		await userEvent.click(
+			within(dialog).getByRole('button', { name: CONFIRM_BUTTON_NAME })
 		);
 	},
 };

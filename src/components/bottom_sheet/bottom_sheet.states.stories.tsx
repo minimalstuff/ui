@@ -3,6 +3,7 @@ import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 import { BottomSheet } from '#components/bottom_sheet/bottom_sheet';
 import { BOTTOM_SHEET_STATES } from '#components/bottom_sheet/bottom_sheet.states';
+import { BOTTOM_SHEET_RADIUS_STATES } from '#components/bottom_sheet/bottom_sheet.states.radius';
 import { Button } from '#components/button/button';
 import { expectStatesRendered } from '#storybook/states/expect_states_rendered.ts';
 import { StatesGallery } from '#storybook/states/states_gallery';
@@ -72,6 +73,26 @@ export const States: Story = {
 			expect(
 				within(dialog).getByRole('button', { name: 'Exit full screen' })
 			).toBeTruthy()
+		);
+	},
+};
+
+export const RadiusSteps: Story = {
+	parameters: { styleCheck: { conditions: [{ viewportWidth: 700 }] } },
+	render: () => (
+		<StatesGallery
+			manifest={BOTTOM_SHEET_RADIUS_STATES}
+			render={(state) => <OpenedBottomSheet state={state} />}
+		/>
+	),
+	play: async ({ canvasElement }) => {
+		await expectStatesRendered(canvasElement, BOTTOM_SHEET_RADIUS_STATES);
+		await waitFor(
+			() =>
+				expect(document.querySelectorAll(OPEN_DIALOGS_SELECTOR)).toHaveLength(
+					BOTTOM_SHEET_RADIUS_STATES.states.length
+				),
+			{ timeout: DIALOGS_OPEN_TIMEOUT_MS }
 		);
 	},
 };

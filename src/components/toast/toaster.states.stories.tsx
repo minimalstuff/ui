@@ -2,8 +2,9 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useEffect } from 'react';
 import { expect, waitFor } from 'storybook/test';
 
+import { BottomSheet } from '#components/bottom_sheet/bottom_sheet';
 import { toast } from '#components/toast/toast';
-import { Toaster } from '#components/toast/toaster';
+import { Toaster, type ToasterPosition } from '#components/toast/toaster';
 import { TOASTER_STATES } from '#components/toast/toaster.states';
 import { expectStatesRendered } from '#storybook/states/expect_states_rendered.ts';
 import { StatesGallery } from '#storybook/states/states_gallery';
@@ -11,6 +12,26 @@ import { StatesGallery } from '#storybook/states/states_gallery';
 const TOASTS_OPEN_TIMEOUT_MS = 10_000;
 const PERSISTENT_DURATION = 0;
 const TIMED_DURATION_MS = 600_000;
+const PHONE_WIDTH_PX = 500;
+const WIDE_WIDTH_PX = 700;
+const CLOSING_POSITIONS: readonly ToasterPosition[] = [
+	'top-left',
+	'top-center',
+	'top-right',
+	'bottom-left',
+	'bottom-center',
+	'bottom-right',
+];
+const CLOSING_CONDITIONS = [
+	{ viewportWidth: PHONE_WIDTH_PX, motion: 'no-preference' },
+	{ viewportWidth: WIDE_WIDTH_PX, motion: 'no-preference' },
+] as const;
+const PAUSED_EXIT_STYLE = [
+	'@keyframes ms-hold-closing-toast{from{outline-width:0}to{outline-width:0}}',
+	'.ms-toaster-item-transition[data-state=closed]{transition:none !important;animation:ms-hold-closing-toast 600s linear infinite !important}',
+].join('');
+const OPEN_TOAST_SELECTOR = '[data-ms-toast-id][data-state="open"]';
+const CLOSED_TOAST_SELECTOR = '[data-ms-toast-id][data-state="closed"]';
 
 type ToasterStateProps = (typeof TOASTER_STATES.states)[number]['props'];
 
@@ -59,6 +80,69 @@ export const States: Story = {
 				expect(
 					document.querySelectorAll('[data-ms-toast-id][data-state="open"]')
 				).toHaveLength(TOASTER_STATES.states.length),
+			{ timeout: TOASTS_OPEN_TIMEOUT_MS }
+		);
+	},
+};
+
+function ClosingToast() {
+	useEffect(() => {
+		toast('Closing toast', { duration: PERSISTENT_DURATION });
+	}, []);
+
+	return <style>{PAUSED_EXIT_STYLE}</style>;
+}
+
+function createClosingStory(position: ToasterPosition): Story {
+	return {
+		tags: ['!dev', '!autodocs'],
+		parameters: { styleCheck: { conditions: CLOSING_CONDITIONS } },
+		render: () => (
+			<>
+				<ClosingToast />
+				<Toaster position={position} />
+			</>
+		),
+		play: async () => {
+			await waitFor(
+				() =>
+					expect(document.querySelector(OPEN_TOAST_SELECTOR)).not.toBeNull(),
+				{ timeout: TOASTS_OPEN_TIMEOUT_MS }
+			);
+			toast.dismiss();
+			await waitFor(() =>
+				expect(document.querySelector(CLOSED_TOAST_SELECTOR)).not.toBeNull()
+			);
+		},
+	};
+}
+
+export const ClosingTopLeft = createClosingStory(CLOSING_POSITIONS[0]);
+export const ClosingTopCenter = createClosingStory(CLOSING_POSITIONS[1]);
+export const ClosingTopRight = createClosingStory(CLOSING_POSITIONS[2]);
+export const ClosingBottomLeft = createClosingStory(CLOSING_POSITIONS[3]);
+export const ClosingBottomCenter = createClosingStory(CLOSING_POSITIONS[4]);
+export const ClosingBottomRight = createClosingStory(CLOSING_POSITIONS[5]);
+
+function ignoreClose(): void {}
+
+export const OverBottomSheet: Story = {
+	tags: ['!dev', '!autodocs'],
+	parameters: { styleCheck: { conditions: [{}] } },
+	render: () => (
+		<>
+			<BottomSheet isOpen onClose={ignoreClose} title="Sheet">
+				<p>Content of the sheet.</p>
+			</BottomSheet>
+			<Toaster position="bottom-right" />
+		</>
+	),
+	play: async () => {
+		await waitFor(
+			() =>
+				expect(
+					document.querySelector('[data-bottom-sheet][data-state="open"]')
+				).not.toBeNull(),
 			{ timeout: TOASTS_OPEN_TIMEOUT_MS }
 		);
 	},

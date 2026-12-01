@@ -4,12 +4,14 @@ import type {
 	StateManifest,
 } from '#storybook/states/state_manifest.ts';
 
+type CopyButtonState = CopyButtonDefaults & { isCopied?: boolean };
+
 const VARIANTS = ['solid', 'outline', 'ghost', 'subtle'] as const;
 const COLORS = ['primary', 'neutral', 'danger', 'success', 'warning'] as const;
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
 const RADII = ['none', 'sm', 'md', 'lg', 'xl', 'full'] as const;
 
-const LOOKS: readonly ComponentState<CopyButtonDefaults>[] = VARIANTS.flatMap(
+const LOOKS: readonly ComponentState<CopyButtonState>[] = VARIANTS.flatMap(
 	(variant) =>
 		COLORS.map((color) => ({
 			name: `${variant} ${color}`,
@@ -17,15 +19,15 @@ const LOOKS: readonly ComponentState<CopyButtonDefaults>[] = VARIANTS.flatMap(
 		}))
 );
 
-const SIZE_STATES: readonly ComponentState<CopyButtonDefaults>[] = SIZES.map(
+const SIZE_STATES: readonly ComponentState<CopyButtonState>[] = SIZES.map(
 	(size) => ({ name: `size ${size}`, props: { size } })
 );
 
-const RADIUS_STATES: readonly ComponentState<CopyButtonDefaults>[] = RADII.map(
+const RADIUS_STATES: readonly ComponentState<CopyButtonState>[] = RADII.map(
 	(radius) => ({ name: `radius ${radius}`, props: { radius } })
 );
 
-export const COPY_BUTTON_STATES: StateManifest<CopyButtonDefaults> = {
+export const COPY_BUTTON_STATES: StateManifest<CopyButtonState> = {
 	component: 'CopyButton',
 	pseudoStates: ['hover', 'active', 'focus-visible'],
 	states: [
@@ -33,5 +35,6 @@ export const COPY_BUTTON_STATES: StateManifest<CopyButtonDefaults> = {
 		...SIZE_STATES,
 		...RADIUS_STATES,
 		{ name: 'unstyled', props: { unstyled: true } },
+		{ name: 'copied', props: { isCopied: true } },
 	],
 };

@@ -51,6 +51,10 @@ export const MULTI_COMBOBOX_STATES: StateManifest<MultiComboboxState> = {
 			props: { unstyled: true, defaultValues: ['apple', 'banana'] },
 		},
 		{
+			name: 'open empty',
+			props: { maxSelectedValues: 2 },
+		},
+		{
 			name: 'open',
 			props: {
 				defaultValues: ['apple', 'banana'],

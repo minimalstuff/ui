@@ -16,7 +16,20 @@ const OPTIONS = [
 	},
 ];
 
-const OPEN_STATE_SELECTOR = '[data-ms-state="open"]';
+const EMPTY_OPEN_STATE_NAME = 'open empty';
+const OPEN_STATE_NAME = 'open';
+
+async function openState(
+	canvasElement: Element,
+	stateName: string
+): Promise<void> {
+	const state = canvasElement.querySelector<HTMLElement>(
+		`[data-ms-state="${stateName}"]`
+	);
+	if (!state) throw new Error(`The ${stateName} state is not rendered`);
+	await userEvent.click(within(state).getByRole('combobox'));
+	await userEvent.keyboard('{ArrowDown}');
+}
 
 const meta = {
 	title: 'Components/MultiCombobox/States',
@@ -39,10 +52,7 @@ export const States: Story = {
 	),
 	play: async ({ canvasElement }) => {
 		await expectStatesRendered(canvasElement, MULTI_COMBOBOX_STATES);
-		const openState =
-			canvasElement.querySelector<HTMLElement>(OPEN_STATE_SELECTOR);
-		if (!openState) throw new Error('The open state is not rendered');
-		await userEvent.click(within(openState).getByRole('combobox'));
-		await userEvent.keyboard('{ArrowDown}');
+		await openState(canvasElement, EMPTY_OPEN_STATE_NAME);
+		await openState(canvasElement, OPEN_STATE_NAME);
 	},
 };

@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '#components/button/button';
 import { SidePanel } from '#components/side_panel/side_panel';
 import { SIDE_PANEL_STATES } from '#components/side_panel/side_panel.states';
+import { SIDE_PANEL_RADIUS_STATES } from '#components/side_panel/side_panel.states.radius';
 import { SidePanelAside } from '#components/side_panel/side_panel_aside';
 import { expectStatesRendered } from '#storybook/states/expect_states_rendered.ts';
 import { StatesGallery } from '#storybook/states/states_gallery';
@@ -74,4 +75,16 @@ export const States: Story = {
 	),
 	play: ({ canvasElement }) =>
 		expectStatesRendered(canvasElement, SIDE_PANEL_STATES),
+};
+
+export const RadiusSteps: Story = {
+	parameters: { styleCheck: { conditions: [{ viewportWidth: 700 }] } },
+	render: () => (
+		<StatesGallery
+			manifest={SIDE_PANEL_RADIUS_STATES}
+			render={(state) => <PanelState state={state} />}
+		/>
+	),
+	play: ({ canvasElement }) =>
+		expectStatesRendered(canvasElement, SIDE_PANEL_RADIUS_STATES),
 };

@@ -7,6 +7,7 @@ import type {
 type SplitButtonState = SplitButtonDefaults & {
 	disabled?: boolean;
 	loading?: boolean;
+	isMenuOpen?: boolean;
 };
 
 const VARIANTS = ['solid', 'outline', 'ghost', 'subtle'] as const;
@@ -40,5 +41,6 @@ export const SPLIT_BUTTON_STATES: StateManifest<SplitButtonState> = {
 		{ name: 'disabled', props: { disabled: true } },
 		{ name: 'loading', props: { loading: true } },
 		{ name: 'unstyled', props: { unstyled: true } },
+		{ name: 'menu open', props: { isMenuOpen: true } },
 	],
 };
