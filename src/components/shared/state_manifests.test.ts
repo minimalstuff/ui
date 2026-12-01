@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 
 import * as components from '#components/index';
+import { findComponentsWithoutManifest } from '#storybook/states/find_components_without_manifest.ts';
 import type { StateManifest } from '#storybook/states/state_manifest.ts';
 
 /** Exports that are not a visual component of their own, with the reason they have no state manifest. */
@@ -13,7 +14,6 @@ const EXPORTS_WITHOUT_STATES: Readonly<Record<string, string>> = {
 	UIProvider: 'it is the provider that holds the defaults',
 };
 
-const PASCAL_CASE_NAME = /^[A-Z][a-z]/;
 const MANIFEST_SUFFIX = '.states.ts';
 const STORY_SUFFIX = '.states.stories.tsx';
 
@@ -36,15 +36,13 @@ function listManifests(): [path: string, manifest: StateManifest<unknown>][] {
 }
 
 test('should have one state manifest for every exported visual component', () => {
-	const visualComponents = Object.keys(components).filter(
-		(name) => PASCAL_CASE_NAME.test(name) && !(name in EXPORTS_WITHOUT_STATES)
+	const result = findComponentsWithoutManifest(
+		Object.keys(components),
+		new Set(Object.keys(EXPORTS_WITHOUT_STATES)),
+		listManifests().map(([, manifest]) => manifest.component)
 	);
 
-	const manifestedComponents = listManifests().map(
-		([, manifest]) => manifest.component
-	);
-
-	expect(manifestedComponents.sort()).toEqual(visualComponents.sort());
+	expect(result).toEqual({ missing: [], orphans: [] });
 });
 
 test('should list only exports that exist among the exclusions', () => {
