@@ -10,7 +10,7 @@ import {
 } from '#components/alert/alert_styles';
 import { type AlertTone } from '#components/alert/alert_tone';
 import { buildButtonClassName } from '#components/button/build_button_class_name';
-import { Button } from '#components/button/button';
+import { ButtonBase } from '#components/button/button_base';
 import { getPanelRadiusClass, type Radius } from '#components/shared/radius';
 import { ToastTimerBar } from '#components/toast/toast_timer_bar';
 import { type ToastAction } from '#components/toast/toast_types';
@@ -76,9 +76,9 @@ export function ToasterItemContent({
 				{action && (
 					<div className="ms-mt-2">
 						{unstyled ? (
-							<Button unstyled onClick={onAction}>
+							<ButtonBase unstyled onClick={onAction}>
 								{action.label}
-							</Button>
+							</ButtonBase>
 						) : (
 							<button
 								type="button"

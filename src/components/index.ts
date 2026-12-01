@@ -16,6 +16,7 @@ export {
 export {
 	Button,
 	type ButtonColor,
+	type ButtonDefaults,
 	type ButtonProps,
 	type ButtonVariant,
 } from './button/button';
@@ -23,6 +24,7 @@ export {
 	buttonClassName,
 	type ButtonClassNameOptions,
 } from './button/button_class_name';
+export { useButtonClassName } from './button/use_button_class_name';
 export {
 	Card,
 	type CardHeadingLevel,
@@ -173,6 +175,7 @@ export { Toolbar, type ToolbarProps } from './toolbar/toolbar';
 export { FRENCH_UI_LABELS } from './ui_provider/french_ui_labels';
 export {
 	UIProvider,
+	type UIComponentDefaults,
 	type UILabels,
 	type UIProviderProps,
 } from './ui_provider/ui_provider';

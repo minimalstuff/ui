@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import type { MouseEventHandler, ReactNode, Ref } from 'react';
 
-import { Button } from '#components/button/button';
+import { ButtonBase } from '#components/button/button_base';
 import { IconButton } from '#components/icon_button/icon_button';
 import { Menu } from '#components/menu/menu';
 import { type MenuAlign } from '#components/menu/menu_align';
@@ -119,7 +119,7 @@ export function SplitButton(splitButtonProps: Readonly<SplitButtonProps>) {
 			aria-labelledby={ariaLabelledby}
 			className={clsx('ms-scheme ms-font-base ms-inline-flex', className)}
 		>
-			<Button
+			<ButtonBase
 				ref={ref}
 				size={size}
 				startIcon={startIcon}
@@ -132,7 +132,7 @@ export function SplitButton(splitButtonProps: Readonly<SplitButtonProps>) {
 				{...styleProps}
 			>
 				{children}
-			</Button>
+			</ButtonBase>
 			<Menu
 				trigger={trigger}
 				align={menuAlign}

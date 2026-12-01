@@ -1,0 +1,12 @@
+import { type ButtonDefaults } from '#components/button/button_defaults';
+
+/**
+ * The defaults `UIProvider` applies per component, keyed by the exported name
+ * of the component. Each entry lists the appearance and layout props of that
+ * component (`ButtonDefaults`...) and nothing else: no content, state,
+ * handler, identity, ARIA or label. Declare an object with
+ * `as const satisfies UIComponentDefaults`.
+ */
+export type UIComponentDefaults = {
+	Button?: ButtonDefaults;
+};

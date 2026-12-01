@@ -1,11 +1,12 @@
 import { type ReactNode, useRef, useState } from 'react';
 import { createCallable } from 'react-call';
 
-import { Button, type ButtonColor } from '#components/button/button';
+import { ButtonBase } from '#components/button/button_base';
 import { CALLABLE_RELEASE_DELAY_MS } from '#components/modal/callable_release_delay';
 import { ConfirmModalTitle } from '#components/modal/confirm_modal_title';
 import { HotkeysDisabler } from '#components/modal/hotkeys_disabler';
 import { ModalShell } from '#components/modal/modal_shell';
+import { type ButtonColor } from '#components/shared/button_styles';
 import { type Radius } from '#components/shared/radius';
 import { useLabels } from '#components/ui_provider/use_labels';
 import { surfaceError } from '#lib/surface_error';
@@ -97,7 +98,7 @@ export const ConfirmModal = createCallable<
 					initialFocusRef={cancelButtonRef}
 					footer={
 						<>
-							<Button
+							<ButtonBase
 								ref={cancelButtonRef}
 								variant="outline"
 								color="neutral"
@@ -106,8 +107,8 @@ export const ConfirmModal = createCallable<
 								size="sm"
 							>
 								{resolvedCancelLabel}
-							</Button>
-							<Button
+							</ButtonBase>
+							<ButtonBase
 								color={resolvedConfirmColor}
 								onClick={() => {
 									void handleConfirm();
@@ -116,7 +117,7 @@ export const ConfirmModal = createCallable<
 								size="sm"
 							>
 								{resolvedConfirmLabel}
-							</Button>
+							</ButtonBase>
 						</>
 					}
 				>
