@@ -37,6 +37,8 @@ import { Popover } from '#components/popover/popover';
 import { RadioOptions } from '#components/radio_options/radio_options';
 import { Select } from '#components/select/select';
 import { installExitTransition } from '#components/shared/exit_test_style';
+import { MAIN_PARTS } from '#components/shared/main_parts';
+import { UI_SLOT_NAMES } from '#components/shared/ui_slot';
 import { type UISlotName } from '#components/shared/ui_slot';
 import { SidePanel } from '#components/side_panel/side_panel';
 import { Spinner } from '#components/spinner/spinner';
@@ -1776,4 +1778,38 @@ describe('component defaults entries', () => {
 			expect(Object.keys(components)).toContain(exportName);
 		}
 	});
+});
+
+describe('main parts', () => {
+	test('should list the main parts of every component that takes defaults', () => {
+		expect(Object.keys(MAIN_PARTS).sort()).toEqual(
+			ROWS.map((row) => row.name).sort()
+		);
+	});
+
+	test.each(ROWS)(
+		'should land the class prop of each main part of $name on the element that carries its slot',
+		(row) => {
+			const checksByProp = new Map<
+				string,
+				{ slot: string; hasClasses?: readonly string[] }
+			>(Object.entries(row.checks));
+
+			const faulty = Object.entries(MAIN_PARTS[row.name])
+				.filter(([slot, classProp]) => {
+					const check = checksByProp.get(classProp);
+					const isKnownSlot = (UI_SLOT_NAMES as readonly string[]).includes(
+						slot
+					);
+					return (
+						!isKnownSlot ||
+						check?.slot !== slot ||
+						(check.hasClasses?.length ?? 0) === 0
+					);
+				})
+				.map(([slot]) => slot);
+
+			expect(faulty).toEqual([]);
+		}
+	);
 });
