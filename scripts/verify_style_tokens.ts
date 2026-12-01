@@ -11,6 +11,7 @@ import {
 } from '#node-scripts/compare_property_registrations.ts';
 import { createClassNameDetector } from '#node-scripts/create_class_name_detector.ts';
 import { findBudgetProblems } from '#node-scripts/find_budget_problems.ts';
+import { findDeriveStylesheetProblems } from '#node-scripts/find_derive_stylesheet_problems.ts';
 import {
 	findStyleTokenViolations,
 	type StyleTokenRule,
@@ -24,6 +25,7 @@ import { TOKEN_MANIFEST } from '#theme/token_manifest.ts';
  */
 const STYLE_TOKEN_CHECK_MODE: 'report' | 'blocking' = 'blocking';
 const STYLESHEET_PATH = 'dist/minimalstuff-ui.css';
+const DERIVE_STYLESHEET_PATH = 'dist/derive.css';
 const UN_PROPERTY_SNAPSHOT_PATH = 'scripts/un_property_snapshot.json';
 const DETAILS_FLAG = '--details';
 const UPDATE_SNAPSHOT_FLAG = '--update-snapshot';
@@ -54,6 +56,12 @@ const RULE_EXPLANATIONS: Readonly<Record<StyleTokenRule, string>> = {
 		'the fallback of a hook is a free style value, not a token expression or an admitted constant (scripts/hook_fallback_exceptions.ts lists the justified ones)',
 	'style-literal':
 		'a declaration holds a literal style value instead of a token',
+};
+
+/** `derive.css` at 22.6 KB (2.3 KB gzipped): one formula per derived colour token, in each mode on `html` and again in each group's two local rules, plus about 1.5 %. */
+const DERIVE_STYLESHEET_BUDGET = {
+	maximumRawBytes: 23_000,
+	maximumGzipBytes: 2_320,
 };
 
 function countByRule(
@@ -101,6 +109,21 @@ function readSnapshot(): PropertyRegistration[] {
 
 function reportProblems(problems: readonly string[]): void {
 	problems.forEach((problem) => console.error(problem));
+}
+
+function checkDeriveStylesheet(): string[] {
+	if (!existsSync(DERIVE_STYLESHEET_PATH)) {
+		return [`${DERIVE_STYLESHEET_PATH} was not built.`];
+	}
+	const css = readFileSync(DERIVE_STYLESHEET_PATH, 'utf-8');
+	const colorTokens = TOKEN_MANIFEST.filter((token) => token.type === 'color');
+	return [
+		...findDeriveStylesheetProblems(css, colorTokens),
+		...findBudgetProblems(
+			{ rawBytes: Buffer.byteLength(css), gzipBytes: gzipSync(css).length },
+			DERIVE_STYLESHEET_BUDGET
+		).map((problem) => `${DERIVE_STYLESHEET_PATH}: ${problem}`),
+	];
 }
 
 function summarize(violations: readonly StyleTokenViolation[]): string[] {
@@ -151,8 +174,12 @@ async function main(): Promise<void> {
 		readSnapshot(),
 		registrations
 	);
+	const deriveProblems = checkDeriveStylesheet();
 	const problemCount =
-		violations.length + sizeProblems.length + snapshotProblems.length;
+		violations.length +
+		sizeProblems.length +
+		snapshotProblems.length +
+		deriveProblems.length;
 
 	if (problemCount === 0) return;
 	if (process.argv.includes(DETAILS_FLAG)) {
@@ -160,6 +187,7 @@ async function main(): Promise<void> {
 		reportProblems(snapshotProblems.map((problem) => `@property ${problem}`));
 	}
 	reportProblems(sizeProblems);
+	reportProblems(deriveProblems);
 	reportProblems([
 		'',
 		'Stylesheet token problems per rule:',

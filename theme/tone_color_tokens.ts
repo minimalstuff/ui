@@ -1,19 +1,29 @@
 import { aliasOf, plain, shade } from '#theme/color_references.ts';
+import type { AccentRole } from '#theme/derive/accent_role.ts';
+import { bindRecipes } from '#theme/derive/bind_recipes.ts';
+import { DANGER_RECIPES } from '#theme/derive/danger_recipes.ts';
+import type { ModeRecipes } from '#theme/derive/derivation_recipes.ts';
+import type { ModeDerivations } from '#theme/derive/derivation_types.ts';
+import { NEUTRAL_RECIPES } from '#theme/derive/neutral_recipes.ts';
+import { PRIMARY_RECIPES } from '#theme/derive/primary_recipes.ts';
+import { SUCCESS_RECIPES } from '#theme/derive/success_recipes.ts';
+import { surfaceDerivation } from '#theme/derive/surface_derivation.ts';
+import { WARNING_RECIPES } from '#theme/derive/warning_recipes.ts';
 import { colorTokenName } from '#theme/token_names.ts';
-import type {
-	ColorReference,
-	ColorToken,
-	TokenOrigin,
-} from '#theme/token_types.ts';
+import type { ColorReference, ColorToken } from '#theme/token_types.ts';
 
 type ModePair = readonly [light: ColorReference, dark: ColorReference];
 
-type ToneRole = {
-	readonly suffix: string;
-	readonly origin: TokenOrigin;
+type RoleOrigin =
+	| { readonly origin: 'base' }
+	| { readonly origin: 'derived'; readonly derivation: ModeDerivations };
+
+type RoleDetails = RoleOrigin & {
 	readonly description: string;
 	readonly defaults: ModePair;
 };
+
+type ToneRole = RoleDetails & { readonly suffix: string };
 
 type ToneDefinition = {
 	readonly tone: string;
@@ -35,10 +45,21 @@ function describeRoles(tone: string): Record<string, string> {
 	};
 }
 
+function derived(
+	tone: string,
+	recipes: Readonly<ModeRecipes>
+): { origin: 'derived'; derivation: ModeDerivations } {
+	return {
+		origin: 'derived',
+		derivation: bindRecipes(colorTokenName(tone), recipes),
+	};
+}
+
 function buildAccentTone(
 	tone: string,
 	palette: string,
-	solidShade: number
+	solidShade: number,
+	recipes: Readonly<Record<AccentRole, ModeRecipes>>
 ): ToneDefinition {
 	const descriptions = describeRoles(tone);
 	return {
@@ -52,7 +73,7 @@ function buildAccentTone(
 			},
 			{
 				suffix: 'hover',
-				origin: 'derived',
+				...derived(tone, recipes.hover),
 				description: descriptions.hover,
 				defaults: [
 					shade(palette, solidShade + 100),
@@ -61,7 +82,7 @@ function buildAccentTone(
 			},
 			{
 				suffix: 'active',
-				origin: 'derived',
+				...derived(tone, recipes.active),
 				description: descriptions.active,
 				defaults: [
 					shade(palette, solidShade + 200),
@@ -70,19 +91,19 @@ function buildAccentTone(
 			},
 			{
 				suffix: 'ink',
-				origin: 'derived',
+				...derived(tone, recipes.ink),
 				description: descriptions.ink,
 				defaults: [shade(palette, 700), shade(palette, 300)],
 			},
 			{
 				suffix: 'border',
-				origin: 'derived',
+				...derived(tone, recipes.border),
 				description: descriptions.border,
 				defaults: [shade(palette, 300), shade(palette, 800)],
 			},
 			{
 				suffix: 'soft',
-				origin: 'derived',
+				...derived(tone, recipes.soft),
 				description: descriptions.soft,
 				defaults: [
 					shade(palette, 50),
@@ -91,7 +112,7 @@ function buildAccentTone(
 			},
 			{
 				suffix: 'soft-hover',
-				origin: 'derived',
+				...derived(tone, recipes['soft-hover']),
 				description: descriptions['soft-hover'],
 				defaults: [
 					shade(palette, 100),
@@ -100,7 +121,7 @@ function buildAccentTone(
 			},
 			{
 				suffix: 'soft-active',
-				origin: 'derived',
+				...derived(tone, recipes['soft-active']),
 				description: descriptions['soft-active'],
 				defaults: [
 					shade(palette, 200),
@@ -109,6 +130,11 @@ function buildAccentTone(
 			},
 		],
 	};
+}
+
+function aliasDerivation(sourceRole: string): ModeDerivations {
+	const alias = { kind: 'alias', source: colorTokenName(sourceRole) } as const;
+	return { light: alias, dark: alias };
 }
 
 const NEUTRAL_TONE: ToneDefinition = {
@@ -122,19 +148,20 @@ const NEUTRAL_TONE: ToneDefinition = {
 		},
 		{
 			suffix: 'hover',
-			origin: 'derived',
+			...derived('neutral', NEUTRAL_RECIPES.hover),
 			description: 'Hover state of the solid neutral fill.',
 			defaults: [shade('gray', 300), shade('gray', 500)],
 		},
 		{
 			suffix: 'active',
-			origin: 'derived',
+			...derived('neutral', NEUTRAL_RECIPES.active),
 			description: 'Pressed state of the solid neutral fill.',
 			defaults: [shade('gray', 400), shade('gray', 400)],
 		},
 		{
 			suffix: 'ink',
 			origin: 'derived',
+			derivation: aliasDerivation('ink-muted'),
 			description: 'Neutral text and icons on a surface (same as ink-muted).',
 			defaults: [
 				aliasOf(colorTokenName('ink-muted')),
@@ -144,6 +171,7 @@ const NEUTRAL_TONE: ToneDefinition = {
 		{
 			suffix: 'border',
 			origin: 'derived',
+			derivation: aliasDerivation('border-strong'),
 			description: 'Neutral outline border (same as border-strong).',
 			defaults: [
 				aliasOf(colorTokenName('border-strong')),
@@ -152,39 +180,41 @@ const NEUTRAL_TONE: ToneDefinition = {
 		},
 		{
 			suffix: 'soft',
-			origin: 'derived',
+			...derived('neutral', NEUTRAL_RECIPES.soft),
 			description:
 				'Soft neutral fill: subtle variant, outline and ghost hover, menu hover, chips.',
 			defaults: [shade('gray', 100), shade('gray', 700, 50)],
 		},
 		{
 			suffix: 'soft-hover',
-			origin: 'derived',
+			...derived('neutral', NEUTRAL_RECIPES['soft-hover']),
 			description: 'Hover state of the soft neutral fill.',
 			defaults: [shade('gray', 200), shade('gray', 600, 50)],
 		},
 		{
 			suffix: 'soft-active',
-			origin: 'derived',
+			...derived('neutral', NEUTRAL_RECIPES['soft-active']),
 			description: 'Pressed state of the soft neutral fill.',
 			defaults: [shade('gray', 300), shade('gray', 600, 80)],
 		},
 	],
 };
 
-function toColorToken(
-	role: string,
-	details: Omit<ToneRole, 'suffix'>
-): ColorToken {
-	return {
+function toColorToken(role: string, details: RoleDetails): ColorToken {
+	const identity = {
 		type: 'color',
 		family: 'color',
 		kind: 'contract',
 		name: colorTokenName(role),
-		origin: details.origin,
 		description: details.description,
 		light: details.defaults[0],
 		dark: details.defaults[1],
+	} as const;
+	if (details.origin === 'base') return { ...identity, origin: 'base' };
+	return {
+		...identity,
+		origin: 'derived',
+		derivation: details.derivation,
 	};
 }
 
@@ -208,6 +238,7 @@ const WHITE_ON_BOTH_MODES: ModePair = [plain('white'), plain('white')];
 
 const ON_NEUTRAL_ACTIVE_TOKEN: ColorToken = toColorToken('on-neutral-active', {
 	origin: 'derived',
+	derivation: surfaceDerivation('on-neutral-active'),
 	description:
 		'Text, icons and pressed ring placed on the pressed solid neutral fill.',
 	defaults: [shade('gray', 900), shade('gray', 900)],
@@ -215,22 +246,25 @@ const ON_NEUTRAL_ACTIVE_TOKEN: ColorToken = toColorToken('on-neutral-active', {
 
 export const TONE_COLOR_TOKENS: readonly ColorToken[] = [
 	...buildToneTokens(
-		buildAccentTone('primary', 'blue', 600),
+		buildAccentTone('primary', 'blue', 600, PRIMARY_RECIPES),
 		WHITE_ON_BOTH_MODES
 	),
 	...buildToneTokens(NEUTRAL_TONE, [shade('gray', 900), shade('gray', 100)]),
 	ON_NEUTRAL_ACTIVE_TOKEN,
-	...buildToneTokens(buildAccentTone('info', 'blue', 600), WHITE_ON_BOTH_MODES),
 	...buildToneTokens(
-		buildAccentTone('danger', 'red', 600),
+		buildAccentTone('info', 'blue', 600, PRIMARY_RECIPES),
 		WHITE_ON_BOTH_MODES
 	),
 	...buildToneTokens(
-		buildAccentTone('success', 'green', 700),
+		buildAccentTone('danger', 'red', 600, DANGER_RECIPES),
 		WHITE_ON_BOTH_MODES
 	),
 	...buildToneTokens(
-		buildAccentTone('warning', 'yellow', 700),
+		buildAccentTone('success', 'green', 700, SUCCESS_RECIPES),
+		WHITE_ON_BOTH_MODES
+	),
+	...buildToneTokens(
+		buildAccentTone('warning', 'yellow', 700, WARNING_RECIPES),
 		WHITE_ON_BOTH_MODES
 	),
 ];

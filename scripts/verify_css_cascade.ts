@@ -1,8 +1,6 @@
 import { readFileSync } from 'node:fs';
-import { mkdtemp, rm, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import path from 'node:path';
-import { build } from 'vite';
+
+import { minifyStylesheet } from '#node-scripts/minify_stylesheet.ts';
 
 type Specificity = readonly [number, number, number];
 
@@ -16,7 +14,7 @@ type StylesheetToCheck = {
 	readonly content: string;
 };
 
-const STYLESHEET_PATH = 'dist/minimalstuff-ui.css';
+const STYLESHEET_PATHS = ['dist/minimalstuff-ui.css', 'dist/derive.css'];
 const NO_SPECIFICITY: Specificity = [0, 0, 0];
 const MAXIMUM_ARGUMENT_PSEUDO_CLASSES = new Set([
 	'is',
@@ -27,7 +25,6 @@ const MAXIMUM_ARGUMENT_PSEUDO_CLASSES = new Set([
 	'-moz-any',
 ]);
 const IS_FUNCTION_PATTERN = /:(?:is|matches|-webkit-any|-moz-any)\(/g;
-const REMINIFIED_ENTRY_FILE_NAME = 'entry.js';
 const CONSUMER_TARGET_SETS: readonly ConsumerTargetSet[] = [
 	{ name: "Vite's default targets", cssTarget: undefined },
 	{
@@ -253,47 +250,13 @@ function reportMixedSpecificitySelector(
 	);
 }
 
-/** Bundles the stylesheet the way a consumer's Vite build does (default minifier and targets). */
-async function minifyLikeConsumer(
-	stylesheetPath: string,
-	cssTarget: ConsumerTargetSet['cssTarget']
-): Promise<string> {
-	const workingDirectory = await mkdtemp(path.join(tmpdir(), 'ms-ui-css-'));
-	try {
-		const entryPath = path.join(workingDirectory, REMINIFIED_ENTRY_FILE_NAME);
-		await writeFile(
-			entryPath,
-			`import ${JSON.stringify(path.resolve(stylesheetPath))};\n`
-		);
-		const output = await build({
-			configFile: false,
-			logLevel: 'silent',
-			build: {
-				write: false,
-				...(cssTarget && { cssTarget: [...cssTarget] }),
-				lib: { entry: entryPath, formats: ['es'] },
-			},
-		});
-		const bundles = Array.isArray(output) ? output : [output];
-		const stylesheet = bundles
-			.flatMap((bundle) => ('output' in bundle ? bundle.output : []))
-			.find((file) => file.type === 'asset' && file.fileName.endsWith('.css'));
-		if (stylesheet?.type !== 'asset') {
-			throw new Error('The re-minification produced no stylesheet.');
-		}
-		return String(stylesheet.source);
-	} finally {
-		await rm(workingDirectory, { recursive: true, force: true });
-	}
-}
-
 async function collectStylesheets(
 	stylesheetPath: string
 ): Promise<readonly StylesheetToCheck[]> {
 	const reminified = await Promise.all(
 		CONSUMER_TARGET_SETS.map(async ({ name, cssTarget }) => ({
 			origin: `after a consumer's re-minification with ${name}`,
-			content: await minifyLikeConsumer(stylesheetPath, cssTarget),
+			content: await minifyStylesheet(stylesheetPath, cssTarget),
 		}))
 	);
 	return [
@@ -306,14 +269,23 @@ async function collectStylesheets(
 }
 
 async function main(): Promise<void> {
-	const stylesheetPath = process.argv[2] ?? STYLESHEET_PATH;
-	const stylesheets = await collectStylesheets(stylesheetPath);
+	const stylesheetPaths = process.argv[2]
+		? [process.argv[2]]
+		: STYLESHEET_PATHS;
+	const checkedStylesheets = await Promise.all(
+		stylesheetPaths.map(async (stylesheetPath) => ({
+			stylesheetPath,
+			stylesheets: await collectStylesheets(stylesheetPath),
+		}))
+	);
 	let hasProblem = false;
 
-	for (const { origin, content } of stylesheets) {
-		for (const selector of findMixedSpecificityIsSelectors(content)) {
-			reportMixedSpecificitySelector(selector, origin);
-			hasProblem = true;
+	for (const { stylesheetPath, stylesheets } of checkedStylesheets) {
+		for (const { origin, content } of stylesheets) {
+			for (const selector of findMixedSpecificityIsSelectors(content)) {
+				reportMixedSpecificitySelector(selector, `${stylesheetPath} ${origin}`);
+				hasProblem = true;
+			}
 		}
 	}
 	if (hasProblem) process.exit(1);

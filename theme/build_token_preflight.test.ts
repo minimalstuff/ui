@@ -2,12 +2,14 @@ import { expect, test } from 'vitest';
 
 import { buildTokenPreflight } from '#theme/build_token_preflight.ts';
 import type {
-	ColorToken,
+	BaseColorToken,
 	SchemeToken,
 	ValueToken,
 } from '#theme/token_types.ts';
 
-function buildColorToken(overrides: Partial<ColorToken> = {}): ColorToken {
+function buildColorToken(
+	overrides: Partial<BaseColorToken> = {}
+): BaseColorToken {
 	return {
 		type: 'color',
 		family: 'color',

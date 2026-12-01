@@ -1,3 +1,5 @@
+import type { ModeDerivations } from '#theme/derive/derivation_types.ts';
+
 /**
  * `contract` tokens are public and documented. `internal` tokens are
  * namespaced but undocumented (utilities and the reset read them). `hook`
@@ -31,8 +33,6 @@ export type TokenFamily =
 	| 'reset'
 	| 'component';
 
-export type TokenOrigin = 'base' | 'derived';
-
 export type PaletteColorReference = {
 	readonly palette: string;
 	readonly shade?: number;
@@ -51,13 +51,29 @@ type TokenIdentity = {
 	readonly description: string;
 };
 
-export type ColorToken = TokenIdentity & {
+type ColorTokenShape = TokenIdentity & {
 	readonly type: 'color';
 	readonly family: 'color';
-	readonly origin: TokenOrigin;
 	readonly light: ColorReference;
 	readonly dark: ColorReference;
 };
+
+/** A colour a theme provides. */
+export type BaseColorToken = ColorTokenShape & {
+	readonly origin: 'base';
+};
+
+/**
+ * A colour computed from base ones. `light` and `dark` are what it is by
+ * default; `derivation` is the formula `derive.css` recomputes it with, which
+ * gives the default again when the bases are the default ones.
+ */
+export type DerivedColorToken = ColorTokenShape & {
+	readonly origin: 'derived';
+	readonly derivation: ModeDerivations;
+};
+
+export type ColorToken = BaseColorToken | DerivedColorToken;
 
 export type SchemeToken = TokenIdentity & {
 	readonly type: 'scheme';

@@ -10,12 +10,18 @@ const FLOATING_STRATEGY = 'positioning strategy passed to floating-ui';
 const VARIANT_VALUE = 'value of a component prop, not a class';
 const ARIA_ROLE = 'ARIA role';
 const HTML_ELEMENT = 'HTML element name';
+const THEME_GROUP = 'name of a colour token group, not a class';
 
 /**
  * String literals that only look like class strings: a utility word used as
  * a value, never as a class. One entry per literal and file, with the reason.
  */
 const KNOWN_NON_CLASS_LITERALS: readonly KnownNonClassLiteral[] = [
+	{
+		filePath: 'src/types/theme_group.ts',
+		value: 'border',
+		reason: THEME_GROUP,
+	},
 	{
 		filePath: 'src/components/badge/badge_defaults.ts',
 		value: 'outline',
