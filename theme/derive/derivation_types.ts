@@ -4,6 +4,8 @@
  * `calc(l * scale + offset)`, clamped with `max()` and `min()`.
  */
 export type ChannelTransform = {
+	/** A fixed value that ignores the channel and the other fields. */
+	readonly constant?: number;
 	readonly scale?: number;
 	readonly offset?: number;
 	readonly minimum?: number;
@@ -17,29 +19,44 @@ export type AliasDerivation = {
 };
 
 /**
- * `oklch(from <source> <lightness> <chroma> <hue> [/ <alpha>])`. The hue
- * only takes an offset: a grey has no hue, and scaling a missing hue is
- * meaningless.
+ * A hue offset that fades out away from the hue `center` (the hue of the
+ * default base): `offset * max(0, 1 - distance / 40)` with the distance in
+ * degrees. Exact at the default base, continuous, and zero for a base 40
+ * degrees or more away, so a pink base is not pulled towards orange.
  */
-export type RelativeDerivation = {
-	readonly kind: 'relative';
-	readonly source: string;
+export type HueShift = {
+	readonly offset: number;
+	readonly center: number;
+};
+
+/** A colour read from a source with its lightness, chroma and hue changed. A grey has no hue, so the hue only takes a shift. */
+export type AdjustedColor = {
 	readonly lightness: ChannelTransform;
 	readonly chroma: ChannelTransform;
-	readonly hueOffset?: number;
+	readonly hueShift?: HueShift;
+};
+
+/** `oklch(from <source> <lightness> <chroma> <hue> [/ <alpha>])`. */
+export type RelativeDerivation = AdjustedColor & {
+	readonly kind: 'relative';
+	readonly source: string;
 	readonly alpha?: number;
 };
 
 /**
  * `color-mix(in oklab, <source> <amount>%, <into>)` where `into` is the
  * keyword `transparent` (a tint that lets the page through) or the name of
- * another token (a tint over that token, such as the surface).
+ * another token (a tint over that token, such as the surface). With
+ * `adjust`, the source is first changed as a relative colour is, so the tint
+ * does not depend on how light the base is: a bright base gives the same
+ * bounded tint as a dark one.
  */
 export type MixDerivation = {
 	readonly kind: 'mix';
 	readonly source: string;
 	readonly amount: number;
 	readonly into: string;
+	readonly adjust?: AdjustedColor;
 };
 
 export type Derivation = AliasDerivation | RelativeDerivation | MixDerivation;

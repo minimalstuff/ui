@@ -4,6 +4,9 @@ import {
 	relativeRecipe,
 	type ModeRecipes,
 } from '#theme/derive/derivation_recipes.ts';
+import type { AdjustedColor } from '#theme/derive/derivation_types.ts';
+
+const BASE_HUE = 150.1;
 
 const HOVER = relativeRecipe({
 	lightness: { offset: -0.079 },
@@ -13,54 +16,70 @@ const ACTIVE = relativeRecipe({
 	lightness: { offset: -0.134 },
 	chroma: { scale: 0.617 },
 });
+const DARK_BORDER = relativeRecipe({
+	lightness: { offset: -0.079, minimum: 0.448 },
+	chroma: { scale: 0.773 },
+});
+const DARK_SOFT_LIGHTNESS = { minimum: 0.723, maximum: 0.823 };
+const DARK_SOFT_CHROMA = { scale: 1.422, maximum: 0.219 };
+const LIGHT_TINT: AdjustedColor = {
+	lightness: { constant: 0.83 },
+	chroma: { scale: 1.234, maximum: 0.19 },
+	hueShift: { offset: 6.1, center: BASE_HUE },
+};
+const LIGHT_BORDER_TINT: AdjustedColor = {
+	lightness: { constant: 0.84 },
+	chroma: { scale: 1.201, maximum: 0.185 },
+	hueShift: { offset: 4.4, center: BASE_HUE },
+};
 
 /**
- * Recipes of the `success` tone. The light soft fills and border cannot be a
- * tint of the solid colour: the green tints are much more saturated than the
- * solid mixed into the surface (deltaE_ok 0.012 to 0.103), so they are
- * relative colours.
+ * Recipes of the `success` tone. The green tints are more saturated than the
+ * solid colour mixed into the surface can give, so the light soft fills and
+ * border mix a pre-adjusted colour (lighter, with more chroma) into the
+ * surface. The dark soft fills are tints of the solid colour over
+ * transparent.
  */
 export const SUCCESS_RECIPES: Readonly<Record<AccentRole, ModeRecipes>> = {
 	hover: { light: HOVER, dark: HOVER },
 	active: { light: ACTIVE, dark: ACTIVE },
 	ink: {
 		light: relativeRecipe({
-			lightness: { maximum: 0.527 },
+			lightness: { maximum: 0.495 },
 			chroma: { maximum: 0.154 },
 		}),
 		dark: relativeRecipe({
 			lightness: { minimum: 0.871 },
 			chroma: { scale: 0.974 },
-			hueOffset: 4.4,
+			hueShift: { offset: 4.4, center: BASE_HUE },
 		}),
 	},
 	border: {
-		light: relativeRecipe({
-			lightness: { offset: 0.344 },
-			chroma: { scale: 0.974 },
-			hueOffset: 4.4,
-		}),
-		dark: HOVER,
+		light: mixRecipe(81, 'surface', LIGHT_BORDER_TINT),
+		dark: DARK_BORDER,
 	},
 	soft: {
-		light: relativeRecipe({
-			lightness: { offset: 0.455 },
-			chroma: { scale: 0.117 },
+		light: mixRecipe(10, 'surface', LIGHT_TINT),
+		dark: relativeRecipe({
+			lightness: DARK_SOFT_LIGHTNESS,
+			chroma: DARK_SOFT_CHROMA,
+			alpha: 0.1,
 		}),
-		dark: mixRecipe(16.5, 'transparent'),
 	},
 	'soft-hover': {
-		light: relativeRecipe({
-			lightness: { offset: 0.435 },
-			chroma: { scale: 0.286 },
+		light: mixRecipe(23, 'surface', LIGHT_TINT),
+		dark: relativeRecipe({
+			lightness: DARK_SOFT_LIGHTNESS,
+			chroma: DARK_SOFT_CHROMA,
+			alpha: 0.2,
 		}),
-		dark: mixRecipe(33.5, 'transparent'),
 	},
 	'soft-active': {
-		light: relativeRecipe({
-			lightness: { offset: 0.398 },
-			chroma: { scale: 0.545 },
+		light: mixRecipe(44, 'surface', LIGHT_TINT),
+		dark: relativeRecipe({
+			lightness: DARK_SOFT_LIGHTNESS,
+			chroma: DARK_SOFT_CHROMA,
+			alpha: 0.3,
 		}),
-		dark: mixRecipe(50, 'transparent'),
 	},
 };

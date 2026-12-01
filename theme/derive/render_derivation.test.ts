@@ -41,13 +41,13 @@ test('should write a relative colour with its hue offset and alpha', () => {
 				source: '--a',
 				lightness: { offset: 0.077 },
 				chroma: { scale: 0.873 },
-				hueOffset: -11.1,
+				hueShift: { offset: -11.1, center: 262.9 },
 				alpha: 0.1,
 			},
 			readSource
 		)
 	).toBe(
-		'oklch(from var(--a) calc(l + 0.077) calc(c * 0.873) calc(h - 11.1) / 0.1)'
+		'oklch(from var(--a) calc(l + 0.077) calc(c * 0.873) calc(h - 11.1 * max(0, 1 - max(h - 262.9, 262.9 - h) / 40)) / 0.1)'
 	);
 });
 
@@ -59,6 +59,26 @@ test('should write a mix over transparent and over a token', () => {
 	);
 	expect(renderDerivation({ ...mix, into: '--s' }, readSource)).toBe(
 		'color-mix(in oklab, var(--a) 6.5%, var(--s))'
+	);
+});
+
+test('should write a mix of a pre-adjusted source', () => {
+	expect(
+		renderDerivation(
+			{
+				kind: 'mix',
+				source: '--a',
+				amount: 58,
+				into: '--s',
+				adjust: {
+					lightness: { constant: 0.67 },
+					chroma: { scale: 0.735, maximum: 0.18 },
+				},
+			},
+			readSource
+		)
+	).toBe(
+		'color-mix(in oklab, oklch(from var(--a) 0.67 min(c * 0.735, 0.18) h) 58%, var(--s))'
 	);
 });
 

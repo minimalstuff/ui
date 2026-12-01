@@ -38,10 +38,7 @@ export const NEUTRAL_RECIPES = {
 		}),
 	},
 	soft: {
-		light: relativeRecipe({
-			lightness: { offset: 0.039 },
-			chroma: { scale: 0.5 },
-		}),
+		light: mixRecipe(46, 'surface'),
 		dark: relativeRecipe({
 			lightness: { offset: -0.073 },
 			chroma: { scale: 1.133, maximum: 0.034 },

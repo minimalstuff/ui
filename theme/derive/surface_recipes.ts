@@ -1,3 +1,4 @@
+import { BLUE_LIGHT_TINT } from '#theme/derive/blue_light_tint.ts';
 import {
 	aliasRecipe,
 	mixRecipe,
@@ -65,24 +66,15 @@ export const SURFACE_RECIPES: Readonly<
 	'ink-muted': {
 		source: 'ink',
 		recipes: {
-			light: relativeRecipe({ lightness: { offset: 0.163 }, chroma: {} }),
-			dark: relativeRecipe({
-				lightness: { offset: -0.095 },
-				chroma: { scale: 3.333, maximum: 0.01 },
-			}),
+			light: mixRecipe(79.5, 'surface'),
+			dark: mixRecipe(86, 'surface'),
 		},
 	},
 	'ink-subtle': {
 		source: 'ink',
 		recipes: {
-			light: relativeRecipe({
-				lightness: { offset: 0.236 },
-				chroma: { scale: 0.882 },
-			}),
-			dark: relativeRecipe({
-				lightness: { offset: -0.26 },
-				chroma: { scale: 7.333, maximum: 0.022 },
-			}),
+			light: mixRecipe(70, 'surface'),
+			dark: mixRecipe(62, 'surface'),
 		},
 	},
 	'border-strong': {
@@ -92,14 +84,8 @@ export const SURFACE_RECIPES: Readonly<
 	'border-overlay': {
 		source: BORDER,
 		recipes: {
-			light: relativeRecipe({
-				lightness: { offset: 0.039 },
-				chroma: { scale: 0.5 },
-			}),
-			dark: relativeRecipe({
-				lightness: { offset: -0.095 },
-				chroma: { scale: 0.971 },
-			}),
+			light: mixRecipe(46, 'surface-overlay'),
+			dark: mixRecipe(42, 'surface-overlay'),
 		},
 	},
 	scrollbar: {
@@ -152,21 +138,21 @@ export const SURFACE_RECIPES: Readonly<
 			dark: relativeRecipe({
 				lightness: { minimum: 0.809 },
 				chroma: { scale: 0.491 },
-				hueOffset: -8,
+				hueShift: { offset: -8, center: 259.8 },
 			}),
 		},
 	},
 	'selected-soft': {
 		source: 'selected',
 		recipes: {
-			light: mixRecipe(6.5, 'surface'),
+			light: mixRecipe(7.5, 'surface', BLUE_LIGHT_TINT),
 			dark: mixRecipe(20, 'transparent'),
 		},
 	},
 	'item-active': {
 		source: 'selected',
 		recipes: {
-			light: mixRecipe(6.5, 'surface'),
+			light: mixRecipe(7.5, 'surface', BLUE_LIGHT_TINT),
 			dark: relativeRecipe({
 				lightness: { offset: -0.244 },
 				chroma: { scale: 0.682 },

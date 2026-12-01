@@ -1,4 +1,5 @@
 import type {
+	AdjustedColor,
 	AliasDerivation,
 	MixDerivation,
 	RelativeDerivation,
@@ -28,14 +29,16 @@ export function relativeRecipe(
 	return { kind: 'relative', ...parts };
 }
 
-/** A tint of the source over `transparent` or over the surface token. */
+/** A tint of the source (changed first when `adjust` is given) over `transparent` or over a surface token. */
 export function mixRecipe(
 	amount: number,
-	into: 'transparent' | 'surface'
+	into: 'transparent' | 'surface' | 'surface-overlay',
+	adjust?: Readonly<AdjustedColor>
 ): DerivationRecipe {
 	return {
 		kind: 'mix',
 		amount,
-		into: into === 'surface' ? colorTokenName('surface') : 'transparent',
+		into: into === 'transparent' ? into : colorTokenName(into),
+		...(adjust === undefined ? {} : { adjust }),
 	};
 }

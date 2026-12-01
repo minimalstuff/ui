@@ -24,6 +24,9 @@ export function renderChannel(
 	channelKeyword: string,
 	transform: Readonly<ChannelTransform>
 ): string {
+	if (transform.constant !== undefined) {
+		return formatNumber(transform.constant);
+	}
 	const linear = renderLinearExpression(channelKeyword, transform);
 	const { minimum, maximum } = transform;
 	if (minimum === undefined && maximum === undefined) {
