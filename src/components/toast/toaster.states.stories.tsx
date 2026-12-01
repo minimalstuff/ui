@@ -3,6 +3,8 @@ import { useEffect } from 'react';
 import { expect, waitFor } from 'storybook/test';
 
 import { BottomSheet } from '#components/bottom_sheet/bottom_sheet';
+import { Modal } from '#components/modal/modal';
+import { ModalProvider } from '#components/modal_provider/modal_provider';
 import { toast } from '#components/toast/toast';
 import { Toaster, type ToasterPosition } from '#components/toast/toaster';
 import { TOASTER_STATES } from '#components/toast/toaster.states';
@@ -142,6 +144,41 @@ export const OverBottomSheet: Story = {
 			() =>
 				expect(
 					document.querySelector('[data-bottom-sheet][data-state="open"]')
+				).not.toBeNull(),
+			{ timeout: TOASTS_OPEN_TIMEOUT_MS }
+		);
+	},
+};
+
+function PhoneSheetModal() {
+	useEffect(() => {
+		void Modal.call({
+			title: 'Phone sheet',
+			phoneLayout: 'sheet',
+			children: <p>Content of the modal.</p>,
+		});
+	}, []);
+
+	return null;
+}
+
+export const OverPhoneSheetModal: Story = {
+	tags: ['!dev', '!autodocs'],
+	parameters: {
+		styleCheck: { conditions: [{ viewportWidth: PHONE_WIDTH_PX }] },
+	},
+	render: () => (
+		<>
+			<ModalProvider />
+			<PhoneSheetModal />
+			<Toaster position="bottom-right" />
+		</>
+	),
+	play: async () => {
+		await waitFor(
+			() =>
+				expect(
+					document.querySelector('[data-phone-layout=sheet][data-state=open]')
 				).not.toBeNull(),
 			{ timeout: TOASTS_OPEN_TIMEOUT_MS }
 		);
