@@ -1,7 +1,14 @@
+import type { StoryMedia } from '#node-scripts/story_media.ts';
+import type { StyleCheckReport } from '#node-scripts/style_check_report.ts';
+import type {
+	LibraryDeclaration,
+	RuleUsageReport,
+} from '#node-scripts/style_check_types.ts';
 import type {
 	ForcedState,
 	StorySnapshot,
 } from '#node-scripts/style_snapshot_types.ts';
+import type { ProbeTheme } from '#theme/build_probe_theme.ts';
 
 declare module 'vitest/browser' {
 	interface BrowserCommands {
@@ -15,6 +22,21 @@ declare module 'vitest/browser' {
 		writeStyleSnapshot: (
 			storyName: string,
 			snapshot: StorySnapshot
+		) => Promise<void>;
+		/** The probe theme of the style check, built from the token manifest. */
+		readProbeTheme: () => Promise<ProbeTheme>;
+		/** The declarations of the library stylesheet that apply to the elements tagged `data-ms-check-id`. */
+		readLibraryDeclarations: () => Promise<LibraryDeclaration[]>;
+		/** Starts the CSS rule usage tracking of the page. */
+		startRuleUsageTracking: () => Promise<void>;
+		/** The library rules that matched an element since the previous call. */
+		takeRuleUsage: () => Promise<RuleUsageReport[]>;
+		/** Sets the reduced motion and forced colours the page sees. */
+		emulateStoryMedia: (media: StoryMedia) => Promise<void>;
+		/** Writes the style check report of one story to the report directory. */
+		writeStyleCheckReport: (
+			storyName: string,
+			report: StyleCheckReport
 		) => Promise<void>;
 	}
 }

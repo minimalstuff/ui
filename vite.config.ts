@@ -10,9 +10,15 @@ import dts from 'vite-plugin-dts';
 
 import { clearStoryPseudoStates } from './scripts/clear_story_pseudo_states.ts';
 import { consumerStylesheetPlugin } from './scripts/consumer_stylesheet_plugin.ts';
+import { emulateStoryMedia } from './scripts/emulate_story_media.ts';
 import { forceStoryPseudoState } from './scripts/force_story_pseudo_state.ts';
 import { libraryStylesheetPlugin } from './scripts/library_stylesheet_plugin.ts';
 import { movePointerOutOfStory } from './scripts/move_pointer_out_of_story.ts';
+import { readLibraryDeclarations } from './scripts/read_library_declarations.ts';
+import { readProbeTheme } from './scripts/read_probe_theme.ts';
+import { startRuleUsageTracking } from './scripts/start_rule_usage_tracking.ts';
+import { takeRuleUsage } from './scripts/take_rule_usage.ts';
+import { writeStyleCheckReport } from './scripts/write_style_check_report.ts';
 import { writeStyleSnapshot } from './scripts/write_style_snapshot.ts';
 
 const dirname = import.meta.dirname;
@@ -45,6 +51,9 @@ function isExternalModule(moduleId: string) {
 
 /** Stories share a few cores with other browsers; the first story of a file also pays the module loading cost. */
 const STORYBOOK_TEST_TIMEOUT_MS = 30_000;
+
+/** A state story looks at the page in many conditions, one after the other. */
+const STYLE_CHECK_TEST_TIMEOUT_MS = 120_000;
 
 const STORYBOOK_BROWSER_LAUNCH_OPTIONS = {
 	args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
@@ -100,6 +109,57 @@ const styleSnapshotProject = {
 					contextOptions: {
 						colorScheme: instance.colorScheme,
 						reducedMotion: instance.reducedMotion,
+					},
+				}),
+			})),
+		},
+	},
+};
+
+const isStyleCheckRun = process.env.MS_STYLE_CHECK === '1';
+
+const STYLE_CHECK_INSTANCES = [
+	{ name: 'light', colorScheme: 'light' },
+	{ name: 'dark', colorScheme: 'dark' },
+] as const;
+
+const styleCheckProject = {
+	extends: true,
+	plugins: [
+		storybookTest({
+			configDir: path.join(dirname, '.storybook'),
+		}),
+	],
+	test: {
+		name: 'style-check',
+		retry: 0,
+		testTimeout: STYLE_CHECK_TEST_TIMEOUT_MS,
+		setupFiles: [
+			path.join(dirname, '.storybook/vitest.setup.ts'),
+			path.join(dirname, '.storybook/style_check/style_check_setup.ts'),
+		],
+		browser: {
+			enabled: true,
+			headless: true,
+			commands: {
+				movePointerOutOfStory,
+				forceStoryPseudoState,
+				clearStoryPseudoStates,
+				readProbeTheme,
+				readLibraryDeclarations,
+				startRuleUsageTracking,
+				takeRuleUsage,
+				emulateStoryMedia,
+				writeStyleCheckReport,
+			},
+			instances: STYLE_CHECK_INSTANCES.map((instance) => ({
+				browser: 'chromium' as const,
+				name: instance.name,
+				provider: playwright({
+					launchOptions: STORYBOOK_BROWSER_LAUNCH_OPTIONS,
+					contextOptions: {
+						colorScheme: instance.colorScheme,
+						reducedMotion: 'reduce',
 					},
 				}),
 			})),
@@ -197,6 +257,7 @@ export default defineConfig({
 				},
 			},
 			...(isStyleSnapshotRun ? [styleSnapshotProject] : []),
+			...(isStyleCheckRun ? [styleCheckProject] : []),
 		],
 	},
 });

@@ -42,16 +42,27 @@ export function listSelectorClassNames(selector: string): string[] {
 	);
 }
 
+/**
+ * Whether a selector styles an element through a class of the library: not the
+ * token preflight, not the `*` initialisation block and not the reset, which
+ * has no class. The checks of the contract look at these rules only.
+ */
+export function isLibraryStyleSelector(selector: string): boolean {
+	const normalized = selector.replace(/\s+/g, ' ').trim();
+	return (
+		!TOKEN_PREFLIGHT_SELECTORS.has(normalized) &&
+		!INITIALIZATION_SELECTOR.test(normalized) &&
+		listSelectorClassNames(normalized).length > 0
+	);
+}
+
 function toDeclarations(
 	rule: Readonly<Rule>,
 	ruleIndex: number
 ): StylesheetDeclaration[] {
 	const selector = rule.selector.replace(/\s+/g, ' ').trim();
 	const isInTokenPreflight = TOKEN_PREFLIGHT_SELECTORS.has(selector);
-	const isStyledByClass =
-		!isInTokenPreflight &&
-		!INITIALIZATION_SELECTOR.test(selector) &&
-		listSelectorClassNames(selector).length > 0;
+	const isStyledByClass = isLibraryStyleSelector(selector);
 	return rule.nodes
 		.filter((node): node is Declaration => node.type === 'decl')
 		.map((declaration) => ({

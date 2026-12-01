@@ -5,6 +5,7 @@ export default minimalstuffPreset({
 		'.storybook/channel_links/*.mdx',
 		'.storybook/consumer_uno.config.ts',
 		'.storybook/style_snapshot/style_snapshot_setup.ts',
+		'.storybook/style_check/style_check_setup.ts',
 	],
 	project: [
 		'src/**/*.{ts,tsx}',

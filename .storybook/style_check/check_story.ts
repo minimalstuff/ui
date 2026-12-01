@@ -1,0 +1,88 @@
+import { commands } from 'vitest/browser';
+
+import type { StyleCheckReport } from '#node-scripts/style_check_report.ts';
+import { applyCondition } from '#storybook/style_check/apply_condition.ts';
+import {
+	REST_CONDITIONS,
+	STATE_CONDITIONS,
+	type CheckCondition,
+} from '#storybook/style_check/check_conditions.ts';
+import { clearCondition } from '#storybook/style_check/clear_condition.ts';
+import { measureCondition } from '#storybook/style_check/measure_condition.ts';
+import { waitForQuietDocument } from '#storybook/style_snapshot/wait_for_quiet_document.ts';
+
+export type StoryCheckResult = {
+	/** Each failure with the labels of the conditions it showed up in. */
+	readonly failures: readonly string[];
+	readonly report: StyleCheckReport;
+};
+
+type LabelledOutcome = {
+	readonly label: string;
+	readonly outcome: Awaited<ReturnType<typeof measureCondition>>;
+};
+
+async function measureInCondition(
+	condition: Readonly<CheckCondition>,
+	isSlotCheckExempt: boolean,
+	viewport: { readonly width: number; readonly height: number }
+) {
+	await applyCondition(condition, viewport);
+	try {
+		return await measureCondition(isSlotCheckExempt);
+	} finally {
+		await clearCondition(viewport);
+	}
+}
+
+/**
+ * Looks at the story that just ran, in each condition of its kind, and
+ * collects what the run-level checks need. The story must be done: its play
+ * function has finished and its timers have fired.
+ */
+export async function checkStory(
+	isStateStory: boolean,
+	isSlotCheckExempt: boolean
+): Promise<StoryCheckResult> {
+	await waitForQuietDocument();
+	await document.fonts.ready;
+	const viewport = { width: window.innerWidth, height: window.innerHeight };
+	const conditions = isStateStory ? STATE_CONDITIONS : REST_CONDITIONS;
+	const outcomes = await conditions.reduce<Promise<LabelledOutcome[]>>(
+		async (previous, condition) => [
+			...(await previous),
+			{
+				label: condition.label,
+				outcome: await measureInCondition(
+					condition,
+					isSlotCheckExempt,
+					viewport
+				),
+			},
+		],
+		Promise.resolve([])
+	);
+	const labelsByFailure = new Map<string, string[]>();
+	const tokenReads = new Map<string, StyleCheckReport['tokenReads'][number]>();
+	for (const { label, outcome } of outcomes) {
+		for (const failure of outcome.failures) {
+			labelsByFailure.set(failure, [
+				...(labelsByFailure.get(failure) ?? []),
+				label,
+			]);
+		}
+		for (const tokenRead of outcome.tokenReads) {
+			tokenReads.set(tokenRead.join('|'), tokenRead);
+		}
+	}
+	return {
+		failures: Array.from(
+			labelsByFailure,
+			([failure, labels]) => `${failure} [${labels.join(', ')}]`
+		).sort(),
+		report: {
+			usedRules: await commands.takeRuleUsage(),
+			tokenReads: Array.from(tokenReads.values()),
+		},
+	};
+}
