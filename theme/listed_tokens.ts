@@ -185,6 +185,28 @@ const LISTED_TOKEN_DEFINITIONS: readonly ListedTokenDefinition[] = [
 			'Border colour of a menu, a popover and a list, and of the lines inside them. A toast keeps the border colour of its tone until this is set, which then replaces it.',
 	},
 	{
+		name: '--ms-card-bg',
+		kind: 'hook',
+		component: 'Card',
+		fallback: 'var(--ms-color-surface)',
+		description: 'Background of a card.',
+	},
+	{
+		name: '--ms-card-border-color',
+		kind: 'hook',
+		component: 'Card',
+		fallback: 'var(--ms-color-border)',
+		description: 'Border colour of a card.',
+	},
+	{
+		name: '--ms-card-backdrop-filter',
+		kind: 'hook',
+		component: 'Card',
+		fallback: 'none',
+		description:
+			'Backdrop filter of a card, a whole value such as blur(12px). Any value but none makes the card the containing block of its position: fixed descendants.',
+	},
+	{
 		name: '--ms-keyboard-inset',
 		kind: 'runtime',
 		component: 'BottomSheet',

@@ -18,6 +18,7 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 - `Modal` takes `size="full"`: the dialog fills the viewport minus the safe areas, on phones too (it ignores `phoneLayout="sheet"` and the width and height hooks).
 - Modal hooks: `--ms-modal-width` (100%; `fit-content` sizes one dialog to its content, set on the panel through `panelClassName`), `--ms-modal-max-width-sm`, `-md`, `-lg` and `-xl` (one per size), and `--ms-modal-max-height`. The `xl` width is no longer capped by a fixed `max-w-4xl`: it is the hook, 56rem by default.
 - Floating surface hooks: `Menu`, `ContextMenu`, `Popover`, `Combobox`, `MultiCombobox` and the toasts read `--ms-floating-bg` and `--ms-floating-border-color` (also the dividers inside a menu and a `MultiCombobox` list). A toast paints its tone over `--ms-floating-bg`, so only the translucent fills of dark mode let it through, and it keeps the border colour of its tone until `--ms-floating-border-color` is set.
+- Card hooks: `Card` reads `--ms-card-bg`, `--ms-card-border-color` and `--ms-card-backdrop-filter` (`none` by default, so a card is not the containing block of its `position: fixed` descendants until you set a filter).
 
 ### Changed
 

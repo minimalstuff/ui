@@ -102,6 +102,15 @@ const HOOK_RULE_DEFINITIONS: readonly HookRuleDefinition[] = [
 			],
 		],
 	]),
+	['ms-card-bg', [['background-color', '--ms-card-bg']]],
+	['ms-card-border', [['border-color', '--ms-card-border-color']]],
+	[
+		'ms-card-backdrop',
+		[
+			['-webkit-backdrop-filter', '--ms-card-backdrop-filter'],
+			['backdrop-filter', '--ms-card-backdrop-filter'],
+		],
+	],
 	['ms-modal-width', [['width', '--ms-modal-width']]],
 	['ms-modal-max-width-sm', [['max-width', '--ms-modal-max-width-sm']]],
 	['ms-modal-max-width-md', [['max-width', '--ms-modal-max-width-md']]],

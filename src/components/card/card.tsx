@@ -7,7 +7,6 @@ import {
 	type CardTitleSize,
 } from '#components/card/card_header';
 import { getRadiusClass, type Radius } from '#components/shared/radius';
-import { CONTROL_BG, SURFACE_BORDER } from '#components/shared/surface_tokens';
 
 export type {
 	CardHeadingLevel,
@@ -77,8 +76,7 @@ export function Card({
 			className={clsx(
 				!unstyled && [
 					'ms-scheme ms-font-base ms-border',
-					CONTROL_BG,
-					SURFACE_BORDER,
+					'ms-card-bg ms-card-border ms-card-backdrop',
 					getRadiusClass(radius, 'panel'),
 					PADDING_CLASSES[padding],
 				],

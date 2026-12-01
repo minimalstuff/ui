@@ -29,7 +29,7 @@ const DETAILS_FLAG = '--details';
 const UPDATE_SNAPSHOT_FLAG = '--update-snapshot';
 /** The stylesheet size with the radius families, the width rules, the icon table and the dialog hooks (90.15 KB, 13.92 KB gzipped) plus about 1.5 %. */
 const STYLESHEET_BUDGET = {
-	maximumRawBytes: 91_500,
+	maximumRawBytes: 93_000,
 	maximumGzipBytes: 14_400,
 };
 
