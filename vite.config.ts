@@ -21,6 +21,7 @@ import { readProbeTheme } from './scripts/read_probe_theme.ts';
 import { restartRuleUsageTracking } from './scripts/restart_rule_usage_tracking.ts';
 import { startRuleUsageTracking } from './scripts/start_rule_usage_tracking.ts';
 import { takeRuleUsage } from './scripts/take_rule_usage.ts';
+import { themeSheetsPlugin } from './scripts/theme_sheets_plugin.ts';
 import { writeStyleCheckReport } from './scripts/write_style_check_report.ts';
 import { writeStyleSnapshot } from './scripts/write_style_snapshot.ts';
 
@@ -209,6 +210,7 @@ export default defineConfig({
 		...(isLibBuild
 			? []
 			: [
+					themeSheetsPlugin(dirname),
 					consumerStylesheetPlugin(),
 					UnoCSS({ configFile: CONSUMER_UNO_CONFIG_PATH }),
 				]),

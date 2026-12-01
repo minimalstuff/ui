@@ -1,4 +1,4 @@
-import { create, themes } from 'storybook/theming';
+import { create } from 'storybook/theming';
 
 import {
 	getResolvedThemeFromPreference,
@@ -6,12 +6,16 @@ import {
 } from '#storybook/theme/index';
 
 /**
- * The docs page paints its own surface on top of the canvas. In dark mode it
- * reuses the canvas gray-900 from `dark_canvas.css`, so the right padding the
- * page scroll lock adds on `<html>` blends in instead of showing a strip.
+ * The docs page paints its own surface on top of the canvas. It reuses the
+ * overlay surface the canvas gets (`dark_canvas.css` and the style theme), so
+ * the right padding the page scroll lock adds on `<html>` blends in instead
+ * of showing a strip, and the page follows a style theme.
  */
 const DOCS_THEMES = {
-	light: themes.light,
+	light: create({
+		base: 'light',
+		appContentBg: 'var(--ms-light-color-surface-overlay)',
+	}),
 	dark: create({
 		base: 'dark',
 		appContentBg: 'var(--ms-dark-color-surface-overlay)',

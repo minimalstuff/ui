@@ -25,7 +25,8 @@ export const themeGlobalTypes = {
 	},
 };
 
-function applyThemeClass(preference: ThemePreference): void {
+/** Puts the `dark` class of the resolved theme on the root, which the docs pages without a story have no decorator to do. */
+export function applyThemeClass(preference: ThemePreference): void {
 	if (typeof document === 'undefined') return;
 	const resolved = getResolvedThemeFromPreference(preference);
 	document.documentElement.classList.toggle('dark', resolved === 'dark');
