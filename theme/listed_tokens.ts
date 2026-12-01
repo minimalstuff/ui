@@ -67,6 +67,13 @@ const LISTED_TOKEN_DEFINITIONS: readonly ListedTokenDefinition[] = [
 		component: 'BottomSheet',
 		description: 'Offset of a bottom sheet while dragged, set by the library.',
 	},
+	{
+		name: '--ms-scrollbar-compensation',
+		kind: 'runtime',
+		component: 'Modal, Drawer, BottomSheet',
+		description:
+			'Width of the page scrollbar freed while a dialog locks the scroll, set on <html> by the library so fixed, right-anchored elements can offset themselves.',
+	},
 ];
 
 export const LISTED_TOKENS: readonly ListedToken[] =

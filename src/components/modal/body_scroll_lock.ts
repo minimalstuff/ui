@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const SCROLLBAR_COMPENSATION_PROPERTY = '--scrollbar-compensation';
+const SCROLLBAR_COMPENSATION_PROPERTY = '--ms-scrollbar-compensation';
 
 interface RootStyleBeforeLock {
 	overflow: string;
@@ -89,9 +89,9 @@ function unlockPageScroll(): void {
  * `innerWidth - clientWidth`, which stays correct when the page has no
  * scrollbar, uses overlay scrollbars or already reserves its gutter.
  *
- * The freed width is also exposed as `--scrollbar-compensation` on `<html>`.
+ * The freed width is also exposed as `--ms-scrollbar-compensation` on `<html>`.
  * Root padding does not move `position: fixed` elements, so apps offset their
- * own right-anchored ones with `right: var(--scrollbar-compensation, 0px)`
+ * own right-anchored ones with `right: var(--ms-scrollbar-compensation, 0px)`
  * (or padding).
  */
 export function useBodyScrollLock(): void {

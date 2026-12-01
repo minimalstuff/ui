@@ -56,6 +56,7 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 - Default rendering: the icons of `ConfirmModal` are the outline `danger` and `success` icons of `Alert` (they were the filled ones).
 - **Breaking:** a styled `Select` is now a row holding the native `select` and its chevron, so a selector that targeted the `select` as a direct child of its field, and layout classes (`flex-1`, `col-span-2`, margins, `self-*`) you put on the `select` through `className`, no longer position it in your layout: use `wrapperClassName`. `className` and `ref` still land on the native `select`; an `unstyled` `Select` renders the `select` alone, as before.
 - A `Modal`, `ConfirmModal`, `Menu`, `ContextMenu` or `Popover` that is fading out is inert: its content can no longer be focused or clicked during the exit, a `ConfirmModal` ignores its buttons, the items of a closing menu cannot run twice, and the trigger of a closing menu or popover reads `aria-expanded="false"` at once.
+- **Breaking:** the variable a locked page exposes on `<html>` is now `--ms-scrollbar-compensation` (it was `--scrollbar-compensation`). Rename it wherever you read it, for example `right: var(--ms-scrollbar-compensation, 0px)`.
 
 ### Fixed
 

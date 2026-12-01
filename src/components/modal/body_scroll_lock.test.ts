@@ -90,7 +90,7 @@ describe('useBodyScrollLock', () => {
 
 		expect(
 			document.documentElement.style.getPropertyValue(
-				'--scrollbar-compensation'
+				'--ms-scrollbar-compensation'
 			)
 		).toBe(`${SCROLLBAR_WIDTH}px`);
 
@@ -98,7 +98,7 @@ describe('useBodyScrollLock', () => {
 
 		expect(
 			document.documentElement.style.getPropertyValue(
-				'--scrollbar-compensation'
+				'--ms-scrollbar-compensation'
 			)
 		).toBe('');
 	});
