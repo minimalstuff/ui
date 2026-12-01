@@ -14,6 +14,7 @@ function getChannelLinkStories(): string[] {
 
 const config: StorybookConfig = {
 	stories: [
+		'./theme_reference/theme.mdx',
 		'./changelog.mdx',
 		...getChannelLinkStories(),
 		'../src/**/*.mdx',

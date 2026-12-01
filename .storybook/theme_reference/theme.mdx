@@ -1,0 +1,34 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { exampleThemes } from 'virtual:ms-theme-sheets';
+import { themeReference } from 'virtual:ms-theme-reference';
+
+import { ExampleThemeSource } from '#storybook/theme_reference/example_theme_source';
+import { ThemeReference } from '#storybook/theme_reference/theme_reference';
+
+<Meta title="Theme reference" />
+
+# Theme
+
+A project dresses the library with one stylesheet of `--ms-*` custom properties. This page lists every token of that contract, generated from the token manifest the library's own stylesheet is generated from, so it cannot drift from the code. Use the toolbar to see the whole of Storybook under the default theme, the probe theme or one of two example themes.
+
+## Override rules
+
+1. **Global theme.** Set the sources (`--ms-light-*`, `--ms-dark-*`) and the tokens without a mode on `:root`.
+2. **Local scope.** Redefine a resolved token (`--ms-color-primary`) on an element. With `derive.css` loaded, add `data-ms-theme="primary"` (a space separated list of groups) to recompute the derived colours of that tone there, and only those.
+3. **State of one component.** Override the token on the element (`[--ms-color-primary-hover:...]`), not with a `hover:` class.
+4. **Base of one element.** A class from your app, through `className`, the provider or a slot class, always wins, provided your stylesheet loads after `style.css`.
+5. **Content rendered elsewhere.** `Modal` renders where its `ModalProvider` is mounted. `Tooltip` portals into the closest landmark or dialog of its trigger, `Menu`, `ContextMenu` and `Popover` into the closest dialog, and `Drawer`, `BottomSheet` and `Toaster` into the page body. A local override reaches them only when your scope contains that portal target: the Local scope stories of the Theme group show both cases.
+6. **A resolved token on `:root`** beats the `.dark` mapping and so applies in both modes. Write only sources on `:root`, as the example themes do.
+
+## Contract
+
+<ThemeReference reference={themeReference} />
+
+## Example theme
+
+Warm and round, complete: it sets the 24 base colours in both modes and a token or two of every other family. Load `derive.css` with it. A second example, compact and angular, is in `.storybook/themes/compact.css`.
+
+<ExampleThemeSource
+	source={exampleThemes.warm}
+	path=".storybook/themes/warm.css"
+/>
