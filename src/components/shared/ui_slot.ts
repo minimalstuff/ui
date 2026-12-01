@@ -237,6 +237,7 @@ export const UI_SLOT_NAMES = [
 	'toaster-action',
 	'toaster-dismiss',
 	'toaster-timer',
+	'confirm-modal-glyph',
 ] as const;
 
 export type UISlotName = (typeof UI_SLOT_NAMES)[number];

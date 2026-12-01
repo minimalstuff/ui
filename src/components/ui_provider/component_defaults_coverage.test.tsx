@@ -4,7 +4,7 @@ import { useFloating } from '@floating-ui/react-dom';
 import type * as FloatingUiModule from '@floating-ui/react-dom';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
-import { beforeEach, describe, expect, test, vi } from 'vitest';
+import { beforeEach, describe, expect, expectTypeOf, test, vi } from 'vitest';
 
 import { Alert } from '#components/alert/alert';
 import { AppBar } from '#components/app_bar/app_bar';
@@ -22,6 +22,7 @@ import { CopyButton } from '#components/copy_button/copy_button';
 import { Drawer } from '#components/drawer/drawer';
 import { Highlight } from '#components/highlight/highlight';
 import { IconButton } from '#components/icon_button/icon_button';
+import * as components from '#components/index';
 import { Input } from '#components/input/input';
 import { Kbd } from '#components/kbd/kbd';
 import { Menu } from '#components/menu/menu';
@@ -100,7 +101,7 @@ function noop() {}
 
 function defineRow<TName extends keyof UIComponentDefaults>(
 	row: CoverageRow<TName>
-): ErasedRow {
+): ErasedRow & { readonly name: TName } {
 	return row;
 }
 
@@ -153,7 +154,7 @@ function TabsSubject({
 	);
 }
 
-const ROWS: readonly ErasedRow[] = [
+const ROWS = [
 	defineRow({
 		name: 'Button',
 		mount: (defaults) => mountInProvider(defaults, <Button>Go</Button>),
@@ -1731,5 +1732,48 @@ describe('component defaults reach the component', () => {
 				}
 			}
 		);
+	});
+});
+
+type CoveredComponentName = (typeof ROWS)[number]['name'];
+
+/** Exports that are not a visual component of their own, with the reason they have no entry. */
+const EXPORTS_WITHOUT_DEFAULTS: Readonly<Record<string, string>> = {
+	ClientOnly: 'renders its children only on the client, no element',
+	ModalFooter: 'portals its children into the footer of the dialog, no element',
+	ModalProvider: 'mounts the modal root, no element',
+	ToastProvider:
+		'deprecated wrapper: it renders a Toaster, which follows the Toaster entry',
+	UIProvider: 'it is the provider that holds the defaults',
+};
+
+const PASCAL_CASE_NAME = /^[A-Z][a-z]/;
+
+describe('component defaults entries', () => {
+	test('should have a row for every key of UIComponentDefaults', () => {
+		expectTypeOf<
+			Exclude<keyof UIComponentDefaults, CoveredComponentName>
+		>().toEqualTypeOf<never>();
+		expectTypeOf<
+			Exclude<CoveredComponentName, keyof UIComponentDefaults>
+		>().toEqualTypeOf<never>();
+		expect(ROWS.length).toBeGreaterThan(0);
+	});
+
+	test('should have an entry for every exported visual component', () => {
+		const exportedComponentNames = Object.keys(components).filter(
+			(exportName) => PASCAL_CASE_NAME.test(exportName)
+		);
+		const entryNames = exportedComponentNames.filter(
+			(exportName) => !(exportName in EXPORTS_WITHOUT_DEFAULTS)
+		);
+
+		expect(entryNames.sort()).toEqual(ROWS.map((row) => row.name).sort());
+	});
+
+	test('should list only exports that exist among the exclusions', () => {
+		for (const exportName of Object.keys(EXPORTS_WITHOUT_DEFAULTS)) {
+			expect(Object.keys(components)).toContain(exportName);
+		}
 	});
 });

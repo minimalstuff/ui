@@ -3,15 +3,25 @@ import '@testing-library/jest-dom/vitest';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, test } from 'vitest';
 
+import { Alert } from '#components/alert/alert';
+import { BottomSheet } from '#components/bottom_sheet/bottom_sheet';
 import { Button } from '#components/button/button';
+import { CharacterCount } from '#components/character_count/character_count';
+import { Drawer } from '#components/drawer/drawer';
 import { IconButton } from '#components/icon_button/icon_button';
+import { Input } from '#components/input/input';
+import { Menu } from '#components/menu/menu';
 import { MenuItem } from '#components/menu_item/menu_item';
 import { ConfirmModal } from '#components/modal/confirm_modal';
 import { Modal } from '#components/modal/modal';
 import { ModalProvider } from '#components/modal_provider/modal_provider';
 import { installExitTransition } from '#components/shared/exit_test_style';
+import { SidePanel } from '#components/side_panel/side_panel';
 import { SplitButton } from '#components/split_button/split_button';
+import { Textarea } from '#components/textarea/textarea';
 import { ThemeToggle } from '#components/theme_toggle/theme_toggle';
+import { toast } from '#components/toast/toast';
+import { Toaster } from '#components/toast/toaster';
 import { UIProvider } from '#components/ui_provider/ui_provider';
 
 beforeEach(() => installExitTransition());
@@ -173,5 +183,91 @@ describe('internal compositions ignore the defaults of their own type', () => {
 		expect(findSlot('confirm-modal-confirm')).toHaveClass('confirm-class');
 		expect(findSlot('confirm-modal-cancel')).toHaveClass('cancel-class');
 		expect(findSlot('confirm-modal-close')).toHaveClass('close-class');
+	});
+
+	test('should not apply the CharacterCount defaults to the counter of an Input or a Textarea', () => {
+		render(
+			<UIProvider components={{ CharacterCount: { className: LEAK } }}>
+				<Input label="Name" showCharCount maxLength={10} />
+				<Textarea label="Notes" showCharCount maxLength={10} />
+				<CharacterCount current={1} max={5} />
+			</UIProvider>
+		);
+
+		expect(findSlot('input-character-count')).not.toHaveClass(LEAK);
+		expect(findSlot('textarea-character-count')).not.toHaveClass(LEAK);
+		expect(findSlot('character-count')).toHaveClass(LEAK);
+	});
+
+	test('should not apply the Menu defaults to the menu of a SplitButton', () => {
+		render(
+			<UIProvider
+				components={{ Menu: { className: LEAK, panelClassName: LEAK } }}
+			>
+				<SplitButton
+					menu={<MenuItem onClick={noop}>More</MenuItem>}
+					menuLabel="More menu"
+				>
+					Go
+				</SplitButton>
+				<Menu trigger={<button>Open</button>}>
+					<MenuItem onClick={noop}>One</MenuItem>
+				</Menu>
+			</UIProvider>
+		);
+		act(() => {
+			fireEvent.click(screen.getByRole('button', { name: 'More menu' }));
+		});
+
+		expect(findSlot('split-button-menu')).not.toHaveClass(LEAK);
+		expect(findSlot('split-button-menu-panel')).not.toHaveClass(LEAK);
+		expect(findSlot('menu')).toHaveClass(LEAK);
+	});
+
+	test('should not apply the IconButton defaults to the close, expand and collapse buttons of the dialogs', () => {
+		render(
+			<UIProvider components={{ IconButton: { className: LEAK } }}>
+				<Drawer isOpen onClose={noop} title="Drawer">
+					Body
+				</Drawer>
+				<BottomSheet isOpen onClose={noop} title="Sheet" expandable>
+					Body
+				</BottomSheet>
+				<SidePanel isOpen onClose={noop} title="Panel">
+					Body
+				</SidePanel>
+			</UIProvider>
+		);
+
+		for (const slotName of [
+			'drawer-close',
+			'bottom-sheet-close',
+			'bottom-sheet-expand',
+			'side-panel-collapse',
+		]) {
+			expect(findSlot(slotName)).not.toHaveClass(LEAK);
+		}
+	});
+
+	test('should not apply the IconButton defaults to the dismiss button of an Alert or a toast', async () => {
+		render(
+			<UIProvider
+				components={{
+					IconButton: { className: LEAK },
+					Button: { className: LEAK },
+				}}
+			>
+				<Alert onDismiss={noop}>Body</Alert>
+				<Toaster />
+			</UIProvider>
+		);
+		act(() => {
+			toast('Saved', { action: { label: 'Undo', onClick: noop } });
+		});
+		await screen.findByText('Saved');
+
+		expect(findSlot('alert-dismiss')).not.toHaveClass(LEAK);
+		expect(findSlot('toaster-dismiss')).not.toHaveClass(LEAK);
+		expect(findSlot('toaster-action')).not.toHaveClass(LEAK);
 	});
 });

@@ -34,7 +34,10 @@ export function ConfirmModalTitle({
 				aria-hidden="true"
 				{...slotAttribute('confirm-modal-icon')}
 			>
-				<span className={clsx(BADGE_ICON[color], 'ms-h-5 ms-w-5')} />
+				<span
+					className={clsx(BADGE_ICON[color], 'ms-h-5 ms-w-5')}
+					{...slotAttribute('confirm-modal-glyph')}
+				/>
 			</span>
 			{title}
 		</div>
