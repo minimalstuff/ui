@@ -8,7 +8,9 @@ import { buildTokenMap } from '#node-scripts/build_token_map.ts';
 import { findUncoveredRules } from '#node-scripts/find_uncovered_rules.ts';
 import { findUnreadTokens } from '#node-scripts/find_unread_tokens.ts';
 import { listLibraryRules } from '#node-scripts/list_library_rules.ts';
+import { listStoryFiles } from '#node-scripts/list_story_files.ts';
 import { loadStyleCheckReports } from '#node-scripts/load_style_check_reports.ts';
+import { partitionStoryFiles } from '#node-scripts/partition_story_files.ts';
 import { TOKEN_MANIFEST } from '#theme/token_manifest.ts';
 
 const STYLESHEET_PATH = 'dist/minimalstuff-ui.css';
@@ -125,9 +127,9 @@ async function run(): Promise<number> {
 	}
 	await rm(reportDirectory, { recursive: true, force: true });
 	await mkdir(reportDirectory, { recursive: true });
-	const shardArguments = shard ? [`--shard=${shard}`] : [];
+	const shardFiles = shard ? partitionStoryFiles(listStoryFiles(), shard) : [];
 	const status = runStoriesInBrowser(reportDirectory, [
-		...shardArguments,
+		...shardFiles,
 		...filters,
 	]);
 	const isComplete = filters.length === 0 && shard === undefined;

@@ -10,6 +10,7 @@ import {
 import { clearCondition } from '#storybook/style_check/clear_condition.ts';
 import { readDeclaredConditions } from '#storybook/style_check/declared_conditions.ts';
 import { measureCondition } from '#storybook/style_check/measure_condition.ts';
+import { waitForStableDocument } from '#storybook/style_check/wait_for_stable_document.ts';
 import { waitForQuietDocument } from '#storybook/style_snapshot/wait_for_quiet_document.ts';
 
 export type StoryCheckResult = {
@@ -49,6 +50,7 @@ export async function checkStory(
 	isSlotCheckExempt: boolean
 ): Promise<StoryCheckResult> {
 	await waitForQuietDocument();
+	await waitForStableDocument();
 	await document.fonts.ready;
 	const viewport = { width: window.innerWidth, height: window.innerHeight };
 	const conditions =
