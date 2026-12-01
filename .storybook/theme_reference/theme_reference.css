@@ -82,7 +82,7 @@
 	border-radius: 0.5rem;
 }
 
-.theme-ref-table {
+.theme-ref .theme-ref-table {
 	width: 100%;
 	min-width: 56rem;
 	margin: 0;
@@ -90,7 +90,7 @@
 	font-size: 0.875rem;
 }
 
-.theme-ref-hook-table {
+.theme-ref .theme-ref-hook-table {
 	min-width: 40rem;
 }
 
@@ -107,8 +107,8 @@
 	background-color: transparent;
 }
 
-.theme-ref-table th,
-.theme-ref-table td {
+.theme-ref .theme-ref-table th,
+.theme-ref .theme-ref-table td {
 	padding: 0.5rem 0.75rem;
 	border-top: 1px solid var(--ms-color-border);
 	text-align: left;
@@ -175,4 +175,10 @@
 	padding: 0.75rem 1rem;
 	font-size: 0.8125rem;
 	line-height: 1.5;
+}
+
+.theme-ref-hook-list {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
 }

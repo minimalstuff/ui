@@ -19,12 +19,14 @@ export const HookSections = ({ groups }: Readonly<HookSectionsProps>) => (
 			declares: set it on the root, on a scope or on one element. When it is
 			unset, the component reads the fallback.
 		</p>
-		{groups.map((group) => (
-			<HookTable
-				key={group.component}
-				component={group.component}
-				hooks={group.hooks}
-			/>
-		))}
+		<div className="theme-ref-hook-list">
+			{groups.map((group) => (
+				<HookTable
+					key={group.component}
+					component={group.component}
+					hooks={group.hooks}
+				/>
+			))}
+		</div>
 	</section>
 );
