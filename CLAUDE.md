@@ -13,6 +13,9 @@ React 19 component library published to npm, styled with UnoCSS (`presetWind4`, 
 
 - Load `typescript-conventions` and `react-conventions`.
 - A new visual component takes a `radius?: Radius` prop (`#components/shared/radius`) and an `unstyled` prop that strips the library's styling, unless the shape is semantic (Switch track, radio dot): users need to restyle any component. Several existing components lack one or both; they are not a precedent.
+- A new visual component or a redesign starts with HTML mockups (light and dark, states and variants), validated by the owner before any code, supporting non-visual parts (stores) included.
+- A component takes its colours, shades and radii from `src/components/shared/` (`button_styles.ts`, `surface_tokens.ts`, `radius.ts`); one extracted from an app is re-aligned on them, never pasted with the app's classes.
+- Releases are cut from `main`, so unfinished work stays off it: use a worktree branch; an unreleased major lives on its integration branch (`v6`) until complete. Release only when the owner asks.
 - Every user-visible change adds one line under `## [Unreleased]` in the hand-written `CHANGELOG.md`, in the same change, in the consumer's terms (component, prop, what they observe); a breaking change says how to migrate. Refactors, tests, tooling, Storybook-only: nothing.
 - Never change existing colours, borders or spacing to meet contrast ratios: raising contrast on one component breaks the library's overall visual consistency, so don't propose fixes or consumer opt-ins for it. ARIA, focus and behaviour fixes are fine.
 
