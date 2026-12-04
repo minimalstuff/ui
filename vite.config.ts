@@ -42,7 +42,7 @@ const STORYBOOK_BROWSER_LAUNCH_OPTIONS = {
 
 export default defineConfig({
 	plugins: [
-		UnoCSS(),
+		UnoCSS({ inspector: false }),
 		react(),
 		...(isLibBuild
 			? [
