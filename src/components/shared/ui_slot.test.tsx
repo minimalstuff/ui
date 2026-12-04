@@ -29,6 +29,7 @@ import { ConfirmModal } from '#components/modal/confirm_modal';
 import { Modal } from '#components/modal/modal';
 import { ModalProvider } from '#components/modal_provider/modal_provider';
 import { MultiCombobox } from '#components/multi_combobox/multi_combobox';
+import { Notice } from '#components/notice/notice';
 import { Popover } from '#components/popover/popover';
 import { RadioOptions } from '#components/radio_options/radio_options';
 import { Select } from '#components/select/select';
@@ -319,13 +320,16 @@ describe('data-ms-slot', () => {
 		expect(recordRenderedSlotNames()).toBeGreaterThan(0);
 	});
 
-	test('should name the parts of the alert, the avatar, the badge, the highlight, the key and the spinner', async () => {
+	test('should name the parts of the alert, the notice, the avatar, the badge, the highlight, the key and the spinner', async () => {
 		render(
 			<>
 				<Alert title="Title" actions={<button>Go</button>} onDismiss={noop}>
 					Body
 				</Alert>
 				<Avatar name="Ada" src="/ada.png" />
+				<Notice actions={<button>Go</button>} onDismiss={noop}>
+					Body
+				</Notice>
 				<Badge>New</Badge>
 				<Highlight text="Hello world" ranges={[0, 5]} />
 				<Kbd>K</Kbd>

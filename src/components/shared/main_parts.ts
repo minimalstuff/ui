@@ -111,6 +111,12 @@ export const MAIN_PARTS: Readonly<
 		'multi-combobox-field': 'className',
 		'multi-combobox-dropdown': 'dropdownClassName',
 	}),
+	Notice: mainPartsOf<'Notice'>({
+		notice: 'className',
+		'notice-content': 'contentClassName',
+		'notice-actions': 'actionsClassName',
+		'notice-dismiss': 'dismissButtonClassName',
+	}),
 	Popover: mainPartsOf<'Popover'>({
 		popover: 'className',
 		'popover-panel': 'panelClassName',

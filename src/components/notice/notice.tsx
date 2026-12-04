@@ -1,0 +1,163 @@
+import clsx from 'clsx';
+import { Children, type ComponentPropsWithRef, type ReactNode } from 'react';
+
+import { type NoticeDefaults } from '#components/notice/notice_defaults';
+import { NoticeDismissButton } from '#components/notice/notice_dismiss_button';
+import {
+	NOTICE_ACCENT_CLASSES,
+	NOTICE_BORDER_CLASSES,
+	NOTICE_DEFAULT_ICONS,
+} from '#components/notice/notice_styles';
+import { IconColorSlot } from '#components/shared/icon_color_slot';
+import { getPanelRadiusClass } from '#components/shared/radius';
+import { slotAttribute } from '#components/shared/ui_slot';
+import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
+import { useLabels } from '#components/ui_provider/use_labels';
+
+export interface NoticeProps
+	extends Omit<ComponentPropsWithRef<'div'>, 'role'>, NoticeDefaults {
+	/**
+	 * The text, on one line when it fits. Without it the notice renders as an
+	 * empty element with no look, no icon and no button: keep a
+	 * `role="status"` notice mounted and fill it when the message appears.
+	 */
+	children?: ReactNode;
+	/**
+	 * UnoCSS icon class replacing the tone's default icon, or `false` for none.
+	 * The icon is decorative (`aria-hidden`): state the tone in the text, never
+	 * by colour alone.
+	 */
+	icon?: string | false;
+	/**
+	 * Buttons after the text, wrapping below it when there is no room.
+	 * Recommended: one `Button` `size="sm"` `variant="outline"`
+	 * `color="neutral"`.
+	 */
+	actions?: ReactNode;
+	/**
+	 * Shows the close button and is called when it is clicked. The consumer
+	 * moves focus once the notice is removed (for example to the next sensible
+	 * element).
+	 */
+	onDismiss?: () => void;
+	/** Accessible name of the close button. Defaults to `labels.close`. */
+	dismissLabel?: string;
+	/**
+	 * No role by default: right for a notice present from the first render.
+	 * Use `role="status"` for a message that appears by itself, on a notice
+	 * that is already mounted without text (a live region inserted with its
+	 * text is not reliably announced), `role="alert"` for an error inserted
+	 * after a user action, and `role="note"` for an aside.
+	 */
+	role?: 'status' | 'alert' | 'note';
+}
+
+export type { NoticeDefaults } from '#components/notice/notice_defaults';
+
+function resolveIconClass({
+	icon,
+	defaultIcon,
+	unstyled,
+}: Readonly<{
+	icon: string | false | undefined;
+	defaultIcon: string;
+	unstyled: boolean;
+}>): string | undefined {
+	if (icon === false) return undefined;
+	if (icon !== undefined) return icon;
+	return unstyled ? undefined : defaultIcon;
+}
+
+function hasContent(children: ReactNode): boolean {
+	return Children.toArray(children).some((child) => child !== '');
+}
+
+/**
+ * A one-line message in a bar: icon, text, and an optional button at the end.
+ * The tone colours the icon and the outline; `--ms-notice-color` replaces it
+ * with any colour. For a boxed message with a title, use `Alert`.
+ */
+export function Notice(noticeProps: Readonly<NoticeProps>) {
+	const {
+		tone = 'info',
+		icon,
+		children,
+		actions,
+		onDismiss,
+		dismissLabel,
+		radius,
+		unstyled = false,
+		className,
+		contentClassName,
+		actionsClassName,
+		dismissButtonClassName,
+		...props
+	} = useComponentDefaults('Notice', noticeProps);
+	const labels = useLabels();
+
+	if (!hasContent(children)) {
+		return <div {...props} {...slotAttribute('notice')} />;
+	}
+
+	const iconClass = resolveIconClass({
+		icon,
+		defaultIcon: NOTICE_DEFAULT_ICONS[tone],
+		unstyled,
+	});
+
+	return (
+		<div
+			className={clsx(
+				'ms-flex ms-flex-wrap ms-items-center ms-gap-x-3 ms-gap-y-2',
+				!unstyled && [
+					'ms-scheme ms-font-base ms-py-2.5 ms-pl-3.5 ms-pr-3 ms-border ms-text-sm ms-text-ink',
+					'ms-notice',
+					NOTICE_BORDER_CLASSES[tone],
+					getPanelRadiusClass(radius, 'panel'),
+				],
+				className
+			)}
+			{...props}
+			{...slotAttribute('notice')}
+		>
+			{iconClass && (
+				<IconColorSlot
+					colorClassName={!unstyled ? NOTICE_ACCENT_CLASSES[tone] : undefined}
+					slot="notice-icon-color"
+				>
+					<span
+						aria-hidden="true"
+						className={clsx('ms-h-5 ms-w-5 ms-shrink-0', iconClass)}
+						{...slotAttribute('notice-icon')}
+					/>
+				</IconColorSlot>
+			)}
+			<div
+				className={clsx(
+					'ms-min-w-0 ms-grow ms-basis-44 ms-break-words',
+					contentClassName
+				)}
+				{...slotAttribute('notice-content')}
+			>
+				{children}
+			</div>
+			{actions && (
+				<div
+					className={clsx('ms-flex ms-flex-wrap ms-gap-2', actionsClassName)}
+					{...slotAttribute('notice-actions')}
+				>
+					{actions}
+				</div>
+			)}
+			{onDismiss && (
+				<NoticeDismissButton
+					label={dismissLabel ?? labels.close}
+					radius={radius}
+					unstyled={unstyled}
+					className={dismissButtonClassName}
+					onClick={onDismiss}
+				/>
+			)}
+		</div>
+	);
+}

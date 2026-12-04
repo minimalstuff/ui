@@ -26,6 +26,32 @@ const UNTITLED_MODAL_PADDING_TOP = 'calc(var(--ms-spacing) * 6)';
 const MODAL_MAX_HEIGHT_FROM_SM =
 	'calc(100vh - calc(var(--ms-spacing) * 40) - env(safe-area-inset-top) - env(safe-area-inset-bottom))';
 
+const NOTICE_TONES = ['info', 'success', 'warning', 'danger'] as const;
+
+/**
+ * A notice colours its icon and its outline with one hook, which falls back to
+ * the ink of the tone.
+ */
+function buildNoticeToneDefinitions(tone: string): HookRuleDefinition[] {
+	const accent = `var(--ms-notice-color, var(--ms-color-${tone}-ink))`;
+	return [
+		[
+			`ms-notice-accent-${tone}`,
+			[['color', '--ms-notice-color', `var(--ms-color-${tone}-ink)`]],
+		],
+		[
+			`ms-notice-border-${tone}`,
+			[
+				[
+					'border-color',
+					'--ms-notice-border-color',
+					`color-mix(in oklab, ${accent} 45%, transparent)`,
+				],
+			],
+		],
+	];
+}
+
 const HOOK_RULE_DEFINITIONS: readonly HookRuleDefinition[] = [
 	['ms-dialog-bg', [['background-color', '--ms-dialog-bg']]],
 	['ms-dialog-border-color', [['border-color', '--ms-dialog-border-color']]],
@@ -126,6 +152,15 @@ const HOOK_RULE_DEFINITIONS: readonly HookRuleDefinition[] = [
 		'ms-kbd-text-base',
 		[['font-size', '--ms-kbd-font-size', 'var(--ms-font-size-base)']],
 	],
+	[
+		'ms-notice',
+		[
+			['background-color', '--ms-notice-bg'],
+			['-webkit-backdrop-filter', '--ms-notice-backdrop-filter'],
+			['backdrop-filter', '--ms-notice-backdrop-filter'],
+		],
+	],
+	...NOTICE_TONES.flatMap(buildNoticeToneDefinitions),
 	['ms-button-font-weight', [['font-weight', '--ms-button-font-weight']]],
 	['ms-theme-toggle-light', [['color', '--ms-theme-toggle-light-color']]],
 	['ms-theme-toggle-dark', [['color', '--ms-theme-toggle-dark-color']]],

@@ -23,6 +23,7 @@ import { type MenuSeparatorDefaults } from '#components/menu_separator/menu_sepa
 import { type ConfirmModalDefaults } from '#components/modal/confirm_modal_defaults';
 import { type ModalDefaults } from '#components/modal/modal_defaults';
 import { type MultiComboboxDefaults } from '#components/multi_combobox/multi_combobox_defaults';
+import { type NoticeDefaults } from '#components/notice/notice_defaults';
 import { type PopoverDefaults } from '#components/popover/popover_defaults';
 import { type RadioOptionsDefaults } from '#components/radio_options/radio_options_defaults';
 import { type SelectDefaults } from '#components/select/select_defaults';
@@ -56,6 +57,7 @@ export type UIComponentDefaults = {
 	Badge?: BadgeDefaults;
 	Avatar?: AvatarDefaults;
 	Alert?: AlertDefaults;
+	Notice?: NoticeDefaults;
 	ThemeToggle?: ThemeToggleDefaults;
 	TabBarLink?: TabBarLinkDefaults;
 	TabBar?: TabBarDefaults;

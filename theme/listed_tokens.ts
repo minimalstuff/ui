@@ -210,6 +210,38 @@ const LISTED_TOKEN_DEFINITIONS: readonly ListedTokenDefinition[] = [
 			'Backdrop filter of a card, a whole value such as blur(12px). Any value but none makes the card the containing block of its position: fixed descendants.',
 	},
 	{
+		name: '--ms-notice-color',
+		kind: 'hook',
+		component: 'Notice',
+		fallback: 'var(--ms-color-info-ink)',
+		description:
+			'Colour of the icon and the outline of a notice, in place of the ink of its tone (var(--ms-color-<tone>-ink)). Set it on a notice or a class to give it any colour; on :root it replaces every tone.',
+	},
+	{
+		name: '--ms-notice-border-color',
+		kind: 'hook',
+		component: 'Notice',
+		fallback:
+			'color-mix(in oklab, var(--ms-notice-color, var(--ms-color-info-ink)) 45%, transparent)',
+		description:
+			'Border colour of a notice: its colour at 45 % by default, with the ink of its tone.',
+	},
+	{
+		name: '--ms-notice-bg',
+		kind: 'hook',
+		component: 'Notice',
+		fallback: 'var(--ms-color-surface)',
+		description: 'Background of a notice.',
+	},
+	{
+		name: '--ms-notice-backdrop-filter',
+		kind: 'hook',
+		component: 'Notice',
+		fallback: 'none',
+		description:
+			'Backdrop filter of a notice, a whole value such as blur(14px). Any value but none makes the notice the containing block of its position: fixed descendants.',
+	},
+	{
 		name: '--ms-kbd-bg',
 		kind: 'hook',
 		component: 'Kbd',

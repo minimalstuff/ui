@@ -126,7 +126,7 @@ The other tokens, set on `:root` as well:
   | `--ms-radius-selector` | sm | Checkbox, CheckboxOptions and MultiCombobox boxes, Kbd |
   | `--ms-radius-item` | none | Menu items, listbox options |
   | `--ms-radius-floating` | md | Menu, Popover, listbox, Tooltip |
-  | `--ms-radius-panel` | lg | Card, Alert, toasts, option cards |
+  | `--ms-radius-panel` | lg | Card, Alert, Notice, toasts, option cards |
   | `--ms-radius-dialog` | xl | Modal, BottomSheet |
   | `--ms-radius-tag` | md | Badge, Tabs |
   | `--ms-radius-mark` | sm | Highlight |
@@ -223,6 +223,7 @@ A hook is a token for one component. Set it on `:root` to change every instance,
 - **Modal and ConfirmModal**: `--ms-modal-width`, `--ms-modal-max-width-sm`, `-md`, `-lg` and `-xl`, `--ms-modal-max-height`. Set one width per size, never a single max width on `:root`.
 - **Floating surfaces** (`Menu`, `ContextMenu`, `Popover`, `Combobox`, `MultiCombobox`, and the toasts for the background): `--ms-floating-bg`, `--ms-floating-border-color`.
 - **Card**: `--ms-card-bg`, `--ms-card-border-color`, `--ms-card-backdrop-filter`.
+- **Notice**: `--ms-notice-color` (the icon and the outline, the ink of the tone by default), `--ms-notice-border-color`, `--ms-notice-bg`, `--ms-notice-backdrop-filter`.
 - **Kbd**: `--ms-kbd-bg`, `--ms-kbd-color`, `--ms-kbd-border-color`, `--ms-kbd-border-width`, `--ms-kbd-font-size`, `--ms-kbd-font-weight`, `--ms-kbd-radius`, `--ms-kbd-text-transform`, `--ms-kbd-font-family`.
 - **Buttons**: `--ms-button-font-weight`, `--ms-control-min-height`, `--ms-split-button-quiet-divider-opacity`.
 - **ThemeToggle**: `--ms-theme-toggle-light-color`, `--ms-theme-toggle-dark-color`, `--ms-theme-toggle-system-color`.

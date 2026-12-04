@@ -2,6 +2,8 @@ import { isLengthExpression } from '#node-scripts/is_length_expression.ts';
 import type { StylePropertyClass } from '#node-scripts/style_property_classes.ts';
 
 const INNERMOST_TOKEN_READ = /var\(--(?:ms|un)-[\w-]+(?:\s*,\s*[^()]*)?\)/g;
+/** The opening of a read whose fallback has parentheses of its own, left once the innermost reads are gone. */
+const NESTING_TOKEN_READ_OPENING = /var\(--(?:ms|un)-[\w-]+\s*,/g;
 const WIDE_RADIUS = /^(?:calc\(infinity\s*\*\s*1px\)|3\.40282e\+?38px)$/;
 const COLOR_KEYWORDS =
 	/\b(?:transparent|currentColor|inherit|initial|unset|none|inset)\b/g;
@@ -38,6 +40,7 @@ function isTokenComposition(value: string): boolean {
 
 function isColorValue(value: string): boolean {
 	const remainder = stripTokenReads(value)
+		.replace(NESTING_TOKEN_READ_OPENING, '(')
 		.replace(COLOR_MIX_OPENING, '')
 		.replace(COLOR_KEYWORDS, '')
 		.replace(TRANSPARENT_HEXADECIMAL, '')

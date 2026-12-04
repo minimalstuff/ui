@@ -158,6 +158,7 @@ export {
 	type MultiComboboxProps,
 } from './multi_combobox/multi_combobox';
 export type { MultiComboboxOption } from './multi_combobox/multi_combobox';
+export { Notice, type NoticeDefaults, type NoticeProps } from './notice/notice';
 export {
 	Popover,
 	type PopoverAlign,

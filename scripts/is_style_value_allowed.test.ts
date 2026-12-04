@@ -14,6 +14,30 @@ test('should allow a colour that reads a token, or a mix of tokens, or a keyword
 	expect(isStyleValueAllowed('color', '#0000')).toBe(true);
 });
 
+test('should allow a hook that falls back to a mix of tokens and other hooks', () => {
+	expect(
+		isStyleValueAllowed(
+			'color',
+			'var(--ms-notice-border-color,color-mix(in oklab, var(--ms-notice-color,var(--ms-color-info-ink)) 45%, transparent))'
+		)
+	).toBe(true);
+});
+
+test('should refuse a literal colour inside the mix a hook falls back to', () => {
+	expect(
+		isStyleValueAllowed(
+			'color',
+			'var(--ms-notice-border-color,color-mix(in oklab, #123456 45%, transparent))'
+		)
+	).toBe(false);
+	expect(
+		isStyleValueAllowed(
+			'color',
+			'var(--ms-notice-border-color,color-mix(in oklab, var(--ms-color-ink) 45%, red))'
+		)
+	).toBe(false);
+});
+
 test('should refuse a literal colour', () => {
 	expect(isStyleValueAllowed('color', '#123456')).toBe(false);
 	expect(isStyleValueAllowed('color', 'oklch(54.6% .245 262.881)')).toBe(false);

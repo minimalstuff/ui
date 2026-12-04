@@ -25,6 +25,7 @@ import { type MenuSeparatorProps } from '#components/menu_separator/menu_separat
 import { type ConfirmModalProps } from '#components/modal/confirm_modal';
 import { type ModalProps } from '#components/modal/modal';
 import { type MultiComboboxProps } from '#components/multi_combobox/multi_combobox';
+import { type NoticeProps } from '#components/notice/notice';
 import { type PopoverProps } from '#components/popover/popover';
 import { type RadioOptionsProps } from '#components/radio_options/radio_options';
 import { type SelectProps } from '#components/select/select';
@@ -220,6 +221,9 @@ describe('UIComponentDefaults', () => {
 		>();
 		expectTypeOf<AlertProps>().toExtend<
 			NonNullable<UIComponentDefaults['Alert']>
+		>();
+		expectTypeOf<NoticeProps>().toExtend<
+			NonNullable<UIComponentDefaults['Notice']>
 		>();
 		expectTypeOf<AvatarProps>().toExtend<
 			NonNullable<UIComponentDefaults['Avatar']>

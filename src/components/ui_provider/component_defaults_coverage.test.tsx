@@ -33,6 +33,7 @@ import { ConfirmModal } from '#components/modal/confirm_modal';
 import { Modal } from '#components/modal/modal';
 import { ModalProvider } from '#components/modal_provider/modal_provider';
 import { MultiCombobox } from '#components/multi_combobox/multi_combobox';
+import { Notice } from '#components/notice/notice';
 import { Popover } from '#components/popover/popover';
 import { RadioOptions } from '#components/radio_options/radio_options';
 import { Select } from '#components/select/select';
@@ -1499,6 +1500,53 @@ const ROWS = [
 			dismissButtonClassName: {
 				defaults: { Alert: { dismissButtonClassName: 'from-provider' } },
 				slot: 'alert-dismiss',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'Notice',
+		mount: (defaults) =>
+			mountInProvider(
+				defaults,
+				<Notice actions={<button>Go</button>} onDismiss={noop}>
+					Body
+				</Notice>
+			),
+		checks: {
+			tone: {
+				defaults: { Notice: { tone: 'danger' } },
+				slot: 'notice',
+				hasClasses: ['ms-notice-border-danger'],
+			},
+			radius: {
+				defaults: { Notice: { radius: 'none' } },
+				slot: 'notice',
+				hasClasses: ['ms-rounded-none'],
+			},
+			unstyled: {
+				defaults: { Notice: { unstyled: true } },
+				slot: 'notice',
+				lacksClasses: ['ms-scheme'],
+			},
+			className: {
+				defaults: { Notice: { className: 'from-provider' } },
+				slot: 'notice',
+				hasClasses: ['from-provider'],
+			},
+			contentClassName: {
+				defaults: { Notice: { contentClassName: 'from-provider' } },
+				slot: 'notice-content',
+				hasClasses: ['from-provider'],
+			},
+			actionsClassName: {
+				defaults: { Notice: { actionsClassName: 'from-provider' } },
+				slot: 'notice-actions',
+				hasClasses: ['from-provider'],
+			},
+			dismissButtonClassName: {
+				defaults: { Notice: { dismissButtonClassName: 'from-provider' } },
+				slot: 'notice-dismiss',
 				hasClasses: ['from-provider'],
 			},
 		},

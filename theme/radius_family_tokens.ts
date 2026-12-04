@@ -35,7 +35,7 @@ const RADIUS_FAMILIES: readonly (readonly [
 	[
 		'panel',
 		'var(--ms-radius-lg)',
-		'Card, Alert, toasts and the option cards of RadioOptions and CheckboxOptions',
+		'Card, Alert, Notice, toasts and the option cards of RadioOptions and CheckboxOptions',
 	],
 	['dialog', 'var(--ms-radius-xl)', 'Modal, ConfirmModal and BottomSheet'],
 	['tag', 'var(--ms-radius-md)', 'Badge and Tabs'],

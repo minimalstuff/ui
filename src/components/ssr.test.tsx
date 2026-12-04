@@ -13,6 +13,7 @@ import { IconButton } from '#components/icon_button/icon_button';
 import { Menu } from '#components/menu/menu';
 import { MenuItem } from '#components/menu_item/menu_item';
 import { ModalProvider } from '#components/modal_provider/modal_provider';
+import { Notice } from '#components/notice/notice';
 import { Popover } from '#components/popover/popover';
 import { Spinner } from '#components/spinner/spinner';
 import { Tabs } from '#components/tabs/tabs';
@@ -56,6 +57,13 @@ describe('server-side rendering', () => {
 		);
 
 		expect(html).toContain('Heads up');
+		expect(html).toContain('aria-label="Close"');
+	});
+
+	test('renders a dismissible Notice', () => {
+		const html = renderToString(<Notice onDismiss={() => {}}>Offline</Notice>);
+
+		expect(html).toContain('Offline');
 		expect(html).toContain('aria-label="Close"');
 	});
 
