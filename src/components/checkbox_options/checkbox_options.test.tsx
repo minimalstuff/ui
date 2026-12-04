@@ -250,4 +250,61 @@ describe('CheckboxOptions option lang', () => {
 		expect(screen.getByText('English')).not.toHaveAttribute('lang');
 		expect(screen.getByText('Language')).not.toHaveAttribute('lang');
 	});
+
+	test('should wrap the options row when horizontal', () => {
+		render(<CheckboxOptions options={OPTIONS} orientation="horizontal" />);
+
+		const row = screen
+			.getByRole('checkbox', { name: 'Option A' })
+			.closest('label')?.parentElement;
+		expect(row).toHaveClass('ms-flex-row', 'ms-flex-wrap');
+	});
+
+	test('should not wrap the options row when vertical', () => {
+		render(<CheckboxOptions options={OPTIONS} />);
+
+		const row = screen
+			.getByRole('checkbox', { name: 'Option A' })
+			.closest('label')?.parentElement;
+		expect(row).not.toHaveClass('ms-flex-wrap');
+	});
+
+	test('should name the checkbox with the accessible label when set', () => {
+		render(
+			<CheckboxOptions
+				options={[{ value: '1', label: 'Lu', accessibleLabel: 'Lundi' }]}
+			/>
+		);
+
+		expect(screen.getByRole('checkbox', { name: 'Lundi' })).toBeInTheDocument();
+	});
+
+	test('should hide the visible label from assistive technology when an accessible label is set', () => {
+		render(
+			<CheckboxOptions
+				options={[{ value: '1', label: 'Lu', accessibleLabel: 'Lundi' }]}
+			/>
+		);
+
+		expect(screen.getByText('Lu')).toHaveAttribute('aria-hidden', 'true');
+	});
+
+	test('should name the checkbox with the label when no accessible label is set', () => {
+		render(<CheckboxOptions options={[{ value: '1', label: 'Lu' }]} />);
+
+		expect(screen.getByRole('checkbox', { name: 'Lu' })).toBeInTheDocument();
+		expect(screen.getByText('Lu')).not.toHaveAttribute('aria-hidden');
+	});
+
+	test('should set the id on the fieldset and keep option ids when an id is given', () => {
+		const { container } = render(
+			<CheckboxOptions options={OPTIONS} id="days" />
+		);
+
+		expect(container.querySelector('fieldset')).toHaveAttribute('id', 'days');
+		expect(screen.getByRole('checkbox', { name: 'Option A' })).toHaveAttribute(
+			'id',
+			'days-0'
+		);
+	});
 });

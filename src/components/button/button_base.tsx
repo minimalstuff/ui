@@ -12,7 +12,7 @@ import {
 	type ButtonColor,
 	type ButtonVariant,
 } from '#components/shared/button_styles';
-import { FieldDescription } from '#components/shared/field_description';
+import { FIELD_DESCRIPTION_TEXT } from '#components/shared/field_styles';
 import { joinIds } from '#components/shared/join_ids';
 import { type Radius } from '#components/shared/radius';
 import { type ControlSize } from '#components/shared/sizes';
@@ -45,8 +45,11 @@ export type ButtonProps = Omit<ComponentPropsWithRef<'button'>, 'children'> & {
 	 * description. Activation (click, Enter, Space, form submit) is blocked and
 	 * the button is exposed as `aria-disabled`. Use it instead of `disabled`
 	 * when the user needs to know why. An empty string means not blocked, and
-	 * `disabled` takes precedence (native disabled, no hint). Wraps the button
-	 * and the hint in an extra element only while a reason is set.
+	 * `disabled` takes precedence (native disabled, no hint). The button is
+	 * wrapped in a `<span>` whenever the prop is passed, even as `undefined` or
+	 * `''`, so focus survives the reason coming and going; without an active
+	 * reason the wrapper has `display: contents`. A conditional spread
+	 * (`{...(x ? { disabledReason } : {})}`) defeats this, so pass the prop always.
 	 */
 	disabledReason?: string | undefined;
 	/**
@@ -109,6 +112,7 @@ export function ButtonBase(buttonProps: Readonly<ButtonBaseProps>) {
 		loading && hasAriaLabel ? `${ariaLabel} ${labels.loading}` : ariaLabel;
 	const iconSizeClass = ICON_SIZE_CLASSES[size];
 	const reasonId = useId();
+	const hasReasonProp = 'disabledReason' in buttonProps;
 	const hasReason = !disabled && Boolean(disabledReason);
 	const isBlocked = loading || hasReason;
 
@@ -181,24 +185,36 @@ export function ButtonBase(buttonProps: Readonly<ButtonBaseProps>) {
 		</button>
 	);
 
-	if (!hasReason) return button;
+	if (!hasReasonProp) return button;
 
 	return (
-		<div
-			className={clsx(
-				'ms-gap-1',
-				fullWidth
-					? 'ms-flex ms-w-full ms-flex-col'
-					: 'ms-inline-flex ms-flex-col ms-items-start'
-			)}
+		<span
+			className={reasonWrapperClassName(hasReason, fullWidth)}
 			{...slotAttribute('button-wrapper')}
 		>
 			{button}
-			<FieldDescription
-				id={reasonId}
-				description={disabledReason}
-				slot="button-reason"
-			/>
-		</div>
+			{hasReason && (
+				<span
+					id={reasonId}
+					className={clsx(FIELD_DESCRIPTION_TEXT, 'ms-block')}
+					{...slotAttribute('button-reason')}
+				>
+					{disabledReason}
+				</span>
+			)}
+		</span>
+	);
+}
+
+function reasonWrapperClassName(
+	hasReason: boolean,
+	fullWidth: boolean
+): string {
+	if (!hasReason) return 'ms-contents';
+	return clsx(
+		'ms-gap-1',
+		fullWidth
+			? 'ms-flex ms-w-full ms-flex-col'
+			: 'ms-inline-flex ms-flex-col ms-items-start'
 	);
 }

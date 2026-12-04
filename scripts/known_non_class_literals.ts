@@ -10,6 +10,7 @@ const FLOATING_STRATEGY = 'positioning strategy passed to floating-ui';
 const VARIANT_VALUE = 'value of a component prop, not a class';
 const ARIA_ROLE = 'ARIA role';
 const HTML_ELEMENT = 'HTML element name';
+const WARNING_TEXT = 'text of a development warning';
 const THEME_GROUP = 'name of a colour token group, not a class';
 
 /**
@@ -17,6 +18,11 @@ const THEME_GROUP = 'name of a colour token group, not a class';
  * a value, never as a class. One entry per literal and file, with the reason.
  */
 const KNOWN_NON_CLASS_LITERALS: readonly KnownNonClassLiteral[] = [
+	{
+		filePath: 'src/components/shared/use_warn_accessible_label.ts',
+		value: '" should start with the visible label "',
+		reason: WARNING_TEXT,
+	},
 	{
 		filePath: 'src/types/theme_group.ts',
 		value: 'border',

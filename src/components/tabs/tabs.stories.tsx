@@ -97,6 +97,11 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
 	args: {},
+};
+
+export const ArrowKeysMoveBetweenTabs: Story = {
+	...Default,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement, step }) => {
 		const canvas = within(canvasElement);
 
@@ -181,6 +186,7 @@ export const WithDisabledTab: Story = {
 };
 
 export const DefaultOnDisabledTab: Story = {
+	tags: ['!dev', '!autodocs'],
 	args: {
 		defaultIndex: 1,
 		items: [
@@ -387,6 +393,11 @@ export const Vertical: Story = {
 		className: 'flex-1 min-h-0',
 	},
 	decorators: fixedHeightDecorator,
+};
+
+export const VerticalUsesUpAndDownArrows: Story = {
+	...Vertical,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement, step }) => {
 		const canvas = within(canvasElement);
 
@@ -441,6 +452,11 @@ export const KeepMounted: Story = {
 		keepMounted: true,
 		items: KEEP_MOUNTED_ITEMS,
 	},
+};
+
+export const TypedValuesSurviveTabSwitches: Story = {
+	...KeepMounted,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement, step }) => {
 		const canvas = within(canvasElement);
 

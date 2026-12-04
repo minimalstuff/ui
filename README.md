@@ -4,6 +4,17 @@ A small, unambitious React component library, styled with UnoCSS and focused on 
 
 Browse every component in the [Storybook](https://minimalstuff.github.io/ui/) (latest release), or the [`next` Storybook](https://minimalstuff.github.io/ui/next/) built from `main`.
 
+## Why
+
+- **Purpose:** one set of components shared by its author's apps, so each app does not rebuild its own dialogs, menus, comboboxes, toasts and form fields, nor their keyboard and screen-reader behaviour.
+- **Users:** those apps first, React 19 projects styled with UnoCSS or Tailwind. It is public and follows semantic versioning; every user-visible change is described in the [CHANGELOG](CHANGELOG.md).
+- **Stakes:** a regression reaches every app on its next upgrade, so behaviour is covered by unit tests and by tests that run every Storybook story in a real browser, in light and dark mode.
+- **Priorities:** accessibility (WCAG 2.2 AA: keyboard use, focus, names, screen readers) comes before features. A component that cannot be made accessible is not added.
+- **Hard constraints:**
+  - Colours, borders and spacing are shared by every component: they change for all of them at once or not at all, so the components stay visually consistent with each other.
+  - Apps can restyle components (`className` props, and `unstyled` and `radius` on most of them), and component styles never depend on stylesheet load order.
+- **Non-goals:** changing a component's structure from the outside (an app that needs another structure uses `unstyled` or its own component), other frameworks than React, React Native.
+
 ## Install
 
 ```bash
@@ -237,6 +248,18 @@ Drag the handle (mouse, pen) or the header and body (touch, once the body is scr
 ### Modals and drawers lock page scroll
 
 While a `Modal` or `Drawer` is open, page scroll is locked on `<html>`. The scrollbar width this frees is compensated with right padding on `<html>`, so the page does not shift. That padding does not move `position: fixed` elements: anchor right-aligned ones with `right: var(--ms-scrollbar-compensation, 0px)`. Paint the page background on `<html>` or `<body>` rather than only on a wrapper element, or the padding shows the root's background as a strip on the right.
+
+### Choose where focus goes when a modal or drawer closes
+
+When a `Modal`, `ConfirmModal`, `Drawer` or `BottomSheet` closes, focus goes back to the element that opened it, else to `<main>`. When that element may be gone by then (the row a `ConfirmModal` deleted, a list the drawer emptied), pass `returnFocusRef` to `Drawer`, `BottomSheet`, `Modal` or `ConfirmModal`: focus goes there first, in one move. The element must be focusable (`tabIndex={-1}` on a heading or container).
+
+```tsx
+const listHeadingRef = useRef<HTMLHeadingElement>(null)
+
+<h2 ref={listHeadingRef} tabIndex={-1}>Corrections</h2>
+…
+ConfirmModal.call({ title: 'Delete this correction?', returnFocusRef: listHeadingRef })
+```
 
 ### Touch targets
 

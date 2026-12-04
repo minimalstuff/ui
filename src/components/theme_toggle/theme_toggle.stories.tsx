@@ -79,6 +79,11 @@ export const Unstyled: Story = {
 			<ThemeToggle unstyled />
 		</div>
 	),
+};
+
+export const UnstyledToggleKeepsItsAccessibleName: Story = {
+	...Unstyled,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvas }) => {
 		const button = canvas.getByRole('button');
 		await expect(button).toHaveAccessibleName(/Current theme/);

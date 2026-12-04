@@ -206,13 +206,16 @@ function createDeriveCheckProject(browser: 'chromium' | 'webkit') {
 export default defineConfig({
 	plugins: [
 		libraryStylesheetPlugin(dirname),
-		UnoCSS(),
+		UnoCSS({ inspector: false }),
 		...(isLibBuild
 			? []
 			: [
 					themeSheetsPlugin(dirname),
 					consumerStylesheetPlugin(),
-					UnoCSS({ configFile: CONSUMER_UNO_CONFIG_PATH }),
+					UnoCSS({
+						configFile: CONSUMER_UNO_CONFIG_PATH,
+						inspector: false,
+					}),
 				]),
 		react(),
 		...(isLibBuild

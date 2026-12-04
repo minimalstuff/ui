@@ -121,6 +121,11 @@ export const WithCharCount: Story = {
 		maxLength: 20,
 		defaultValue: 'ab',
 	},
+};
+
+export const CharCountUpdatesTheDescription: Story = {
+	...WithCharCount,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const input = canvas.getByLabelText('Username');
@@ -150,6 +155,11 @@ export const WithExternalDescription: Story = {
 		'aria-describedby': 'email-hint',
 		error: 'Invalid email',
 	},
+};
+
+export const ExternalDescriptionStaysLinked: Story = {
+	...WithExternalDescription,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const input = canvas.getByLabelText('Email');

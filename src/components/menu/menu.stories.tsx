@@ -146,7 +146,11 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
+export const Default: Story = {};
+
+export const KeyboardNavigationOpensAndClosesTheMenu: Story = {
+	...Default,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement, step }) => {
 		const canvas = within(canvasElement);
 		const body = getPortalScope(canvasElement);
@@ -197,6 +201,7 @@ export const Default: Story = {
 };
 
 export const ReducedMotion: Story = {
+	tags: ['!dev', '!autodocs'],
 	globals: { motion: 'reduced' },
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
@@ -290,6 +295,11 @@ export const SideRight: Story = {
 
 export const InModal: Story = {
 	render: () => <ModalWithMenuTrigger />,
+};
+
+export const TabClosesTheMenuInsideTheModalAndKeepsFocus: Story = {
+	...InModal,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const body = getPortalScope(canvasElement);
@@ -303,6 +313,11 @@ export const InModal: Story = {
 
 export const InDrawer: Story = {
 	render: () => <DrawerWithMenuTrigger />,
+};
+
+export const TabClosesTheMenuInsideTheDrawerAndKeepsFocus: Story = {
+	...InDrawer,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const body = getPortalScope(canvasElement);
@@ -338,6 +353,11 @@ export const Unstyled: Story = {
 			</MenuItem>
 		</Menu>
 	),
+};
+
+export const UnstyledMenuAppliesItsOwnClasses: Story = {
+	...Unstyled,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const body = getPortalScope(canvasElement);
@@ -364,6 +384,11 @@ export const TallContent: Story = {
 			))}
 		</Menu>
 	),
+};
+
+export const TallMenuStaysWithinTheViewport: Story = {
+	...TallContent,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const menu = await openMenu(

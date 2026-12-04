@@ -134,6 +134,11 @@ export const WithLabel: Story = {
 	args: {
 		label: 'Fruits',
 	},
+};
+
+export const KeyboardSelectsAndClearsTheValue: Story = {
+	...WithLabel,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement, step }) => {
 		const canvas = within(canvasElement);
 		const trigger = canvas.getByRole('combobox', { name: 'Fruits' });
@@ -199,6 +204,11 @@ export const Capped: Story = {
 		maxSelectedValues: 2,
 		isOptionDisabled: isSortOptionDisabled,
 	},
+};
+
+export const CapStopsSelectionAndDisabledOptionStaysInert: Story = {
+	...Capped,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement, step }) => {
 		const canvas = within(canvasElement);
 		const trigger = canvas.getByRole('combobox', { name: 'Sort by' });
@@ -355,6 +365,11 @@ export const Required: Story = {
 		label: 'Fruits',
 		required: true,
 	},
+};
+
+export const MarkedRequiredForAssistiveTech: Story = {
+	...Required,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement, step }) => {
 		const canvas = within(canvasElement);
 
@@ -380,6 +395,7 @@ function FollowedByButtonExample() {
 }
 
 export const FollowedByButton: Story = {
+	tags: ['!dev', '!autodocs'],
 	render: () => <FollowedByButtonExample />,
 	play: async ({ canvasElement, step }) => {
 		const canvas = within(canvasElement);
@@ -407,6 +423,7 @@ export const FollowedByButton: Story = {
 };
 
 export const NoResults: Story = {
+	tags: ['!dev', '!autodocs'],
 	args: {
 		label: 'Fruits',
 	},
@@ -447,6 +464,11 @@ export const AccentInsensitive: Story = {
 				.toLowerCase()
 				.includes(removeAccents(query).toLowerCase()),
 	},
+};
+
+export const AccentsAreIgnoredWhenFiltering: Story = {
+	...AccentInsensitive,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		await userEvent.click(canvas.getByRole('combobox', { name: 'Drink' }));
@@ -497,6 +519,11 @@ export const ThousandsOfOptions: Story = {
 		options: thousandsOfOptions,
 		optionLabelOverflow: 'wrap-active',
 	},
+};
+
+export const MountsBoundedOptionsAndPages: Story = {
+	...ThousandsOfOptions,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement, step }) => {
 		const { combobox, listbox } = await openThousandsListbox(canvasElement);
 
@@ -538,6 +565,7 @@ export const ThousandsOfOptions: Story = {
 };
 
 export const ThousandsOfOptionsFarEnd: Story = {
+	tags: ['!dev', '!autodocs'],
 	args: {
 		label: 'City',
 		options: thousandsOfOptions,
@@ -614,6 +642,7 @@ export const ThousandsOfOptionsFarEnd: Story = {
 };
 
 export const ThousandsOfOptionsSelection: Story = {
+	tags: ['!dev', '!autodocs'],
 	args: {
 		label: 'City',
 		options: thousandsOfOptions,
@@ -645,6 +674,7 @@ export const ThousandsOfOptionsSelection: Story = {
 };
 
 export const ThousandsOfOptionsFiltering: Story = {
+	tags: ['!dev', '!autodocs'],
 	args: {
 		label: 'City',
 		options: thousandsOfOptions,
@@ -680,6 +710,7 @@ export const ThousandsOfOptionsFiltering: Story = {
 const LONG_LABEL_POSITION = 25;
 
 export const ThousandsOfOptionsLongActiveLabel: Story = {
+	tags: ['!dev', '!autodocs'],
 	decorators: [
 		(Story) => (
 			<div style={{ width: 200 }}>
@@ -736,6 +767,11 @@ export const OptionLabelOverflow: Story = {
 		options: overflowOptions,
 		optionLabelOverflow: 'wrap-active',
 	},
+};
+
+export const ActiveLabelWrapsAndInactiveShowsTitle: Story = {
+	...OptionLabelOverflow,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const { combobox, listbox } = await openThousandsListbox(canvasElement);
 		await userEvent.keyboard('{ArrowDown}{ArrowDown}');
@@ -781,6 +817,7 @@ const pageNavigationOptions: MultiComboboxOption[] = Array.from(
 const PAGE_NAVIGATION_MAX_PRESSES = 10;
 
 export const PageNavigation: Story = {
+	tags: ['!dev', '!autodocs'],
 	args: {
 		label: 'City',
 		options: pageNavigationOptions,
@@ -825,6 +862,11 @@ export const WideDropdown: Story = {
 		label: 'Fruit',
 		dropdownClassName: 'w-96',
 	},
+};
+
+export const DropdownStaysInViewAndWiderThanField: Story = {
+	...WideDropdown,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const field = canvas.getByRole('combobox', { name: 'Fruit' });
@@ -857,6 +899,7 @@ const NARROW_VIEWPORT_HEIGHT = 640;
 const VIEWPORT_GUTTER = 8;
 
 export const WideDropdownNarrowViewport: Story = {
+	tags: ['!dev', '!autodocs'],
 	parameters: { layout: 'fullscreen' },
 	decorators: [
 		(Story) => (

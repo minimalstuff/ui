@@ -354,18 +354,88 @@ describe('Button', () => {
 			expect(screen.queryByText(REASON)).not.toBeInTheDocument();
 		});
 
+		test('should render no wrapper when the prop is never passed', () => {
+			const { container } = render(<Button>Save</Button>);
+			expect(container.firstChild).toBe(screen.getByRole('button'));
+		});
+
 		test.each([undefined, ''])(
-			'should render no wrapper and no aria-disabled when the reason is %j',
+			'should render a contents wrapper and no aria-disabled when the reason is %j',
 			(reason) => {
 				const { container } = render(
 					<Button disabledReason={reason}>Save</Button>
 				);
 				const button = screen.getByRole('button');
-				expect(container.firstElementChild).toBe(button);
+				const wrapper = container.firstElementChild;
+				expect(wrapper?.tagName).toBe('SPAN');
+				expect(wrapper).toHaveClass('ms-contents');
+				expect(wrapper?.firstElementChild).toBe(button);
+				expect(wrapper?.children).toHaveLength(1);
 				expect(button).not.toHaveAttribute('aria-disabled');
 				expect(button).not.toHaveAttribute('aria-describedby');
 			}
 		);
+
+		test('should render the hint as a span after the button when a reason is active', () => {
+			const { container } = render(
+				<Button disabledReason={REASON}>Save</Button>
+			);
+			const hint = screen.getByText(REASON);
+			expect(hint.tagName).toBe('SPAN');
+			expect(container.firstElementChild).not.toHaveClass('ms-contents');
+			expect(container.firstElementChild?.lastElementChild).toBe(hint);
+		});
+
+		test.each([undefined, ''])(
+			'should keep focus on the button when the reason goes from %j to a string and back',
+			(idleReason) => {
+				const { rerender } = render(
+					<Button disabledReason={idleReason}>Save</Button>
+				);
+				const button = screen.getByRole('button');
+				button.focus();
+				rerender(<Button disabledReason={REASON}>Save</Button>);
+				expect(screen.getByRole('button')).toBe(button);
+				expect(document.activeElement).toBe(button);
+				rerender(<Button disabledReason={idleReason}>Save</Button>);
+				expect(screen.getByRole('button')).toBe(button);
+				expect(document.activeElement).toBe(button);
+			}
+		);
+
+		test('should keep focus when disabled toggles while the prop is passed', () => {
+			const { rerender } = render(
+				<Button disabledReason={REASON}>Save</Button>
+			);
+			const button = screen.getByRole('button');
+			button.focus();
+			rerender(
+				<Button disabledReason={REASON} disabled={false}>
+					Save
+				</Button>
+			);
+			expect(document.activeElement).toBe(button);
+			rerender(
+				<Button disabledReason={REASON} disabled>
+					Save
+				</Button>
+			);
+			expect(screen.getByRole('button')).toBe(button);
+		});
+
+		test('should follow the reason in aria-describedby and aria-disabled across rerenders', () => {
+			const { rerender } = render(
+				<Button disabledReason={undefined}>Save</Button>
+			);
+			const button = screen.getByRole('button');
+			expect(button).not.toHaveAttribute('aria-disabled');
+			rerender(<Button disabledReason={REASON}>Save</Button>);
+			expect(button).toHaveAttribute('aria-disabled', 'true');
+			expect(button).toHaveAccessibleDescription(REASON);
+			rerender(<Button disabledReason={undefined}>Save</Button>);
+			expect(button).not.toHaveAttribute('aria-disabled');
+			expect(button).not.toHaveAttribute('aria-describedby');
+		});
 
 		test('should show the spinner, the hint and aria-busy when loading with a reason', () => {
 			const { container } = render(

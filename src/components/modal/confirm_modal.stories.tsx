@@ -69,6 +69,11 @@ export const Default: Story = {
 	args: {
 		children: 'Modal content goes here.',
 	},
+};
+
+export const KeyboardConfirmsAndFocusStaysInsideWhileLoading: Story = {
+	...Default,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement, step }) => {
 		const canvas = within(canvasElement);
 		const body = getPortalScope(canvasElement);

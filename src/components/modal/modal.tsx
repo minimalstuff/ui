@@ -35,6 +35,8 @@ export type ModalProps = {
 	role?: ModalRole;
 	/** Wins over the first-tabbable rule for where focus lands on open; may point at an element in the content or in a `ModalFooter`. */
 	initialFocusRef?: RefObject<HTMLElement | null>;
+	/** Where focus goes when the dialog closes, when it holds a connected element; wins over the element focused when the dialog opened. Use it when the opener may be gone by then (a deleted row, an emptied list). Must be focusable: give a heading or container `tabIndex={-1}`. Read when the dialog closes, so it may point at an element rendered after it opened. */
+	returnFocusRef?: RefObject<HTMLElement | null>;
 } & ModalDefaults &
 	ModalAccessibleName;
 
@@ -70,6 +72,7 @@ export const Modal = createCallable<ModalProps, void>((callProps) => {
 		closeLabel,
 		role,
 		initialFocusRef,
+		returnFocusRef,
 		'aria-label': ariaLabel,
 	} = useComponentDefaults<typeof callProps>('Modal', callProps);
 	const [hasExited, setHasExited] = useState(false);
@@ -103,6 +106,7 @@ export const Modal = createCallable<ModalProps, void>((callProps) => {
 				closeLabel={closeLabel}
 				role={role}
 				initialFocusRef={initialFocusRef}
+				returnFocusRef={returnFocusRef}
 				aria-label={ariaLabel}
 			>
 				{resolveRenderProp(children, dismiss)}

@@ -27,6 +27,8 @@ export interface BottomSheetProps extends BottomSheetDefaults {
 	onExited?: () => void;
 	/** Wins over the first-tabbable rule for where focus lands on open; may point at an element in the body or in the footer. */
 	initialFocusRef?: RefObject<HTMLElement | null>;
+	/** Where focus goes when the dialog closes, when it holds a connected element; wins over the element focused when the dialog opened. Use it when the opener may be gone by then (a deleted row, an emptied list). Must be focusable: give a heading or container `tabIndex={-1}`. Read when the dialog closes, so it may point at an element rendered after it opened. */
+	returnFocusRef?: RefObject<HTMLElement | null>;
 }
 
 /**

@@ -50,6 +50,11 @@ export const Unstyled: Story = {
 		unstyled: true,
 		markClassName: 'bg-pink-200 px-0.5 font-semibold text-pink-900',
 	},
+};
+
+export const UnstyledMarkUsesTheConsumerClass: Story = {
+	...Unstyled,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvas }) => {
 		const mark = canvas.getByText('quick');
 		await expect(mark).toHaveClass('bg-pink-200');

@@ -64,6 +64,11 @@ export const Default: Story = {
 	args: {
 		'aria-label': 'Accept terms and conditions',
 	},
+};
+
+export const TabFocusesTheCheckboxWithARing: Story = {
+	...Default,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement, step }) => {
 		const canvas = within(canvasElement);
 		const checkbox = canvas.getByRole('checkbox', {
@@ -216,6 +221,11 @@ function SelectAllExample() {
 
 export const SelectAll: Story = {
 	render: () => <SelectAllExample />,
+};
+
+export const SelectAllTogglesTheParent: Story = {
+	...SelectAll,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const parent = canvas.getByRole<HTMLInputElement>('checkbox', {
@@ -253,6 +263,11 @@ export const Unlabelled: Story = {
 	args: {
 		'aria-label': 'Select row',
 	},
+};
+
+export const UnlabelledInputCoversTheBox: Story = {
+	...Unlabelled,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const checkbox = canvas.getByRole('checkbox', { name: 'Select row' });
@@ -276,6 +291,11 @@ export const UnlabelledCard: Story = {
 			<Checkbox {...args} />
 		</div>
 	),
+};
+
+export const UnlabelledInputCoversTheCard: Story = {
+	...UnlabelledCard,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const checkbox = canvas.getByRole('checkbox', { name: 'Select row' });

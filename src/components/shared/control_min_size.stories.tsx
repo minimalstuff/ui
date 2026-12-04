@@ -58,7 +58,11 @@ function getControls(canvasElement: HTMLElement): readonly HTMLElement[] {
 	];
 }
 
-export const Unset: Story = {
+export const Unset: Story = {};
+
+export const UnsetKeepsDefaultSizes: Story = {
+	...Unset,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const heights = getControls(canvasElement).map(
 			(control) => control.getBoundingClientRect().height
@@ -76,6 +80,11 @@ export const SetOnAWrapper: Story = {
 			</div>
 		),
 	],
+};
+
+export const SetOnAWrapperGrowsEveryControl: Story = {
+	...SetOnAWrapper,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const heights = getControls(canvasElement).map(
 			(control) => control.getBoundingClientRect().height

@@ -9,6 +9,7 @@ import {
 } from '#components/shared/option_card_styles';
 import { type Radius } from '#components/shared/radius';
 import { slotAttribute } from '#components/shared/ui_slot';
+import { useWarnAccessibleLabel } from '#components/shared/use_warn_accessible_label';
 
 /** The group component an option row belongs to, which names its slots. */
 export type OptionRowSlotPrefix = 'checkbox-options' | 'radio-options';
@@ -55,6 +56,8 @@ export function OptionRow({
 			: 'ms-text-selected-ink'
 		: 'ms-text-ink-subtle';
 
+	useWarnAccessibleLabel(item.label, item.accessibleLabel);
+
 	return (
 		<label
 			htmlFor={htmlFor}
@@ -94,6 +97,7 @@ export function OptionRow({
 					)}
 					<span
 						lang={item.lang}
+						aria-hidden={item.accessibleLabel ? 'true' : undefined}
 						className={clsx(
 							'ms-select-none ms-text-sm ms-font-medium',
 							isSelected
@@ -106,6 +110,11 @@ export function OptionRow({
 					>
 						{item.label}
 					</span>
+					{item.accessibleLabel && (
+						<span className="ms-sr-only" lang={item.lang}>
+							{item.accessibleLabel}
+						</span>
+					)}
 				</span>
 				{item.description && (
 					<span

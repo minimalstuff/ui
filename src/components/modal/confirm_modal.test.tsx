@@ -232,4 +232,30 @@ describe('ConfirmModal', () => {
 
 		expect(screen.getByRole('button', { name: 'Cancel' })).toHaveFocus();
 	});
+
+	test('should move focus to returnFocusRef after confirm when the trigger was removed', async () => {
+		render(
+			<>
+				<h1 tabIndex={-1}>Rows</h1>
+				<ConfirmModal />
+			</>
+		);
+		const trigger = document.createElement('button');
+		document.body.appendChild(trigger);
+		trigger.focus();
+		const returnFocusRef = {
+			current: screen.getByRole('heading', { name: 'Rows' }),
+		};
+
+		let result: Promise<ConfirmModalResponse> = Promise.resolve(false);
+		act(() => {
+			result = ConfirmModal.call({ title: 'Delete item?', returnFocusRef });
+		});
+		await screen.findByText('Delete item?');
+		trigger.remove();
+		fireEvent.click(screen.getByRole('button', { name: 'Confirm' }));
+		await result;
+
+		expect(returnFocusRef.current).toHaveFocus();
+	});
 });

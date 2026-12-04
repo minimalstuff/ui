@@ -166,7 +166,11 @@ async function clickButton(canvasElement: HTMLElement, name: string) {
 	await userEvent.click(canvas.getByRole('button', { name }));
 }
 
-export const Default: Story = {
+export const Default: Story = {};
+
+export const EveryToneShowsItsToast: Story = {
+	...Default,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		await clickButton(canvasElement, 'Info');
 		await clickButton(canvasElement, 'Success');
@@ -180,6 +184,7 @@ export const Default: Story = {
 };
 
 export const WarningAndErrorStayUntilDismissed: Story = {
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		await clickButton(canvasElement, 'Info');
 		await clickButton(canvasElement, 'Warning');
@@ -196,6 +201,7 @@ export const WarningAndErrorStayUntilDismissed: Story = {
 };
 
 export const SameIdAnnouncedAgain: Story = {
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		await clickButton(canvasElement, 'Same id');
 		await waitFor(() =>
@@ -212,6 +218,7 @@ export const SameIdAnnouncedAgain: Story = {
 };
 
 export const AnnouncementLandsInTheRightAnnouncer: Story = {
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		await clickButton(canvasElement, 'Error');
 		await waitFor(() =>
@@ -232,6 +239,7 @@ export const AnnouncementLandsInTheRightAnnouncer: Story = {
 };
 
 export const FullStackEvictsButSparesTheFocusedToast: Story = {
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		await Array.from({ length: STACK_SIZE }).reduce<Promise<void>>(
 			(previous) =>
@@ -262,6 +270,7 @@ export const FullStackEvictsButSparesTheFocusedToast: Story = {
 };
 
 export const FocusMovesToTheNextToastOnClose: Story = {
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		await clickButton(canvasElement, 'Add persistent');
 		await clickButton(canvasElement, 'Add persistent');
@@ -281,6 +290,7 @@ export const FocusMovesToTheNextToastOnClose: Story = {
 };
 
 export const OverAModalKeepsItsCloseButtonClickable: Story = {
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const body = getPortalScope(canvasElement);
 		await clickButton(canvasElement, 'Open modal');
@@ -309,6 +319,7 @@ export const OverAModalKeepsItsCloseButtonClickable: Story = {
 };
 
 export const OverAPhoneSheetKeepsItsFooterClickable: Story = {
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		await setViewport(PHONE_VIEWPORT.width, PHONE_VIEWPORT.height);
 		try {
@@ -344,6 +355,7 @@ export const OverAPhoneSheetKeepsItsFooterClickable: Story = {
 const SHORT_VIEWPORT = { width: 320, height: 256 };
 
 export const ShortViewportKeepsEveryCloseButtonReachable: Story = {
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		await setViewport(SHORT_VIEWPORT.width, SHORT_VIEWPORT.height);
 		try {
@@ -381,6 +393,7 @@ export const ShortViewportKeepsEveryCloseButtonReachable: Story = {
 };
 
 export const RaisedOffsetKeepsTheStackInsideTheViewport: Story = {
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const RAISED_OFFSET = '6rem';
 		await setViewport(SHORT_VIEWPORT.width, SHORT_VIEWPORT.height);
@@ -409,6 +422,7 @@ export const RaisedOffsetKeepsTheStackInsideTheViewport: Story = {
 };
 
 export const KeyboardJumpAndEscape: Story = {
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		await clickButton(canvasElement, 'Add persistent');
@@ -468,30 +482,55 @@ async function expectToasterAtCorner(
 
 export const TopLeft: Story = {
 	args: { position: 'top-left' },
+};
+
+export const ToastAppearsAtTheTopLeftCorner: Story = {
+	...TopLeft,
+	tags: ['!dev', '!autodocs'],
 	play: ({ canvasElement }) =>
 		expectToasterAtCorner(canvasElement, { isTop: true, horizontal: 'left' }),
 };
 
 export const TopCenter: Story = {
 	args: { position: 'top-center' },
+};
+
+export const ToastAppearsAtTheTopCenter: Story = {
+	...TopCenter,
+	tags: ['!dev', '!autodocs'],
 	play: ({ canvasElement }) =>
 		expectToasterAtCorner(canvasElement, { isTop: true, horizontal: 'center' }),
 };
 
 export const TopRight: Story = {
 	args: { position: 'top-right' },
+};
+
+export const ToastAppearsAtTheTopRightCorner: Story = {
+	...TopRight,
+	tags: ['!dev', '!autodocs'],
 	play: ({ canvasElement }) =>
 		expectToasterAtCorner(canvasElement, { isTop: true, horizontal: 'right' }),
 };
 
 export const BottomLeft: Story = {
 	args: { position: 'bottom-left' },
+};
+
+export const ToastAppearsAtTheBottomLeftCorner: Story = {
+	...BottomLeft,
+	tags: ['!dev', '!autodocs'],
 	play: ({ canvasElement }) =>
 		expectToasterAtCorner(canvasElement, { isTop: false, horizontal: 'left' }),
 };
 
 export const BottomCenter: Story = {
 	args: { position: 'bottom-center' },
+};
+
+export const ToastAppearsAtTheBottomCenter: Story = {
+	...BottomCenter,
+	tags: ['!dev', '!autodocs'],
 	play: ({ canvasElement }) =>
 		expectToasterAtCorner(canvasElement, {
 			isTop: false,
@@ -501,6 +540,11 @@ export const BottomCenter: Story = {
 
 export const BottomRight: Story = {
 	args: { position: 'bottom-right' },
+};
+
+export const ToastAppearsAtTheBottomRightCorner: Story = {
+	...BottomRight,
+	tags: ['!dev', '!autodocs'],
 	play: ({ canvasElement }) =>
 		expectToasterAtCorner(canvasElement, { isTop: false, horizontal: 'right' }),
 };

@@ -1,6 +1,7 @@
 import {
 	type MouseEvent,
 	useEffect,
+	useEffectEvent,
 	useLayoutEffect,
 	useRef,
 	useState,
@@ -8,6 +9,7 @@ import {
 } from 'react';
 
 import { useBodyScrollLock } from '#components/modal/body_scroll_lock';
+import { focusFirstAvailable } from '#components/modal/focus_first_available';
 import { KEYBOARD_SCROLL_REGION_ATTRIBUTE } from '#components/modal/keyboard_scroll_region_attribute';
 import {
 	dismissTopmostModal,
@@ -30,8 +32,10 @@ export interface UseModalDialogOptions {
 	initialFocusRef?: RefObject<HTMLElement | null>;
 	/** Defaults to `dialog`. */
 	initialFocusFallbackScope?: InitialFocusFallbackScope;
-	/** Where focus goes on close when the previously focused element is no longer in the document. Must be referentially stable. */
+	/** Where focus goes on close when neither `returnFocusRef` nor the previously focused element can take it. */
 	getFocusFallback?: () => HTMLElement | null;
+	/** Where focus goes on close when it holds a connected element; wins over the element focused when the dialog opened. Read when the dialog closes. */
+	returnFocusRef?: RefObject<HTMLElement | null>;
 }
 
 export interface ModalDialog {
@@ -175,6 +179,7 @@ export function useModalDialog({
 	initialFocusRef,
 	initialFocusFallbackScope = 'dialog',
 	getFocusFallback,
+	returnFocusRef,
 }: Readonly<UseModalDialogOptions>): ModalDialog {
 	const [modalToken] = useState(() => Symbol('modal'));
 	const [footerSlot, setFooterSlot] = useState<HTMLDivElement | null>(null);
@@ -209,13 +214,18 @@ export function useModalDialog({
 		// oxlint-disable-next-line react-hooks/exhaustive-deps -- initial focus is only computed when the footer slot mounts (so portaled footer content exists) or the dialog reopens; a later change to initialFocusRef shouldn't re-run it
 	}, [footerSlot, isEnded]);
 
+	const restoreFocus = useEffectEvent(() => {
+		focusFirstAvailable([
+			() => returnFocusRef?.current,
+			() => previouslyFocused,
+			() => getFocusFallback?.(),
+		]);
+	});
+
 	useEffect(() => {
 		if (!isEnded) return;
-		const target = previouslyFocused?.isConnected
-			? previouslyFocused
-			: getFocusFallback?.();
-		target?.focus({ preventScroll: true });
-	}, [isEnded, previouslyFocused, getFocusFallback]);
+		restoreFocus();
+	}, [isEnded]);
 
 	useDialogKeyboard(dialogRef, { isEnded, modalToken });
 

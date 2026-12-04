@@ -29,6 +29,9 @@ export interface CheckboxOptionsProps
 	error?: string;
 	required?: boolean;
 	requiredLabel?: string;
+	/**
+	 * Set on the `<fieldset>`; option inputs get `${id}-0`, `${id}-1`… An error summary linking to `#id` scrolls to the group; pass `tabIndex={-1}` too if the link must move focus onto it (the group's `aria-describedby` already includes the error).
+	 */
 	id?: string;
 }
 
@@ -101,6 +104,7 @@ export function CheckboxOptions(
 
 	return (
 		<fieldset
+			id={groupId}
 			className={clsx(
 				'ms-scheme ms-font-base ms-m-0 ms-border-0 ms-p-0',
 				wrapperClassName
@@ -128,7 +132,7 @@ export function CheckboxOptions(
 			<div
 				className={clsx(
 					orientation === 'horizontal'
-						? 'ms-flex ms-flex-row ms-gap-2'
+						? 'ms-flex ms-flex-row ms-flex-wrap ms-gap-2'
 						: 'ms-flex ms-flex-col ms-gap-2'
 				)}
 				{...slotAttribute('checkbox-options-list')}

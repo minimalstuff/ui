@@ -89,6 +89,11 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
 	args: {},
+};
+
+export const KeyboardOpensAndEscapeCloses: Story = {
+	...Default,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement, step }) => {
 		const canvas = within(canvasElement);
 		const body = getPortalScope(canvasElement);
@@ -137,6 +142,7 @@ async function expectBackdropPaddingTopAfterOpening(
 }
 
 export const DesktopBackdropPaddingWithConsumerUtilities: Story = {
+	tags: ['!dev', '!autodocs'],
 	decorators: [consumerUtilitiesDecorator],
 	globals: { viewport: { value: 'desktop', isRotated: false } },
 	play: ({ canvasElement }) =>
@@ -144,6 +150,7 @@ export const DesktopBackdropPaddingWithConsumerUtilities: Story = {
 };
 
 export const TabletBackdropPaddingWithConsumerUtilities: Story = {
+	tags: ['!dev', '!autodocs'],
 	decorators: [consumerUtilitiesDecorator],
 	globals: { viewport: { value: 'tablet', isRotated: false } },
 	play: ({ canvasElement }) =>
@@ -173,6 +180,11 @@ export const PhoneSheet: Story = {
 		children: 'On phones this dialog is a bottom sheet.',
 	},
 	globals: { viewport: { value: 'mobile1', isRotated: false } },
+};
+
+export const PhoneSheetFillsTheViewportWidthAtTheBottom: Story = {
+	...PhoneSheet,
+	tags: ['!dev', '!autodocs'],
 	play: ({ canvasElement }) =>
 		expectSheetOpenWithoutContainingBlock(canvasElement),
 };
@@ -185,6 +197,11 @@ export const PhoneSheetUnstyled: Story = {
 		children: 'On phones this unstyled dialog is a bottom sheet.',
 	},
 	globals: { viewport: { value: 'mobile1', isRotated: false } },
+};
+
+export const UnstyledPhoneSheetFillsTheViewportWidthAtTheBottom: Story = {
+	...PhoneSheetUnstyled,
+	tags: ['!dev', '!autodocs'],
 	play: ({ canvasElement }) =>
 		expectSheetOpenWithoutContainingBlock(canvasElement),
 };
@@ -195,6 +212,11 @@ export const WithoutTitle: Story = {
 		children: 'This modal has no header.',
 		'aria-label': 'Notice',
 	},
+};
+
+export const AriaLabelNamesTheModalWithoutTitle: Story = {
+	...WithoutTitle,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement, step }) => {
 		const canvas = within(canvasElement);
 		const body = getPortalScope(canvasElement);
@@ -219,6 +241,11 @@ export const Unstyled: Story = {
 			'bg-slate-900 text-slate-100 border-2 border-fuchsia-500 rounded-none p-6',
 		backdropClassName: 'bg-fuchsia-950/70',
 	},
+};
+
+export const UnstyledModalOpensAndEscapeCloses: Story = {
+	...Unstyled,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement, step }) => {
 		const canvas = within(canvasElement);
 		const body = getPortalScope(canvasElement);
@@ -327,6 +354,11 @@ export const AlertDialog: Story = {
 			</>
 		),
 	},
+};
+
+export const AlertDialogIgnoresEscapeAndClosesFromItsAction: Story = {
+	...AlertDialog,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement, step }) => {
 		const canvas = within(canvasElement);
 		const body = getPortalScope(canvasElement);
@@ -374,6 +406,11 @@ export const InitialFocus: Story = {
 			</>
 		),
 	},
+};
+
+export const FocusStartsOnTheInitialFocusButton: Story = {
+	...InitialFocus,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement, step }) => {
 		const canvas = within(canvasElement);
 		const body = getPortalScope(canvasElement);
@@ -584,6 +621,11 @@ export const SettingsWithVerticalTabs: Story = {
 		height: 'fixed',
 		children: (close) => <SettingsForm onCancel={close} />,
 	},
+};
+
+export const VerticalTabsKeepTypedValuesAndSaveButton: Story = {
+	...SettingsWithVerticalTabs,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement, step }) => {
 		const canvas = within(canvasElement);
 		const body = getPortalScope(canvasElement);
@@ -698,6 +740,11 @@ export const DismissGuard: Story = {
 		title: 'Profile',
 		children: (close) => <GuardedSettingsForm onCancel={close} />,
 	},
+};
+
+export const DismissGuardAsksBeforeClosingADirtyForm: Story = {
+	...DismissGuard,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement, step }) => {
 		const canvas = within(canvasElement);
 		const body = getPortalScope(canvasElement);
@@ -875,6 +922,11 @@ export const ComboboxInModal: Story = {
 			</div>
 		),
 	},
+};
+
+export const EscapeClosesTheComboboxBeforeTheModal: Story = {
+	...ComboboxInModal,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement, step }) => {
 		const canvas = within(canvasElement);
 		const body = getPortalScope(canvasElement);
@@ -932,6 +984,11 @@ export const MenuInModal: Story = {
 			</Menu>
 		),
 	},
+};
+
+export const EscapeClosesTheMenuBeforeTheModal: Story = {
+	...MenuInModal,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement, step }) => {
 		const canvas = within(canvasElement);
 		const body = getPortalScope(canvasElement);
@@ -977,6 +1034,11 @@ export const StackedModals: Story = {
 		title: 'Manage item',
 		children: <DeleteConfirmationContent />,
 	},
+};
+
+export const EscapeClosesTheTopmostModalFirst: Story = {
+	...StackedModals,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement, step }) => {
 		const canvas = within(canvasElement);
 		const body = getPortalScope(canvasElement);
@@ -1017,6 +1079,11 @@ export const RadioLast: Story = {
 			/>
 		),
 	},
+};
+
+export const FocusStartsOnTheCheckedRadio: Story = {
+	...RadioLast,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement, step }) => {
 		const canvas = within(canvasElement);
 		const body = getPortalScope(canvasElement);

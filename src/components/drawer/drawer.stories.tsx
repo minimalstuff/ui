@@ -93,7 +93,11 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
+export const Default: Story = {};
+
+export const EscapeClosesTheDrawer: Story = {
+	...Default,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement, step }) => {
 		const canvas = within(canvasElement);
 		const body = getPortalScope(canvasElement);
@@ -123,6 +127,11 @@ export const Unstyled: Story = {
 			'bg-slate-900 text-slate-100 border-l-4 border-fuchsia-500 p-6',
 		backdropClassName: 'bg-fuchsia-950/70',
 	},
+};
+
+export const UnstyledDrawerOpensAndEscapeCloses: Story = {
+	...Unstyled,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement, step }) => {
 		const canvas = within(canvasElement);
 		const body = getPortalScope(canvasElement);
@@ -160,6 +169,11 @@ export const Sizes: Story = {
 			))}
 		</div>
 	),
+};
+
+export const LargeSizeOpensNamedBySize: Story = {
+	...Sizes,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const body = getPortalScope(canvasElement);
@@ -192,6 +206,7 @@ async function expectDesktopWidthAfterOpening(
 }
 
 export const SmallWidthWithConsumerUtilities: Story = {
+	tags: ['!dev', '!autodocs'],
 	args: { size: 'sm', children: 'The width is set by the size prop.' },
 	decorators: [consumerUtilitiesDecorator],
 	globals: { viewport: { value: 'desktop', isRotated: false } },
@@ -200,6 +215,7 @@ export const SmallWidthWithConsumerUtilities: Story = {
 };
 
 export const MediumWidthWithConsumerUtilities: Story = {
+	tags: ['!dev', '!autodocs'],
 	args: { size: 'md', children: 'The width is set by the size prop.' },
 	decorators: [consumerUtilitiesDecorator],
 	globals: { viewport: { value: 'desktop', isRotated: false } },
@@ -208,6 +224,7 @@ export const MediumWidthWithConsumerUtilities: Story = {
 };
 
 export const LargeWidthWithConsumerUtilities: Story = {
+	tags: ['!dev', '!autodocs'],
 	args: { size: 'lg', children: 'The width is set by the size prop.' },
 	decorators: [consumerUtilitiesDecorator],
 	globals: { viewport: { value: 'desktop', isRotated: false } },
@@ -220,6 +237,11 @@ export const NonDismissible: Story = {
 		dismissible: false,
 		children: 'Use the footer to leave.',
 	},
+};
+
+export const EscapeDoesNotCloseNonDismissibleDrawer: Story = {
+	...NonDismissible,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const body = getPortalScope(canvasElement);
@@ -250,6 +272,11 @@ export const WithConfirmModal: Story = {
 	args: {
 		children: <DrawerWithConfirmContent />,
 	},
+};
+
+export const ConfirmationTakesEscapeFirst: Story = {
+	...WithConfirmModal,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement, step }) => {
 		const canvas = within(canvasElement);
 		const body = getPortalScope(canvasElement);
@@ -318,6 +345,7 @@ export const WithModalFooter: Story = {
 
 export const NoSlideUnderReducedMotion: Story = {
 	globals: { motion: 'reduced' },
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const body = getPortalScope(canvasElement);

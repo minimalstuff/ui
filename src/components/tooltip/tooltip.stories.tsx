@@ -98,6 +98,11 @@ export const OnIconButton: Story = {
 			<IconButton icon="i-mdi-delete" aria-label="Delete" color="danger" />
 		</Tooltip>
 	),
+};
+
+export const FocusShowsTheTooltipAndEscapeHidesIt: Story = {
+	...OnIconButton,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const body = getPortalScope(canvasElement);
@@ -134,6 +139,11 @@ export const WithOwnDescription: Story = {
 			<p id="delete-hint">This action cannot be undone</p>
 		</div>
 	),
+};
+
+export const TooltipKeepsTheOwnDescription: Story = {
+	...WithOwnDescription,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const body = getPortalScope(canvasElement);
@@ -171,6 +181,11 @@ export const DescribeChild: Story = {
 			</Tooltip>
 		</div>
 	),
+};
+
+export const TooltipDescribesTheButtonOnlyWhenTextDiffersFromItsName: Story = {
+	...DescribeChild,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const body = getPortalScope(canvasElement);
@@ -214,6 +229,11 @@ export const InsideLandmark: Story = {
 			</Tooltip>
 		</main>
 	),
+};
+
+export const TooltipRendersInsideTheLandmark: Story = {
+	...InsideLandmark,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const body = getPortalScope(canvasElement);
@@ -237,6 +257,11 @@ export const ClickToCopy: Story = {
 			<IconButton icon="i-mdi-content-copy" aria-label="Copy link" />
 		</Tooltip>
 	),
+};
+
+export const EnterShowsTheCopiedStatus: Story = {
+	...ClickToCopy,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const body = getPortalScope(canvasElement);
@@ -274,6 +299,11 @@ export const Unstyled: Story = {
 			</Button>
 		</Tooltip>
 	),
+};
+
+export const UnstyledTooltipAppliesItsOwnClasses: Story = {
+	...Unstyled,
+	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		const body = getPortalScope(canvasElement);
