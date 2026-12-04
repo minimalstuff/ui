@@ -29,7 +29,7 @@
 	width: min(100%, 26rem);
 	min-height: 2.5rem;
 	padding: 0.5rem 0.75rem;
-	border: 1px solid var(--ms-color-border-strong);
+	border: 1px solid var(--ms-color-ink-subtle);
 	border-radius: 0.375rem;
 	background-color: var(--ms-color-surface);
 	color: var(--ms-color-ink);
@@ -65,7 +65,7 @@
 	display: inline-block;
 	min-height: 1.5rem;
 	padding: 0.25rem 0.75rem;
-	border: 1px solid var(--ms-color-border-strong);
+	border: 1px solid var(--ms-color-ink-subtle);
 	border-radius: 999px;
 	color: var(--ms-color-primary-ink);
 	text-decoration: none;
