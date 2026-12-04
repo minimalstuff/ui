@@ -4,6 +4,8 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ## [Unreleased]
 
+## [6.0.0-next.0] - 2026-12-04
+
 ### Added
 
 - `Notice`: a one-line message bar (decorative icon, text, optional `actions` at the end, optional close button through `onDismiss`) that wraps on narrow screens. `tone` (`info`, `success`, `warning`, `danger`) colours its icon and outline; `--ms-notice-color` gives it any other colour, and `--ms-notice-border-color`, `--ms-notice-bg` and `--ms-notice-backdrop-filter` restyle it. No role by default; `role="status"`, `"alert"` or `"note"`. Without text it renders as an empty element, so a `role="status"` notice can stay mounted and announce the text when it appears.
@@ -745,7 +747,8 @@ No user-visible changes.
 - Hooks: `useClientOnly` and the `withClientOnly` HOC run logic or render only on the client, `useIsClient` tells whether the component is mounted on the client, and `useRunAfterAnimation` runs a callback once a CSS animation ends.
 - Utilities and types: `applyTheme` applies the light or dark theme to the document, and the `Theme` type.
 
-[Unreleased]: https://github.com/minimalstuff/ui/compare/5.10.0...HEAD
+[Unreleased]: https://github.com/minimalstuff/ui/compare/6.0.0-next.0...HEAD
+[6.0.0-next.0]: https://github.com/minimalstuff/ui/compare/5.10.0...6.0.0-next.0
 [5.10.0]: https://github.com/minimalstuff/ui/compare/5.9.0...5.10.0
 [5.9.0]: https://github.com/minimalstuff/ui/compare/5.8.0...5.9.0
 [5.8.0]: https://github.com/minimalstuff/ui/compare/5.7.2...5.8.0
