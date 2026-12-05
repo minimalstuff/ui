@@ -8,6 +8,8 @@ import UnoCSS from 'unocss/vite';
 import { defineConfig } from 'vite';
 import dts from 'vite-plugin-dts';
 
+import { browserDiagPlugin } from './scripts/browser_diag_plugin.ts';
+import { buildBrowserLaunchOptions } from './scripts/build_browser_launch_options.ts';
 import { clearStoryPseudoStates } from './scripts/clear_story_pseudo_states.ts';
 import { consumerStylesheetPlugin } from './scripts/consumer_stylesheet_plugin.ts';
 import { deriveExpectedColors } from './scripts/derive_expected_colors.ts';
@@ -63,6 +65,19 @@ const STORYBOOK_BROWSER_LAUNCH_OPTIONS = {
 	args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
 };
 
+/** Opt-in: see the README section on browser tests that fail to load. */
+const browserDiagDirectory = process.env.MS_BROWSER_DIAG
+	? path.resolve(process.env.MS_BROWSER_DIAG)
+	: undefined;
+
+function chromiumLaunchOptions(logName: string) {
+	return buildBrowserLaunchOptions(
+		STORYBOOK_BROWSER_LAUNCH_OPTIONS,
+		browserDiagDirectory,
+		logName
+	);
+}
+
 const isStyleSnapshotRun = process.env.MS_STYLE_SNAPSHOT === '1';
 
 type StyleSnapshotInstance = {
@@ -109,7 +124,9 @@ const styleSnapshotProject = {
 				browser: 'chromium' as const,
 				name: instance.name,
 				provider: playwright({
-					launchOptions: STORYBOOK_BROWSER_LAUNCH_OPTIONS,
+					launchOptions: chromiumLaunchOptions(
+						`style-snapshot-${instance.name}`
+					),
 					contextOptions: {
 						colorScheme: instance.colorScheme,
 						reducedMotion: instance.reducedMotion,
@@ -162,7 +179,7 @@ const styleCheckProject = {
 				browser: 'chromium' as const,
 				name: instance.name,
 				provider: playwright({
-					launchOptions: STORYBOOK_BROWSER_LAUNCH_OPTIONS,
+					launchOptions: chromiumLaunchOptions(`style-check-${instance.name}`),
 					contextOptions: {
 						colorScheme: instance.colorScheme,
 						reducedMotion: 'reduce',
@@ -193,7 +210,7 @@ function createDeriveCheckProject(browser: 'chromium' | 'webkit') {
 						browser,
 						provider: playwright(
 							browser === 'chromium'
-								? { launchOptions: STORYBOOK_BROWSER_LAUNCH_OPTIONS }
+								? { launchOptions: chromiumLaunchOptions('derive-chromium') }
 								: {}
 						),
 					},
@@ -205,6 +222,7 @@ function createDeriveCheckProject(browser: 'chromium' | 'webkit') {
 
 export default defineConfig({
 	plugins: [
+		...(browserDiagDirectory ? [browserDiagPlugin(browserDiagDirectory)] : []),
 		libraryStylesheetPlugin(dirname),
 		UnoCSS({ inspector: false }),
 		...(isLibBuild
@@ -274,7 +292,7 @@ export default defineConfig({
 								browser: 'chromium',
 								name: 'light',
 								provider: playwright({
-									launchOptions: STORYBOOK_BROWSER_LAUNCH_OPTIONS,
+									launchOptions: chromiumLaunchOptions('storybook-light'),
 									contextOptions: {
 										colorScheme: 'light',
 										reducedMotion: 'reduce',
@@ -285,7 +303,7 @@ export default defineConfig({
 								browser: 'chromium',
 								name: 'dark',
 								provider: playwright({
-									launchOptions: STORYBOOK_BROWSER_LAUNCH_OPTIONS,
+									launchOptions: chromiumLaunchOptions('storybook-dark'),
 									contextOptions: {
 										colorScheme: 'dark',
 										reducedMotion: 'reduce',

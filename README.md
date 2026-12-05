@@ -359,6 +359,27 @@ pnpm verify
 
 `pnpm test:stories` runs the stories in a real browser and needs Playwright's Chromium once: `pnpm exec playwright install chromium`.
 
+### Browser tests that fail to load
+
+A browser run sometimes fails on a file that passes alone (`Failed to fetch dynamically imported module`, `The iframe "..." did not become ready`, `Failed to connect to the browser session`). Run in diagnostic mode until it happens again:
+
+```bash
+MS_BROWSER_DIAG=$PWD/.diag pnpm test:stories
+```
+
+The variable works with every browser run (`pnpm test:derive:chromium`, `pnpm style:check:fast`, `pnpm verify`) and writes into that folder:
+
+- `vite-server.log`: one line per test server started, then what it saw go wrong (error responses, requests closed before their end or longer than 10 s) and its reload and update messages. Lines add up from one run to the next.
+- one Chrome network log per Chromium browser (`storybook-light.json`, `derive-chromium.json`…), tens of megabytes each for a full story run. WebKit writes none.
+
+A run overwrites the network logs of the browsers it starts: after a failure, move the folder aside before running anything again. List the requests to the test server that ended on a network error with:
+
+```bash
+node scripts/read_net_log_errors.ts .diag/*.json
+```
+
+Then compare their date and code with the failing file in the test output and with `vite-server.log`.
+
 To change the library from a project that uses it, see [docs/developing_from_a_consumer.md](docs/developing_from_a_consumer.md).
 
 Releases follow [docs/releasing.md](docs/releasing.md). Changes are listed in the [CHANGELOG](CHANGELOG.md).
