@@ -9,5 +9,8 @@ minimumReleaseAgeExclude:
 allowBuilds:
   esbuild: true
 
+overrides:
+  '@microsoft/api-extractor>minimatch': ^11.0.10
+
 patchedDependencies:
   unplugin-dts@1.1.2: patches/unplugin-dts@1.1.2.patch
