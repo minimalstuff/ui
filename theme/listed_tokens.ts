@@ -242,6 +242,30 @@ const LISTED_TOKEN_DEFINITIONS: readonly ListedTokenDefinition[] = [
 			'Backdrop filter of a notice, a whole value such as blur(14px). Any value but none makes the notice the containing block of its position: fixed descendants.',
 	},
 	{
+		name: '--ms-badge-bg',
+		kind: 'hook',
+		component: 'Badge',
+		fallback: 'var(--ms-color-primary-soft)',
+		description:
+			'Background of a badge, in place of the one of its color and variant (shown: subtle primary). Set it on a badge or a class; on :root it replaces every combination.',
+	},
+	{
+		name: '--ms-badge-color',
+		kind: 'hook',
+		component: 'Badge',
+		fallback: 'var(--ms-color-primary-ink)',
+		description:
+			'Text colour of a badge, in place of the one of its color and variant (shown: subtle primary).',
+	},
+	{
+		name: '--ms-badge-border-color',
+		kind: 'hook',
+		component: 'Badge',
+		fallback: 'transparent',
+		description:
+			'Border colour of a badge, in place of the one of its variant (transparent, except outline which draws the border of its color).',
+	},
+	{
 		name: '--ms-kbd-bg',
 		kind: 'hook',
 		component: 'Kbd',

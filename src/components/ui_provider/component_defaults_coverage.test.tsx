@@ -1591,17 +1591,22 @@ const ROWS = [
 			color: {
 				defaults: { Badge: { color: 'danger' } },
 				slot: 'badge',
-				hasClasses: ['ms-text-danger-ink'],
+				hasClasses: ['ms-badge-subtle-danger'],
 			},
 			variant: {
 				defaults: { Badge: { variant: 'solid' } },
 				slot: 'badge',
-				hasClasses: ['ms-bg-primary'],
+				hasClasses: ['ms-badge-solid-primary'],
 			},
 			size: {
 				defaults: { Badge: { size: 'lg' } },
 				slot: 'badge',
 				hasClasses: ['ms-text-lg'],
+			},
+			shape: {
+				defaults: { Badge: { shape: 'count' } },
+				slot: 'badge',
+				hasClasses: ['ms-min-w-5'],
 			},
 			radius: {
 				defaults: { Badge: { radius: 'none' } },

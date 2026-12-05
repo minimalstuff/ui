@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { CSSProperties } from 'react';
 import { expect } from 'storybook/test';
 
 import { Badge } from '#components/badge/badge';
@@ -22,6 +23,10 @@ const meta = {
 		size: {
 			control: 'select',
 			options: ['xs', 'sm', 'md', 'lg'],
+		},
+		shape: {
+			control: 'select',
+			options: ['label', 'count'],
 		},
 		radius: {
 			control: 'select',
@@ -79,6 +84,72 @@ export const AllSizes: Story = {
 			<Badge size="lg">lg</Badge>
 		</div>
 	),
+};
+
+const COUNT_SIZES = ['xs', 'sm', 'md', 'lg'] as const;
+const COUNT_HEIGHTS_PX = [16, 20, 24, 28];
+
+export const Counts: Story = {
+	render: () => (
+		<div className="flex flex-col gap-2">
+			{COUNT_SIZES.map((size) => (
+				<div key={size} className="flex items-center gap-2">
+					{[3, 12, 128].map((count) => (
+						<Badge key={count} shape="count" size={size} color="neutral">
+							{count}
+						</Badge>
+					))}
+				</div>
+			))}
+		</div>
+	),
+};
+
+export const OneDigitCountIsAsWideAsItIsTall: Story = {
+	...Counts,
+	tags: ['!dev', '!autodocs'],
+	play: async ({ canvas }) => {
+		const sizes = canvas
+			.getAllByText('3')
+			.map((badge) => badge.getBoundingClientRect());
+		await expect(sizes.map(({ height }) => height)).toEqual(COUNT_HEIGHTS_PX);
+		await expect(sizes.map(({ width }) => width)).toEqual(COUNT_HEIGHTS_PX);
+	},
+};
+
+const CUSTOM_LOOK = [
+	'rgb(109, 40, 217)',
+	'rgb(255, 255, 255)',
+	'rgb(76, 29, 149)',
+];
+
+const CUSTOM_TONE = {
+	'--ms-badge-bg': 'rgb(109, 40, 217)',
+	'--ms-badge-color': 'rgb(255, 255, 255)',
+	'--ms-badge-border-color': 'rgb(76, 29, 149)',
+} as CSSProperties;
+
+export const CustomTone: Story = {
+	render: () => (
+		<div className="flex items-center gap-2">
+			<Badge style={CUSTOM_TONE}>Suggested</Badge>
+			<Badge style={CUSTOM_TONE} shape="count" variant="solid" color="danger">
+				4
+			</Badge>
+		</div>
+	),
+};
+
+export const HooksWinOverColorAndVariant: Story = {
+	...CustomTone,
+	tags: ['!dev', '!autodocs'],
+	play: async ({ canvas }) => {
+		const looks = ['Suggested', '4'].map((text) => {
+			const style = getComputedStyle(canvas.getByText(text));
+			return [style.backgroundColor, style.color, style.borderTopColor];
+		});
+		await expect(looks).toEqual([CUSTOM_LOOK, CUSTOM_LOOK]);
+	},
 };
 
 export const Unstyled: Story = {

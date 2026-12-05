@@ -1,5 +1,8 @@
 {
 	"--ms-backdrop-filter": "bottom-sheet-backdrop confirm-modal-backdrop drawer-backdrop modal-backdrop",
+	"--ms-badge-bg": "badge",
+	"--ms-badge-border-color": "badge",
+	"--ms-badge-color": "badge",
 	"--ms-border-width": "alert alert-dismiss app-bar avatar badge bottom-sheet-close bottom-sheet-expand bottom-sheet-footer button card checkbox-options-option checkbox-row chip combobox-dropdown combobox-field confirm-modal-cancel confirm-modal-close confirm-modal-confirm confirm-modal-footer context-menu-panel copy-button drawer-close drawer-footer icon-button input-field kbd menu-panel menu-separator modal-close modal-footer multi-combobox-dropdown multi-combobox-field multi-combobox-footer multi-combobox-hint multi-combobox-search notice notice-dismiss popover-panel radio-options-option segmented-control-indicator select-field side-panel side-panel-collapse side-panel-footer split-button-main split-button-menu-panel split-button-trigger tab-bar tabs-indicator tabs-list tabs-tab textarea-field theme-toggle toaster-action toaster-content toaster-dismiss",
 	"--ms-border-width-thick": "checkbox-box checkbox-options-option-indicator multi-combobox-option-checkbox radio-options-option-indicator switch-track tabs-tab",
 	"--ms-button-font-weight": "button confirm-modal-cancel confirm-modal-confirm split-button-main toaster-action",

@@ -52,6 +52,48 @@ function buildNoticeToneDefinitions(tone: string): HookRuleDefinition[] {
 	];
 }
 
+const BADGE_COLORS = [
+	'primary',
+	'neutral',
+	'danger',
+	'success',
+	'warning',
+] as const;
+
+type BadgeTone = readonly [
+	variant: string,
+	background: string,
+	text: string,
+	border: string,
+];
+
+function listBadgeTones(color: string): readonly BadgeTone[] {
+	const fill = `var(--ms-color-${color})`;
+	const soft = `var(--ms-color-${color}-soft)`;
+	const ink = `var(--ms-color-${color}-ink)`;
+	const outline = `var(--ms-color-${color}-border)`;
+	return [
+		['solid', fill, `var(--ms-color-on-${color})`, 'transparent'],
+		['outline', 'transparent', ink, outline],
+		['subtle', soft, ink, 'transparent'],
+	];
+}
+
+/**
+ * A badge reads its three colour hooks in every colour and variant, each one
+ * falling back to the token of that combination.
+ */
+function buildBadgeToneDefinitions(color: string): HookRuleDefinition[] {
+	return listBadgeTones(color).map(([variant, background, text, border]) => [
+		`ms-badge-${variant}-${color}`,
+		[
+			['background-color', '--ms-badge-bg', background],
+			['color', '--ms-badge-color', text],
+			['border-color', '--ms-badge-border-color', border],
+		],
+	]);
+}
+
 const HOOK_RULE_DEFINITIONS: readonly HookRuleDefinition[] = [
 	['ms-dialog-bg', [['background-color', '--ms-dialog-bg']]],
 	['ms-dialog-border-color', [['border-color', '--ms-dialog-border-color']]],
@@ -161,6 +203,7 @@ const HOOK_RULE_DEFINITIONS: readonly HookRuleDefinition[] = [
 		],
 	],
 	...NOTICE_TONES.flatMap(buildNoticeToneDefinitions),
+	...BADGE_COLORS.flatMap(buildBadgeToneDefinitions),
 	['ms-button-font-weight', [['font-weight', '--ms-button-font-weight']]],
 	['ms-theme-toggle-light', [['color', '--ms-theme-toggle-light-color']]],
 	['ms-theme-toggle-dark', [['color', '--ms-theme-toggle-dark-color']]],

@@ -222,6 +222,7 @@ A hook is a token for one component. Set it on `:root` to change every instance,
 - **Dialogs** (`Modal`, `ConfirmModal`, `Drawer`, `BottomSheet`, `SidePanel`): `--ms-dialog-bg`, `--ms-dialog-border-width`, `--ms-dialog-border-color`, `--ms-dialog-padding-x`, `--ms-dialog-padding-top`, `--ms-dialog-padding-bottom`, `--ms-dialog-content-color`, `--ms-dialog-footer-padding-x`, `--ms-dialog-footer-padding-y`, `--ms-dialog-footer-border-color`.
 - **Modal and ConfirmModal**: `--ms-modal-width`, `--ms-modal-max-width-sm`, `-md`, `-lg` and `-xl`, `--ms-modal-max-height`. Set one width per size, never a single max width on `:root`.
 - **Floating surfaces** (`Menu`, `ContextMenu`, `Popover`, `Combobox`, `MultiCombobox`, and the toasts for the background): `--ms-floating-bg`, `--ms-floating-border-color`.
+- **Badge**: `--ms-badge-bg`, `--ms-badge-color`, `--ms-badge-border-color` (in place of the colours of its `color` and `variant`).
 - **Card**: `--ms-card-bg`, `--ms-card-border-color`, `--ms-card-backdrop-filter`.
 - **Notice**: `--ms-notice-color` (the icon and the outline, the ink of the tone by default), `--ms-notice-border-color`, `--ms-notice-bg`, `--ms-notice-backdrop-filter`.
 - **Kbd**: `--ms-kbd-bg`, `--ms-kbd-color`, `--ms-kbd-border-color`, `--ms-kbd-border-width`, `--ms-kbd-font-size`, `--ms-kbd-font-weight`, `--ms-kbd-radius`, `--ms-kbd-text-transform`, `--ms-kbd-font-family`.

@@ -2,7 +2,10 @@ import clsx from 'clsx';
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 
 import { type BadgeDefaults } from '#components/badge/badge_defaults';
-import { BUTTON_COLOR_TOKENS } from '#components/shared/button_styles';
+import {
+	BADGE_SHAPE_CLASSES,
+	BADGE_TONE_CLASSES,
+} from '#components/badge/badge_styles';
 import { getRadiusClass } from '#components/shared/radius';
 import { type ControlSize } from '#components/shared/sizes';
 import { slotAttribute } from '#components/shared/ui_slot';
@@ -11,29 +14,30 @@ import { useComponentDefaults } from '#components/ui_provider/use_component_defa
 export type { ButtonColor as BadgeColor } from '#components/shared/button_styles';
 export type {
 	BadgeDefaults,
+	BadgeShape,
 	BadgeVariant,
 } from '#components/badge/badge_defaults';
 
 export type BadgeSize = ControlSize;
-
-const SIZE_CLASSES: Record<BadgeSize, string> = {
-	xs: 'ms-px-1.5 ms-py-0.5 ms-text-xs',
-	sm: 'ms-px-2.5 ms-py-1 ms-text-sm',
-	md: 'ms-px-3 ms-py-1 ms-text-base',
-	lg: 'ms-px-3.5 ms-py-1.5 ms-text-lg',
-};
 
 export interface BadgeProps
 	extends Omit<ComponentPropsWithRef<'span'>, 'color'>, BadgeDefaults {
 	children: ReactNode;
 }
 
+/**
+ * A short label, or with `shape="count"` a counter. A number alone says
+ * nothing: give its context in the text around it, or in the `aria-label` of
+ * the control that carries it. `--ms-badge-bg`, `--ms-badge-color` and
+ * `--ms-badge-border-color` win over `color` and `variant`.
+ */
 export function Badge(badgeProps: Readonly<BadgeProps>) {
 	const {
 		children,
 		color = 'primary',
 		variant = 'subtle',
 		size = 'sm',
+		shape = 'label',
 		radius,
 		unstyled = false,
 		className,
@@ -46,9 +50,9 @@ export function Badge(badgeProps: Readonly<BadgeProps>) {
 				'ms-inline-flex ms-items-center',
 				!unstyled && [
 					'ms-scheme ms-font-base ms-gap-1 ms-border',
-					getRadiusClass(radius, 'tag'),
-					SIZE_CLASSES[size],
-					BUTTON_COLOR_TOKENS[color][variant],
+					getRadiusClass(radius, shape === 'count' ? 'pill' : 'tag'),
+					BADGE_SHAPE_CLASSES[shape][size],
+					BADGE_TONE_CLASSES[color][variant],
 				],
 				className
 			)}

@@ -21,6 +21,7 @@ export {
 	type BadgeColor,
 	type BadgeDefaults,
 	type BadgeProps,
+	type BadgeShape,
 	type BadgeSize,
 	type BadgeVariant,
 } from './badge/badge';

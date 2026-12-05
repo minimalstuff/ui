@@ -15,7 +15,7 @@ describe('Badge', () => {
 		render(<Badge>New</Badge>);
 		const badge = screen.getByText('New');
 		expect(badge).toHaveClass(
-			'ms-bg-primary-soft',
+			'ms-badge-subtle-primary',
 			'ms-text-sm',
 			'ms-px-2.5',
 			'ms-py-1'
@@ -24,7 +24,7 @@ describe('Badge', () => {
 
 	test('applies color class', () => {
 		render(<Badge color="danger">Error</Badge>);
-		expect(screen.getByText('Error')).toHaveClass('ms-bg-danger-soft');
+		expect(screen.getByText('Error')).toHaveClass('ms-badge-subtle-danger');
 	});
 
 	test('applies solid variant', () => {
@@ -33,10 +33,7 @@ describe('Badge', () => {
 				Error
 			</Badge>
 		);
-		expect(screen.getByText('Error')).toHaveClass(
-			'ms-bg-danger',
-			'ms-text-on-danger'
-		);
+		expect(screen.getByText('Error')).toHaveClass('ms-badge-solid-danger');
 	});
 
 	test('applies outline variant', () => {
@@ -45,7 +42,7 @@ describe('Badge', () => {
 				Error
 			</Badge>
 		);
-		expect(screen.getByText('Error')).toHaveClass('ms-border-danger-border');
+		expect(screen.getByText('Error')).toHaveClass('ms-badge-outline-danger');
 	});
 
 	test('applies size classes', () => {
@@ -61,6 +58,26 @@ describe('Badge', () => {
 	test('applies radius class', () => {
 		render(<Badge radius="full">Pill</Badge>);
 		expect(screen.getByText('Pill')).toHaveClass('ms-rounded-full');
+	});
+
+	test('should take the count shape and pill corners when shape is count', () => {
+		render(<Badge shape="count">3</Badge>);
+		expect(screen.getByText('3')).toHaveClass(
+			'ms-h-5',
+			'ms-min-w-5',
+			'ms-justify-center',
+			'ms-[font-variant-numeric:tabular-nums]',
+			'ms-rounded-pill'
+		);
+	});
+
+	test('should keep an explicit radius when a count is given one', () => {
+		render(
+			<Badge shape="count" radius="sm">
+				3
+			</Badge>
+		);
+		expect(screen.getByText('3')).toHaveClass('ms-rounded-sm');
 	});
 
 	test('forwards a custom className alongside its own classes', () => {
@@ -90,7 +107,7 @@ describe('Badge', () => {
 			'ms-rounded-full',
 			'ms-px-3.5',
 			'ms-text-lg',
-			'ms-bg-danger'
+			'ms-badge-solid-danger'
 		);
 	});
 });

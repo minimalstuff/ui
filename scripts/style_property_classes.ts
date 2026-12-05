@@ -202,6 +202,7 @@ const PROPERTY_CLASS_ENTRIES: readonly PropertyClassEntry[] = [
 			'text-overflow',
 			'text-decoration-line',
 			'text-underline-offset',
+			'font-variant-numeric',
 			'vertical-align',
 			'list-style',
 			'list-style-type',
