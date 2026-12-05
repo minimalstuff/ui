@@ -219,3 +219,11 @@ test('should keep a wide segmented label visible in forced colors, where an icon
 
 	expect(css).toContain('@media(forced-colors:none)');
 });
+
+test('should paint an icon with the system text colour in forced colors, where its background would be erased', async () => {
+	const { css } = await generateCss('ms-icon-check');
+
+	expect(css).toContain('@media (forced-colors: active)');
+	expect(css).toContain('forced-color-adjust:none');
+	expect(css).toContain('background-color:CanvasText');
+});

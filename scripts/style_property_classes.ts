@@ -191,6 +191,7 @@ const PROPERTY_CLASS_ENTRIES: readonly PropertyClassEntry[] = [
 			'overflow-y',
 			'overflow-wrap',
 			'font-variant-numeric',
+			'forced-color-adjust',
 			'overscroll-behavior',
 			'visibility',
 			'cursor',

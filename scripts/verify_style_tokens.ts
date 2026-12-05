@@ -29,10 +29,10 @@ const DERIVE_STYLESHEET_PATH = 'dist/derive.css';
 const UN_PROPERTY_SNAPSHOT_PATH = 'scripts/un_property_snapshot.json';
 const DETAILS_FLAG = '--details';
 const UPDATE_SNAPSHOT_FLAG = '--update-snapshot';
-/** The stylesheet size with the component hooks (92.89 KB, 14.35 KB gzipped) plus about 1.5 %. The hooks added 4.1 KB to the 88.75 KB before them: every hook utility spells its fallback out (a token, or a spacing step), and the modal widths and the kbd font sizes come in one rule per size. `Notice` and its four hooks brought it to 94.2 KB (14.66 KB gzipped), the same margin kept. */
+/** The stylesheet size with the component hooks (92.89 KB, 14.35 KB gzipped) plus about 1.5 %. The hooks added 4.1 KB to the 88.75 KB before them: every hook utility spells its fallback out (a token, or a spacing step), and the modal widths and the kbd font sizes come in one rule per size. `Notice` and its four hooks brought it to 94.2 KB (14.66 KB gzipped), then `Chip`, `SegmentedControl` and the forced-colors icon rule to 95.4 KB (14.92 KB gzipped), the same margin kept. */
 const STYLESHEET_BUDGET = {
-	maximumRawBytes: 95_600,
-	maximumGzipBytes: 14_900,
+	maximumRawBytes: 96_900,
+	maximumGzipBytes: 15_150,
 };
 
 const RULE_EXPLANATIONS: Readonly<Record<StyleTokenRule, string>> = {

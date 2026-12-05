@@ -6,7 +6,7 @@ const INNERMOST_TOKEN_READ = /var\(--(?:ms|un)-[\w-]+(?:\s*,\s*[^()]*)?\)/g;
 const NESTING_TOKEN_READ_OPENING = /var\(--(?:ms|un)-[\w-]+\s*,/g;
 const WIDE_RADIUS = /^(?:calc\(infinity\s*\*\s*1px\)|3\.40282e\+?38px)$/;
 const COLOR_KEYWORDS =
-	/\b(?:transparent|currentColor|inherit|initial|unset|none|inset)\b/g;
+	/\b(?:transparent|currentColor|CanvasText|canvastext|inherit|initial|unset|none|inset)\b/g;
 const COLOR_MIX_OPENING = /color-mix\(\s*in (?:oklab|srgb)\s*,/g;
 const PERCENTAGE = /[\d.]+%/g;
 const TRANSPARENT_HEXADECIMAL = /#0{4}(?:0{4})?/g;
