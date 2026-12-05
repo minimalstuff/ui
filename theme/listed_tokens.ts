@@ -297,6 +297,43 @@ const LISTED_TOKEN_DEFINITIONS: readonly ListedTokenDefinition[] = [
 			'Minimum height of a tab; the larger of it and --ms-control-min-height wins.',
 	},
 	{
+		name: '--ms-tab-bar-bg',
+		kind: 'hook',
+		component: 'TabBar',
+		fallback: 'var(--ms-color-surface-overlay)',
+		description: 'Background of the tab bar.',
+	},
+	{
+		name: '--ms-tab-bar-backdrop-filter',
+		kind: 'hook',
+		component: 'TabBar',
+		fallback: 'none',
+		description:
+			'Backdrop filter of the tab bar, a whole value such as blur(12px). Any value but none makes the bar the containing block of its position: fixed descendants.',
+	},
+	{
+		name: '--ms-tab-bar-border-color',
+		kind: 'hook',
+		component: 'TabBar',
+		fallback: 'var(--ms-color-border)',
+		description: 'Colour of the top border of the tab bar.',
+	},
+	{
+		name: '--ms-tab-bar-active-color',
+		kind: 'hook',
+		component: 'TabBar',
+		fallback: 'var(--ms-color-selected-ink)',
+		description:
+			'Label and icon colour of the current link or expanded button.',
+	},
+	{
+		name: '--ms-tab-bar-active-pill-bg',
+		kind: 'hook',
+		component: 'TabBar',
+		fallback: 'var(--ms-color-selected-soft)',
+		description: 'Pill fill of the current link or expanded button.',
+	},
+	{
 		name: '--ms-kbd-bg',
 		kind: 'hook',
 		component: 'Kbd',

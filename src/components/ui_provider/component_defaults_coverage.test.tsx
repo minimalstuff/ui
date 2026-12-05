@@ -48,6 +48,7 @@ import { Spinner } from '#components/spinner/spinner';
 import { SplitButton } from '#components/split_button/split_button';
 import { Switch } from '#components/switch/switch';
 import { TabBar } from '#components/tab_bar/tab_bar';
+import { TabBarButton } from '#components/tab_bar/tab_bar_button';
 import { TabBarLink } from '#components/tab_bar/tab_bar_link';
 import { Tabs } from '#components/tabs/tabs';
 import { Textarea } from '#components/textarea/textarea';
@@ -1395,6 +1396,33 @@ const ROWS = [
 			className: {
 				defaults: { TabBar: { className: 'from-provider' } },
 				slot: 'tab-bar',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'TabBarButton',
+		mount: (defaults) =>
+			mountInProvider(
+				defaults,
+				<TabBar aria-label="Main">
+					<TabBarButton icon="ms-icon-check">More</TabBarButton>
+				</TabBar>
+			),
+		checks: {
+			radius: {
+				defaults: { TabBarButton: { radius: 'none' } },
+				slot: 'tab-bar-button-pill',
+				hasClasses: ['ms-rounded-none'],
+			},
+			unstyled: {
+				defaults: { TabBarButton: { unstyled: true } },
+				slot: 'tab-bar-button',
+				lacksClasses: ['ms-text-xs'],
+			},
+			className: {
+				defaults: { TabBarButton: { className: 'from-provider' } },
+				slot: 'tab-bar-button',
 				hasClasses: ['from-provider'],
 			},
 		},

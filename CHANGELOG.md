@@ -4,10 +4,17 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ## [Unreleased]
 
+### Changed
+
+- `TabBarLink` labels stay on one line and end with an ellipsis instead of wrapping: shorten labels that do not fit their column.
+
 ### Added
 
 - `SegmentedControl`: a single choice among a few options shown side by side, built on native radios (Tab enters the group once, arrows move and select). Controlled with `value` and `onChange`, named by the required `legend` (`hideLegend` keeps it for screen readers only). Options take `value`, `label`, `icon`, `accessibleLabel` and `disabled`. `labelVisibility="wide"` hides the label of options with an icon below the `sm` breakpoint, keeping it for screen readers (forced-colors mode keeps it visible). Also `size` (`'sm'` by default), `radius` (`tag` family), `fullWidth` and `unstyled`. Slots: `segmented-control`, `-legend`, `-track`, `-option`, `-indicator`, `-icon`, `-label`.
 - `Chip`: a filter chip, a toggle button driven by `pressed` (`aria-pressed`). Pressed, it shows a checkmark on the `selected-soft` fill with a `selected` border. Optional `icon` and `badge` (part of the accessible name), `size` (`'sm'` by default), `radius` (`tag` family) and `unstyled`, all but the content settable through `UIProvider`. Slots: `chip`, `chip-check`, `chip-icon`, `chip-badge`. It has no group component: wrap related chips in a `<fieldset>` with a `<legend>`.
+- `TabBarButton`: a `TabBar` item that is a button (search, "More"), drawn like `TabBarLink`; `aria-expanded="true"` gives it the current look.
+- `TabBarLink` and `TabBarButton` take a `badge`, drawn at the top right of the icon and part of the accessible name.
+- `TabBar` reads `--ms-tab-bar-bg`, `--ms-tab-bar-backdrop-filter`, `--ms-tab-bar-border-color`, `--ms-tab-bar-active-color` and `--ms-tab-bar-active-pill-bg`. Unset, the bar looks as before.
 - `Tabs` read `--ms-tabs-active-color` (text and icon of the active tab), `--ms-tabs-idle-color` (inactive tabs), `--ms-tabs-indicator-color` (underline of the `line` variant) and `--ms-tabs-min-height` (the larger of it and `--ms-control-min-height` wins). Unset, tabs look as before.
 - `Badge` takes `shape` (`'label'`, the default, or `'count'`): a counter with a fixed height per `size`, a minimum width equal to it, centred semibold tabular digits and pill corners unless `radius` is set.
 - `Badge` reads `--ms-badge-bg`, `--ms-badge-color` and `--ms-badge-border-color`, which win over `color` and `variant`: set them to give a badge a tone of your own. `unstyled` ignores them.

@@ -212,6 +212,11 @@ export {
 	type TabBarProps,
 } from './tab_bar/tab_bar';
 export {
+	TabBarButton,
+	type TabBarButtonDefaults,
+	type TabBarButtonProps,
+} from './tab_bar/tab_bar_button';
+export {
 	TabBarLink,
 	type TabBarLinkDefaults,
 	type TabBarLinkProps,

@@ -1,11 +1,12 @@
 import '@testing-library/jest-dom/vitest';
 
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { createRef, type ComponentPropsWithRef } from 'react';
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
 import { TabBar } from '#components/tab_bar/tab_bar';
+import { TabBarButton } from '#components/tab_bar/tab_bar_button';
 import { TabBarLink } from '#components/tab_bar/tab_bar_link';
 
 function renderTabBar() {
@@ -165,5 +166,78 @@ describe('TabBarLink', () => {
 			'aria-current',
 			'page'
 		);
+	});
+});
+
+describe('TabBarButton', () => {
+	test('should render a list item holding a button that does not submit forms', () => {
+		render(
+			<TabBar aria-label="Main">
+				<TabBarButton icon="i-mdi-magnify">Search</TabBarButton>
+			</TabBar>
+		);
+		const button = screen.getByRole('button', { name: 'Search' });
+		expect(button).toHaveAttribute('type', 'button');
+		expect(screen.getByRole('listitem')).toContainElement(button);
+	});
+
+	test('should forward its props and ref to the button', () => {
+		const ref = createRef<HTMLButtonElement>();
+		const handleClick = vi.fn<() => void>();
+		render(
+			<TabBar aria-label="Main">
+				<TabBarButton
+					ref={ref}
+					icon="i-mdi-magnify"
+					aria-expanded
+					onClick={handleClick}
+				>
+					Search
+				</TabBarButton>
+			</TabBar>
+		);
+		const button = screen.getByRole('button', { expanded: true });
+		fireEvent.click(button);
+		expect(handleClick).toHaveBeenCalledOnce();
+		expect(ref.current).toBe(button);
+	});
+
+	test('should make the badge part of the accessible name, after the label', () => {
+		render(
+			<TabBar aria-label="Main">
+				<TabBarButton icon="i-mdi-dots-horizontal" badge="3">
+					More
+				</TabBarButton>
+			</TabBar>
+		);
+		expect(screen.getByRole('button')).toHaveAccessibleName('More 3');
+	});
+
+	test('should render a zero badge', () => {
+		const { container } = render(
+			<TabBar aria-label="Main">
+				<TabBarButton icon="i-mdi-dots-horizontal" badge={0}>
+					More
+				</TabBarButton>
+			</TabBar>
+		);
+		expect(
+			container.querySelector('[data-ms-slot="tab-bar-item-badge"]')
+		).toHaveTextContent('0');
+	});
+
+	test('should have no accessibility violations', async () => {
+		const { container } = render(
+			<TabBar aria-label="Main">
+				<TabBarButton
+					icon="i-mdi-dots-horizontal"
+					badge="3"
+					aria-label="More, 3 to review"
+				>
+					More
+				</TabBarButton>
+			</TabBar>
+		);
+		expect(await axe(container)).toHaveNoViolations();
 	});
 });

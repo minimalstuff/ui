@@ -36,6 +36,7 @@ import { type SpinnerProps } from '#components/spinner/spinner';
 import { type SplitButtonProps } from '#components/split_button/split_button';
 import { type SwitchProps } from '#components/switch/switch';
 import { type TabBarProps } from '#components/tab_bar/tab_bar';
+import { type TabBarButtonProps } from '#components/tab_bar/tab_bar_button';
 import { type TabBarLinkProps } from '#components/tab_bar/tab_bar_link';
 import { type TabsProps } from '#components/tabs/tabs';
 import { type TextareaProps } from '#components/textarea/textarea';
@@ -223,6 +224,9 @@ describe('UIComponentDefaults', () => {
 		>();
 		expectTypeOf<TabBarLinkProps>().toExtend<
 			NonNullable<UIComponentDefaults['TabBarLink']>
+		>();
+		expectTypeOf<TabBarButtonProps>().toExtend<
+			NonNullable<UIComponentDefaults['TabBarButton']>
 		>();
 		expectTypeOf<ThemeToggleProps>().toExtend<
 			NonNullable<UIComponentDefaults['ThemeToggle']>

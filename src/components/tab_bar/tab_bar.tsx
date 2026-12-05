@@ -1,7 +1,6 @@
 import clsx from 'clsx';
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 
-import { OVERLAY_BG, SURFACE_BORDER } from '#components/shared/surface_tokens';
 import { slotAttribute } from '#components/shared/ui_slot';
 import { type TabBarDefaults } from '#components/tab_bar/tab_bar_defaults';
 import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
@@ -9,8 +8,7 @@ import { useComponentDefaults } from '#components/ui_provider/use_component_defa
 const BAR_CLASSES = clsx(
 	'ms-scheme ms-font-base ms-border-t ms-pt-1.5 ms-pb-[env(safe-area-inset-bottom)]',
 	'ms-pl-[max(calc(var(--ms-spacing)_*_2),env(safe-area-inset-left))] ms-pr-[max(calc(var(--ms-spacing)_*_2),env(safe-area-inset-right))]',
-	OVERLAY_BG,
-	SURFACE_BORDER
+	'ms-tab-bar-bg ms-tab-bar-backdrop ms-tab-bar-border'
 );
 
 export type TabBarProps = Omit<
@@ -19,7 +17,7 @@ export type TabBarProps = Omit<
 > & {
 	/** Names the navigation landmark, for example "Main". Required: a page with another `nav` needs them told apart. */
 	'aria-label': string;
-	/** `TabBarLink`s. */
+	/** `TabBarLink`s and `TabBarButton`s. */
 	children: ReactNode;
 } & TabBarDefaults;
 
@@ -28,8 +26,8 @@ export type { TabBarDefaults } from '#components/tab_bar/tab_bar_defaults';
 /**
  * A bottom navigation bar for a handful of top-level destinations on a phone.
  * It is site navigation, not a WAI-ARIA `tablist`: a `<nav>` landmark holding a
- * list of links, where the link for the current page carries
- * `aria-current="page"`. The links share the width in equal columns, however
+ * list of links and buttons, where the link for the current page carries
+ * `aria-current="page"`. The items share the width in equal columns, however
  * many there are. It is static: position it yourself (`fixed inset-x-0
  * bottom-0` or `sticky bottom-0`) and keep page content clear of it. Its
  * left, right and bottom padding honours the device safe area. A full-bleed

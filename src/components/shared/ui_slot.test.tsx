@@ -42,6 +42,7 @@ import { Spinner } from '#components/spinner/spinner';
 import { SplitButton } from '#components/split_button/split_button';
 import { Switch } from '#components/switch/switch';
 import { TabBar } from '#components/tab_bar/tab_bar';
+import { TabBarButton } from '#components/tab_bar/tab_bar_button';
 import { TabBarLink } from '#components/tab_bar/tab_bar_link';
 import { Tabs } from '#components/tabs/tabs';
 import { Textarea } from '#components/textarea/textarea';
@@ -314,6 +315,9 @@ describe('data-ms-slot', () => {
 					<TabBarLink href="/" icon="ms-icon-check">
 						Home
 					</TabBarLink>
+					<TabBarButton icon="ms-icon-check" badge="3">
+						More
+					</TabBarButton>
 				</TabBar>
 				<ThemeToggle />
 			</>

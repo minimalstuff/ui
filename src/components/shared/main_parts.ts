@@ -156,6 +156,7 @@ export const MAIN_PARTS: Readonly<
 	}),
 	TabBar: mainPartsOf<'TabBar'>({ 'tab-bar': 'className' }),
 	TabBarLink: mainPartsOf<'TabBarLink'>({ 'tab-bar-link': 'className' }),
+	TabBarButton: mainPartsOf<'TabBarButton'>({ 'tab-bar-button': 'className' }),
 	Tabs: mainPartsOf<'Tabs'>({
 		tabs: 'className',
 		'tabs-list': 'tabListClassName',

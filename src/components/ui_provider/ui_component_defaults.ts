@@ -33,6 +33,7 @@ import { type SidePanelDefaults } from '#components/side_panel/side_panel_defaul
 import { type SpinnerDefaults } from '#components/spinner/spinner_defaults';
 import { type SplitButtonDefaults } from '#components/split_button/split_button_defaults';
 import { type SwitchDefaults } from '#components/switch/switch_defaults';
+import { type TabBarButtonDefaults } from '#components/tab_bar/tab_bar_button_defaults';
 import { type TabBarDefaults } from '#components/tab_bar/tab_bar_defaults';
 import { type TabBarLinkDefaults } from '#components/tab_bar/tab_bar_link_defaults';
 import { type TabsDefaults } from '#components/tabs/tabs_defaults';
@@ -62,6 +63,7 @@ export type UIComponentDefaults = {
 	Notice?: NoticeDefaults;
 	ThemeToggle?: ThemeToggleDefaults;
 	TabBarLink?: TabBarLinkDefaults;
+	TabBarButton?: TabBarButtonDefaults;
 	TabBar?: TabBarDefaults;
 	AppBar?: AppBarDefaults;
 	Toolbar?: ToolbarDefaults;

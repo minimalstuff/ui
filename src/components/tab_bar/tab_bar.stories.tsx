@@ -1,7 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { CSSProperties } from 'react';
 import { expect, userEvent, within } from 'storybook/test';
 
+import { Badge } from '#components/badge/badge';
 import { TabBar } from '#components/tab_bar/tab_bar';
+import { TabBarButton } from '#components/tab_bar/tab_bar_button';
 import { TabBarLink } from '#components/tab_bar/tab_bar_link';
 import { hoverElement, setViewport } from '#storybook/browser_page';
 import { expectFocusOn } from '#storybook/play_helpers';
@@ -178,6 +181,106 @@ export const LongWordsStayInsideTheirColumn: Story = {
 				});
 			});
 			await expect(overflowingSpans).toHaveLength(0);
+		} finally {
+			await setViewport(previousWidth, previousHeight);
+		}
+	},
+};
+
+const GLASS_HOOKS = {
+	'--ms-tab-bar-bg':
+		'color-mix(in oklab, var(--ms-color-surface-overlay) 90%, transparent)',
+	'--ms-tab-bar-backdrop-filter': 'blur(14px)',
+} as CSSProperties;
+
+function MixedBar({ isMoreOpen = false }: Readonly<{ isMoreOpen?: boolean }>) {
+	return (
+		<TabBar aria-label="Main">
+			<TabBarLink
+				href="/"
+				icon="i-mdi-home"
+				aria-current={isMoreOpen ? undefined : 'page'}
+			>
+				Home
+			</TabBarLink>
+			<TabBarButton icon="i-mdi-magnify" aria-expanded={false}>
+				Search
+			</TabBarButton>
+			<TabBarLink
+				href="/sort"
+				icon="i-mdi-cards"
+				aria-label="Sort, 12 to sort"
+				badge={
+					<Badge shape="count" size="xs" color="neutral">
+						12
+					</Badge>
+				}
+			>
+				Sort
+			</TabBarLink>
+			<TabBarButton
+				icon="i-mdi-dots-horizontal"
+				aria-expanded={isMoreOpen}
+				aria-label="More, 3 to review"
+				badge={
+					<Badge shape="count" size="xs" color="warning" variant="solid">
+						3
+					</Badge>
+				}
+			>
+				More
+			</TabBarButton>
+		</TabBar>
+	);
+}
+
+export const LinksButtonsAndCounts: Story = {
+	render: () => <MixedBar />,
+};
+
+export const ExpandedButton: Story = {
+	render: () => <MixedBar isMoreOpen />,
+};
+
+export const Glass: Story = {
+	render: () => (
+		<div style={GLASS_HOOKS}>
+			<MixedBar />
+		</div>
+	),
+};
+
+export const ExpandedButtonLooksCurrent: Story = {
+	...ExpandedButton,
+	tags: ['!dev', '!autodocs'],
+	play: async ({ canvas }) => {
+		const open = canvas.getByRole('button', { name: 'More, 3 to review' });
+		const closed = canvas.getByRole('button', { name: 'Search' });
+		await expect(getComputedStyle(open).fontWeight).toBe('600');
+		await expect(getComputedStyle(open).color).not.toBe(
+			getComputedStyle(closed).color
+		);
+		await expect(open.getBoundingClientRect().height).toBe(
+			closed.getBoundingClientRect().height
+		);
+	},
+};
+
+export const LongLabelsStayOnOneLine: Story = {
+	...LongFrenchLabelsOnNarrowScreen,
+	tags: ['!dev', '!autodocs'],
+	play: async ({ canvas }) => {
+		const previousWidth = window.innerWidth;
+		const previousHeight = window.innerHeight;
+		await setViewport(NARROW_VIEWPORT_WIDTH, NARROW_VIEWPORT_HEIGHT);
+		try {
+			const label = canvas.getByText('Notifications');
+			await expect(label.scrollWidth).toBeGreaterThan(label.clientWidth);
+			await expect(getComputedStyle(label).textOverflow).toBe('ellipsis');
+			const heights = canvas
+				.getAllByRole('link')
+				.map((link) => link.getBoundingClientRect().height);
+			await expect(new Set(heights).size).toBe(1);
 		} finally {
 			await setViewport(previousWidth, previousHeight);
 		}

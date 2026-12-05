@@ -169,6 +169,20 @@ const HOOK_RULE_DEFINITIONS: readonly HookRuleDefinition[] = [
 			['backdrop-filter', '--ms-card-backdrop-filter'],
 		],
 	],
+	['ms-tab-bar-bg', [['background-color', '--ms-tab-bar-bg']]],
+	['ms-tab-bar-border', [['border-color', '--ms-tab-bar-border-color']]],
+	[
+		'ms-tab-bar-backdrop',
+		[
+			['-webkit-backdrop-filter', '--ms-tab-bar-backdrop-filter'],
+			['backdrop-filter', '--ms-tab-bar-backdrop-filter'],
+		],
+	],
+	['ms-tab-bar-active-color', [['color', '--ms-tab-bar-active-color']]],
+	[
+		'ms-tab-bar-active-pill',
+		[['background-color', '--ms-tab-bar-active-pill-bg']],
+	],
 	[
 		'ms-kbd',
 		[
