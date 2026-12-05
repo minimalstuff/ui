@@ -1238,6 +1238,11 @@ const ROWS = [
 				slot: 'bottom-sheet-panel',
 				hasClasses: ['ms-bottom-sheet-height-fixed'],
 			},
+			wideLayout: {
+				defaults: { BottomSheet: { wideLayout: 'center' } },
+				slot: 'bottom-sheet-panel',
+				hasClasses: ['ms-modal-max-width-md'],
+			},
 			backdropClassName: {
 				defaults: { BottomSheet: { backdropClassName: 'from-provider' } },
 				slot: 'bottom-sheet-backdrop',

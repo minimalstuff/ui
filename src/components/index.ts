@@ -95,6 +95,7 @@ export {
 	type BottomSheetHeight,
 	type BottomSheetDefaults,
 	type BottomSheetProps,
+	type BottomSheetWideLayout,
 } from './bottom_sheet/bottom_sheet';
 export {
 	Drawer,

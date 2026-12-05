@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 
 import { getSheetHandleDragHandlers } from '#components/bottom_sheet/get_sheet_handle_drag_handlers';
+import { useKeepFocusInDialog } from '#components/bottom_sheet/use_keep_focus_in_dialog';
 import { type SheetDragCore } from '#components/bottom_sheet/use_sheet_drag_core';
 import { slotAttribute } from '#components/shared/ui_slot';
 import { useLabels } from '#components/ui_provider/use_labels';
@@ -27,9 +28,11 @@ export function BottomSheetHandle({
 	unstyled,
 }: Readonly<BottomSheetHandleProps>) {
 	const labels = useLabels();
+	const handleRef = useKeepFocusInDialog<HTMLButtonElement>();
 
 	return (
 		<button
+			ref={handleRef}
 			type="button"
 			tabIndex={-1}
 			aria-label={handleLabel ?? closeLabel ?? labels.close}

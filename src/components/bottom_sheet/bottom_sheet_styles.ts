@@ -39,3 +39,19 @@ export const TOP_RADIUS_CLASSES: Record<Radius | 'family', string> = {
 	full: 'ms-rounded-t-lg',
 	family: 'ms-rounded-t-dialog',
 };
+
+/** The window of `wideLayout="center"` from `sm` up: as wide as a `md` `Modal`, in the middle of the viewport left above the virtual keyboard. */
+export const CENTERED_LAYOUT_CLASSES =
+	'ms-fixed ms-inset-x-0 ms-top-0 ms-bottom-[var(--ms-keyboard-inset,0px)] ms-m-auto ms-flex ms-flex-col ms-overflow-hidden ms-modal-width ms-modal-max-width-md focus:ms-outline-none';
+
+/** The centered window keeps the height of its content under `auto`, instead of stretching between the viewport edges. */
+export const CENTERED_HEIGHT_CLASSES: Record<BottomSheetHeight, string> = {
+	auto: 'ms-h-fit ms-bottom-sheet-height-auto',
+	fixed: 'ms-bottom-sheet-height-fixed',
+};
+
+export const CENTERED_TRANSITION_CLASSES =
+	'ms-transition-all ms-duration-normal ms-ease-out';
+
+/** The entry and exit of a `Modal`; reduced motion only fades. */
+export const CENTERED_CLOSED_CLASSES = 'ms-modal-panel-closed';

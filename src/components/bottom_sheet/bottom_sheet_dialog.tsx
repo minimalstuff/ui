@@ -6,18 +6,14 @@ import { type BottomSheetProps } from '#components/bottom_sheet/bottom_sheet';
 import { type BottomSheetCloseReason } from '#components/bottom_sheet/bottom_sheet_close_reason';
 import { BottomSheetExpandButton } from '#components/bottom_sheet/bottom_sheet_expand_button';
 import { BottomSheetHandle } from '#components/bottom_sheet/bottom_sheet_handle';
-import {
-	EXPANDED_CLASSES,
-	HEIGHT_CLASSES,
-	OFFSCREEN_CLASSES,
-	PANEL_LAYOUT_CLASSES,
-	TOP_RADIUS_CLASSES,
-	TRANSITION_CLASSES,
-} from '#components/bottom_sheet/bottom_sheet_styles';
+import { BottomSheetHiddenDismiss } from '#components/bottom_sheet/bottom_sheet_hidden_dismiss';
+import { getBottomSheetPanelClasses } from '#components/bottom_sheet/get_bottom_sheet_panel_classes';
+import { useIsCenteredSheet } from '#components/bottom_sheet/use_is_centered_sheet';
 import { useKeyboardInset } from '#components/bottom_sheet/use_keyboard_inset';
 import { useSheetContentDrag } from '#components/bottom_sheet/use_sheet_content_drag';
 import { useSheetDragCore } from '#components/bottom_sheet/use_sheet_drag_core';
 import { useSheetExpansion } from '#components/bottom_sheet/use_sheet_expansion';
+import { useWarnIgnoredExpandable } from '#components/bottom_sheet/use_warn_ignored_expandable';
 import { DismissGuardContext } from '#components/modal/dismiss_guard_context';
 import { ModalFooterSlot } from '#components/modal/modal_footer_slot';
 import { ModalFooterSlotContext } from '#components/modal/modal_footer_slot_context';
@@ -26,15 +22,11 @@ import { useGuardedDismiss } from '#components/modal/use_guarded_dismiss';
 import { useKeyboardScrollRegion } from '#components/modal/use_keyboard_scroll_region';
 import { useModalDialog } from '#components/modal/use_modal_dialog';
 import {
-	DIALOG_BG,
-	DIALOG_BORDER_COLOR,
-	DIALOG_BORDER_TOP_WIDTH,
 	DIALOG_CONTENT,
 	DIALOG_CONTENT_TOP_PADDING,
 } from '#components/shared/dialog_styles';
 import { DIALOG_UNNAMED_GUIDANCE } from '#components/shared/dialog_unnamed_guidance';
 import { getMainElement } from '#components/shared/get_main_element';
-import { THIN_SCROLLBAR_SCOPE } from '#components/shared/surface_tokens';
 import { slotAttribute } from '#components/shared/ui_slot';
 import { useWarnUnnamed } from '#components/shared/use_warn_unnamed';
 import { ToastAnnouncerSlot } from '#components/toast/toast_announcer_slot';
@@ -63,6 +55,7 @@ export function BottomSheetDialog({
 	footer,
 	height,
 	radius,
+	wideLayout = 'sheet',
 	expandable,
 	onExpandedChange,
 	className,
@@ -120,7 +113,9 @@ export function BottomSheetDialog({
 		collapse();
 		return false;
 	};
-	const isExpandable = expandable && Boolean(title);
+	const isCentered = useIsCenteredSheet(wideLayout);
+	useWarnIgnoredExpandable(expandable && wideLayout === 'center');
+	const isExpandable = expandable && Boolean(title) && wideLayout === 'sheet';
 	const canExpand = isExpandable && !isExpanded;
 	const core = useSheetDragCore({
 		dialogRef,
@@ -129,13 +124,14 @@ export function BottomSheetDialog({
 		canExpand,
 		onExpand: expand,
 		onRelease: handleRelease,
+		isDragDisabled: isCentered,
 	});
 	useSheetContentDrag({
 		dialogRef,
 		bodyRef: contentRef,
 		footerSlot,
 		core,
-		canDragDown: dismissible || isExpanded,
+		canDragDown: !isCentered && (dismissible || isExpanded),
 		canDragUp: canExpand,
 	});
 	useKeyboardInset(dialogRef, isEnded);
@@ -153,7 +149,8 @@ export function BottomSheetDialog({
 		[contentRef, scrollRegionRef]
 	);
 
-	const hasHandle = dismissible && !isExpanded;
+	const hasHandle = dismissible && !isExpanded && !isCentered;
+	const needsHiddenDismiss = dismissible && isCentered && !title;
 	const needsContentTopPadding = !title && !hasHandle;
 	const expandButton = isExpandable && (
 		<BottomSheetExpandButton
@@ -163,9 +160,6 @@ export function BottomSheetDialog({
 			className={expandButtonClassName}
 		/>
 	);
-	const topRadiusClasses = isExpanded
-		? 'ms-rounded-t-none'
-		: TOP_RADIUS_CLASSES[radius ?? 'family'];
 
 	return (
 		<DismissGuardContext.Provider value={registry}>
@@ -200,20 +194,16 @@ export function BottomSheetDialog({
 						data-bottom-sheet=""
 						data-state={isVisible ? 'open' : 'closed'}
 						inert={isEnded}
+						data-wide-layout={wideLayout === 'center' ? 'center' : undefined}
 						className={clsx(
-							PANEL_LAYOUT_CLASSES,
-							isExpanded ? EXPANDED_CLASSES : HEIGHT_CLASSES[height],
-							!unstyled && [
-								'ms-scheme ms-font-base',
-								DIALOG_BG,
-								DIALOG_BORDER_COLOR,
-								DIALOG_BORDER_TOP_WIDTH,
-								THIN_SCROLLBAR_SCOPE,
-								'ms-shadow-dialog',
-								topRadiusClasses,
-								TRANSITION_CLASSES,
-							],
-							!isVisible && OFFSCREEN_CLASSES,
+							getBottomSheetPanelClasses({
+								isCentered,
+								height,
+								radius,
+								isExpanded,
+								isVisible,
+								unstyled,
+							}),
 							panelClassName
 						)}
 						onClick={(event) => event.stopPropagation()}
@@ -226,6 +216,13 @@ export function BottomSheetDialog({
 								handleLabel={handleLabel}
 								closeLabel={closeLabel}
 								unstyled={unstyled}
+							/>
+						)}
+						{needsHiddenDismiss && (
+							<BottomSheetHiddenDismiss
+								onDismiss={() => dismiss('handle')}
+								handleLabel={handleLabel}
+								closeLabel={closeLabel}
 							/>
 						)}
 						<ToastAnnouncerSlot />

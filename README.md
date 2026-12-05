@@ -245,6 +245,8 @@ An app that is only ever dark puts `class="dark"` on `<html>` by hand, calls nei
 
 Drag the handle (mouse, pen) or the header and body (touch, once the body is scrolled to the top) down to close it; the close button, Escape and the backdrop stay available. With `expandable`, dragging the handle or the header up expands the sheet to full screen like the header button; an upward move in the body stays a scroll. Put `data-sheet-no-drag` on an element, such as a custom slider, to keep touches there from dragging the sheet. While a sheet is open it follows the virtual keyboard (`window.visualViewport`), and bottom toasts move to the top.
 
+A tap or a click on the handle closes the sheet too, and `onClose` receives how the user closed it (`'escape'`, `'backdrop'`, `'close-button'`, `'handle'` or `'drag'`). Give the sheet an `aria-label` instead of a `title` to drop the header row. With `wideLayout="center"`, it stays a sheet below the `sm` breakpoint and becomes a window centered in the viewport from it up, with no handle and no drag, and bottom toasts stay at the bottom.
+
 ### Modals and drawers lock page scroll
 
 While a `Modal` or `Drawer` is open, page scroll is locked on `<html>`. The scrollbar width this frees is compensated with right padding on `<html>`, so the page does not shift. That padding does not move `position: fixed` elements: anchor right-aligned ones with `right: var(--ms-scrollbar-compensation, 0px)`. Paint the page background on `<html>` or `<body>` rather than only on a wrapper element, or the padding shows the root's background as a strip on the right.

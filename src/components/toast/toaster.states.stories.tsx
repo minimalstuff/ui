@@ -184,3 +184,58 @@ export const OverPhoneSheetModal: Story = {
 		);
 	},
 };
+
+function CenteredSheetWithToast() {
+	useEffect(() => {
+		toast('Saved', { duration: PERSISTENT_DURATION });
+	}, []);
+
+	return (
+		<>
+			<BottomSheet
+				isOpen
+				onClose={ignoreClose}
+				title="Sheet"
+				wideLayout="center"
+			>
+				<p>Content of the sheet.</p>
+			</BottomSheet>
+			<Toaster position="bottom-right" />
+		</>
+	);
+}
+
+async function expectToastInViewportHalf(
+	half: 'top' | 'bottom'
+): Promise<void> {
+	await waitFor(
+		async () => {
+			const shownToast = document.querySelector(OPEN_TOAST_SELECTOR);
+			await expect(shownToast).not.toBeNull();
+			const isInTopHalf =
+				(shownToast?.getBoundingClientRect().top ?? 0) < window.innerHeight / 2;
+			await expect(isInTopHalf).toBe(half === 'top');
+		},
+		{ timeout: TOASTS_OPEN_TIMEOUT_MS }
+	);
+}
+
+export const OverCenteredBottomSheet: Story = {
+	tags: ['!dev', '!autodocs'],
+	parameters: {
+		styleCheck: { conditions: [{ viewportWidth: WIDE_WIDTH_PX }] },
+	},
+	globals: { viewport: { value: 'tablet', isRotated: false } },
+	render: () => <CenteredSheetWithToast />,
+	play: () => expectToastInViewportHalf('bottom'),
+};
+
+export const OverCenteredBottomSheetOnPhone: Story = {
+	tags: ['!dev', '!autodocs'],
+	parameters: {
+		styleCheck: { conditions: [{ viewportWidth: PHONE_WIDTH_PX }] },
+	},
+	globals: { viewport: { value: 'mobile1', isRotated: false } },
+	render: () => <CenteredSheetWithToast />,
+	play: () => expectToastInViewportHalf('top'),
+};

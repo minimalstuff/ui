@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { type ReactNode, useState } from 'react';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 import {
 	BottomSheet,
@@ -379,6 +379,7 @@ export const TouchDragToClose: Story = {
 };
 
 const ACTIONS_LABEL = 'Media actions';
+const CENTERING_TOLERANCE_PX = 2;
 
 function HeaderlessSheetTrigger() {
 	const [isOpen, setIsOpen] = useState(false);
@@ -399,7 +400,7 @@ function HeaderlessSheetTrigger() {
 				isOpen={isOpen}
 				onClose={close}
 				aria-label={ACTIONS_LABEL}
-				handleLabel="Apply and close"
+				handleLabel="Close the actions"
 			>
 				<div className="flex flex-col gap-2 pt-1">
 					<p className="font-semibold">A title the content draws</p>
@@ -430,7 +431,7 @@ export const WithoutHeaderReportsCloseReason: Story = {
 			const dialog = await openSheet(canvasElement, ACTIONS_LABEL);
 			await expect(within(dialog).queryByRole('heading')).toBeNull();
 			await userEvent.click(
-				within(dialog).getByRole('button', { name: 'Apply and close' })
+				within(dialog).getByRole('button', { name: 'Close the actions' })
 			);
 			await waitForRemoval(() => body.queryByRole('dialog'));
 			await expect(canvas.getByRole('status')).toHaveTextContent(
@@ -452,4 +453,62 @@ export const WithoutHeaderReportsCloseReason: Story = {
 export const WithoutHeaderDark: Story = {
 	...WithoutHeader,
 	globals: { theme: 'dark' },
+};
+
+const CENTERED_TITLE = 'Edit entry';
+
+export const CenteredFromSmUp: Story = {
+	render: () => (
+		<BottomSheetTrigger
+			title={CENTERED_TITLE}
+			wideLayout="center"
+			footer={<Button fullWidth>Save</Button>}
+		>
+			<Input label="Score" />
+		</BottomSheetTrigger>
+	),
+};
+
+export const CenteredFromSmUpDark: Story = {
+	...CenteredFromSmUp,
+	globals: { theme: 'dark', viewport: { value: 'tablet', isRotated: false } },
+};
+
+export const CenteredOnWideViewport: Story = {
+	...CenteredFromSmUp,
+	tags: ['!dev', '!autodocs'],
+	globals: { viewport: { value: 'tablet', isRotated: false } },
+	play: async ({ canvasElement }) => {
+		const dialog = await openSheet(canvasElement, CENTERED_TITLE);
+		await expect(getHandleOrNull(dialog)).toBeNull();
+		await waitFor(async () => {
+			const panel = dialog.getBoundingClientRect();
+			await expect(
+				Math.abs(panel.left - (window.innerWidth - panel.right))
+			).toBeLessThan(CENTERING_TOLERANCE_PX);
+			await expect(
+				Math.abs(panel.top - (window.innerHeight - panel.bottom))
+			).toBeLessThan(CENTERING_TOLERANCE_PX);
+			await expect(panel.width).toBeLessThan(window.innerWidth);
+		});
+		await expect(getComputedStyle(dialog).borderBottomLeftRadius).not.toBe(
+			'0px'
+		);
+	},
+};
+
+export const CenteredIsASheetOnPhone: Story = {
+	...CenteredFromSmUp,
+	tags: ['!dev', '!autodocs'],
+	globals: { viewport: { value: 'mobile1', isRotated: false } },
+	play: async ({ canvasElement }) => {
+		const dialog = await openSheet(canvasElement, CENTERED_TITLE);
+		await expect(getHandleOrNull(dialog)).not.toBeNull();
+		await waitFor(async () => {
+			const panel = dialog.getBoundingClientRect();
+			await expect(panel.width).toBe(window.innerWidth);
+			await expect(Math.round(panel.bottom)).toBe(window.innerHeight);
+		});
+		await expect(getComputedStyle(dialog).borderBottomLeftRadius).toBe('0px');
+	},
 };

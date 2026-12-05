@@ -1,4 +1,5 @@
 import { type BottomSheetHeight } from '#components/bottom_sheet/bottom_sheet_styles';
+import { type BottomSheetWideLayout } from '#components/bottom_sheet/bottom_sheet_wide_layout';
 import { type Radius } from '#components/shared/radius';
 
 /** The props of `BottomSheet` that `UIProvider` can set for every bottom sheet. */
@@ -7,7 +8,9 @@ export type BottomSheetDefaults = {
 	 * `auto` fits the content, up to `var(--ms-sheet-height, 85svh)`; `fixed` is exactly that height. Set `--ms-sheet-height` per sheet, e.g. `panelClassName="[--ms-sheet-height:76svh]"`. The body scrolls inside.
 	 */
 	height?: BottomSheetHeight;
-	/** Applied to the top corners only. `full` caps at the panel scale. Absent, it reads the `dialog` family (`--ms-radius-dialog`). */
+	/** `center` turns the sheet into a window in the middle of the viewport from the `sm` breakpoint up: as wide as a `md` `Modal` (`--ms-modal-width`, `--ms-modal-max-width-md`), fading and scaling in, with no handle and no drag, the toasts staying at the bottom. Below `sm` it stays a sheet, and crossing the breakpoint while it is open switches between the two. `expandable` has no effect with it. `height` applies to both layouts. */
+	wideLayout?: BottomSheetWideLayout;
+	/** Applied to the top corners only, and to all four in the centered layout of `wideLayout`. `full` caps at the panel scale. Absent, it reads the `dialog` family (`--ms-radius-dialog`). */
 	radius?: Radius;
 	/** Applied to the scrollable body. */
 	className?: string;

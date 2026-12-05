@@ -4,6 +4,7 @@ import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 import { BottomSheet } from '#components/bottom_sheet/bottom_sheet';
 import { BOTTOM_SHEET_STATES } from '#components/bottom_sheet/bottom_sheet.states';
+import { BOTTOM_SHEET_CENTERED_STATES } from '#components/bottom_sheet/bottom_sheet.states.centered';
 import { BOTTOM_SHEET_HEADERLESS_STATES } from '#components/bottom_sheet/bottom_sheet.states.headerless';
 import { BOTTOM_SHEET_RADIUS_STATES } from '#components/bottom_sheet/bottom_sheet.states.radius';
 import { Button } from '#components/button/button';
@@ -132,6 +133,37 @@ export const HeaderlessStates: Story = {
 			() =>
 				expect(document.querySelectorAll(OPEN_DIALOGS_SELECTOR)).toHaveLength(
 					BOTTOM_SHEET_HEADERLESS_STATES.states.length
+				),
+			{ timeout: DIALOGS_OPEN_TIMEOUT_MS }
+		);
+	},
+};
+
+export const CenteredStates: Story = {
+	parameters: {
+		styleCheck: {
+			conditions: [{ viewportWidth: 360 }, { viewportWidth: 700 }],
+		},
+	},
+	render: () => (
+		<StatesGallery
+			manifest={BOTTOM_SHEET_CENTERED_STATES}
+			render={({ label, ...defaults }) => (
+				<>
+					<span className="text-xs">opens a sheet</span>
+					<BottomSheet {...defaults} isOpen onClose={ignoreClose} title={label}>
+						<p>Content of the sheet.</p>
+					</BottomSheet>
+				</>
+			)}
+		/>
+	),
+	play: async ({ canvasElement }) => {
+		await expectStatesRendered(canvasElement, BOTTOM_SHEET_CENTERED_STATES);
+		await waitFor(
+			() =>
+				expect(document.querySelectorAll(OPEN_DIALOGS_SELECTOR)).toHaveLength(
+					BOTTOM_SHEET_CENTERED_STATES.states.length
 				),
 			{ timeout: DIALOGS_OPEN_TIMEOUT_MS }
 		);

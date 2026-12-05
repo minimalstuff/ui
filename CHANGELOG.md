@@ -4,10 +4,6 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ## [Unreleased]
 
-### Changed
-
-- `TabBarLink` labels stay on one line and end with an ellipsis instead of wrapping: shorten labels that do not fit their column. Zoom, larger text or user text spacing can truncate them too; the accessible name keeps the whole label.
-
 ### Added
 
 - `SegmentedControl`: a single choice among a few options shown side by side, built on native radios (Tab enters the group once, arrows move and select). Controlled with `value` and `onChange`, named by the required `legend` (`hideLegend` keeps it for screen readers only). Options take `value`, `label`, `icon`, `accessibleLabel` and `disabled`. `labelVisibility="wide"` hides the label of options with an icon below the `sm` breakpoint, keeping it for screen readers (forced-colors mode keeps it visible). Also `size` (`'sm'` by default), `radius` (`tag` family), `fullWidth` and `unstyled`. Slots: `segmented-control`, `-legend`, `-track`, `-option`, `-indicator`, `-icon`, `-label`.
@@ -18,6 +14,7 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 - `Tabs` read `--ms-tabs-active-color` (text and icon of the active tab), `--ms-tabs-idle-color` (inactive tabs), `--ms-tabs-indicator-color` (underline of the `line` variant) and `--ms-tabs-min-height` (the larger of it and `--ms-control-min-height` wins). Unset, tabs look as before.
 - `Badge` takes `shape` (`'label'`, the default, or `'count'`): a counter with a fixed height per `size`, a minimum width equal to it, centred semibold tabular digits and pill corners unless `radius` is set.
 - `Badge` reads `--ms-badge-bg`, `--ms-badge-color` and `--ms-badge-border-color`, which win over `color` and `variant`: set them to give a badge a tone of your own. `unstyled` ignores them.
+- `BottomSheet`: `wideLayout="center"` (also settable through `UIProvider`) keeps the sheet below the `sm` breakpoint and turns it into a window centered in the viewport from it up: as wide as a `md` `Modal`, four rounded corners, no handle, no drag, toasts at the bottom (without a `title`, a button only screen readers see keeps the sheet closable on touch devices). `expandable` has no effect with it.
 - `BottomSheet` can be named by `aria-label` instead of `title`: it then has no header row (no heading, close button or full-screen button), your content can draw its own title, and `expandable` is not accepted by the types. A sheet with neither name logs the same development warning as `Modal`.
 - `BottomSheet`: `onClose` receives how the user closed it, `'escape'`, `'backdrop'`, `'close-button'`, `'handle'` or `'drag'` (type `BottomSheetCloseReason`). A callback without a parameter keeps working.
 - `BottomSheet`: `handleLabel` names the handle, to say what closing does when it is not a plain close.
@@ -26,8 +23,9 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ### Changed
 
+- `TabBarLink` labels stay on one line and end with an ellipsis instead of wrapping: shorten labels that do not fit their column. Zoom, larger text or user text spacing can truncate them too; the accessible name keeps the whole label.
 - `BottomSheet`: the handle is now a button that closes the sheet on a tap or a click, exposed to screen readers and kept out of the tab order. It is named by `handleLabel`, then `closeLabel`, then the `close` label, so with a `title` two buttons can carry that name: in tests, target the header one by `data-ms-slot="bottom-sheet-close"`, or give the handle its own `handleLabel`. `data-ms-slot="bottom-sheet-handle"` is now a `<button>`.
-- `BottomSheetProps` is now a union type that requires a `title` or an `aria-label`: an interface can no longer extend it (use an intersection), and a `title` that may be `null` or `undefined` has to be narrowed first.
+- `BottomSheetProps` is now a union type that requires a `title` or an `aria-label`: an interface can no longer extend it (use an intersection), `Omit` or `Pick` over it merges the two cases and no longer type-checks when spread back (apply them to one case, `Extract<BottomSheetProps, { title: NonNullable<React.ReactNode> }>` for a titled sheet), and a `title` that may be `null` or `undefined` has to be narrowed first.
 
 ### Fixed
 

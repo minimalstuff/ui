@@ -6,6 +6,7 @@ import { BottomSheetDialog } from '#components/bottom_sheet/bottom_sheet_dialog'
 import { useExitMount } from '#components/shared/use_exit_mount';
 import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 
+export type { BottomSheetWideLayout } from '#components/bottom_sheet/bottom_sheet_wide_layout';
 export type { BottomSheetCloseReason } from '#components/bottom_sheet/bottom_sheet_close_reason';
 export type { BottomSheetHeight } from '#components/bottom_sheet/bottom_sheet_styles';
 export type { BottomSheetDefaults } from '#components/bottom_sheet/bottom_sheet_defaults';
@@ -23,7 +24,7 @@ interface BottomSheetBaseProps extends BottomSheetDefaults {
 	dismissible?: boolean;
 	/** Accessible name of the close button, and of the handle without a `handleLabel`. */
 	closeLabel?: string;
-	/** Accessible name of the handle, a button for screen readers that closes the sheet on a tap. Say what closing does when it is not a plain close ("Apply and close"). */
+	/** Accessible name of the handle, a button for screen readers that closes the sheet on a tap. Say what closing does when it is not a plain close ("Apply and close"). Keyboard users do not reach the handle: whatever it does beyond closing must also happen on `escape`, or be offered by a focusable control in the content. */
 	handleLabel?: string;
 	/** Called once per close, when the exit has finished and the panel is unmounted. Not called when the sheet reopens during the exit, nor on an initial render with `isOpen={false}`. */
 	onExited?: () => void;
@@ -43,7 +44,7 @@ type BottomSheetAccessibleName =
 	  }
 	| {
 			title?: undefined;
-			/** Names a sheet without a `title`. It then has no header row (no heading, close button or full-screen button): the content can draw its own, and the handle is the way to close by touch with a screen reader. */
+			/** Names a sheet without a `title`. It then has no header row (no heading, close button or full-screen button): the content can draw its own, and the handle is the way to close by touch with a screen reader (in the centered layout of `wideLayout`, a button only screen readers see takes its place and reports `handle` too). */
 			'aria-label': string;
 			/** The full-screen button lives in the header, so it needs a `title`. */
 			expandable?: false;
@@ -52,8 +53,9 @@ type BottomSheetAccessibleName =
 export type BottomSheetProps = BottomSheetBaseProps & BottomSheetAccessibleName;
 
 /**
- * A modal sheet attached to the bottom edge at every viewport width, with the
- * same focus handling, stacking and footer slot as `Modal`. Drag the handle
+ * A modal sheet attached to the bottom edge at every viewport width (unless
+ * `wideLayout` centers it from `sm` up), with the same focus handling, stacking
+ * and footer slot as `Modal`. Drag the handle
  * or the header and body (touch, when the body is scrolled to the top) down to
  * close it, or tap the handle. While open it sits above the virtual keyboard, and
  * bottom toasts move to the top.
@@ -63,6 +65,7 @@ export function BottomSheet(bottomSheetProps: Readonly<BottomSheetProps>) {
 		isOpen,
 		onClose,
 		height = 'auto',
+		wideLayout = 'sheet',
 		radius,
 		dismissible = true,
 		expandable = false,
@@ -80,6 +83,7 @@ export function BottomSheet(bottomSheetProps: Readonly<BottomSheetProps>) {
 			onExitComplete={completeExit}
 			onDismiss={onClose}
 			height={height}
+			wideLayout={wideLayout}
 			radius={radius}
 			dismissible={dismissible}
 			expandable={expandable}

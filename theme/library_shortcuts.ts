@@ -82,7 +82,7 @@ export const LIBRARY_SHORTCUTS: Readonly<Record<string, string>> = {
 		'ms-transition ms-duration-normal ms-ease-in-out motion-reduce:ms-transition-none',
 	'ms-toaster':
 		'ms-fixed ms-z-[60] ms-pointer-events-none max-sm:ms-inset-x-0 max-sm:ms-px-4',
-	'ms-toaster-bottom': `ms-bottom-[${TOAST_OFFSET_BOTTOM}] max-sm:[body:has([data-phone-layout=sheet][data-state=open])_&]:ms-bottom-auto max-sm:[body:has([data-phone-layout=sheet][data-state=open])_&]:ms-top-[${TOAST_OFFSET_TOP}] [body:has([data-bottom-sheet][data-state=open])_&]:ms-bottom-auto [body:has([data-bottom-sheet][data-state=open])_&]:ms-top-[${TOAST_OFFSET_TOP}] [body:has([data-modal-size=full][data-state=open])_&]:ms-bottom-auto [body:has([data-modal-size=full][data-state=open])_&]:ms-top-[${TOAST_OFFSET_TOP}]`,
+	'ms-toaster-bottom': `ms-bottom-[${TOAST_OFFSET_BOTTOM}] max-sm:[body:has([data-phone-layout=sheet][data-state=open])_&]:ms-bottom-auto max-sm:[body:has([data-phone-layout=sheet][data-state=open])_&]:ms-top-[${TOAST_OFFSET_TOP}] [body:has([data-bottom-sheet]:not([data-wide-layout=center])[data-state=open])_&]:ms-bottom-auto [body:has([data-bottom-sheet]:not([data-wide-layout=center])[data-state=open])_&]:ms-top-[${TOAST_OFFSET_TOP}] max-sm:[body:has([data-wide-layout=center][data-state=open])_&]:ms-bottom-auto max-sm:[body:has([data-wide-layout=center][data-state=open])_&]:ms-top-[${TOAST_OFFSET_TOP}] [body:has([data-modal-size=full][data-state=open])_&]:ms-bottom-auto [body:has([data-modal-size=full][data-state=open])_&]:ms-top-[${TOAST_OFFSET_TOP}]`,
 	'ms-toaster-top': `ms-top-[${TOAST_OFFSET_TOP}]`,
 	'ms-toaster-region-height': `ms-max-h-[calc(100dvh_-_${TOAST_OFFSET_TOP}_-_${TOAST_OFFSET_BOTTOM})]`,
 	'ms-toaster-left':

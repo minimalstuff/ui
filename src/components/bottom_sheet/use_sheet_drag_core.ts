@@ -38,6 +38,8 @@ interface UseSheetDragCoreInput {
 	onExpand: () => void;
 	/** Asks to close (or collapse) the sheet after a release past the threshold; returns `true` when the sheet is closing, `false` when it stays (a guard refused, or it only collapsed). */
 	onRelease: () => boolean;
+	/** Turning `true` abandons the gesture in flight: the layout it was dragging is gone. */
+	isDragDisabled: boolean;
 }
 
 export interface SheetDragCore {
@@ -69,6 +71,7 @@ export function useSheetDragCore({
 	canExpand,
 	onExpand,
 	onRelease,
+	isDragDisabled,
 }: Readonly<UseSheetDragCoreInput>): SheetDragCore {
 	const gestureRef = useRef<Gesture | null>(null);
 	const wasDraggedRef = useRef(false);
@@ -100,6 +103,14 @@ export function useSheetDragCore({
 	}, [isEnded, isExpanded]);
 
 	useEffect(() => () => clearTimeout(closeTimerRef.current), []);
+
+	useLayoutEffect(() => {
+		if (!isDragDisabled) return;
+		gestureRef.current = null;
+		clearTimeout(closeTimerRef.current);
+		springBack();
+		// oxlint-disable-next-line react-hooks/exhaustive-deps -- springBack only reads refs
+	}, [isDragDisabled]);
 
 	const begin = (clientY: number, direction?: SheetDragDirection) => {
 		const dialog = dialogRef.current;
