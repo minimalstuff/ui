@@ -263,7 +263,7 @@ ConfirmModal.call({ title: 'Delete this correction?', returnFocusRef: listHeadin
 
 ### Touch targets
 
-Controls keep their compact size unless you opt in. Set `--ms-control-min-height` and every styled control grows to at least that height: `Button`, `IconButton` (width too, so it stays square), `Input`, `Select`, `Combobox`, `MultiCombobox`, the tabs of `Tabs`, and so `SplitButton` and `CopyButton`, which are built from them. Components with `unstyled` do not read it. `Textarea`, `Checkbox`, `RadioOptions`, `Switch`, `Badge` and `Kbd` are left out.
+Controls keep their compact size unless you opt in. Set `--ms-control-min-height` and every styled control grows to at least that height: `Button`, `IconButton` (width too, so it stays square), `Input`, `Select`, `Combobox`, `MultiCombobox`, the tabs of `Tabs`, `Chip`, the options of `SegmentedControl`, and so `SplitButton` and `CopyButton`, which are built from them. Components with `unstyled` do not read it. `Textarea`, `Checkbox`, `RadioOptions`, `Switch`, `Badge` and `Kbd` are left out.
 
 ```css
 @media (pointer: coarse) {

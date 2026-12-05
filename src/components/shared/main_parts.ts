@@ -126,6 +126,9 @@ export const MAIN_PARTS: Readonly<
 		'radio-options': 'wrapperClassName',
 		'radio-options-option': 'className',
 	}),
+	SegmentedControl: mainPartsOf<'SegmentedControl'>({
+		'segmented-control': 'className',
+	}),
 	Select: mainPartsOf<'Select'>({
 		select: 'wrapperClassName',
 		'select-field': 'className',

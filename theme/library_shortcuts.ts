@@ -129,6 +129,8 @@ export const LIBRARY_SHORTCUTS: Readonly<Record<string, string>> = {
 	'ms-modal-sheet-panel':
 		'max-sm:ms-w-full max-sm:ms-max-h-[85svh] max-sm:ms-pb-[env(safe-area-inset-bottom)]',
 	'ms-modal-sheet-height-fixed': 'max-sm:ms-h-[85svh]',
+	'ms-segmented-control-wide-label':
+		'max-sm:[@media(forced-colors:none)]:ms-sr-only',
 	'ms-modal-sheet-closed':
 		'ms-opacity-0 ms-scale-enter ms-enter-offset-y max-sm:ms-scale-100 max-sm:motion-safe:ms-translate-y-full motion-reduce:ms-scale-100 motion-reduce:ms-translate-y-0',
 	'ms-modal-max-height':

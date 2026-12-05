@@ -213,3 +213,9 @@ test('should read the enter scale and the enter offsets from their tokens', asyn
 	expect(css).toContain('translate:var(--ms-enter-offset) 0');
 	expect(css).toContain('translate:calc(var(--ms-enter-offset) * -1) 0');
 });
+
+test('should keep a wide segmented label visible in forced colors, where an icon of the app can be erased', async () => {
+	const { css } = await generateCss('ms-segmented-control-wide-label');
+
+	expect(css).toContain('@media(forced-colors:none)');
+});

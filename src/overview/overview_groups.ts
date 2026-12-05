@@ -26,6 +26,7 @@ import * as MultiComboboxStories from '#components/multi_combobox/multi_combobox
 import * as NoticeStories from '#components/notice/notice.stories';
 import * as PopoverStories from '#components/popover/popover.stories';
 import * as RadioOptionsStories from '#components/radio_options/radio_options.stories';
+import * as SegmentedControlStories from '#components/segmented_control/segmented_control.stories';
 import * as SelectStories from '#components/select/select.stories';
 import * as SidePanelStories from '#components/side_panel/side_panel.stories';
 import * as SpinnerStories from '#components/spinner/spinner.stories';
@@ -85,6 +86,10 @@ const Avatar = composeStory(AvatarStories.Default, AvatarStories.default);
 const Badge = composeStory(BadgeStories.Default, BadgeStories.default);
 const Card = composeStory(CardStories.Default, CardStories.default);
 const Chip = composeStory(ChipStories.Default, ChipStories.default);
+const SegmentedControl = composeStory(
+	SegmentedControlStories.Default,
+	SegmentedControlStories.default
+);
 const Kbd = composeStory(KbdStories.Default, KbdStories.default);
 const Highlight = composeStory(
 	HighlightStories.Default,
@@ -142,6 +147,7 @@ export const OVERVIEW_GROUPS: readonly OverviewGroup[] = [
 			{ name: 'Checkbox', Story: Checkbox },
 			{ name: 'CheckboxOptions', Story: CheckboxOptions },
 			{ name: 'RadioOptions', Story: RadioOptions },
+			{ name: 'SegmentedControl', Story: SegmentedControl },
 			{ name: 'Switch', Story: Switch },
 		],
 	},

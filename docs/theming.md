@@ -128,7 +128,7 @@ The other tokens, set on `:root` as well:
   | `--ms-radius-floating` | md | Menu, Popover, listbox, Tooltip |
   | `--ms-radius-panel` | lg | Card, Alert, Notice, toasts, option cards |
   | `--ms-radius-dialog` | xl | Modal, BottomSheet |
-  | `--ms-radius-tag` | md | Badge, Tabs |
+  | `--ms-radius-tag` | md | Badge, Tabs, Chip, SegmentedControl |
   | `--ms-radius-mark` | sm | Highlight |
   | `--ms-radius-pill` | full | Avatar, TabBar link, chips, radio dot, Switch |
   | `--ms-radius-edge` | none | Drawer, SidePanel |

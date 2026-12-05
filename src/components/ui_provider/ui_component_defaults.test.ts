@@ -29,6 +29,7 @@ import { type MultiComboboxProps } from '#components/multi_combobox/multi_combob
 import { type NoticeProps } from '#components/notice/notice';
 import { type PopoverProps } from '#components/popover/popover';
 import { type RadioOptionsProps } from '#components/radio_options/radio_options';
+import { type SegmentedControlProps } from '#components/segmented_control/segmented_control';
 import { type SelectProps } from '#components/select/select';
 import { type SidePanelProps } from '#components/side_panel/side_panel';
 import { type SpinnerProps } from '#components/spinner/spinner';
@@ -165,6 +166,9 @@ describe('UIComponentDefaults', () => {
 		>();
 		expectTypeOf<ChipProps>().toExtend<
 			NonNullable<UIComponentDefaults['Chip']>
+		>();
+		expectTypeOf<SegmentedControlProps>().toExtend<
+			NonNullable<UIComponentDefaults['SegmentedControl']>
 		>();
 		expectTypeOf<ComboboxProps>().toExtend<
 			NonNullable<UIComponentDefaults['Combobox']>

@@ -175,6 +175,13 @@ export {
 	type RadioOptionsProps,
 } from './radio_options/radio_options';
 export type { RadioOption } from './radio_options/radio_options';
+export {
+	SegmentedControl,
+	type SegmentedControlDefaults,
+	type SegmentedControlLabelVisibility,
+	type SegmentedControlOption,
+	type SegmentedControlProps,
+} from './segmented_control/segmented_control';
 export { Select, type SelectDefaults, type SelectProps } from './select/select';
 export type { SelectOption } from './select/select';
 export {

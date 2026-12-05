@@ -34,3 +34,23 @@ export async function hoverElement(element: Element): Promise<void> {
 	}
 	await browserApi.userEvent.hover(element);
 }
+
+/** Presses Tab on the real keyboard. Outside Vitest it falls back to Storybook's `userEvent.tab`. */
+export async function pressTab(): Promise<void> {
+	const browserApi = await loadBrowserApi();
+	if (!browserApi) {
+		await userEvent.tab();
+		return;
+	}
+	await browserApi.userEvent.tab();
+}
+
+/** Types `keys` on the real keyboard, so native behaviour applies (arrows on a radio group). Outside Vitest it falls back to Storybook's `userEvent.keyboard`. */
+export async function pressKeys(keys: string): Promise<void> {
+	const browserApi = await loadBrowserApi();
+	if (!browserApi) {
+		await userEvent.keyboard(keys);
+		return;
+	}
+	await browserApi.userEvent.keyboard(keys);
+}

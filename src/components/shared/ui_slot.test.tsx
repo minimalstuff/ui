@@ -33,6 +33,7 @@ import { MultiCombobox } from '#components/multi_combobox/multi_combobox';
 import { Notice } from '#components/notice/notice';
 import { Popover } from '#components/popover/popover';
 import { RadioOptions } from '#components/radio_options/radio_options';
+import { SegmentedControl } from '#components/segmented_control/segmented_control';
 import { Select } from '#components/select/select';
 import { installExitTransition } from '#components/shared/exit_test_style';
 import { UI_SLOT_NAMES } from '#components/shared/ui_slot';
@@ -334,6 +335,12 @@ describe('data-ms-slot', () => {
 				<Badge>New</Badge>
 				<Highlight text="Hello world" ranges={[0, 5]} />
 				<Kbd>K</Kbd>
+				<SegmentedControl
+					legend="View"
+					options={[{ value: 'list', label: 'List', icon: 'ms-icon-info' }]}
+					value="list"
+					onChange={noop}
+				/>
 				<Chip pressed icon="ms-icon-info" badge={3}>
 					Action
 				</Chip>

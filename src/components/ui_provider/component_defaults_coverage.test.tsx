@@ -37,6 +37,7 @@ import { MultiCombobox } from '#components/multi_combobox/multi_combobox';
 import { Notice } from '#components/notice/notice';
 import { Popover } from '#components/popover/popover';
 import { RadioOptions } from '#components/radio_options/radio_options';
+import { SegmentedControl } from '#components/segmented_control/segmented_control';
 import { Select } from '#components/select/select';
 import { installExitTransition } from '#components/shared/exit_test_style';
 import { MAIN_PARTS } from '#components/shared/main_parts';
@@ -1666,6 +1667,51 @@ const ROWS = [
 			className: {
 				defaults: { Chip: { className: 'from-provider' } },
 				slot: 'chip',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'SegmentedControl',
+		mount: (defaults) =>
+			mountInProvider(
+				defaults,
+				<SegmentedControl
+					legend="View"
+					options={[{ value: 'list', label: 'List', icon: 'ms-icon-info' }]}
+					value="list"
+					onChange={() => {}}
+				/>
+			),
+		checks: {
+			size: {
+				defaults: { SegmentedControl: { size: 'lg' } },
+				slot: 'segmented-control-option',
+				hasClasses: ['ms-px-5'],
+			},
+			radius: {
+				defaults: { SegmentedControl: { radius: 'none' } },
+				slot: 'segmented-control-track',
+				hasClasses: ['ms-rounded-none'],
+			},
+			fullWidth: {
+				defaults: { SegmentedControl: { fullWidth: true } },
+				slot: 'segmented-control',
+				hasClasses: ['ms-w-full'],
+			},
+			labelVisibility: {
+				defaults: { SegmentedControl: { labelVisibility: 'wide' } },
+				slot: 'segmented-control-label',
+				hasClasses: ['ms-segmented-control-wide-label'],
+			},
+			unstyled: {
+				defaults: { SegmentedControl: { unstyled: true } },
+				slot: 'segmented-control-track',
+				lacksClasses: ['ms-bg-neutral-soft'],
+			},
+			className: {
+				defaults: { SegmentedControl: { className: 'from-provider' } },
+				slot: 'segmented-control',
 				hasClasses: ['from-provider'],
 			},
 		},

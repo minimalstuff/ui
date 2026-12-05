@@ -27,6 +27,7 @@ import { type MultiComboboxDefaults } from '#components/multi_combobox/multi_com
 import { type NoticeDefaults } from '#components/notice/notice_defaults';
 import { type PopoverDefaults } from '#components/popover/popover_defaults';
 import { type RadioOptionsDefaults } from '#components/radio_options/radio_options_defaults';
+import { type SegmentedControlDefaults } from '#components/segmented_control/segmented_control_defaults';
 import { type SelectDefaults } from '#components/select/select_defaults';
 import { type SidePanelDefaults } from '#components/side_panel/side_panel_defaults';
 import { type SpinnerDefaults } from '#components/spinner/spinner_defaults';
@@ -79,6 +80,7 @@ export type UIComponentDefaults = {
 	CheckboxOptions?: CheckboxOptionsDefaults;
 	Switch?: SwitchDefaults;
 	Checkbox?: CheckboxDefaults;
+	SegmentedControl?: SegmentedControlDefaults;
 	Select?: SelectDefaults;
 	Textarea?: TextareaDefaults;
 	CharacterCount?: CharacterCountDefaults;
