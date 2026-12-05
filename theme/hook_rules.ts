@@ -204,6 +204,12 @@ const HOOK_RULE_DEFINITIONS: readonly HookRuleDefinition[] = [
 	],
 	...NOTICE_TONES.flatMap(buildNoticeToneDefinitions),
 	...BADGE_COLORS.flatMap(buildBadgeToneDefinitions),
+	['ms-tabs-active-color', [['color', '--ms-tabs-active-color']]],
+	['ms-tabs-idle-color', [['color', '--ms-tabs-idle-color']]],
+	[
+		'ms-tabs-indicator-color',
+		[['background-color', '--ms-tabs-indicator-color']],
+	],
 	['ms-button-font-weight', [['font-weight', '--ms-button-font-weight']]],
 	['ms-theme-toggle-light', [['color', '--ms-theme-toggle-light-color']]],
 	['ms-theme-toggle-dark', [['color', '--ms-theme-toggle-dark-color']]],

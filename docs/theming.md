@@ -223,6 +223,7 @@ A hook is a token for one component. Set it on `:root` to change every instance,
 - **Modal and ConfirmModal**: `--ms-modal-width`, `--ms-modal-max-width-sm`, `-md`, `-lg` and `-xl`, `--ms-modal-max-height`. Set one width per size, never a single max width on `:root`.
 - **Floating surfaces** (`Menu`, `ContextMenu`, `Popover`, `Combobox`, `MultiCombobox`, and the toasts for the background): `--ms-floating-bg`, `--ms-floating-border-color`.
 - **Badge**: `--ms-badge-bg`, `--ms-badge-color`, `--ms-badge-border-color` (in place of the colours of its `color` and `variant`).
+- **Tabs**: `--ms-tabs-active-color` (active tab, text and icon), `--ms-tabs-idle-color` (inactive tabs), `--ms-tabs-indicator-color` (underline of the `line` variant), `--ms-tabs-min-height` (the larger of it and `--ms-control-min-height` wins).
 - **Card**: `--ms-card-bg`, `--ms-card-border-color`, `--ms-card-backdrop-filter`.
 - **Notice**: `--ms-notice-color` (the icon and the outline, the ink of the tone by default), `--ms-notice-border-color`, `--ms-notice-bg`, `--ms-notice-backdrop-filter`.
 - **Kbd**: `--ms-kbd-bg`, `--ms-kbd-color`, `--ms-kbd-border-color`, `--ms-kbd-border-width`, `--ms-kbd-font-size`, `--ms-kbd-font-weight`, `--ms-kbd-radius`, `--ms-kbd-text-transform`, `--ms-kbd-font-family`.

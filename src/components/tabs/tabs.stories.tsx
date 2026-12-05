@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Fragment, useState } from 'react';
+import { type CSSProperties, Fragment, useState } from 'react';
 import { expect, userEvent, within } from 'storybook/test';
 
 import { Badge } from '#components/badge/badge';
@@ -489,5 +489,73 @@ export const WithBadgeVertical: Story = {
 	args: {
 		orientation: 'vertical',
 		items: BADGE_ITEMS,
+	},
+};
+
+const CUSTOM_TAB_HOOKS = {
+	'--ms-tabs-active-color': 'var(--ms-color-success-ink)',
+	'--ms-tabs-idle-color': 'var(--ms-color-ink-muted)',
+	'--ms-tabs-indicator-color': 'var(--ms-color-warning)',
+	'--ms-tabs-min-height': '3rem',
+} as CSSProperties;
+
+function resolveColor(host: Element, token: string): string {
+	const probe = host.ownerDocument.createElement('span');
+	probe.style.color = `var(${token})`;
+	host.append(probe);
+	const { color } = getComputedStyle(probe);
+	probe.remove();
+	return color;
+}
+
+export const CustomTabs: Story = {
+	args: {
+		items: [
+			{
+				title: 'Watching',
+				icon: 'i-mdi-play',
+				badge: (
+					<Badge shape="count" color="neutral">
+						12
+					</Badge>
+				),
+				content: panelText('Series being watched.'),
+			},
+			{
+				title: 'Completed',
+				icon: 'i-mdi-check',
+				content: panelText('Finished series.'),
+			},
+		],
+	},
+	render: (args) => (
+		<div style={CUSTOM_TAB_HOOKS}>
+			<Tabs {...args} />
+		</div>
+	),
+};
+
+export const HooksRestyleTheTabs: Story = {
+	...CustomTabs,
+	tags: ['!dev', '!autodocs'],
+	play: async ({ canvas, canvasElement }) => {
+		const active = canvas.getByRole('tab', { name: /Watching/ });
+		const idle = canvas.getByRole('tab', { name: /Completed/ });
+		const icon = active.querySelector('[data-ms-slot="tabs-icon"]');
+		const indicator = canvasElement.querySelector(
+			'[data-ms-slot="tabs-indicator"]'
+		);
+		if (!icon || !indicator) throw new Error('Missing tab icon or indicator.');
+
+		const activeColor = resolveColor(canvasElement, '--ms-color-success-ink');
+		await expect(getComputedStyle(active).color).toBe(activeColor);
+		await expect(getComputedStyle(icon).color).toBe(activeColor);
+		await expect(getComputedStyle(idle).color).toBe(
+			resolveColor(canvasElement, '--ms-color-ink-muted')
+		);
+		await expect(getComputedStyle(indicator).backgroundColor).toBe(
+			resolveColor(canvasElement, '--ms-color-warning')
+		);
+		await expect(idle.getBoundingClientRect().height).toBe(48);
 	},
 };

@@ -266,6 +266,37 @@ const LISTED_TOKEN_DEFINITIONS: readonly ListedTokenDefinition[] = [
 			'Border colour of a badge, in place of the one of its variant (transparent, except outline which draws the border of its color).',
 	},
 	{
+		name: '--ms-tabs-active-color',
+		kind: 'hook',
+		component: 'Tabs',
+		fallback: 'var(--ms-color-ink)',
+		description: 'Text and icon colour of the active tab, in both variants.',
+	},
+	{
+		name: '--ms-tabs-idle-color',
+		kind: 'hook',
+		component: 'Tabs',
+		fallback: 'var(--ms-color-ink-subtle)',
+		description:
+			'Colour of the inactive tabs; a hovered tab keeps var(--ms-color-ink).',
+	},
+	{
+		name: '--ms-tabs-indicator-color',
+		kind: 'hook',
+		component: 'Tabs',
+		fallback: 'var(--ms-color-selected)',
+		description:
+			'Colour of the underline of the line variant. The surface of the segmented variant does not read it.',
+	},
+	{
+		name: '--ms-tabs-min-height',
+		kind: 'hook',
+		component: 'Tabs',
+		fallback: '0px',
+		description:
+			'Minimum height of a tab; the larger of it and --ms-control-min-height wins.',
+	},
+	{
 		name: '--ms-kbd-bg',
 		kind: 'hook',
 		component: 'Kbd',

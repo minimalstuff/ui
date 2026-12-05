@@ -1,7 +1,6 @@
 import clsx from 'clsx';
 
 import { BUTTON_COLOR_TOKENS } from '#components/shared/button_styles';
-import { CONTROL_MIN_HEIGHT } from '#components/shared/control_min_size';
 import { BUTTON_FOCUS_OUTLINE } from '#components/shared/focus_styles';
 import { getRadiusClass, type Radius } from '#components/shared/radius';
 import type { ControlSize } from '#components/shared/sizes';
@@ -12,6 +11,10 @@ import {
 } from '#components/shared/surface_tokens';
 
 export type TabsVariant = 'line' | 'segmented';
+
+/** The taller of the tabs hook and the library-wide touch target wins; both unset, no minimum. */
+const TAB_MIN_HEIGHT =
+	'ms-min-h-[max(var(--ms-tabs-min-height,0px),var(--ms-control-min-height,0px))]';
 
 export type TabsOrientation = 'horizontal' | 'vertical';
 
@@ -36,27 +39,27 @@ const SEGMENTED_ORIENTATION_TOKENS: OrientationTokens = {
 
 const VARIANT_TOKENS: Record<TabsVariant, VariantTokens> = {
 	line: {
-		activeTab: 'ms-border-transparent ms-text-ink',
-		idleTab: 'ms-border-transparent ms-text-ink-subtle',
+		activeTab: 'ms-border-transparent ms-tabs-active-color',
+		idleTab: 'ms-border-transparent ms-tabs-idle-color',
 		idleHover: 'hover:ms-text-ink hover:ms-border-border-strong',
 		byOrientation: {
 			horizontal: {
 				list: `ms-gap-1 ms-border-b ${SURFACE_BORDER}`,
 				tab: '-ms-mb-[var(--ms-border-width)] ms-border-b-thick',
 				indicator:
-					'ms-absolute ms-inset-x-0 -ms-bottom-0.5 ms-h-0.5 ms-bg-selected',
+					'ms-absolute ms-inset-x-0 -ms-bottom-0.5 ms-h-0.5 ms-tabs-indicator-color',
 			},
 			vertical: {
 				list: `ms-gap-1 ms-border-r ${SURFACE_BORDER}`,
 				tab: 'ms-border-r-thick',
 				indicator:
-					'ms-absolute ms-inset-y-0 -ms-right-0.5 ms-w-0.5 ms-bg-selected',
+					'ms-absolute ms-inset-y-0 -ms-right-0.5 ms-w-0.5 ms-tabs-indicator-color',
 			},
 		},
 	},
 	segmented: {
-		activeTab: 'ms-text-ink',
-		idleTab: 'ms-text-ink-subtle',
+		activeTab: 'ms-tabs-active-color',
+		idleTab: 'ms-tabs-idle-color',
 		idleHover: 'hover:ms-text-ink',
 		byOrientation: {
 			horizontal: SEGMENTED_ORIENTATION_TOKENS,
@@ -208,7 +211,7 @@ export function tabClasses(params: Readonly<TabClassesParams>): string {
 		!unstyled && [
 			'ms-font-medium ms-transition-colors ms-duration-normal',
 			TAB_SIZE_CLASSES[size],
-			CONTROL_MIN_HEIGHT,
+			TAB_MIN_HEIGHT,
 			tokens.byOrientation[orientation].tab,
 			isActive
 				? tokens.activeTab
