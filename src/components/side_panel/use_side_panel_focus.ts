@@ -7,6 +7,7 @@ import {
 	useState,
 } from 'react';
 
+import { canReclaimFocus } from '#components/shared/can_reclaim_focus';
 import { getMainElement } from '#components/shared/get_main_element';
 
 type SidePanelFocusOptions = {
@@ -111,6 +112,7 @@ export function useSidePanelFocus({
 	const moveFocusOut = useEffectEvent(() => {
 		if (!hadFocusInsideRef.current) return;
 		hadFocusInsideRef.current = false;
+		if (!canReclaimFocus(panelRef.current)) return;
 		const target = pickConnected(
 			returnFocusRef?.current,
 			openerRef.current,

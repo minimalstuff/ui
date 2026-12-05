@@ -6,7 +6,7 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ### Fixed
 
-- `Modal`, `ConfirmModal`, `Drawer` and `BottomSheet` no longer pull focus back on close when your app has already moved it elsewhere on the page (the heading of a screen that replaces the content, for example). They still return it when focus is inside the closing dialog, or on nothing.
+- `Modal`, `ConfirmModal`, `Drawer`, `BottomSheet` and `SidePanel` no longer pull focus back on close when your app has already moved it elsewhere on the page (the heading of a screen that replaces the content, for example). They still return it when focus is inside the closing dialog or panel, or on nothing.
 
 ## [6.0.0-next.0] - 2026-12-04
 

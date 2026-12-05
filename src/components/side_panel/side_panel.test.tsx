@@ -1,7 +1,13 @@
 import '@testing-library/jest-dom/vitest';
 
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import { createRef, useState, type ReactElement } from 'react';
+import {
+	createRef,
+	useEffect,
+	useRef,
+	useState,
+	type ReactElement,
+} from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
@@ -268,6 +274,33 @@ describe('SidePanel focus on close', () => {
 		view.rerenderPanel({ isOpen: false });
 
 		expect(outside).toHaveFocus();
+	});
+
+	test('should leave focus where the app moves it while the panel closes', () => {
+		function BlockingHeading({ isShown }: Readonly<{ isShown: boolean }>) {
+			const headingRef = useRef<HTMLHeadingElement>(null);
+			useEffect(() => {
+				if (isShown) headingRef.current?.focus();
+			}, [isShown]);
+			return (
+				<h1 ref={headingRef} tabIndex={-1}>
+					Update required
+				</h1>
+			);
+		}
+		const buildPage = (isOpen: boolean) => (
+			<>
+				<BlockingHeading isShown={!isOpen} />
+				{buildPanel({ isOpen, focusOnOpen: true })}
+			</>
+		);
+		const view = render(buildPage(true));
+
+		view.rerender(buildPage(false));
+
+		expect(
+			screen.getByRole('heading', { name: 'Update required' })
+		).toHaveFocus();
 	});
 
 	test('should leave focus alone when it was outside the panel', () => {
