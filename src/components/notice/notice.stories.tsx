@@ -18,6 +18,7 @@ const meta = {
 			options: ['info', 'success', 'warning', 'danger'],
 		},
 		radius: { control: 'select', options: RADIUS_OPTIONS },
+		as: { control: 'select', options: ['div', 'output', 'section'] },
 		role: {
 			control: 'select',
 			options: [undefined, 'status', 'alert', 'note'],
@@ -102,7 +103,7 @@ function Dismissible() {
 			<Button ref={showButtonRef} onClick={() => setIsOpen(true)}>
 				Show the notice
 			</Button>
-			<Notice role="status" onDismiss={dismiss} dismissLabel="Dismiss">
+			<Notice as="output" onDismiss={dismiss} dismissLabel="Dismiss">
 				{isOpen ? 'You are offline.' : null}
 			</Notice>
 		</div>

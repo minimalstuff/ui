@@ -8,6 +8,30 @@ function getSlot(container: HTMLElement, name: string): HTMLElement | null {
 }
 
 describe('Notice', () => {
+	test('should render a div by default', () => {
+		const { container } = render(<Notice>Back online</Notice>);
+
+		expect(getSlot(container, 'notice')?.tagName).toBe('DIV');
+	});
+
+	test('should keep the same output element, announced as a status, when its text appears', () => {
+		const { rerender } = render(<Notice as="output">{null}</Notice>);
+		const region = screen.getByRole('status');
+		expect(region.tagName).toBe('OUTPUT');
+		expect(region).toBeEmptyDOMElement();
+
+		rerender(<Notice as="output">You are offline</Notice>);
+
+		expect(screen.getByRole('status')).toBe(region);
+		expect(region).toHaveTextContent('You are offline');
+	});
+
+	test('should render a section when as is section', () => {
+		const { container } = render(<Notice as="section">Back online</Notice>);
+
+		expect(getSlot(container, 'notice')?.tagName).toBe('SECTION');
+	});
+
 	test('should render a decorative icon and the text without a role by default', () => {
 		const { container } = render(<Notice>Back online</Notice>);
 

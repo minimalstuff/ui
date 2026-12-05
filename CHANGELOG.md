@@ -4,6 +4,10 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ## [Unreleased]
 
+### Added
+
+- `Notice` takes `as` (`'div'`, the default, `'output'` or `'section'`) to choose the element it renders. `as="output"` is announced like `role="status"` without passing a role; keep it mounted without text and fill it when the message appears. `ref` is now typed as `Ref<HTMLElement>`.
+
 ### Fixed
 
 - `Modal`, `ConfirmModal`, `Drawer`, `BottomSheet` and `SidePanel` no longer pull focus back on close when your app has already moved it elsewhere on the page (the heading of a screen that replaces the content, for example). They still return it when focus is inside the closing dialog or panel, or on nothing.

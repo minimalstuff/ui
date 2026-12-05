@@ -1,8 +1,17 @@
 import clsx from 'clsx';
-import { Children, type ComponentPropsWithRef, type ReactNode } from 'react';
+import {
+	Children,
+	type ComponentPropsWithRef,
+	type ReactNode,
+	type Ref,
+} from 'react';
 
 import { type NoticeDefaults } from '#components/notice/notice_defaults';
 import { NoticeDismissButton } from '#components/notice/notice_dismiss_button';
+import {
+	NoticeRoot,
+	type NoticeRootProps,
+} from '#components/notice/notice_root';
 import {
 	NOTICE_ACCENT_CLASSES,
 	NOTICE_BORDER_CLASSES,
@@ -15,11 +24,18 @@ import { useComponentDefaults } from '#components/ui_provider/use_component_defa
 import { useLabels } from '#components/ui_provider/use_labels';
 
 export interface NoticeProps
-	extends Omit<ComponentPropsWithRef<'div'>, 'role'>, NoticeDefaults {
+	extends Omit<ComponentPropsWithRef<'div'>, 'role' | 'ref'>, NoticeDefaults {
+	/**
+	 * The element rendered, `div` by default. `output` is announced like
+	 * `role="status"` without a role. A `section` becomes a landmark only once
+	 * you name it (`aria-label`).
+	 */
+	as?: NoticeRootProps['as'];
+	ref?: Ref<HTMLElement>;
 	/**
 	 * The text, on one line when it fits. Without it the notice renders as an
-	 * empty element with no look, no icon and no button: keep a
-	 * `role="status"` notice mounted and fill it when the message appears.
+	 * empty element with no look, no icon and no button: keep an
+	 * `as="output"` notice mounted and fill it when the message appears.
 	 */
 	children?: ReactNode;
 	/**
@@ -44,10 +60,11 @@ export interface NoticeProps
 	dismissLabel?: string;
 	/**
 	 * No role by default: right for a notice present from the first render.
-	 * Use `role="status"` for a message that appears by itself, on a notice
-	 * that is already mounted without text (a live region inserted with its
-	 * text is not reliably announced), `role="alert"` for an error inserted
-	 * after a user action, and `role="note"` for an aside.
+	 * For a message that appears by itself, use `as="output"` (or
+	 * `role="status"`) on a notice that is already mounted without text (a live
+	 * region inserted with its text is not reliably announced). Use
+	 * `role="alert"` for an error inserted after a user action, and
+	 * `role="note"` for an aside.
 	 */
 	role?: 'status' | 'alert' | 'note';
 }
@@ -79,6 +96,7 @@ function hasContent(children: ReactNode): boolean {
  */
 export function Notice(noticeProps: Readonly<NoticeProps>) {
 	const {
+		as = 'div',
 		tone = 'info',
 		icon,
 		children,
@@ -96,7 +114,7 @@ export function Notice(noticeProps: Readonly<NoticeProps>) {
 	const labels = useLabels();
 
 	if (!hasContent(children)) {
-		return <div {...props} {...slotAttribute('notice')} />;
+		return <NoticeRoot as={as} {...props} {...slotAttribute('notice')} />;
 	}
 
 	const iconClass = resolveIconClass({
@@ -106,7 +124,8 @@ export function Notice(noticeProps: Readonly<NoticeProps>) {
 	});
 
 	return (
-		<div
+		<NoticeRoot
+			as={as}
 			className={clsx(
 				'ms-flex ms-flex-wrap ms-items-center ms-gap-x-3 ms-gap-y-2',
 				!unstyled && [
@@ -158,6 +177,6 @@ export function Notice(noticeProps: Readonly<NoticeProps>) {
 					onClick={onDismiss}
 				/>
 			)}
-		</div>
+		</NoticeRoot>
 	);
 }
