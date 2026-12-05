@@ -244,6 +244,7 @@ export const UI_SLOT_NAMES = [
 	'spinner-label',
 	'toaster',
 	'toaster-region',
+	'toaster-announcer',
 	'toaster-list',
 	'toaster-item',
 	'toaster-content',

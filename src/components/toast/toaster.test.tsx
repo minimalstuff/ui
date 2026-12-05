@@ -127,6 +127,18 @@ describe('Toaster announcements', () => {
 		vi.useFakeTimers();
 	});
 
+	test('should mark both announcement regions with the toaster-announcer slot', () => {
+		render(<Toaster />);
+		advance(0);
+
+		for (const role of ['status', 'alert']) {
+			expect(screen.getByRole(role)).toHaveAttribute(
+				'data-ms-slot',
+				'toaster-announcer'
+			);
+		}
+	});
+
 	test('should announce info politely and errors assertively with the text only', () => {
 		render(<Toaster />);
 		act(() => {
@@ -216,6 +228,21 @@ describe('Toaster announcements over a dialog', () => {
 			document.querySelectorAll('[role="status"]')
 		).find((element) => !dialog.contains(element));
 		expect(ownAnnouncer).toBeEmptyDOMElement();
+	});
+
+	test('should mark the announcement regions of an open dialog with the toaster-announcer slot', async () => {
+		render(<Modal />);
+		act(() => {
+			void Modal.call({ title: 'Settings', children: 'Body' });
+		});
+		const dialog = await screen.findByRole('dialog');
+
+		for (const role of ['status', 'alert']) {
+			expect(within(dialog).getByRole(role)).toHaveAttribute(
+				'data-ms-slot',
+				'toaster-announcer'
+			);
+		}
 	});
 });
 

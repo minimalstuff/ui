@@ -7,6 +7,7 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 ### Added
 
 - `Notice` takes `as` (`'div'`, the default, `'output'` or `'section'`) to choose the element it renders. `as="output"` is announced like `role="status"` without passing a role; keep it mounted without text and fill it when the message appears. `ref` is now typed as `Ref<HTMLElement>`.
+- `Toaster`: its two announcement regions (`role="status"` and `role="alert"`), and the pair rendered inside an open `Modal`, `ConfirmModal`, `Drawer` or `BottomSheet`, carry `data-ms-slot="toaster-announcer"`.
 
 ### Fixed
 

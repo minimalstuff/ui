@@ -99,8 +99,18 @@ function ToasterView({
 					))}
 				</ol>
 			</section>
-			<div ref={politeRef} role="status" className="ms-sr-only" />
-			<div ref={assertiveRef} role="alert" className="ms-sr-only" />
+			<div
+				ref={politeRef}
+				role="status"
+				className="ms-sr-only"
+				{...slotAttribute('toaster-announcer')}
+			/>
+			<div
+				ref={assertiveRef}
+				role="alert"
+				className="ms-sr-only"
+				{...slotAttribute('toaster-announcer')}
+			/>
 		</div>,
 		document.body
 	);
