@@ -31,5 +31,17 @@ const config: StorybookConfig = {
 	core: {
 		disableTelemetry: true,
 	},
+	storySorts: [
+		{
+			order: [
+				'Overview',
+				'Theme reference',
+				'Changelog',
+				'Next docs',
+				'Stable docs',
+				'*',
+			],
+		},
+	],
 };
 export default config;

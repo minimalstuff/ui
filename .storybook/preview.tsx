@@ -47,18 +47,6 @@ const preview: Preview = {
 		styleCheckDecorator,
 	],
 	parameters: {
-		options: {
-			storySort: {
-				order: [
-					'Overview',
-					'Theme reference',
-					'Changelog',
-					'Next docs',
-					'Stable docs',
-					'*',
-				],
-			},
-		},
 		controls: {
 			matchers: {
 				color: /(background|color)$/i,
