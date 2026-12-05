@@ -8,6 +8,7 @@ import { type CardDefaults } from '#components/card/card_defaults';
 import { type CharacterCountDefaults } from '#components/character_count/character_count_defaults';
 import { type CheckboxDefaults } from '#components/checkbox/checkbox_defaults';
 import { type CheckboxOptionsDefaults } from '#components/checkbox_options/checkbox_options_defaults';
+import { type ChipDefaults } from '#components/chip/chip_defaults';
 import { type ComboboxDefaults } from '#components/combobox/combobox_defaults';
 import { type ContextMenuDefaults } from '#components/context_menu/context_menu_defaults';
 import { type CopyButtonDefaults } from '#components/copy_button/copy_button_defaults';
@@ -83,6 +84,7 @@ export type UIComponentDefaults = {
 	CharacterCount?: CharacterCountDefaults;
 	Button?: ButtonDefaults;
 	Card?: CardDefaults;
+	Chip?: ChipDefaults;
 	ConfirmModal?: ConfirmModalDefaults;
 	CopyButton?: CopyButtonDefaults;
 	IconButton?: IconButtonDefaults;

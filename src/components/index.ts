@@ -49,6 +49,7 @@ export {
 	type CharacterCountDefaults,
 	type CharacterCountProps,
 } from './character_count/character_count';
+export { Chip, type ChipDefaults, type ChipProps } from './chip/chip';
 export {
 	Checkbox,
 	type CheckboxDefaults,

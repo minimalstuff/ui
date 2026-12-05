@@ -51,6 +51,7 @@ export const MAIN_PARTS: Readonly<
 		'checkbox-options': 'wrapperClassName',
 		'checkbox-options-option': 'className',
 	}),
+	Chip: mainPartsOf<'Chip'>({ chip: 'className' }),
 	Combobox: mainPartsOf<'Combobox'>({
 		combobox: 'wrapperClassName',
 		'combobox-field': 'className',

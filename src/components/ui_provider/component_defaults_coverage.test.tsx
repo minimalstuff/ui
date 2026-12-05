@@ -16,6 +16,7 @@ import { Card } from '#components/card/card';
 import { CharacterCount } from '#components/character_count/character_count';
 import { Checkbox } from '#components/checkbox/checkbox';
 import { CheckboxOptions } from '#components/checkbox_options/checkbox_options';
+import { Chip } from '#components/chip/chip';
 import { Combobox } from '#components/combobox/combobox';
 import { ContextMenu } from '#components/context_menu/context_menu';
 import { CopyButton } from '#components/copy_button/copy_button';
@@ -1639,6 +1640,32 @@ const ROWS = [
 			markClassName: {
 				defaults: { Highlight: { markClassName: 'from-provider' } },
 				slot: 'highlight-mark',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'Chip',
+		mount: (defaults) => mountInProvider(defaults, <Chip pressed>Go</Chip>),
+		checks: {
+			size: {
+				defaults: { Chip: { size: 'lg' } },
+				slot: 'chip',
+				hasClasses: ['ms-px-4'],
+			},
+			radius: {
+				defaults: { Chip: { radius: 'none' } },
+				slot: 'chip',
+				hasClasses: ['ms-rounded-none'],
+			},
+			unstyled: {
+				defaults: { Chip: { unstyled: true } },
+				slot: 'chip',
+				lacksClasses: ['ms-border'],
+			},
+			className: {
+				defaults: { Chip: { className: 'from-provider' } },
+				slot: 'chip',
 				hasClasses: ['from-provider'],
 			},
 		},

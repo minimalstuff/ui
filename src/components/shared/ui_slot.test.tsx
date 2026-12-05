@@ -13,6 +13,7 @@ import { Card } from '#components/card/card';
 import { CharacterCount } from '#components/character_count/character_count';
 import { Checkbox } from '#components/checkbox/checkbox';
 import { CheckboxOptions } from '#components/checkbox_options/checkbox_options';
+import { Chip } from '#components/chip/chip';
 import { Combobox } from '#components/combobox/combobox';
 import { ContextMenu } from '#components/context_menu/context_menu';
 import { CopyButton } from '#components/copy_button/copy_button';
@@ -333,6 +334,9 @@ describe('data-ms-slot', () => {
 				<Badge>New</Badge>
 				<Highlight text="Hello world" ranges={[0, 5]} />
 				<Kbd>K</Kbd>
+				<Chip pressed icon="ms-icon-info" badge={3}>
+					Action
+				</Chip>
 				<Spinner label="Wait" />
 			</>
 		);

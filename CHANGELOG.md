@@ -6,6 +6,7 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ### Added
 
+- `Chip`: a filter chip, a toggle button driven by `pressed` (`aria-pressed`). Pressed, it shows a checkmark on the `selected-soft` fill with a `selected` border. Optional `icon` and `badge` (part of the accessible name), `size` (`'sm'` by default), `radius` (`tag` family) and `unstyled`, all but the content settable through `UIProvider`. Slots: `chip`, `chip-check`, `chip-icon`, `chip-badge`. It has no group component: wrap related chips in a `<fieldset>` with a `<legend>`.
 - `Notice` takes `as` (`'div'`, the default, `'output'` or `'section'`) to choose the element it renders. `as="output"` is announced like `role="status"` without passing a role; keep it mounted without text and fill it when the message appears. `ref` is now typed as `Ref<HTMLElement>`.
 - `Toaster`: its two announcement regions (`role="status"` and `role="alert"`), and the pair rendered inside an open `Modal`, `ConfirmModal`, `Drawer` or `BottomSheet`, carry `data-ms-slot="toaster-announcer"`.
 

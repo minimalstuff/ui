@@ -11,6 +11,7 @@ import { type CardProps } from '#components/card/card';
 import { type CharacterCountProps } from '#components/character_count/character_count';
 import { type CheckboxProps } from '#components/checkbox/checkbox';
 import { type CheckboxOptionsProps } from '#components/checkbox_options/checkbox_options';
+import { type ChipProps } from '#components/chip/chip';
 import { type ComboboxProps } from '#components/combobox/combobox';
 import { type ContextMenuProps } from '#components/context_menu/context_menu';
 import { type CopyButtonProps } from '#components/copy_button/copy_button';
@@ -161,6 +162,9 @@ describe('UIComponentDefaults', () => {
 		>();
 		expectTypeOf<CheckboxOptionsProps>().toExtend<
 			NonNullable<UIComponentDefaults['CheckboxOptions']>
+		>();
+		expectTypeOf<ChipProps>().toExtend<
+			NonNullable<UIComponentDefaults['Chip']>
 		>();
 		expectTypeOf<ComboboxProps>().toExtend<
 			NonNullable<UIComponentDefaults['Combobox']>

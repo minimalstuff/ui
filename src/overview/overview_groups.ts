@@ -10,6 +10,7 @@ import * as CardStories from '#components/card/card.stories';
 import * as CharacterCountStories from '#components/character_count/character_count.stories';
 import * as CheckboxStories from '#components/checkbox/checkbox.stories';
 import * as CheckboxOptionsStories from '#components/checkbox_options/checkbox_options.stories';
+import * as ChipStories from '#components/chip/chip.stories';
 import * as ComboboxStories from '#components/combobox/combobox.stories';
 import * as ContextMenuStories from '#components/context_menu/context_menu.stories';
 import * as CopyButtonStories from '#components/copy_button/copy_button.stories';
@@ -83,6 +84,7 @@ const AppBar = composeStory(AppBarStories.Default, AppBarStories.default);
 const Avatar = composeStory(AvatarStories.Default, AvatarStories.default);
 const Badge = composeStory(BadgeStories.Default, BadgeStories.default);
 const Card = composeStory(CardStories.Default, CardStories.default);
+const Chip = composeStory(ChipStories.Default, ChipStories.default);
 const Kbd = composeStory(KbdStories.Default, KbdStories.default);
 const Highlight = composeStory(
 	HighlightStories.Default,
@@ -125,6 +127,7 @@ export const OVERVIEW_GROUPS: readonly OverviewGroup[] = [
 			{ name: 'SplitButton', Story: SplitButton },
 			{ name: 'CopyButton', Story: CopyButton },
 			{ name: 'ThemeToggle', Story: ThemeToggle },
+			{ name: 'Chip', Story: Chip },
 		],
 	},
 	{
