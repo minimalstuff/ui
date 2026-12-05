@@ -23,6 +23,7 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ### Changed
 
+- All dependencies are upgraded to their latest versions.
 - `TabBarLink` labels stay on one line and end with an ellipsis instead of wrapping: shorten labels that do not fit their column. Zoom, larger text or user text spacing can truncate them too; the accessible name keeps the whole label.
 - `BottomSheet`: the handle is now a button that closes the sheet on a tap or a click, exposed to screen readers and kept out of the tab order. It is named by `handleLabel`, then `closeLabel`, then the `close` label, so with a `title` two buttons can carry that name: in tests, target the header one by `data-ms-slot="bottom-sheet-close"`, or give the handle its own `handleLabel`. `data-ms-slot="bottom-sheet-handle"` is now a `<button>`.
 - `BottomSheetProps` is now a union type that requires a `title` or an `aria-label`: an interface can no longer extend it (use an intersection), `Omit` or `Pick` over it merges the two cases and no longer type-checks when spread back (apply them to one case, `Extract<BottomSheetProps, { title: NonNullable<React.ReactNode> }>` for a titled sheet), and a `title` that may be `null` or `undefined` has to be narrowed first.
