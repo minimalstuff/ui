@@ -18,8 +18,16 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 - `Tabs` read `--ms-tabs-active-color` (text and icon of the active tab), `--ms-tabs-idle-color` (inactive tabs), `--ms-tabs-indicator-color` (underline of the `line` variant) and `--ms-tabs-min-height` (the larger of it and `--ms-control-min-height` wins). Unset, tabs look as before.
 - `Badge` takes `shape` (`'label'`, the default, or `'count'`): a counter with a fixed height per `size`, a minimum width equal to it, centred semibold tabular digits and pill corners unless `radius` is set.
 - `Badge` reads `--ms-badge-bg`, `--ms-badge-color` and `--ms-badge-border-color`, which win over `color` and `variant`: set them to give a badge a tone of your own. `unstyled` ignores them.
+- `BottomSheet` can be named by `aria-label` instead of `title`: it then has no header row (no heading, close button or full-screen button), your content can draw its own title, and `expandable` is not accepted by the types. A sheet with neither name logs the same development warning as `Modal`.
+- `BottomSheet`: `onClose` receives how the user closed it, `'escape'`, `'backdrop'`, `'close-button'`, `'handle'` or `'drag'` (type `BottomSheetCloseReason`). A callback without a parameter keeps working.
+- `BottomSheet`: `handleLabel` names the handle, to say what closing does when it is not a plain close.
 - `Notice` takes `as` (`'div'`, the default, `'output'` or `'section'`) to choose the element it renders. `as="output"` is announced like `role="status"` without passing a role; keep it mounted without text and fill it when the message appears. `ref` is now typed as `Ref<HTMLElement>`.
 - `Toaster`: its two announcement regions (`role="status"` and `role="alert"`), and the pair rendered inside an open `Modal`, `ConfirmModal`, `Drawer` or `BottomSheet`, carry `data-ms-slot="toaster-announcer"`.
+
+### Changed
+
+- `BottomSheet`: the handle is now a button that closes the sheet on a tap or a click, exposed to screen readers and kept out of the tab order. It is named by `handleLabel`, then `closeLabel`, then the `close` label, so with a `title` two buttons can carry that name: in tests, target the header one by `data-ms-slot="bottom-sheet-close"`, or give the handle its own `handleLabel`. `data-ms-slot="bottom-sheet-handle"` is now a `<button>`.
+- `BottomSheetProps` is now a union type that requires a `title` or an `aria-label`: an interface can no longer extend it (use an intersection), and a `title` that may be `null` or `undefined` has to be narrowed first.
 
 ### Fixed
 

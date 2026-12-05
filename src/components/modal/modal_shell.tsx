@@ -27,6 +27,7 @@ import {
 	DIALOG_CONTENT,
 	DIALOG_CONTENT_TOP_PADDING,
 } from '#components/shared/dialog_styles';
+import { DIALOG_UNNAMED_GUIDANCE } from '#components/shared/dialog_unnamed_guidance';
 import { getMainElement } from '#components/shared/get_main_element';
 import { getRadiusClass, type Radius } from '#components/shared/radius';
 import { THIN_SCROLLBAR_SCOPE } from '#components/shared/surface_tokens';
@@ -34,9 +35,6 @@ import { slotAttribute } from '#components/shared/ui_slot';
 import { useWarnUnnamed } from '#components/shared/use_warn_unnamed';
 import { ToastAnnouncerSlot } from '#components/toast/toast_announcer_slot';
 import { mergeRefs } from '#lib/merge_refs';
-
-const MODAL_UNNAMED_GUIDANCE =
-	'a dialog needs an accessible name. Provide a non-empty `title` or `aria-label` prop.';
 
 export type { ModalSize } from '#components/modal/modal_size';
 
@@ -173,7 +171,7 @@ export function ModalShell({
 	useWarnUnnamed(
 		'Modal',
 		Boolean(title) || Boolean(ariaLabel?.trim()),
-		MODAL_UNNAMED_GUIDANCE
+		DIALOG_UNNAMED_GUIDANCE
 	);
 	const {
 		ref: scrollRegionRef,

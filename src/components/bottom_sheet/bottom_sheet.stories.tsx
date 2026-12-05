@@ -1,9 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { expect, userEvent, within } from 'storybook/test';
 
 import {
 	BottomSheet,
+	type BottomSheetCloseReason,
 	type BottomSheetProps,
 } from '#components/bottom_sheet/bottom_sheet';
 import { Button } from '#components/button/button';
@@ -19,7 +20,10 @@ import {
 	waitForRemoval,
 } from '#storybook/play_helpers';
 
-type BottomSheetTriggerProps = Omit<BottomSheetProps, 'isOpen' | 'onClose'>;
+type BottomSheetTriggerProps = Omit<
+	Extract<BottomSheetProps, { title: NonNullable<ReactNode> }>,
+	'isOpen' | 'onClose'
+>;
 
 const TALL_SHEET_CLASS = '[--ms-sheet-height:76svh]';
 const DRAG_STEP_COUNT = 5;
@@ -372,4 +376,80 @@ export const TouchDragToClose: Story = {
 
 		await waitForRemoval(() => body.queryByRole('dialog'));
 	},
+};
+
+const ACTIONS_LABEL = 'Media actions';
+
+function HeaderlessSheetTrigger() {
+	const [isOpen, setIsOpen] = useState(false);
+	const [closeReason, setCloseReason] = useState<BottomSheetCloseReason>();
+
+	const close = (reason: BottomSheetCloseReason) => {
+		setCloseReason(reason);
+		setIsOpen(false);
+	};
+
+	return (
+		<div className="flex flex-col items-center gap-2">
+			<Button onClick={() => setIsOpen(true)}>Open sheet</Button>
+			<output className="text-sm">
+				{closeReason ? `Closed by: ${closeReason}` : 'Not closed yet'}
+			</output>
+			<BottomSheet
+				isOpen={isOpen}
+				onClose={close}
+				aria-label={ACTIONS_LABEL}
+				handleLabel="Apply and close"
+			>
+				<div className="flex flex-col gap-2 pt-1">
+					<p className="font-semibold">A title the content draws</p>
+					<Button variant="outline" color="neutral">
+						Add to list
+					</Button>
+					<Button variant="outline" color="neutral">
+						Share
+					</Button>
+				</div>
+			</BottomSheet>
+		</div>
+	);
+}
+
+export const WithoutHeader: Story = {
+	render: () => <HeaderlessSheetTrigger />,
+};
+
+export const WithoutHeaderReportsCloseReason: Story = {
+	...WithoutHeader,
+	tags: ['!dev', '!autodocs'],
+	play: async ({ canvasElement, step }) => {
+		const canvas = within(canvasElement);
+		const body = getPortalScope(canvasElement);
+
+		await step('a tap on the handle closes with handle', async () => {
+			const dialog = await openSheet(canvasElement, ACTIONS_LABEL);
+			await expect(within(dialog).queryByRole('heading')).toBeNull();
+			await userEvent.click(
+				within(dialog).getByRole('button', { name: 'Apply and close' })
+			);
+			await waitForRemoval(() => body.queryByRole('dialog'));
+			await expect(canvas.getByRole('status')).toHaveTextContent(
+				'Closed by: handle'
+			);
+		});
+
+		await step('a drag on the handle closes once, with drag', async () => {
+			const dialog = await openSheet(canvasElement, ACTIONS_LABEL);
+			await dragHandleBy(getHandle(dialog), DRAG_DISTANCE_PX);
+			await waitForRemoval(() => body.queryByRole('dialog'));
+			await expect(canvas.getByRole('status')).toHaveTextContent(
+				'Closed by: drag'
+			);
+		});
+	},
+};
+
+export const WithoutHeaderDark: Story = {
+	...WithoutHeader,
+	globals: { theme: 'dark' },
 };

@@ -21,7 +21,12 @@ function GuardedBody({ isAllowed }: Readonly<{ isAllowed: boolean }>) {
 	return <input aria-label="Message" />;
 }
 
-function renderSheet(props: Partial<BottomSheetProps> = {}) {
+type TitledSheetProps = Extract<
+	BottomSheetProps,
+	{ title: NonNullable<React.ReactNode> }
+>;
+
+function renderSheet(props: Partial<TitledSheetProps> = {}) {
 	const onClose = vi.fn<() => void>();
 	const view = render(
 		<BottomSheet isOpen onClose={onClose} title="Details" {...props}>
@@ -39,6 +44,14 @@ function getHandle(): HTMLElement {
 	const handle = getDialog().querySelector<HTMLElement>('[data-sheet-handle]');
 	if (!handle) throw new Error('No handle');
 	return handle;
+}
+
+function getCloseButton(): HTMLElement {
+	const button = getDialog().querySelector<HTMLElement>(
+		'[data-ms-slot="bottom-sheet-close"]'
+	);
+	if (!button) throw new Error('No close button');
+	return button;
 }
 
 function getBody(): HTMLElement {
@@ -101,6 +114,47 @@ beforeEach(() => {
 afterEach(() => {
 	vi.restoreAllMocks();
 	vi.useRealTimers();
+});
+
+describe('BottomSheet handle tap after a drag', () => {
+	const POINTER_CLICK = { detail: 1 };
+
+	test('should close once, with drag, when a click follows a closing drag', () => {
+		const { onClose } = renderSheet();
+		dragHandle(FAR_DRAG_PX);
+		fireEvent.click(getHandle(), POINTER_CLICK);
+		expect(onClose.mock.calls).toEqual([['drag']]);
+	});
+
+	test('should not count the click that follows a short drag as a tap', () => {
+		const { onClose } = renderSheet();
+		dragHandle(SHORT_DRAG_PX);
+		fireEvent.click(getHandle(), POINTER_CLICK);
+		expect(onClose).not.toHaveBeenCalled();
+	});
+
+	test('should not count the click that follows an upward drag as a tap', () => {
+		const { onClose } = renderSheet();
+		dragHandle(-FAR_DRAG_PX);
+		fireEvent.click(getHandle(), POINTER_CLICK);
+		expect(onClose).not.toHaveBeenCalled();
+	});
+
+	test('should close on an assistive technology activation after a drag that sent no click', () => {
+		const { onClose } = renderSheet();
+		dragHandle(SHORT_DRAG_PX);
+		fireEvent.click(getHandle(), { detail: 0 });
+		expect(onClose.mock.calls).toEqual([['handle']]);
+	});
+
+	test('should close with drag when the header is dragged by touch', () => {
+		const { onClose } = renderSheet();
+		dragWithTouch(
+			screen.getByRole('heading', { name: 'Details' }),
+			FAR_DRAG_PX
+		);
+		expect(onClose.mock.calls).toEqual([['drag']]);
+	});
 });
 
 describe('BottomSheet handle drag', () => {
@@ -389,7 +443,7 @@ describe('BottomSheet expandable', () => {
 		const { onClose } = renderSheet({ expandable: true });
 		fireEvent.click(screen.getByRole('button', { name: 'Full screen' }));
 		fireEvent.keyDown(document, { key: 'Escape' });
-		fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+		fireEvent.click(getCloseButton());
 		expect(onClose).toHaveBeenCalledTimes(2);
 	});
 

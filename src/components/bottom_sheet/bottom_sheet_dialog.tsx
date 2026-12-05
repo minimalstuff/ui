@@ -3,6 +3,7 @@ import { useId, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 
 import { type BottomSheetProps } from '#components/bottom_sheet/bottom_sheet';
+import { type BottomSheetCloseReason } from '#components/bottom_sheet/bottom_sheet_close_reason';
 import { BottomSheetExpandButton } from '#components/bottom_sheet/bottom_sheet_expand_button';
 import { BottomSheetHandle } from '#components/bottom_sheet/bottom_sheet_handle';
 import {
@@ -29,10 +30,13 @@ import {
 	DIALOG_BORDER_COLOR,
 	DIALOG_BORDER_TOP_WIDTH,
 	DIALOG_CONTENT,
+	DIALOG_CONTENT_TOP_PADDING,
 } from '#components/shared/dialog_styles';
+import { DIALOG_UNNAMED_GUIDANCE } from '#components/shared/dialog_unnamed_guidance';
 import { getMainElement } from '#components/shared/get_main_element';
 import { THIN_SCROLLBAR_SCOPE } from '#components/shared/surface_tokens';
 import { slotAttribute } from '#components/shared/ui_slot';
+import { useWarnUnnamed } from '#components/shared/use_warn_unnamed';
 import { ToastAnnouncerSlot } from '#components/toast/toast_announcer_slot';
 import { useDisableHotkeysWhileMounted } from '#hooks/use_disable_hotkeys_while_mounted/use_disable_hotkeys_while_mounted';
 import { mergeRefs } from '#lib/merge_refs';
@@ -45,7 +49,7 @@ export type BottomSheetDialogProps = Omit<
 		isEnded: boolean;
 		/** Called once the exit transition has ended after `isEnded` turned `true`. */
 		onExitComplete: () => void;
-		onDismiss: () => void;
+		onDismiss: (reason: BottomSheetCloseReason) => void;
 	};
 
 /** @internal the mounted part of `BottomSheet`: the portalled backdrop and panel, drag, keyboard and expansion handling. */
@@ -54,6 +58,7 @@ export function BottomSheetDialog({
 	onExitComplete,
 	onDismiss: onClose,
 	title,
+	'aria-label': ariaLabel,
 	children,
 	footer,
 	height,
@@ -70,15 +75,21 @@ export function BottomSheetDialog({
 	unstyled = false,
 	dismissible,
 	closeLabel,
+	handleLabel,
 	initialFocusRef,
 	returnFocusRef,
 }: Readonly<BottomSheetDialogProps>) {
 	useDisableHotkeysWhileMounted();
 	const titleId = useId();
-	const { dismiss, registry } = useGuardedDismiss({
+	const { dismiss, registry } = useGuardedDismiss<[BottomSheetCloseReason]>({
 		onDismiss: onClose,
 		isEnded,
 	});
+	useWarnUnnamed(
+		'BottomSheet',
+		Boolean(title) || Boolean(ariaLabel?.trim()),
+		DIALOG_UNNAMED_GUIDANCE
+	);
 	const {
 		rootRef,
 		dialogRef,
@@ -91,7 +102,8 @@ export function BottomSheetDialog({
 	} = useModalDialog({
 		isEnded,
 		onExited: onExitComplete,
-		onDismiss: dismiss,
+		onDismiss: () => dismiss('escape'),
+		onBackdropDismiss: () => dismiss('backdrop'),
 		dismissible,
 		initialFocusRef,
 		returnFocusRef,
@@ -104,11 +116,12 @@ export function BottomSheetDialog({
 	});
 
 	const handleRelease = () => {
-		if (!isExpanded) return dismiss();
+		if (!isExpanded) return dismiss('drag');
 		collapse();
 		return false;
 	};
-	const canExpand = expandable && !isExpanded;
+	const isExpandable = expandable && Boolean(title);
+	const canExpand = isExpandable && !isExpanded;
 	const core = useSheetDragCore({
 		dialogRef,
 		isEnded,
@@ -131,13 +144,18 @@ export function BottomSheetDialog({
 		ref: scrollRegionRef,
 		scrollableProps,
 		focusClassName,
-	} = useKeyboardScrollRegion({ labelledBy: titleId });
+	} = useKeyboardScrollRegion({
+		labelledBy: title ? titleId : undefined,
+		label: ariaLabel,
+	});
 	const mergedContentRef = useMemo(
 		() => mergeRefs(contentRef, scrollRegionRef),
 		[contentRef, scrollRegionRef]
 	);
 
-	const expandButton = expandable && (
+	const hasHandle = dismissible && !isExpanded;
+	const needsContentTopPadding = !title && !hasHandle;
+	const expandButton = isExpandable && (
 		<BottomSheetExpandButton
 			isExpanded={isExpanded}
 			onToggle={toggle}
@@ -176,7 +194,8 @@ export function BottomSheetDialog({
 						ref={dialogRef}
 						role="dialog"
 						aria-modal="true"
-						aria-labelledby={titleId}
+						aria-labelledby={title ? titleId : undefined}
+						aria-label={title ? undefined : ariaLabel}
 						tabIndex={-1}
 						data-bottom-sheet=""
 						data-state={isVisible ? 'open' : 'closed'}
@@ -200,29 +219,40 @@ export function BottomSheetDialog({
 						onClick={(event) => event.stopPropagation()}
 						{...slotAttribute('bottom-sheet-panel')}
 					>
-						{dismissible && !isExpanded && (
-							<BottomSheetHandle core={core} unstyled={unstyled} />
+						{hasHandle && (
+							<BottomSheetHandle
+								core={core}
+								onTap={() => dismiss('handle')}
+								handleLabel={handleLabel}
+								closeLabel={closeLabel}
+								unstyled={unstyled}
+							/>
 						)}
 						<ToastAnnouncerSlot />
-						<ModalHeader
-							titleId={titleId}
-							title={title}
-							onDismiss={dismiss}
-							dismissible={dismissible}
-							closeLabel={closeLabel}
-							unstyled={unstyled}
-							actions={expandButton}
-							slotPrefix="bottom-sheet"
-							actionsSlot="bottom-sheet-actions"
-							className={headerClassName}
-							closeButtonClassName={closeButtonClassName}
-						/>
+						{title && (
+							<ModalHeader
+								titleId={titleId}
+								title={title}
+								onDismiss={() => dismiss('close-button')}
+								dismissible={dismissible}
+								closeLabel={closeLabel}
+								unstyled={unstyled}
+								actions={expandButton}
+								slotPrefix="bottom-sheet"
+								actionsSlot="bottom-sheet-actions"
+								className={headerClassName}
+								closeButtonClassName={closeButtonClassName}
+							/>
+						)}
 						<div
 							ref={mergedContentRef}
 							{...scrollableProps}
 							className={clsx(
 								'ms-flex-1 ms-overflow-y-auto ms-min-h-0 ms-overscroll-y-contain',
 								!unstyled && DIALOG_CONTENT,
+								!unstyled &&
+									needsContentTopPadding &&
+									DIALOG_CONTENT_TOP_PADDING,
 								focusClassName,
 								className
 							)}

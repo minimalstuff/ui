@@ -91,6 +91,7 @@ export {
 } from '#lib/split_into_highlight_segments';
 export {
 	BottomSheet,
+	type BottomSheetCloseReason,
 	type BottomSheetHeight,
 	type BottomSheetDefaults,
 	type BottomSheetProps,

@@ -10,12 +10,18 @@ import {
 	type BottomSheetProps,
 } from '#components/bottom_sheet/bottom_sheet';
 import { ModalFooter } from '#components/modal/modal_footer';
+import { useDismissGuard } from '#components/modal/use_dismiss_guard';
 import {
 	installExitTransition,
 	TEST_EXIT_SETTLE_MS,
 } from '#components/shared/exit_test_style';
 
-function renderSheet(props: Partial<BottomSheetProps> = {}) {
+type TitledSheetProps = Extract<
+	BottomSheetProps,
+	{ title: NonNullable<React.ReactNode> }
+>;
+
+function renderSheet(props: Partial<TitledSheetProps> = {}) {
 	const onClose = vi.fn<() => void>();
 	const view = render(
 		<BottomSheet isOpen onClose={onClose} title="Details" {...props}>
@@ -43,9 +49,17 @@ function getHandle(): HTMLElement | null {
 	return getDialog().querySelector('[data-sheet-handle]');
 }
 
+function getCloseButton(): HTMLElement {
+	const button = getDialog().querySelector<HTMLElement>(
+		'[data-ms-slot="bottom-sheet-close"]'
+	);
+	if (!button) throw new Error('The dialog has no close button');
+	return button;
+}
+
 function rerenderSheet(
 	rerender: (ui: React.ReactElement) => void,
-	props: Partial<BottomSheetProps>
+	props: Partial<TitledSheetProps>
 ) {
 	rerender(
 		<BottomSheet
@@ -104,22 +118,35 @@ describe('BottomSheet', () => {
 });
 
 describe('BottomSheet dismissal', () => {
-	test('should call onClose when the close button is clicked', () => {
+	test('should close with close-button when the close button is clicked', () => {
 		const { onClose } = renderSheet();
-		fireEvent.click(screen.getByRole('button', { name: 'Close' }));
-		expect(onClose).toHaveBeenCalledTimes(1);
+		fireEvent.click(getCloseButton());
+		expect(onClose.mock.calls).toEqual([['close-button']]);
 	});
 
-	test('should call onClose when Escape is pressed', () => {
+	test('should close with escape when Escape is pressed', () => {
 		const { onClose } = renderSheet();
 		pressEscape();
-		expect(onClose).toHaveBeenCalledTimes(1);
+		expect(onClose.mock.calls).toEqual([['escape']]);
 	});
 
-	test('should call onClose when the backdrop is clicked', () => {
+	test('should close with backdrop when the backdrop is clicked', () => {
 		const { onClose } = renderSheet();
 		fireEvent.click(getBackdropWrapper());
-		expect(onClose).toHaveBeenCalledTimes(1);
+		expect(onClose.mock.calls).toEqual([['backdrop']]);
+	});
+
+	test('should close with handle when the handle is activated', () => {
+		const { onClose } = renderSheet();
+		fireEvent.click(getHandle() ?? document.body);
+		expect(onClose.mock.calls).toEqual([['handle']]);
+	});
+
+	test('should not call onClose when the parent closes the sheet', () => {
+		const onClose = vi.fn<() => void>();
+		const { rerender } = renderSheet();
+		rerenderSheet(rerender, { isOpen: false, onClose });
+		expect(onClose).not.toHaveBeenCalled();
 	});
 
 	test('should not call onClose when the panel itself is clicked', () => {
@@ -143,9 +170,104 @@ describe('BottomSheet dismissal', () => {
 		expect(onClose).not.toHaveBeenCalled();
 	});
 
-	test('should keep a decorative handle that is hidden from assistive technology', () => {
+	test('should expose the handle as a button out of the tab order', () => {
+		renderSheet({ handleLabel: 'Apply and close' });
+		const handle = screen.getByRole('button', { name: 'Apply and close' });
+		expect(handle).toBe(getHandle());
+		expect(handle).toHaveAttribute('tabindex', '-1');
+	});
+
+	test('should name the handle by closeLabel without a handleLabel', () => {
+		renderSheet({ closeLabel: 'Dismiss' });
+		expect(getHandle()).toHaveAccessibleName('Dismiss');
+	});
+
+	test('should name the handle by the close label without any prop', () => {
 		renderSheet();
-		expect(getHandle()).toHaveAttribute('aria-hidden', 'true');
+		expect(getHandle()).toHaveAccessibleName('Close');
+	});
+});
+
+describe('BottomSheet dismiss guard', () => {
+	function RefusingBody() {
+		useDismissGuard(() => false);
+		return <p>Body</p>;
+	}
+
+	test('should keep onClose from being called whatever the reason', () => {
+		const { onClose } = renderSheet({ children: <RefusingBody /> });
+		pressEscape();
+		fireEvent.click(getBackdropWrapper());
+		fireEvent.click(getCloseButton());
+		fireEvent.click(getHandle() ?? document.body);
+		expect(onClose).not.toHaveBeenCalled();
+	});
+
+	test('should pass the reason on once an async guard allows the dismissal', async () => {
+		function SlowBody() {
+			useDismissGuard(() => Promise.resolve(true));
+			return <p>Body</p>;
+		}
+		const { onClose } = renderSheet({ children: <SlowBody /> });
+		await act(async () => {
+			fireEvent.click(getBackdropWrapper());
+		});
+		expect(onClose.mock.calls).toEqual([['backdrop']]);
+	});
+});
+
+describe('BottomSheet without a title', () => {
+	function renderUntitledSheet(isDismissible = true) {
+		render(
+			<BottomSheet
+				isOpen
+				onClose={vi.fn<() => void>()}
+				aria-label="More actions"
+				dismissible={isDismissible}
+			>
+				<p>Body</p>
+			</BottomSheet>
+		);
+		return screen.getByRole('dialog', { name: 'More actions' });
+	}
+
+	test('should be named by aria-label and render no header', () => {
+		const dialog = renderUntitledSheet();
+		expect(screen.queryByRole('heading')).not.toBeInTheDocument();
+		expect(
+			dialog.querySelector('[data-ms-slot="bottom-sheet-header"]')
+		).toBeNull();
+		expect(screen.getAllByRole('button', { name: 'Close' })).toHaveLength(1);
+	});
+
+	test('should not give the handle the initial focus', () => {
+		const dialog = renderUntitledSheet();
+		expect(dialog).toHaveFocus();
+	});
+
+	test('should have no axe violations', async () => {
+		renderUntitledSheet();
+		expect(await axe(document.body)).toHaveNoViolations();
+	});
+
+	test('should pad the top of the body when there is no handle either', () => {
+		const dialog = renderUntitledSheet(false);
+		expect(
+			dialog.querySelector('[data-ms-slot="bottom-sheet-content"]')
+		).toHaveClass('ms-dialog-content-untitled');
+	});
+
+	test('should warn when it has neither a title nor an aria-label', () => {
+		const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+		render(
+			<BottomSheet isOpen onClose={vi.fn<() => void>()} aria-label=" ">
+				Body
+			</BottomSheet>
+		);
+		expect(warn).toHaveBeenCalledWith(
+			expect.stringContaining('BottomSheet: a dialog needs an accessible name')
+		);
+		warn.mockRestore();
 	});
 });
 

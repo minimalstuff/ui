@@ -371,10 +371,10 @@ describe('Drawer', () => {
 		expect(isNotPrevented).toBe(true);
 	});
 
-	test('should call onClose when the close button is clicked', () => {
+	test('should call onClose without arguments when the close button is clicked', () => {
 		const { onClose } = renderDrawer();
 		fireEvent.click(screen.getByRole('button', { name: 'Close' }));
-		expect(onClose).toHaveBeenCalledTimes(1);
+		expect(onClose.mock.calls).toEqual([[]]);
 	});
 
 	test('should not call onClose on Escape when not dismissible', () => {

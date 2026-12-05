@@ -27,6 +27,8 @@ export interface UseModalDialogOptions {
 	/** Called once the dialog has finished its exit transition, after `isEnded` turned `true`: the owner unmounts the dialog then. Not called when the dialog reopens first. */
 	onExited: () => void;
 	onDismiss: () => void;
+	/** Called for a backdrop click instead of `onDismiss`, for a dialog that tells it apart from Escape. */
+	onBackdropDismiss?: () => void;
 	dismissible: boolean;
 	/** Wins over the first-tabbable rule for where focus lands on open, once it holds an element. */
 	initialFocusRef?: RefObject<HTMLElement | null>;
@@ -175,6 +177,7 @@ export function useModalDialog({
 	isEnded,
 	onExited,
 	onDismiss,
+	onBackdropDismiss = onDismiss,
 	dismissible,
 	initialFocusRef,
 	initialFocusFallbackScope = 'dialog',
@@ -236,7 +239,7 @@ export function useModalDialog({
 	});
 
 	const handleBackdropClick = () => {
-		if (!isEnded && dismissible) onDismiss();
+		if (!isEnded && dismissible) onBackdropDismiss();
 	};
 
 	const handleBackdropMouseDown = (event: MouseEvent<HTMLElement>) => {

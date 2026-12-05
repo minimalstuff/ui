@@ -131,13 +131,13 @@ export function useSheetDragCore({
 		distance: number
 	) => {
 		const direction = gesture.direction ?? (distance > 0 ? 'down' : 'up');
+		wasDraggedRef.current = true;
 		if (direction === 'up' && !canExpandRef.current) {
 			gestureRef.current = null;
 			return;
 		}
 		gesture.direction = direction;
 		gesture.isDragging = true;
-		wasDraggedRef.current = true;
 		dialog.setAttribute(
 			DRAGGING_ATTRIBUTE,
 			direction === 'up' ? GROWING_VALUE : ''

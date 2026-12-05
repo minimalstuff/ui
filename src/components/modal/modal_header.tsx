@@ -44,13 +44,14 @@ export function ModalHeader({
 	const labels = useLabels();
 	const closeAriaLabel = closeLabel ?? labels.close;
 	const closeSlotName = slotPrefix && getModalSlotName(slotPrefix, 'close');
+	const handleCloseClick = () => onDismiss();
 
 	const closeButton = (
 		<>
 			{dismissible && unstyled && (
 				<IconButtonBase
 					icon="ms-icon-close"
-					onClick={onDismiss}
+					onClick={handleCloseClick}
 					aria-label={closeAriaLabel}
 					className={clsx('ms-min-h-6 ms-min-w-6', closeButtonClassName)}
 					slotName={closeSlotName}
@@ -60,7 +61,7 @@ export function ModalHeader({
 			{dismissible && !unstyled && (
 				<IconButtonBase
 					icon="ms-icon-close"
-					onClick={onDismiss}
+					onClick={handleCloseClick}
 					aria-label={closeAriaLabel}
 					variant="subtle"
 					size="sm"
