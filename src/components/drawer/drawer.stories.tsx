@@ -343,6 +343,48 @@ export const WithModalFooter: Story = {
 	},
 };
 
+function NestedDrawers() {
+	const [openCount, setOpenCount] = useState(0);
+	const closeBoth = () => setOpenCount(0);
+
+	return (
+		<main>
+			<Button onClick={() => setOpenCount(1)}>Open the first drawer</Button>
+			<Drawer title="First" isOpen={openCount > 0} onClose={closeBoth}>
+				<Button onClick={() => setOpenCount(2)}>Open the second drawer</Button>
+				<Drawer title="Second" isOpen={openCount > 1} onClose={closeBoth}>
+					<Button onClick={closeBoth}>Close both</Button>
+				</Drawer>
+			</Drawer>
+		</main>
+	);
+}
+
+export const NestedDrawersClosedTogetherReturnFocus: Story = {
+	tags: ['!dev', '!autodocs'],
+	render: () => <NestedDrawers />,
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const body = getPortalScope(canvasElement);
+		const opener = canvas.getByRole('button', {
+			name: 'Open the first drawer',
+		});
+
+		await userEvent.click(opener);
+		await waitForDialogOpen(await body.findByRole('dialog', { name: 'First' }));
+		await userEvent.click(
+			body.getByRole('button', { name: 'Open the second drawer' })
+		);
+		await waitForDialogOpen(
+			await body.findByRole('dialog', { name: 'Second' })
+		);
+		await userEvent.click(body.getByRole('button', { name: 'Close both' }));
+
+		await waitFor(() => expect(body.queryByRole('dialog')).toBeNull());
+		await expectFocusOn(opener);
+	},
+};
+
 export const NoSlideUnderReducedMotion: Story = {
 	globals: { motion: 'reduced' },
 	tags: ['!dev', '!autodocs'],

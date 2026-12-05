@@ -220,6 +220,58 @@ describe('Modal', () => {
 		expect(trigger).toHaveFocus();
 	});
 
+	test('should leave focus where the app moved it when the call is ended', async () => {
+		render(
+			<>
+				<button type="button">Open</button>
+				<h1 tabIndex={-1}>Update required</h1>
+				<Modal />
+			</>
+		);
+		screen.getByRole('button', { name: 'Open' }).focus();
+		const heading = screen.getByRole('heading', { name: 'Update required' });
+		let result: Promise<void> = Promise.resolve();
+		act(() => {
+			result = Modal.call({ title: 'Hello', children: 'Body' });
+		});
+		await screen.findByText('Hello');
+
+		act(() => {
+			heading.focus();
+			Modal.end();
+		});
+		await result;
+		await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+
+		expect(heading).toHaveFocus();
+	});
+
+	test('should return focus to the opener when stacked dialogs end together', async () => {
+		render(
+			<>
+				<button type="button">Open</button>
+				<Modal />
+			</>
+		);
+		const opener = screen.getByRole('button', { name: 'Open' });
+		opener.focus();
+		act(() => {
+			void Modal.call({ title: 'Settings', children: 'Body' });
+		});
+		await screen.findByText('Settings');
+		act(() => {
+			void Modal.call({ title: 'Discard changes?', children: 'Body' });
+		});
+		await screen.findByText('Discard changes?');
+
+		act(() => {
+			Modal.end();
+		});
+		await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+
+		expect(opener).toHaveFocus();
+	});
+
 	test('should be inert while it exits', async () => {
 		const removeExitTransition = installExitTransition();
 		render(<Modal />);

@@ -17,6 +17,6 @@ function focusIfPossible(element: HTMLElement | null | undefined): boolean {
  */
 export function focusFirstAvailable(
 	candidates: readonly FocusCandidate[]
-): void {
-	candidates.some((getCandidate) => focusIfPossible(getCandidate()));
+): boolean {
+	return candidates.some((getCandidate) => focusIfPossible(getCandidate()));
 }

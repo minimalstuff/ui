@@ -9,13 +9,13 @@ import {
 } from 'react';
 
 import { useBodyScrollLock } from '#components/modal/body_scroll_lock';
-import { focusFirstAvailable } from '#components/modal/focus_first_available';
 import { KEYBOARD_SCROLL_REGION_ATTRIBUTE } from '#components/modal/keyboard_scroll_region_attribute';
 import {
 	dismissTopmostModal,
 	isTopmostModal,
 	registerModal,
 } from '#components/modal/modal_stack';
+import { restoreDialogFocus } from '#components/modal/restore_dialog_focus';
 import { getTabbableElements } from '#components/shared/tabbable';
 import { useWatchExit } from '#components/shared/use_watch_exit';
 
@@ -34,7 +34,7 @@ export interface UseModalDialogOptions {
 	initialFocusFallbackScope?: InitialFocusFallbackScope;
 	/** Where focus goes on close when neither `returnFocusRef` nor the previously focused element can take it. */
 	getFocusFallback?: () => HTMLElement | null;
-	/** Where focus goes on close when it holds a connected element; wins over the element focused when the dialog opened. Read when the dialog closes. */
+	/** Where focus goes on close when it holds a connected element; wins over the element focused when the dialog opened. Read when the dialog closes. Neither applies when focus was already moved elsewhere in the page by then. */
 	returnFocusRef?: RefObject<HTMLElement | null>;
 }
 
@@ -215,11 +215,11 @@ export function useModalDialog({
 	}, [footerSlot, isEnded]);
 
 	const restoreFocus = useEffectEvent(() => {
-		focusFirstAvailable([
-			() => returnFocusRef?.current,
-			() => previouslyFocused,
-			() => getFocusFallback?.(),
-		]);
+		restoreDialogFocus({
+			dialogRoot: rootRef.current,
+			openers: [returnFocusRef?.current, previouslyFocused],
+			getFocusFallback,
+		});
 	});
 
 	useEffect(() => {
