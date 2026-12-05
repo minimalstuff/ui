@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom/vitest';
 
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { createRef } from 'react';
+import { type ComponentPropsWithRef, createRef } from 'react';
 import { describe, expect, test, vi } from 'vitest';
 
 import { Modal } from '#components/modal/modal';
@@ -144,6 +144,23 @@ describe('Popover', () => {
 		});
 
 		expect(notPrevented).toBe(false);
+		await expectClosed();
+		expect(getTrigger()).toHaveFocus();
+	});
+
+	test('should return focus to the button inside a composite trigger on Escape', async () => {
+		function WrappedButton(props: ComponentPropsWithRef<'button'>) {
+			return (
+				<div>
+					<button {...props}>Filters</button>
+				</div>
+			);
+		}
+		renderPopover({ trigger: <WrappedButton /> });
+		await openPopover();
+
+		fireEvent.keyDown(screen.getByRole('radio'), { key: 'Escape' });
+
 		await expectClosed();
 		expect(getTrigger()).toHaveFocus();
 	});

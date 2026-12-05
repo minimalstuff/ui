@@ -108,6 +108,17 @@ interface PopoverBaseProps extends PopoverDefaults {
 /** The panel is a `role="dialog"`: it needs `aria-label` or `aria-labelledby`. */
 export type PopoverProps = PopoverBaseProps & PopoverNameProps;
 
+const FOCUSABLE_TRIGGER_SELECTOR = 'button, [href], [tabindex]';
+
+/** A composite trigger, such as a list item holding a button, keeps its focusable element inside. */
+function findFocusTarget(triggerElement: HTMLElement): HTMLElement {
+	if (triggerElement.matches(FOCUSABLE_TRIGGER_SELECTOR)) return triggerElement;
+	return (
+		triggerElement.querySelector<HTMLElement>(FOCUSABLE_TRIGGER_SELECTOR) ??
+		triggerElement
+	);
+}
+
 /**
  * A non-modal panel anchored to `trigger` that holds free content (radio
  * groups, a segmented control, a disclosure...). Unlike `Menu`, clicking
@@ -201,7 +212,7 @@ export function Popover(popoverProps: Readonly<PopoverProps>) {
 	const focusTrigger = useCallback(() => {
 		const triggerElement = wrapperRef.current?.firstElementChild;
 		if (triggerElement instanceof HTMLElement) {
-			triggerElement.focus({ preventScroll: true });
+			findFocusTarget(triggerElement).focus({ preventScroll: true });
 		}
 	}, []);
 

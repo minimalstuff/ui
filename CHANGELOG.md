@@ -6,7 +6,7 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ### Changed
 
-- `TabBarLink` labels stay on one line and end with an ellipsis instead of wrapping: shorten labels that do not fit their column.
+- `TabBarLink` labels stay on one line and end with an ellipsis instead of wrapping: shorten labels that do not fit their column. Zoom, larger text or user text spacing can truncate them too; the accessible name keeps the whole label.
 
 ### Added
 
@@ -24,6 +24,7 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 ### Fixed
 
 - Icons (`ms-icon-*`) stay visible in forced-colors mode (Windows contrast themes), painted with the system text colour; they were erased with the background.
+- `Popover` gives focus back to its trigger when the trigger component wraps its button in another element.
 - `Modal`, `ConfirmModal`, `Drawer`, `BottomSheet` and `SidePanel` no longer pull focus back on close when your app has already moved it elsewhere on the page (the heading of a screen that replaces the content, for example). They still return it when focus is inside the closing dialog or panel, or on nothing.
 
 ## [6.0.0-next.0] - 2026-12-04
