@@ -35,9 +35,12 @@ export type { TabBarButtonDefaults } from '#components/tab_bar/tab_bar_button_de
 /**
  * An action of a `TabBar` that is not a destination, such as opening a search or
  * a "More" sheet: a list item holding a `button`, drawn like a `TabBarLink`.
- * While the surface it opens is shown, set `aria-expanded="true"` (a
- * disclosure or dialog trigger usually does it for you): the item then looks
- * like the current link. `ref` and every other prop reach the `<button>`.
+ * While the surface it opens is shown, set `aria-expanded="true"`: the item
+ * then looks like the current link. Do not pass it as the `trigger` of `Menu`
+ * or `Popover`, which wrap their trigger in an element that would sit between
+ * the list and its item: open a controlled surface such as `BottomSheet` from
+ * `onClick`, and set `aria-haspopup="dialog"` and `aria-expanded` yourself.
+ * `ref` and every other prop reach the `<button>`.
  */
 export function TabBarButton(tabBarButtonProps: Readonly<TabBarButtonProps>) {
 	const {
