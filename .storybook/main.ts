@@ -15,6 +15,7 @@ function getChannelLinkStories(): string[] {
 const config: StorybookConfig = {
 	stories: [
 		'./theme_reference/theme.mdx',
+		'./theme_generator/theme_generator.mdx',
 		'./changelog.mdx',
 		...getChannelLinkStories(),
 		'../src/**/*.mdx',
@@ -36,6 +37,7 @@ const config: StorybookConfig = {
 			order: [
 				'Overview',
 				'Theme reference',
+				'Theme generator',
 				'Changelog',
 				'Next docs',
 				'Stable docs',

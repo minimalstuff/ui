@@ -12,6 +12,8 @@ import { TOKEN_MANIFEST } from '#theme/token_manifest.ts';
 
 const SHEETS_MODULE_ID = 'virtual:ms-theme-sheets';
 const REFERENCE_MODULE_ID = 'virtual:ms-theme-reference';
+const MANIFEST_MODULE_ID = 'virtual:ms-token-manifest';
+const MANIFEST_SOURCE = '#theme/token_manifest.ts';
 const RESOLVED_PREFIX = '\0';
 
 function exportConstants(constants: Readonly<Record<string, unknown>>): string {
@@ -28,14 +30,20 @@ function exportConstants(constants: Readonly<Record<string, unknown>>): string {
  * - `virtual:ms-theme-reference`: `themeReference`, the contract the Theme
  *   page lists, with the slots read from the committed `token_slots.json`.
  *
- * Neither is part of the library's bundle.
+ * Neither is part of the library's bundle. In the browser the manifest is
+ * served as data too: `#theme/token_manifest.ts` builds the icon tokens
+ * from Node-only file reads, which a page that measures contrast cannot run.
  */
 export function themeSheetsPlugin(rootDirectory: string): Plugin {
 	const themesDirectory = path.resolve(rootDirectory, EXAMPLE_THEMES_DIRECTORY);
 
 	return {
 		name: 'ms-theme-sheets',
+		enforce: 'pre',
 		resolveId(source) {
+			if (source === MANIFEST_SOURCE) {
+				return `${RESOLVED_PREFIX}${MANIFEST_MODULE_ID}`;
+			}
 			if (source !== SHEETS_MODULE_ID && source !== REFERENCE_MODULE_ID) {
 				return undefined;
 			}
@@ -55,6 +63,9 @@ export function themeSheetsPlugin(rootDirectory: string): Plugin {
 				return exportConstants({
 					themeReference: buildThemeReference(TOKEN_MANIFEST, slots),
 				});
+			}
+			if (moduleId === `${RESOLVED_PREFIX}${MANIFEST_MODULE_ID}`) {
+				return exportConstants({ TOKEN_MANIFEST });
 			}
 			return undefined;
 		},
