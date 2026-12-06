@@ -4,6 +4,8 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ## [Unreleased]
 
+## [6.0.0-next.2] - 2026-12-06
+
 ### Changed
 
 - `Badge` with `shape="count"` and `size="sm"` now has 6px of horizontal padding instead of 4px, like the `md` size: a single digit is no longer a circle (about 22px wide for 20px tall), and "12" goes from 22px to 26px wide.
@@ -789,7 +791,8 @@ No user-visible changes.
 - Hooks: `useClientOnly` and the `withClientOnly` HOC run logic or render only on the client, `useIsClient` tells whether the component is mounted on the client, and `useRunAfterAnimation` runs a callback once a CSS animation ends.
 - Utilities and types: `applyTheme` applies the light or dark theme to the document, and the `Theme` type.
 
-[Unreleased]: https://github.com/minimalstuff/ui/compare/6.0.0-next.1...HEAD
+[Unreleased]: https://github.com/minimalstuff/ui/compare/6.0.0-next.2...HEAD
+[6.0.0-next.2]: https://github.com/minimalstuff/ui/compare/6.0.0-next.1...6.0.0-next.2
 [6.0.0-next.1]: https://github.com/minimalstuff/ui/compare/6.0.0-next.0...6.0.0-next.1
 [6.0.0-next.0]: https://github.com/minimalstuff/ui/compare/5.10.0...6.0.0-next.0
 [5.10.0]: https://github.com/minimalstuff/ui/compare/5.9.0...5.10.0
