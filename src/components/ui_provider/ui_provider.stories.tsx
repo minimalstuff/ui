@@ -23,7 +23,7 @@ const FRENCH_LABELS: Partial<UILabels> = {
 	search: 'Rechercher',
 	clear: 'Effacer',
 	required: 'obligatoire',
-	currentTheme: (theme) => `Thème actuel : ${theme}`,
+	switchTheme: (nextTheme) => `Passer au thème ${nextTheme}`,
 };
 
 const FRUIT_OPTIONS = [

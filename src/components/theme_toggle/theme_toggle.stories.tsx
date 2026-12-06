@@ -86,7 +86,7 @@ export const UnstyledToggleKeepsItsAccessibleName: Story = {
 	tags: ['!dev', '!autodocs'],
 	play: async ({ canvas }) => {
 		const button = canvas.getByRole('button');
-		await expect(button).toHaveAccessibleName(/Current theme/);
+		await expect(button).toHaveAccessibleName(/Switch to .* theme/);
 		await expect(button).not.toHaveClass('ms-border');
 	},
 };

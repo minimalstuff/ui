@@ -166,16 +166,18 @@ describe('UIProvider', () => {
 			).toBeInTheDocument();
 		});
 
-		test('should build the theme toggle aria-label from labels.currentTheme when provided', () => {
+		test('should build the theme toggle aria-label from labels.switchTheme when provided', () => {
 			render(
-				<UIProvider labels={{ currentTheme: (theme) => `Thème : ${theme}` }}>
+				<UIProvider
+					labels={{ switchTheme: (nextTheme) => `Vers : ${nextTheme}` }}
+				>
 					<ThemeToggle />
 				</UIProvider>
 			);
 
 			expect(screen.getByRole('button')).toHaveAttribute(
 				'aria-label',
-				'Thème : system'
+				'Vers : light'
 			);
 		});
 	});

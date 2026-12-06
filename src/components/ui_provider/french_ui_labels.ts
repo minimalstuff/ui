@@ -27,7 +27,7 @@ export const FRENCH_UI_LABELS: UILabels = {
 	closeNotification: 'Fermer la notification',
 	charactersRemaining: (remainingCount) =>
 		`${remainingCount} ${remainingCount > 1 ? 'caractères restants' : 'caractère restant'}`,
-	currentTheme: (theme) => `Thème actuel : ${THEME_NAMES[theme]}`,
+	switchTheme: (nextTheme) => `Passer au thème ${THEME_NAMES[nextTheme]}`,
 	overflowCount: (hiddenCount) =>
 		`+${hiddenCount} ${hiddenCount > 1 ? 'autres' : 'autre'}`,
 	selectedCount: (selectedCount) =>

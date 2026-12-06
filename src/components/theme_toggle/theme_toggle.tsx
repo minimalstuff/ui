@@ -53,7 +53,8 @@ export interface ThemeToggleProps extends ThemeToggleDefaults {
 	isTransitionEnabled?: boolean;
 	transitionDuration?: number;
 	transitionEasing?: string;
-	getAriaLabel?: (theme: Theme) => string;
+	/** Accessible name and tooltip text. Receives the theme the button switches to. */
+	getAriaLabel?: (nextTheme: Theme) => string;
 	tooltip?: IconButtonTooltip;
 }
 
@@ -91,8 +92,9 @@ export function ThemeToggle(themeToggleProps: Readonly<ThemeToggleProps>) {
 	const isClient = useIsClient();
 	const buttonRef = useRef<HTMLButtonElement>(null);
 
+	const nextTheme = getNextTheme(theme);
+
 	const toggleTheme = useCallback(async () => {
-		const newTheme = getNextTheme(theme);
 		const element = buttonRef.current;
 
 		const isTransitionActive =
@@ -100,17 +102,17 @@ export function ThemeToggle(themeToggleProps: Readonly<ThemeToggleProps>) {
 
 		if (element && isTransitionActive) {
 			await switchTheme({
-				theme: newTheme,
+				theme: nextTheme,
 				element,
 				transitionDuration,
 				transitionEasing,
 				applyThemeCallback: setTheme,
 			});
 		} else {
-			setTheme(newTheme);
+			setTheme(nextTheme);
 		}
 	}, [
-		theme,
+		nextTheme,
 		isTransitionEnabled,
 		transitionDuration,
 		transitionEasing,
@@ -124,7 +126,7 @@ export function ThemeToggle(themeToggleProps: Readonly<ThemeToggleProps>) {
 		<IconButtonWithTooltip
 			ref={buttonRef}
 			icon={iconClass}
-			aria-label={(getAriaLabel ?? labels.currentTheme)(theme)}
+			aria-label={(getAriaLabel ?? labels.switchTheme)(nextTheme)}
 			size={size}
 			{...styleProps}
 			className={className}

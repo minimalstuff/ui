@@ -29,7 +29,7 @@ describe('FRENCH_UI_LABELS', () => {
 		expect(FRENCH_UI_LABELS.charactersRemaining(5)).toBe(
 			'5 caractères restants'
 		);
-		expect(FRENCH_UI_LABELS.currentTheme('dark')).toBe('Thème actuel : sombre');
+		expect(FRENCH_UI_LABELS.switchTheme('dark')).toBe('Passer au thème sombre');
 		expect(FRENCH_UI_LABELS.selectedCount(2)).toBe('2 sélectionnés');
 		expect(FRENCH_UI_LABELS.overflowCount(3)).toBe('+3 autres');
 		expect(FRENCH_UI_LABELS.overflowCount(1)).toBe('+1 autre');

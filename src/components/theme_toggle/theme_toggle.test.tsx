@@ -53,11 +53,11 @@ describe('ThemeToggle', () => {
 		localStorage.clear();
 	});
 
-	test('exposes the current theme via aria-label', () => {
+	test('should name the action to the next theme via aria-label', () => {
 		render(<ThemeToggle />);
 		expect(screen.getByRole('button')).toHaveAttribute(
 			'aria-label',
-			'Current theme: system'
+			'Switch to light theme'
 		);
 	});
 
@@ -69,15 +69,15 @@ describe('ThemeToggle', () => {
 		});
 
 		expect(screen.getByRole('tooltip')).toHaveTextContent(
-			'Current theme: system'
+			'Switch to light theme'
 		);
 	});
 
 	test('accepts a custom aria-label', () => {
-		render(<ThemeToggle getAriaLabel={(theme) => `Theme: ${theme}`} />);
+		render(<ThemeToggle getAriaLabel={(nextTheme) => `Next: ${nextTheme}`} />);
 		expect(screen.getByRole('button')).toHaveAttribute(
 			'aria-label',
-			'Theme: system'
+			'Next: light'
 		);
 	});
 
@@ -106,7 +106,7 @@ describe('ThemeToggle', () => {
 	test('should keep its accessible name and drop visual classes when unstyled', () => {
 		render(<ThemeToggle unstyled />);
 		const button = screen.getByRole('button', {
-			name: 'Current theme: system',
+			name: 'Switch to light theme',
 		});
 		expect(button).not.toHaveClass('ms-border', 'ms-p-2', 'ms-rounded-md');
 		expect(button.querySelector('.ms-text-primary-ink')).toBeNull();

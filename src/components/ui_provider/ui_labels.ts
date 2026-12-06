@@ -44,8 +44,8 @@ export interface UILabels {
 	closeNotification?: string;
 	/** Screen-reader announcement of `CharacterCount` near and at the limit. */
 	charactersRemaining: (remainingCount: number) => string;
-	/** Accessible name of `ThemeToggle` for the current theme. */
-	currentTheme: (theme: Theme) => string;
+	/** Accessible name of `ThemeToggle`: the action of the button, which switches to the next theme. */
+	switchTheme: (nextTheme: Theme) => string;
 	/** `MultiCombobox` badge summarising the values that do not fit. */
 	overflowCount: (hiddenCount: number) => string;
 	/** `MultiCombobox` summary of the number of selected values. */
@@ -80,7 +80,7 @@ export const DEFAULT_LABELS: UILabels = {
 	closeNotification: DEFAULT_CLOSE_NOTIFICATION_LABEL,
 	charactersRemaining: (remainingCount) =>
 		`${remainingCount} ${remainingCount === 1 ? 'character' : 'characters'} remaining`,
-	currentTheme: (theme) => `Current theme: ${theme}`,
+	switchTheme: (nextTheme) => `Switch to ${nextTheme} theme`,
 	overflowCount: (hiddenCount) => `+${hiddenCount} more`,
 	selectedCount: (selectedCount) => `${selectedCount} selected`,
 	maxSelectedHint: (maxSelectedValues) =>
