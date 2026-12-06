@@ -8,7 +8,7 @@ React 19 component library published to npm, styled with UnoCSS (`presetWind4`, 
 - `pnpm test` runs unit tests in happy-dom (`vitest.ci.config.ts`); one file or folder: `pnpm test src/components/<name>`.
 - `pnpm test:stories` runs every story in Playwright Chromium; needs `pnpm exec playwright install chromium` once.
 - Run `pnpm build` whenever props reference another component's types: only the build runs `scripts/verify_bundled_types.ts`.
-- `pnpm style:check` checks every story against the built stylesheet and takes 30 to 50 minutes (CI shards it); `pnpm verify` runs only `pnpm style:check:fast`. Run the full one after changing component styles or tokens.
+- The full `pnpm style:check` takes 30 to 50 minutes on bmax (4 cores) and 7 minutes on CI (8 shards): never run it locally. After changing component styles or tokens, push the branch and run the `Style check` workflow on it (`gh workflow run style_check.yml --ref <branch>`, `gh run watch`); `pnpm verify` runs only `pnpm style:check:fast`. One story file locally: `pnpm style:check -- <story path>`.
 - `pnpm test:derive` runs the `derive.css` checks in Chromium and WebKit; `pnpm verify` runs the Chromium half.
 
 ## Conventions
