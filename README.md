@@ -36,6 +36,19 @@ export function App() {
 
 The `@minimalstuff/ui/style.css` import is required for styles and icons to render. Load it before your app's own stylesheet, so your classes and tokens win over the library's (see [Theme](#theme)).
 
+### Use it with Tailwind v4
+
+`style.css` ships its reset (`margin: 0; padding: 0` on every element) outside any CSS layer. Tailwind v4 puts its utilities in `@layer utilities`, and unlayered styles beat layered ones: with a plain import, `mt-8` computes to `0px`. Put the library in its own layer, declared between `base` and `components`, and drop the JavaScript imports of its stylesheets:
+
+```css
+@layer theme, base, minimalstuff, components, utilities;
+@import 'tailwindcss';
+@import '@minimalstuff/ui/style.css' layer(minimalstuff);
+@import '@minimalstuff/ui/derive.css' layer(minimalstuff);
+```
+
+Your utilities then beat the library's styles, and the library's reset still comes after Tailwind's preflight: set the page font on `body`, not `html`. The same applies to UnoCSS with `outputToCssLayers`; with its default (`false`), the load order above is enough. See [Load order](docs/theming.md#load-order).
+
 ### Mount the providers
 
 `Modal` and `ConfirmModal` are opened with `Modal.call(...)` and `ConfirmModal.call(...)`, and render where `<ModalProvider />` is mounted. `UIProvider` overrides the default English labels (close, confirm, no results…) for every component below it; mount `ModalProvider` inside it so modals receive the labels too.

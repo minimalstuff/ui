@@ -38,6 +38,23 @@ import './app.css';
 - Do not name your own classes or variables `ms-*` or `--ms-*`: the library may add some in any release. The logical margin utilities of UnoCSS and Tailwind (`ms-2`, `ms-auto`) are fine, the library never defines them.
 - A bundler that puts your stylesheet before the library's brings back the v5 problem: your classes lose to the library's.
 
+### With Tailwind v4 or UnoCSS layers
+
+Tailwind v4 (and UnoCSS with `outputToCssLayers`) emit utilities in a native CSS layer. `style.css` has none, and its reset (`margin: 0; padding: 0`) is unlayered, so it beats `p-4` or `mt-8` whatever the import order. Import the library into a layer of its own, declared before `components` and `utilities`, and remove the JavaScript imports of `style.css` and `derive.css`:
+
+```css
+@layer theme, base, minimalstuff, components, utilities;
+@import 'tailwindcss';
+@import '@minimalstuff/ui/style.css' layer(minimalstuff);
+@import '@minimalstuff/ui/derive.css' layer(minimalstuff);
+@import './app.css';
+```
+
+- Checked with a Tailwind v4 build in Chromium: without the layer `mt-8` computes to `0px`, with it `32px`. The `@property` and `@supports` blocks of `style.css` keep working inside the layer.
+- The reset comes after Tailwind's preflight (`base`), so it wins over it: set the page font on `body`.
+- Tokens are declared under `:where()`, so your theme in `app.css` still wins, layered or not.
+- UnoCSS without `outputToCssLayers` (the default) emits unlayered CSS: the load order above is enough.
+
 ## The base colours
 
 A theme provides 24 base colours, each in a light and a dark source. A base you leave out keeps its stock value. The colours derived from the bases (states, tints, text colours) are computed by [`derive.css`](#derivecss) or set by hand.
