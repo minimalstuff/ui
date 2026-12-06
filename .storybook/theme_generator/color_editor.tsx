@@ -37,9 +37,19 @@ export function ColorEditor({
 	const [isInvalid, setIsInvalid] = useState(false);
 	const [text, setText] = useState(value);
 	const textReference = useRef<HTMLInputElement>(null);
+	const popoverReference = useRef<HTMLFieldSetElement>(null);
 	const problemId = useId();
 
 	useEffect(() => {
+		const handleKeyDown = (event: KeyboardEvent) => {
+			if (event.key === 'Escape') onClose();
+		};
+		document.addEventListener('keydown', handleKeyDown);
+		return () => document.removeEventListener('keydown', handleKeyDown);
+	}, [onClose]);
+
+	useEffect(() => {
+		popoverReference.current?.showPopover();
 		textReference.current?.focus();
 	}, []);
 
@@ -62,7 +72,12 @@ export function ColorEditor({
 	};
 
 	return (
-		<fieldset className="theme-gen-editor" aria-label={title}>
+		<fieldset
+			ref={popoverReference}
+			popover="manual"
+			className="theme-gen-editor theme-gen-popover"
+			aria-label={title}
+		>
 			<strong>{title}</strong>
 			<div className="theme-gen-editor-row">
 				<input

@@ -175,13 +175,15 @@
 	margin-top: 10px;
 }
 
-.theme-gen-heading {
+.theme-gen .theme-gen-heading {
 	display: flex;
 	justify-content: space-between;
 	align-items: baseline;
 	margin: 18px 0 8px;
 	font-size: 13px;
 	font-weight: 650;
+	line-height: 1.3;
+	letter-spacing: 0;
 }
 
 .theme-gen-heading small {
@@ -238,10 +240,10 @@
 .theme-gen-swatch[data-changed='true']::after {
 	content: '';
 	position: absolute;
-	top: -3px;
-	right: -3px;
-	width: 8px;
-	height: 8px;
+	top: 4px;
+	right: 4px;
+	width: 7px;
+	height: 7px;
 	border-radius: 50%;
 	background: var(--tg-ink);
 	box-shadow: 0 0 0 2px var(--tg-bg);
@@ -281,6 +283,35 @@
 	border: 1px solid var(--tg-line);
 	border-radius: 12px;
 	background: var(--tg-raised);
+}
+
+.theme-gen-popover {
+	position: fixed;
+	inset: auto;
+	margin: 0;
+	width: 300px;
+	box-sizing: border-box;
+	position-anchor: --theme-gen-anchor;
+	bottom: calc(anchor(top) + 10px);
+	left: anchor(left);
+	position-try-fallbacks:
+		flip-block,
+		flip-inline,
+		flip-block flip-inline;
+	background: var(--tg-bg);
+	color: var(--tg-ink);
+	box-shadow: 0 12px 32px rgb(0 0 0 / 0.28);
+	font:
+		13px/1.45 system-ui,
+		sans-serif;
+}
+
+.theme-gen-popover:not(:popover-open) {
+	display: none;
+}
+
+.theme-gen-swatch[aria-expanded='true'] {
+	anchor-name: --theme-gen-anchor;
 }
 
 .theme-gen-editor-row {
