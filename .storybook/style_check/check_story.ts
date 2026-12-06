@@ -9,6 +9,7 @@ import {
 } from '#storybook/style_check/check_conditions.ts';
 import { clearCondition } from '#storybook/style_check/clear_condition.ts';
 import { readDeclaredConditions } from '#storybook/style_check/declared_conditions.ts';
+import { findVanishedHeldElements } from '#storybook/style_check/held_exit_selectors.ts';
 import { measureCondition } from '#storybook/style_check/measure_condition.ts';
 import { waitForStableDocument } from '#storybook/style_check/wait_for_stable_document.ts';
 import { waitForQuietDocument } from '#storybook/style_snapshot/wait_for_quiet_document.ts';
@@ -101,10 +102,13 @@ export async function checkStory(
 		}
 	}
 	return {
-		failures: Array.from(
-			labelsByFailure,
-			([failure, labels]) => `${failure} [${labels.join(', ')}]`
-		).sort(),
+		failures: [
+			...findVanishedHeldElements(),
+			...Array.from(
+				labelsByFailure,
+				([failure, labels]) => `${failure} [${labels.join(', ')}]`
+			).sort(),
+		],
 		report: {
 			usedRules: await commands.takeRuleUsage(),
 			tokenReads: Array.from(tokenReads.values()),
