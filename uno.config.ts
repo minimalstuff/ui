@@ -7,6 +7,7 @@ import { buildUnRegistrations } from '#theme/build_un_registrations.ts';
 import { EFFECT_RULES } from '#theme/effect_rules.ts';
 import { HOOK_RULES } from '#theme/hook_rules.ts';
 import { ICON_LAYER, ICON_RULES } from '#theme/icon_rules.ts';
+import { ICON_SIZE_RULES } from '#theme/icon_size_rules.ts';
 import { isolatePresetRules } from '#theme/isolate_preset_rules.ts';
 import { LIBRARY_ANIMATION } from '#theme/library_animation.ts';
 import { LIBRARY_COLORS } from '#theme/library_colors.ts';
@@ -55,6 +56,7 @@ export default defineConfig<Theme>({
 		...EFFECT_RULES,
 		...MOTION_RULES,
 		...ICON_RULES,
+		...ICON_SIZE_RULES,
 		...HOOK_RULES,
 	],
 	layers: { [ICON_LAYER]: -30 },

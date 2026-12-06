@@ -27,10 +27,10 @@ const SIZE_CLASSES: Record<ControlSize, string> = {
 };
 
 const ICON_SIZE_CLASSES: Record<ControlSize, string> = {
-	xs: 'ms-w-4 ms-h-4',
-	sm: 'ms-w-4 ms-h-4',
-	md: 'ms-w-5 ms-h-5',
-	lg: 'ms-w-6 ms-h-6',
+	xs: 'ms-icon-size-4',
+	sm: 'ms-icon-size-4',
+	md: 'ms-icon-size-5',
+	lg: 'ms-icon-size-6',
 };
 
 export type IconButtonBaseProps = ComponentPropsWithRef<'button'> & {

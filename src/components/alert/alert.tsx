@@ -116,7 +116,7 @@ export function Alert(alertProps: Readonly<AlertProps>) {
 				>
 					<span
 						aria-hidden="true"
-						className={clsx('ms-h-5 ms-w-5 ms-shrink-0', iconClass)}
+						className={clsx('ms-icon-size-5 ms-shrink-0', iconClass)}
 						{...slotAttribute('alert-icon')}
 					/>
 				</IconColorSlot>

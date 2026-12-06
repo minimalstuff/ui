@@ -23,7 +23,7 @@ export const MenuItemContent = ({
 				slot="menu-item-icon-color"
 			>
 				<span
-					className={clsx(icon, 'ms-h-4 ms-w-4 ms-flex-shrink-0')}
+					className={clsx(icon, 'ms-icon-size-4 ms-flex-shrink-0')}
 					aria-hidden="true"
 					{...slotAttribute('menu-item-icon')}
 				/>

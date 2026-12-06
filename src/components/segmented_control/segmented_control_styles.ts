@@ -13,10 +13,10 @@ const SIZE_CLASSES: Record<ControlSize, string> = {
 };
 
 export const SEGMENTED_ICON_SIZE_CLASSES: Record<ControlSize, string> = {
-	xs: 'ms-h-3.5 ms-w-3.5',
-	sm: 'ms-h-4 ms-w-4',
-	md: 'ms-h-4 ms-w-4',
-	lg: 'ms-h-5 ms-w-5',
+	xs: 'ms-icon-size-3.5',
+	sm: 'ms-icon-size-4',
+	md: 'ms-icon-size-4',
+	lg: 'ms-icon-size-5',
 };
 
 const OPTION_FOCUS_OUTLINE =

@@ -46,7 +46,7 @@ export function NavItemContent({
 				{...slotAttribute(variant.pillSlot)}
 			>
 				<span
-					className={clsx(icon, 'ms-h-6 ms-w-6')}
+					className={clsx(icon, 'ms-icon-size-6')}
 					aria-hidden="true"
 					{...slotAttribute(variant.iconSlot)}
 				/>

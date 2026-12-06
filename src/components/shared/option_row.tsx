@@ -89,7 +89,7 @@ export function OptionRow({
 							slot={`${slotPrefix}-option-icon-color`}
 						>
 							<span
-								className={clsx(item.icon, 'ms-h-4 ms-w-4 ms-shrink-0')}
+								className={clsx(item.icon, 'ms-icon-size-4 ms-shrink-0')}
 								aria-hidden
 								{...slotAttribute(`${slotPrefix}-option-icon`)}
 							/>

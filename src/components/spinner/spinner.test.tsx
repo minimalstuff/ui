@@ -71,8 +71,7 @@ describe('Spinner', () => {
 	test('should size the icon from the size prop', () => {
 		const { container } = render(<Spinner size="lg" />);
 		expect(container.querySelector('.ms-icon-loading')).toHaveClass(
-			'ms-w-6',
-			'ms-h-6'
+			'ms-icon-size-6'
 		);
 	});
 
@@ -85,7 +84,7 @@ describe('Spinner', () => {
 		expect(status).not.toHaveClass('ms-inline-flex');
 		const animatedIcon = container.querySelector('.ms-icon-loading-dots');
 		expect(animatedIcon).toHaveClass('icon-mine', 'ms-spinner-animated');
-		expect(animatedIcon).not.toHaveClass('ms-w-5');
+		expect(animatedIcon).not.toHaveClass('ms-icon-size-5');
 	});
 
 	test('should merge className onto the root', () => {
