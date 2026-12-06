@@ -208,11 +208,21 @@ export const SameIdAnnouncedAgain: Story = {
 			expect(getAnnouncer('status')).toHaveTextContent('Synced')
 		);
 
+		const status = getAnnouncer('status');
+		const announcedContents: string[] = [];
+		const announcerObserver = new MutationObserver(() => {
+			announcedContents.push(status.textContent ?? '');
+		});
+		announcerObserver.observe(status, {
+			childList: true,
+			characterData: true,
+			subtree: true,
+		});
+
 		await clickButton(canvasElement, 'Same id');
-		await waitFor(() => expect(getAnnouncer('status')).toBeEmptyDOMElement());
-		await waitFor(() =>
-			expect(getAnnouncer('status')).toHaveTextContent('Synced')
-		);
+		await waitFor(() => expect(announcedContents).toEqual(['', 'Synced']));
+		announcerObserver.disconnect();
+
 		await expect(getToasts(canvasElement)).toHaveLength(1);
 	},
 };
