@@ -18,6 +18,8 @@ const MOTION_CONSTANT =
 	/^(?:-?(?:100|50)%|0|1|-?1|none|linear|infinite|initial|inherit|-?\d+deg)$/;
 const TOAST_TIMER_ANIMATION = /^1s linear ms-[a-z-]+$/;
 const SPACING_STEP = /calc\(var\(--ms-spacing\)\s*\*\s*-?[\d.]+\)/g;
+/** A font size on the spacing scale: `ms-icon-size-*` makes the `1em` of an app's icon class that length. */
+const SINGLE_SPACING_STEP = /^calc\(var\(--ms-spacing\)\s*\*\s*[\d.]+\)$/;
 const KEYFRAMES_NAME = /\bms-[a-z-]+\b/g;
 const EASING_KEYWORD = /\blinear\b/g;
 const BARE_ZERO = /(?<![\w.])0(?![\w.])/g;
@@ -123,7 +125,10 @@ export function isStyleValueAllowed(
 		case 'border-width':
 			return isWidthExpression(value, STRUCTURAL_CONSTANT);
 		case 'typography':
-			return isTokenOrConstant(value, STRUCTURAL_CONSTANT);
+			return (
+				isTokenOrConstant(value, STRUCTURAL_CONSTANT) ||
+				SINGLE_SPACING_STEP.test(value.trim())
+			);
 		case 'effect':
 			return isTokenOrConstant(value, EFFECT_CONSTANT);
 		case 'shadow':

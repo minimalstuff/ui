@@ -211,6 +211,16 @@ test('should allow dimensions from steps and structural constants, and refuse a 
 	expect(isStyleValueAllowed('dimension', '22.5rem')).toBe(false);
 });
 
+test('should allow a font size on the spacing scale, and refuse a free one', () => {
+	expect(isStyleValueAllowed('typography', 'calc(var(--ms-spacing) * 4)')).toBe(
+		true
+	);
+	expect(isStyleValueAllowed('typography', '14px')).toBe(false);
+	expect(
+		isStyleValueAllowed('typography', 'calc(var(--ms-spacing) * 4 + 2px)')
+	).toBe(false);
+});
+
 test('should take any value for a structural property', () => {
 	expect(isStyleValueAllowed('structure', 'flex')).toBe(true);
 });
