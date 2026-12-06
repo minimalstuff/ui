@@ -11,10 +11,10 @@
 	--tg-bad-bg: #fef3f2;
 	display: grid;
 	grid-template-rows: auto minmax(0, 1fr);
-	height: calc(100vh - 160px);
+	height: 100vh;
 	min-height: 640px;
-	border: 1px solid var(--tg-line);
-	border-radius: 12px;
+	border: 0;
+	border-radius: 0;
 	overflow: hidden;
 	background: var(--tg-bg);
 	color: var(--tg-ink);
@@ -52,7 +52,7 @@
 }
 
 .sbdocs-wrapper:has(.theme-gen) {
-	padding: 24px;
+	padding: 0;
 }
 
 .theme-gen-top {
