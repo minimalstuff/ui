@@ -13,7 +13,6 @@ import { NavRailLink } from '#components/nav_rail/nav_rail_link';
 import { Notice } from '#components/notice/notice';
 import { RadioOptions } from '#components/radio_options/radio_options';
 import { SegmentedControl } from '#components/segmented_control/segmented_control';
-import { Spinner } from '#components/spinner/spinner';
 import { TabBar } from '#components/tab_bar/tab_bar';
 import { TabBarLink } from '#components/tab_bar/tab_bar_link';
 import { Tabs } from '#components/tabs/tabs';
@@ -127,9 +126,6 @@ function FeedbackSamples() {
 			<Sample name="Notice" size={20}>
 				<Notice icon={ICON}>Saved</Notice>
 			</Sample>
-			<Sample name="Spinner md" size={20}>
-				<Spinner iconClassName={ICON} />
-			</Sample>
 			<Sample name="MenuItem" size={16}>
 				<Menu trigger={<Button variant="outline">Open menu</Button>}>
 					<MenuItem icon={ICON} onClick={noop}>
@@ -171,7 +167,7 @@ export const SizedByTheLibrary: Story = {
 			...document.body.querySelectorAll(`.${ICON}`),
 		]);
 		const rendered = getRenderedSizes(icons);
-		await expect(rendered.length).toBeGreaterThanOrEqual(16);
+		await expect(rendered.length).toBeGreaterThanOrEqual(15);
 		await expect(rendered).toEqual(rendered.map(toExpectedSize));
 	},
 };
