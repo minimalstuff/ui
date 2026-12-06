@@ -23,7 +23,7 @@ export const NEUTRAL_RECIPES = {
 			chroma: { scale: 1.667, maximum: 0.01 },
 		}),
 		dark: relativeRecipe({
-			lightness: { offset: 0.105 },
+			lightness: { offset: 0.095 },
 			chroma: { scale: 0.9 },
 		}),
 	},

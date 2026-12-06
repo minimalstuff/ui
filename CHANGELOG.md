@@ -31,6 +31,7 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ### Fixed
 
+- The default dark theme meets the 4.5:1 text contrast on two pairs that fell short: `on-selected` on `selected` (3.76, now about 5.3: checked Checkbox and Radio, active Switch) and `on-neutral` on `neutral-hover` (4.39: hover of the solid neutral fill). The dark `selected` default is now the same blue as in light mode, and its derived `item-active` keeps its look with the default theme. In dark mode, the derived `neutral-hover` and `item-active` are computed a little differently, so a theme that sets its own `neutral` or `selected` sees these two colours shift slightly.
 - Icons you pass by class take the size the component gives them when your icon generator sizes them in `em` (UnoCSS `preset-icons`) and its stylesheet loads after `style.css`: `TabBar` and `NavRail` items 24px instead of 12px, and larger icons in `Button`, `IconButton`, `Tabs`, `Chip`, `SegmentedControl`, `MenuItem`, `Alert`, `Notice` and `Spinner` (`iconClassName`). Remove any size you added to make up for it.
 - Icons (`ms-icon-*`) stay visible in forced-colors mode (Windows contrast themes), painted with the system text colour; they were erased with the background.
 - `Popover` gives focus back to its trigger when the trigger component wraps its button in another element.

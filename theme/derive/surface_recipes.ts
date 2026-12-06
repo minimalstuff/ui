@@ -162,7 +162,7 @@ export const SURFACE_RECIPES: Readonly<
 		recipes: {
 			light: mixRecipe(7.5, 'surface', BLUE_LIGHT_TINT),
 			dark: relativeRecipe({
-				lightness: { offset: -0.244 },
+				lightness: { offset: -0.167 },
 				chroma: { scale: 0.682 },
 				alpha: 0.4,
 			}),
