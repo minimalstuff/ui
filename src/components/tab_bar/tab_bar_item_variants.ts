@@ -17,6 +17,7 @@ export const TAB_BAR_LINK_VARIANT: NavItemVariant = {
 	pillSlot: 'tab-bar-link-pill',
 	iconSlot: 'tab-bar-link-icon',
 	badgeSlot: 'tab-bar-item-badge',
+	labelSlot: 'tab-bar-item-label',
 	activeItemClasses: ACTIVE_ITEM_CLASSES,
 	activePillClasses: ACTIVE_PILL_CLASSES,
 };
@@ -26,6 +27,7 @@ export const TAB_BAR_BUTTON_VARIANT: NavItemVariant = {
 	pillSlot: 'tab-bar-button-pill',
 	iconSlot: 'tab-bar-button-icon',
 	badgeSlot: 'tab-bar-item-badge',
+	labelSlot: 'tab-bar-item-label',
 	activeItemClasses: ACTIVE_ITEM_CLASSES,
 	activePillClasses: ACTIVE_PILL_CLASSES,
 };

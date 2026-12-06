@@ -33,7 +33,12 @@ export function NavItemContent({
 
 	return (
 		<>
-			<span className={NAV_ITEM_LABEL_CLASSES}>{children}</span>{' '}
+			<span
+				className={NAV_ITEM_LABEL_CLASSES}
+				{...slotAttribute(variant.labelSlot)}
+			>
+				{children}
+			</span>{' '}
 			<span
 				className={clsx(
 					NAV_ITEM_PILL_LAYOUT_CLASSES,

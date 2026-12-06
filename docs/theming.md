@@ -251,6 +251,16 @@ Every styled element carries `data-ms-slot`, so CSS can target it:
 
 - A slot selector has the specificity of a class, so it wins over the library by the load order of your stylesheet. It loses to the library's state rules (hover, pressed): override the state token instead.
 - The root of a component is named after it (`button`, `modal`), a part is `<component>-<part>` (`modal-panel`, `tabs-list`, `input-field`). An element that is a part of a parent carries the part name (`modal-close`, not `icon-button`).
+- A label that ends with an ellipsis can wrap instead, for example in `TabBar` and `NavRail` items:
+
+  ```css
+  [data-ms-slot='tab-bar-item-label'] {
+  	white-space: normal;
+  	text-overflow: clip;
+  	overflow-wrap: anywhere;
+  }
+  ```
+
 - The attribute stays when the component is `unstyled`. Slot names are public API: renaming one is a breaking change.
 - The main parts of each component also have a class prop (`panelClassName`, `headerClassName`, `footerClassName`...), which UIProvider can set.
 

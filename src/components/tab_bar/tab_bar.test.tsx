@@ -226,6 +226,24 @@ describe('TabBarButton', () => {
 		).toHaveTextContent('0');
 	});
 
+	test('should mark the label of a link and a button with the item label slot', () => {
+		const { container } = render(
+			<TabBar aria-label="Main">
+				<TabBarLink href="/" icon="i-mdi-home">
+					Home
+				</TabBarLink>
+				<TabBarButton icon="i-mdi-dots-horizontal">More</TabBarButton>
+			</TabBar>
+		);
+		const labels = container.querySelectorAll(
+			'[data-ms-slot="tab-bar-item-label"]'
+		);
+		expect([...labels].map((label) => label.textContent)).toEqual([
+			'Home',
+			'More',
+		]);
+	});
+
 	test('should have no accessibility violations', async () => {
 		const { container } = render(
 			<TabBar aria-label="Main">

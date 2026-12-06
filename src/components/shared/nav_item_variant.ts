@@ -6,6 +6,7 @@ export type NavItemVariant = {
 	pillSlot: UISlotName;
 	iconSlot: UISlotName;
 	badgeSlot: UISlotName;
+	labelSlot: UISlotName;
 	activeItemClasses: string;
 	activePillClasses: string;
 };

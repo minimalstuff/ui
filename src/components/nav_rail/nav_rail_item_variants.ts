@@ -17,6 +17,7 @@ export const NAV_RAIL_LINK_VARIANT: NavItemVariant = {
 	pillSlot: 'nav-rail-link-pill',
 	iconSlot: 'nav-rail-link-icon',
 	badgeSlot: 'nav-rail-item-badge',
+	labelSlot: 'nav-rail-item-label',
 	activeItemClasses: ACTIVE_ITEM_CLASSES,
 	activePillClasses: ACTIVE_PILL_CLASSES,
 };
@@ -26,6 +27,7 @@ export const NAV_RAIL_BUTTON_VARIANT: NavItemVariant = {
 	pillSlot: 'nav-rail-button-pill',
 	iconSlot: 'nav-rail-button-icon',
 	badgeSlot: 'nav-rail-item-badge',
+	labelSlot: 'nav-rail-item-label',
 	activeItemClasses: ACTIVE_ITEM_CLASSES,
 	activePillClasses: ACTIVE_PILL_CLASSES,
 };
