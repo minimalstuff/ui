@@ -11,8 +11,8 @@
 	--tg-bad-bg: #fef3f2;
 	display: grid;
 	grid-template-rows: auto minmax(0, 1fr);
-	height: 85vh;
-	min-height: 560px;
+	height: calc(100vh - 160px);
+	min-height: 640px;
 	border: 1px solid var(--tg-line);
 	border-radius: 12px;
 	overflow: hidden;
@@ -45,6 +45,14 @@
 	margin: 0;
 	border: 0;
 	padding: 0;
+}
+
+.sbdocs-content:has(.theme-gen) {
+	max-width: none;
+}
+
+.sbdocs-wrapper:has(.theme-gen) {
+	padding: 24px;
 }
 
 .theme-gen-top {
@@ -132,7 +140,7 @@
 
 .theme-gen-shell {
 	display: grid;
-	grid-template-columns: 360px minmax(0, 1fr);
+	grid-template-columns: 380px minmax(0, 1fr);
 	min-height: 0;
 }
 
@@ -149,6 +157,10 @@
 	margin: 0 14px;
 	display: grid;
 	grid-template-columns: repeat(5, 1fr);
+}
+
+.theme-gen-side > .theme-gen-segments button {
+	padding: 0 4px;
 }
 
 .theme-gen-controls {
