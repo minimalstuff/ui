@@ -4,6 +4,8 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ## [Unreleased]
 
+## [6.0.0-next.1] - 2026-12-06
+
 ### Added
 
 - `NavRail`, `NavRailLink` and `NavRailButton`: a vertical navigation rail for wide screens, with the same items as `TabBar`, a free `header` and a `footer` list pinned to the bottom. 88px wide by default; it reads `--ms-nav-rail-width`, `--ms-nav-rail-bg`, `--ms-nav-rail-backdrop-filter`, `--ms-nav-rail-border-color`, `--ms-nav-rail-active-color` and `--ms-nav-rail-active-pill-bg`. All three take `unstyled` and can be set through `UIProvider`; the items also take `radius`. Slots: `nav-rail`, `-header`, `-list`, `-footer`, `-link`, `-link-pill`, `-link-icon`, `-button`, `-button-pill`, `-button-icon`, `-item-badge`, `-item-label`.
@@ -782,7 +784,8 @@ No user-visible changes.
 - Hooks: `useClientOnly` and the `withClientOnly` HOC run logic or render only on the client, `useIsClient` tells whether the component is mounted on the client, and `useRunAfterAnimation` runs a callback once a CSS animation ends.
 - Utilities and types: `applyTheme` applies the light or dark theme to the document, and the `Theme` type.
 
-[Unreleased]: https://github.com/minimalstuff/ui/compare/6.0.0-next.0...HEAD
+[Unreleased]: https://github.com/minimalstuff/ui/compare/6.0.0-next.1...HEAD
+[6.0.0-next.1]: https://github.com/minimalstuff/ui/compare/6.0.0-next.0...6.0.0-next.1
 [6.0.0-next.0]: https://github.com/minimalstuff/ui/compare/5.10.0...6.0.0-next.0
 [5.10.0]: https://github.com/minimalstuff/ui/compare/5.9.0...5.10.0
 [5.9.0]: https://github.com/minimalstuff/ui/compare/5.8.0...5.9.0
