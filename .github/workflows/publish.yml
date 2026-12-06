@@ -11,8 +11,9 @@ on:
           - patch
           - minor
           - major
+          - prerelease
       pre-release-id:
-        description: Prerelease identifier (for example alpha), empty for a stable release
+        description: Prerelease identifier (for example next), empty for a stable release. Required with prerelease
         type: string
         required: false
         default: ''

@@ -32,6 +32,14 @@ Done by hand by the maintainer.
 gh workflow run publish.yml -f increment=minor -f pre-release-id=alpha
 ```
 
+To continue a series (`6.0.0-next.0` to `6.0.0-next.1`), use the `prerelease` increment with the same identifier:
+
+```bash
+gh workflow run publish.yml -f increment=prerelease -f pre-release-id=next
+```
+
+To end the series and publish the stable version (`6.0.0-next.1` to `6.0.0`), run the workflow with the `major` increment and no identifier.
+
 A version with a prerelease suffix (`5.0.0-alpha.0`) is published under the `next` dist-tag instead of `latest`, so `pnpm add @minimalstuff/ui` keeps installing the last stable version. Consumers install it with `pnpm add @minimalstuff/ui@next` or the exact version.
 
 ## What the workflow does
