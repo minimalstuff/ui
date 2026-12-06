@@ -334,6 +334,29 @@ html {
 }
 ```
 
+### Navigation rail
+
+`NavRail` is the sibling of `TabBar` for wide screens: a column of the same items, with a `header` (typically a logo) on top and a `footer` list pinned to the bottom. `NavRailLink` and `NavRailButton` take the same props as `TabBarLink` and `TabBarButton`. The rail is static: you give it its height, its position and decide when it shows.
+
+```tsx
+<NavRail
+  aria-label="Main"
+  className="sticky top-0 h-svh"
+  header={<a href="/" aria-label="My app"><Logo /></a>}
+  footer={
+    <>
+      <NavRailLink href="/settings" icon="i-mdi-cog">Settings</NavRailLink>
+      <li className="flex justify-center">
+        <Menu trigger={<IconButton icon="i-mdi-account" aria-label="Account" />}>…</Menu>
+      </li>
+    </>
+  }
+>
+  <NavRailLink href="/" icon="i-mdi-home" aria-current="page">Home</NavRailLink>
+  <NavRailButton icon="i-mdi-magnify" aria-expanded={isSearchOpen} onClick={toggleSearch}>Search</NavRailButton>
+</NavRail>
+```
+
 ## Why
 
 - **Purpose**: the components shared by my own apps, so each app stops re-implementing accessible dialogs, menus, fields and toasts.

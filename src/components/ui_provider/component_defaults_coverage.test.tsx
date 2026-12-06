@@ -34,6 +34,9 @@ import { ConfirmModal } from '#components/modal/confirm_modal';
 import { Modal } from '#components/modal/modal';
 import { ModalProvider } from '#components/modal_provider/modal_provider';
 import { MultiCombobox } from '#components/multi_combobox/multi_combobox';
+import { NavRail } from '#components/nav_rail/nav_rail';
+import { NavRailButton } from '#components/nav_rail/nav_rail_button';
+import { NavRailLink } from '#components/nav_rail/nav_rail_link';
 import { Notice } from '#components/notice/notice';
 import { Popover } from '#components/popover/popover';
 import { RadioOptions } from '#components/radio_options/radio_options';
@@ -1377,6 +1380,86 @@ const ROWS = [
 			className: {
 				defaults: { AppBar: { className: 'from-provider' } },
 				slot: 'app-bar',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'NavRail',
+		mount: (defaults) =>
+			mountInProvider(
+				defaults,
+				<NavRail aria-label="Main">
+					<NavRailLink href="/" icon="ms-icon-check">
+						Home
+					</NavRailLink>
+				</NavRail>
+			),
+		checks: {
+			unstyled: {
+				defaults: { NavRail: { unstyled: true } },
+				slot: 'nav-rail',
+				lacksClasses: ['ms-scheme'],
+			},
+			className: {
+				defaults: { NavRail: { className: 'from-provider' } },
+				slot: 'nav-rail',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'NavRailButton',
+		mount: (defaults) =>
+			mountInProvider(
+				defaults,
+				<NavRail aria-label="Main">
+					<NavRailButton icon="ms-icon-check">More</NavRailButton>
+				</NavRail>
+			),
+		checks: {
+			radius: {
+				defaults: { NavRailButton: { radius: 'none' } },
+				slot: 'nav-rail-button-pill',
+				hasClasses: ['ms-rounded-none'],
+			},
+			unstyled: {
+				defaults: { NavRailButton: { unstyled: true } },
+				slot: 'nav-rail-button',
+				lacksClasses: ['ms-text-xs'],
+			},
+			className: {
+				defaults: { NavRailButton: { className: 'from-provider' } },
+				slot: 'nav-rail-button',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'NavRailLink',
+		mount: (defaults) =>
+			mountInProvider(
+				defaults,
+				<NavRail aria-label="Main">
+					<NavRailLink href="/" icon="ms-icon-check">
+						Home
+					</NavRailLink>
+				</NavRail>
+			),
+		checks: {
+			radius: {
+				defaults: { NavRailLink: { radius: 'none' } },
+				slot: 'nav-rail-link-pill',
+				hasClasses: ['ms-rounded-none'],
+			},
+			unstyled: {
+				defaults: { NavRailLink: { unstyled: true } },
+				slot: 'nav-rail-link',
+				lacksClasses: ['ms-text-xs'],
+			},
+			className: {
+				defaults: { NavRailLink: { className: 'from-provider' } },
+				slot: 'nav-rail-link',
 				hasClasses: ['from-provider'],
 			},
 		},

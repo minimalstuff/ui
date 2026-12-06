@@ -26,6 +26,9 @@ import { type MenuSeparatorProps } from '#components/menu_separator/menu_separat
 import { type ConfirmModalProps } from '#components/modal/confirm_modal';
 import { type ModalProps } from '#components/modal/modal';
 import { type MultiComboboxProps } from '#components/multi_combobox/multi_combobox';
+import { type NavRailProps } from '#components/nav_rail/nav_rail';
+import { type NavRailButtonProps } from '#components/nav_rail/nav_rail_button';
+import { type NavRailLinkProps } from '#components/nav_rail/nav_rail_link';
 import { type NoticeProps } from '#components/notice/notice';
 import { type PopoverProps } from '#components/popover/popover';
 import { type RadioOptionsProps } from '#components/radio_options/radio_options';
@@ -218,6 +221,15 @@ describe('UIComponentDefaults', () => {
 		>();
 		expectTypeOf<AppBarProps>().toExtend<
 			NonNullable<UIComponentDefaults['AppBar']>
+		>();
+		expectTypeOf<NavRailProps>().toExtend<
+			NonNullable<UIComponentDefaults['NavRail']>
+		>();
+		expectTypeOf<NavRailLinkProps>().toExtend<
+			NonNullable<UIComponentDefaults['NavRailLink']>
+		>();
+		expectTypeOf<NavRailButtonProps>().toExtend<
+			NonNullable<UIComponentDefaults['NavRailButton']>
 		>();
 		expectTypeOf<TabBarProps>().toExtend<
 			NonNullable<UIComponentDefaults['TabBar']>

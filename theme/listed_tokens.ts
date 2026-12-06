@@ -297,6 +297,52 @@ const LISTED_TOKEN_DEFINITIONS: readonly ListedTokenDefinition[] = [
 			'Minimum height of a tab; the larger of it and --ms-control-min-height wins.',
 	},
 	{
+		name: '--ms-nav-rail-width',
+		kind: 'hook',
+		component: 'NavRail',
+		fallback: 'calc(var(--ms-spacing) * 22)',
+		description:
+			'Width of the navigation rail. A left safe area wider than its padding is added to it.',
+	},
+	{
+		name: '--ms-nav-rail-bg',
+		kind: 'hook',
+		component: 'NavRail',
+		fallback: 'var(--ms-color-surface-overlay)',
+		description: 'Background of the navigation rail.',
+	},
+	{
+		name: '--ms-nav-rail-backdrop-filter',
+		kind: 'hook',
+		component: 'NavRail',
+		fallback: 'none',
+		description:
+			'Backdrop filter of the navigation rail, a whole value such as blur(12px). Any value but none makes the rail the containing block of its position: fixed descendants.',
+	},
+	{
+		name: '--ms-nav-rail-border-color',
+		kind: 'hook',
+		component: 'NavRail',
+		fallback: 'var(--ms-color-border)',
+		description:
+			'Colour of the border on the inline end of the navigation rail.',
+	},
+	{
+		name: '--ms-nav-rail-active-color',
+		kind: 'hook',
+		component: 'NavRail',
+		fallback: 'var(--ms-color-selected-ink)',
+		description:
+			'Label and icon colour of the current link or expanded button.',
+	},
+	{
+		name: '--ms-nav-rail-active-pill-bg',
+		kind: 'hook',
+		component: 'NavRail',
+		fallback: 'var(--ms-color-selected-soft)',
+		description: 'Pill fill of the current link or expanded button.',
+	},
+	{
 		name: '--ms-tab-bar-bg',
 		kind: 'hook',
 		component: 'TabBar',

@@ -209,6 +209,21 @@ export {
 } from './spinner/spinner';
 export { Switch, type SwitchDefaults, type SwitchProps } from './switch/switch';
 export {
+	NavRail,
+	type NavRailDefaults,
+	type NavRailProps,
+} from './nav_rail/nav_rail';
+export {
+	NavRailButton,
+	type NavRailButtonDefaults,
+	type NavRailButtonProps,
+} from './nav_rail/nav_rail_button';
+export {
+	NavRailLink,
+	type NavRailLinkDefaults,
+	type NavRailLinkProps,
+} from './nav_rail/nav_rail_link';
+export {
 	TabBar,
 	type TabBarDefaults,
 	type TabBarProps,

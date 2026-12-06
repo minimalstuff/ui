@@ -112,6 +112,11 @@ export const MAIN_PARTS: Readonly<
 		'multi-combobox-field': 'className',
 		'multi-combobox-dropdown': 'dropdownClassName',
 	}),
+	NavRail: mainPartsOf<'NavRail'>({ 'nav-rail': 'className' }),
+	NavRailLink: mainPartsOf<'NavRailLink'>({ 'nav-rail-link': 'className' }),
+	NavRailButton: mainPartsOf<'NavRailButton'>({
+		'nav-rail-button': 'className',
+	}),
 	Notice: mainPartsOf<'Notice'>({
 		notice: 'className',
 		'notice-content': 'contentClassName',

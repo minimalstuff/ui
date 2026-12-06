@@ -13,6 +13,7 @@ type HookDeclaration = readonly [
 	hook: string,
 	fallback?: string,
 	upperBound?: string,
+	addend?: string,
 ];
 
 type HookRuleDefinition = readonly [
@@ -25,6 +26,10 @@ const SIDE_PANEL_BORDER_COLOR = 'var(--ms-color-border)';
 const UNTITLED_MODAL_PADDING_TOP = 'calc(var(--ms-spacing) * 6)';
 const MODAL_MAX_HEIGHT_FROM_SM =
 	'calc(100vh - calc(var(--ms-spacing) * 40) - env(safe-area-inset-top) - env(safe-area-inset-bottom))';
+
+/** What a left safe area wider than the rail padding adds to its width, so the items keep theirs. */
+const NAV_RAIL_SAFE_AREA_EXCESS =
+	'max(0px, calc(env(safe-area-inset-left) - var(--ms-spacing)))';
 
 const NOTICE_TONES = ['info', 'success', 'warning', 'danger'] as const;
 
@@ -169,6 +174,32 @@ const HOOK_RULE_DEFINITIONS: readonly HookRuleDefinition[] = [
 			['backdrop-filter', '--ms-card-backdrop-filter'],
 		],
 	],
+	[
+		'ms-nav-rail-width',
+		[
+			[
+				'width',
+				'--ms-nav-rail-width',
+				undefined,
+				undefined,
+				NAV_RAIL_SAFE_AREA_EXCESS,
+			],
+		],
+	],
+	['ms-nav-rail-bg', [['background-color', '--ms-nav-rail-bg']]],
+	['ms-nav-rail-border', [['border-color', '--ms-nav-rail-border-color']]],
+	[
+		'ms-nav-rail-backdrop',
+		[
+			['-webkit-backdrop-filter', '--ms-nav-rail-backdrop-filter'],
+			['backdrop-filter', '--ms-nav-rail-backdrop-filter'],
+		],
+	],
+	['ms-nav-rail-active-color', [['color', '--ms-nav-rail-active-color']]],
+	[
+		'ms-nav-rail-active-pill',
+		[['background-color', '--ms-nav-rail-active-pill-bg']],
+	],
 	['ms-tab-bar-bg', [['background-color', '--ms-tab-bar-bg']]],
 	['ms-tab-bar-border', [['border-color', '--ms-tab-bar-border-color']]],
 	[
@@ -256,6 +287,10 @@ function bound(value: string, upperBound: string | undefined): string {
 	return upperBound === undefined ? value : `min(${value}, ${upperBound})`;
 }
 
+function extend(value: string, addend: string | undefined): string {
+	return addend === undefined ? value : `calc(${value} + ${addend})`;
+}
+
 function readFallback(hook: string, override: string | undefined): string {
 	if (override !== undefined) return override;
 	const fallback = LISTED_TOKENS.find(({ name }) => name === hook)?.fallback;
@@ -270,9 +305,12 @@ function buildHookRule([
 	return [
 		className,
 		Object.fromEntries(
-			declarations.map(([property, hook, fallback, upperBound]) => [
+			declarations.map(([property, hook, fallback, upperBound, addend]) => [
 				property,
-				bound(`var(${hook}, ${readFallback(hook, fallback)})`, upperBound),
+				extend(
+					bound(`var(${hook}, ${readFallback(hook, fallback)})`, upperBound),
+					addend
+				),
 			])
 		),
 	];

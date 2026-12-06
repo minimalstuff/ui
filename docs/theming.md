@@ -130,7 +130,7 @@ The other tokens, set on `:root` as well:
   | `--ms-radius-dialog` | xl | Modal, BottomSheet |
   | `--ms-radius-tag` | md | Badge, Tabs, Chip, SegmentedControl |
   | `--ms-radius-mark` | sm | Highlight |
-  | `--ms-radius-pill` | full | Avatar, TabBar items, chips, radio dot, Switch |
+  | `--ms-radius-pill` | full | Avatar, TabBar and NavRail items, chips, radio dot, Switch |
   | `--ms-radius-edge` | none | Drawer, SidePanel |
 
 - **Borders and focus**: `--ms-border-width`, `--ms-border-width-thick` (checkboxes, radios, selected option card), `--ms-focus-width` and `--ms-focus-offset-width`.
@@ -223,6 +223,7 @@ A hook is a token for one component. Set it on `:root` to change every instance,
 - **Modal and ConfirmModal**: `--ms-modal-width`, `--ms-modal-max-width-sm`, `-md`, `-lg` and `-xl`, `--ms-modal-max-height`. Set one width per size, never a single max width on `:root`.
 - **Floating surfaces** (`Menu`, `ContextMenu`, `Popover`, `Combobox`, `MultiCombobox`, and the toasts for the background): `--ms-floating-bg`, `--ms-floating-border-color`.
 - **Badge**: `--ms-badge-bg`, `--ms-badge-color`, `--ms-badge-border-color` (in place of the colours of its `color` and `variant`).
+- **NavRail**: `--ms-nav-rail-width` (a left safe area wider than the rail padding is added to it), `--ms-nav-rail-bg`, `--ms-nav-rail-backdrop-filter` (a whole value such as `blur(12px)`, `none` by default), `--ms-nav-rail-border-color`, `--ms-nav-rail-active-color` and `--ms-nav-rail-active-pill-bg` (current link or expanded button).
 - **TabBar**: `--ms-tab-bar-bg`, `--ms-tab-bar-backdrop-filter` (a whole value such as `blur(12px)`, `none` by default), `--ms-tab-bar-border-color`, `--ms-tab-bar-active-color` and `--ms-tab-bar-active-pill-bg` (current link or expanded button).
 - **Tabs**: `--ms-tabs-active-color` (active tab, text and icon), `--ms-tabs-idle-color` (inactive tabs), `--ms-tabs-indicator-color` (underline of the `line` variant), `--ms-tabs-min-height` (the larger of it and `--ms-control-min-height` wins).
 - **Card**: `--ms-card-bg`, `--ms-card-border-color`, `--ms-card-backdrop-filter`.

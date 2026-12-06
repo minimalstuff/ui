@@ -1,12 +1,7 @@
-import clsx from 'clsx';
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 
-import { slotAttribute } from '#components/shared/ui_slot';
-import { TabBarItemContent } from '#components/tab_bar/tab_bar_item_content';
-import {
-	TAB_BAR_ITEM_LAYOUT_CLASSES,
-	TAB_BAR_ITEM_STYLE_CLASSES,
-} from '#components/tab_bar/tab_bar_item_styles';
+import { NavItemLink } from '#components/shared/nav_item_link';
+import { TAB_BAR_LINK_VARIANT } from '#components/tab_bar/tab_bar_item_variants';
 import { type TabBarLinkDefaults } from '#components/tab_bar/tab_bar_link_defaults';
 import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 
@@ -34,41 +29,10 @@ export type { TabBarLinkDefaults } from '#components/tab_bar/tab_bar_link_defaul
  * state never relies on colour alone. `ref` and every other prop reach the `<a>`.
  */
 export function TabBarLink(tabBarLinkProps: Readonly<TabBarLinkProps>) {
-	const {
-		icon,
-		badge,
-		children,
-		radius,
-		unstyled = false,
-		className,
-		...rest
-	} = useComponentDefaults<typeof tabBarLinkProps>(
+	const itemProps = useComponentDefaults<typeof tabBarLinkProps>(
 		'TabBarLink',
 		tabBarLinkProps
 	);
 
-	return (
-		<li className="ms-flex ms-min-w-0">
-			<a
-				{...rest}
-				className={clsx(
-					TAB_BAR_ITEM_LAYOUT_CLASSES,
-					!unstyled && TAB_BAR_ITEM_STYLE_CLASSES,
-					className
-				)}
-				{...slotAttribute('tab-bar-link')}
-			>
-				<TabBarItemContent
-					icon={icon}
-					badge={badge}
-					radius={radius}
-					unstyled={unstyled}
-					pillSlot="tab-bar-link-pill"
-					iconSlot="tab-bar-link-icon"
-				>
-					{children}
-				</TabBarItemContent>
-			</a>
-		</li>
-	);
+	return <NavItemLink {...itemProps} variant={TAB_BAR_LINK_VARIANT} />;
 }

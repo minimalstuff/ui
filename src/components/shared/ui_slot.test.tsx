@@ -30,6 +30,9 @@ import { ConfirmModal } from '#components/modal/confirm_modal';
 import { Modal } from '#components/modal/modal';
 import { ModalProvider } from '#components/modal_provider/modal_provider';
 import { MultiCombobox } from '#components/multi_combobox/multi_combobox';
+import { NavRail } from '#components/nav_rail/nav_rail';
+import { NavRailButton } from '#components/nav_rail/nav_rail_button';
+import { NavRailLink } from '#components/nav_rail/nav_rail_link';
 import { Notice } from '#components/notice/notice';
 import { Popover } from '#components/popover/popover';
 import { RadioOptions } from '#components/radio_options/radio_options';
@@ -304,7 +307,7 @@ describe('data-ms-slot', () => {
 		expect(recordRenderedSlotNames()).toBeGreaterThan(0);
 	});
 
-	test('should name the parts of the toolbar, the bars and the theme toggle', () => {
+	test('should name the parts of the toolbar, the bars, the rail and the theme toggle', () => {
 		render(
 			<>
 				<Toolbar aria-label="Tools">
@@ -319,6 +322,26 @@ describe('data-ms-slot', () => {
 						More
 					</TabBarButton>
 				</TabBar>
+				<NavRail aria-label="Rail" header="Logo" footer="">
+					<NavRailLink href="/" icon="ms-icon-check">
+						Home
+					</NavRailLink>
+					<NavRailButton icon="ms-icon-check" badge="3">
+						More
+					</NavRailButton>
+				</NavRail>
+				<NavRail
+					aria-label="Rail with a footer"
+					footer={
+						<NavRailLink href="/" icon="ms-icon-check">
+							Settings
+						</NavRailLink>
+					}
+				>
+					<NavRailLink href="/" icon="ms-icon-check">
+						Home
+					</NavRailLink>
+				</NavRail>
 				<ThemeToggle />
 			</>
 		);

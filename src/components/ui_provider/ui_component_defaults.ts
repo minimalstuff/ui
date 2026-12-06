@@ -24,6 +24,9 @@ import { type MenuSeparatorDefaults } from '#components/menu_separator/menu_sepa
 import { type ConfirmModalDefaults } from '#components/modal/confirm_modal_defaults';
 import { type ModalDefaults } from '#components/modal/modal_defaults';
 import { type MultiComboboxDefaults } from '#components/multi_combobox/multi_combobox_defaults';
+import { type NavRailButtonDefaults } from '#components/nav_rail/nav_rail_button_defaults';
+import { type NavRailDefaults } from '#components/nav_rail/nav_rail_defaults';
+import { type NavRailLinkDefaults } from '#components/nav_rail/nav_rail_link_defaults';
 import { type NoticeDefaults } from '#components/notice/notice_defaults';
 import { type PopoverDefaults } from '#components/popover/popover_defaults';
 import { type RadioOptionsDefaults } from '#components/radio_options/radio_options_defaults';
@@ -62,6 +65,9 @@ export type UIComponentDefaults = {
 	Alert?: AlertDefaults;
 	Notice?: NoticeDefaults;
 	ThemeToggle?: ThemeToggleDefaults;
+	NavRail?: NavRailDefaults;
+	NavRailLink?: NavRailLinkDefaults;
+	NavRailButton?: NavRailButtonDefaults;
 	TabBarLink?: TabBarLinkDefaults;
 	TabBarButton?: TabBarButtonDefaults;
 	TabBar?: TabBarDefaults;

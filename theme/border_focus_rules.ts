@@ -8,6 +8,7 @@ const BORDER_WIDTH_PROPERTIES: Readonly<Record<string, string>> = {
 	r: 'border-right-width',
 	b: 'border-bottom-width',
 	l: 'border-left-width',
+	e: 'border-inline-end-width',
 };
 
 function readBorderWidthProperty(side: string | undefined): string {
@@ -29,13 +30,13 @@ function buildRingRule(width: string): CSSObject {
  */
 export const BORDER_FOCUS_RULES: readonly Rule[] = [
 	[
-		/^ms-border(?:-([trbl]))?$/,
+		/^ms-border(?:-([trble]))?$/,
 		([, side]) => ({
 			[readBorderWidthProperty(side)]: 'var(--ms-border-width)',
 		}),
 	],
 	[
-		/^ms-border(?:-([trbl]))?-thick$/,
+		/^ms-border(?:-([trble]))?-thick$/,
 		([, side]) => ({
 			[readBorderWidthProperty(side)]: 'var(--ms-border-width-thick)',
 		}),

@@ -1,0 +1,11 @@
+import type { UISlotName } from '#components/shared/ui_slot';
+
+/** What one family of navigation items (`TabBarLink`, `NavRailButton`…) changes in the shared item. */
+export type NavItemVariant = {
+	slot: UISlotName;
+	pillSlot: UISlotName;
+	iconSlot: UISlotName;
+	badgeSlot: UISlotName;
+	activeItemClasses: string;
+	activePillClasses: string;
+};

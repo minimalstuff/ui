@@ -23,6 +23,7 @@ import * as MenuStories from '#components/menu/menu.stories';
 import * as ConfirmModalStories from '#components/modal/confirm_modal.stories';
 import * as ModalStories from '#components/modal/modal.stories';
 import * as MultiComboboxStories from '#components/multi_combobox/multi_combobox.stories';
+import * as NavRailStories from '#components/nav_rail/nav_rail.stories';
 import * as NoticeStories from '#components/notice/notice.stories';
 import * as PopoverStories from '#components/popover/popover.stories';
 import * as RadioOptionsStories from '#components/radio_options/radio_options.stories';
@@ -111,6 +112,7 @@ const ContextMenu = composeStory(
 const Tooltip = composeStory(TooltipStories.Default, TooltipStories.default);
 const Alert = composeStory(AlertStories.Default, AlertStories.default);
 const Notice = composeStory(NoticeStories.Default, NoticeStories.default);
+const NavRail = composeStory(NavRailStories.Default, NavRailStories.default);
 const TabBar = composeStory(TabBarStories.Default, TabBarStories.default);
 const Popover = composeStory(PopoverStories.Default, PopoverStories.default);
 const Toaster = composeStory(ToasterStories.Default, ToasterStories.default);
@@ -164,6 +166,7 @@ export const OVERVIEW_GROUPS: readonly OverviewGroup[] = [
 			{ name: 'Notice', Story: Notice, isWide: true },
 			{ name: 'Highlight', Story: Highlight },
 			{ name: 'Tabs', Story: Tabs },
+			{ name: 'NavRail', Story: NavRail },
 			{ name: 'TabBar', Story: TabBar, isWide: true },
 			{ name: 'Toolbar', Story: Toolbar },
 		],

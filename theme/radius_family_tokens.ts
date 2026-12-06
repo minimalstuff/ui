@@ -43,7 +43,7 @@ const RADIUS_FAMILIES: readonly (readonly [
 	[
 		'pill',
 		FULL_RADIUS,
-		'Avatar, the items of TabBar, the chips of MultiCombobox, the radio dot and the Switch track and thumb',
+		'Avatar, the items of TabBar and NavRail, the chips of MultiCombobox, the radio dot and the Switch track and thumb',
 	],
 	['edge', 'var(--ms-radius-none)', 'Drawer and SidePanel'],
 ];
