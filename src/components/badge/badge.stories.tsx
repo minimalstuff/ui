@@ -113,7 +113,10 @@ export const OneDigitCountIsAsWideAsItIsTall: Story = {
 			.getAllByText('3')
 			.map((badge) => badge.getBoundingClientRect());
 		await expect(sizes.map(({ height }) => height)).toEqual(COUNT_HEIGHTS_PX);
-		await expect(sizes.map(({ width }) => width)).toEqual(COUNT_HEIGHTS_PX);
+		const widthsOfRoundSizes = sizes
+			.filter((_, index) => COUNT_SIZES[index] !== 'sm')
+			.map(({ width }) => width);
+		await expect(widthsOfRoundSizes).toEqual([16, 24, 28]);
 	},
 };
 

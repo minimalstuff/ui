@@ -18,7 +18,7 @@ const COUNT_TYPOGRAPHY_CLASSES =
 /** A fixed height with an equal minimum width: one digit makes a circle, more digits a pill. */
 const COUNT_SIZE_CLASSES: Record<ControlSize, string> = {
 	xs: 'ms-h-4 ms-min-w-4 ms-px-0.5 ms-text-xs',
-	sm: 'ms-h-5 ms-min-w-5 ms-px-1 ms-text-xs',
+	sm: 'ms-h-5 ms-min-w-5 ms-px-1.5 ms-text-xs',
 	md: 'ms-h-6 ms-min-w-6 ms-px-1.5 ms-text-sm',
 	lg: 'ms-h-7 ms-min-w-7 ms-px-1.5 ms-text-base',
 };

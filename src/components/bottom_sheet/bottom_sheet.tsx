@@ -22,9 +22,9 @@ interface BottomSheetBaseProps extends BottomSheetDefaults {
 	onExpandedChange?: (isExpanded: boolean) => void;
 	/** `false` hides the close button and the handle, and blocks Escape, backdrop and drag dismissal. */
 	dismissible?: boolean;
-	/** Accessible name of the close button, and of the handle without a `handleLabel`. */
+	/** Accessible name of the close button, and of the handle without a `handleLabel` when the sheet has no `title` (and so no close button). */
 	closeLabel?: string;
-	/** Accessible name of the handle, a button for screen readers that closes the sheet on a tap. Say what closing does when it is not a plain close ("Apply and close"). Keyboard users do not reach the handle: whatever it does beyond closing must also happen on `escape`, or be offered by a focusable control in the content. */
+	/** Accessible name of the handle, a button for screen readers that closes the sheet on a tap. Without it, a sheet with a `title` hides the handle from screen readers, since the close button in the header already does the same; touch and drag keep working. A sheet without a `title` keeps the handle as a button named by `closeLabel`. Say what closing does when it is not a plain close ("Apply and close"). Keyboard users do not reach the handle: whatever it does beyond closing must also happen on `escape`, or be offered by a focusable control in the content. */
 	handleLabel?: string;
 	/** Called once per close, when the exit has finished and the panel is unmounted. Not called when the sheet reopens during the exit, nor on an initial render with `isOpen={false}`. */
 	onExited?: () => void;
@@ -59,6 +59,20 @@ export type BottomSheetProps = BottomSheetBaseProps & BottomSheetAccessibleName;
  * or the header and body (touch, when the body is scrolled to the top) down to
  * close it, or tap the handle. While open it sits above the virtual keyboard, and
  * bottom toasts move to the top.
+ *
+ * There is no padding prop: the body margins are the `--ms-dialog-padding-x`,
+ * `--ms-dialog-padding-top` and `--ms-dialog-padding-bottom` hooks. For a body
+ * that touches the edges (a list, a map), set them to `0` on the panel:
+ *
+ * @example
+ * <BottomSheet
+ *   isOpen={isOpen}
+ *   onClose={close}
+ *   title="Results"
+ *   panelClassName="[--ms-dialog-padding-x:0] [--ms-dialog-padding-top:0] [--ms-dialog-padding-bottom:0]"
+ * >
+ *   <ResultList />
+ * </BottomSheet>
  */
 export function BottomSheet(bottomSheetProps: Readonly<BottomSheetProps>) {
 	const {

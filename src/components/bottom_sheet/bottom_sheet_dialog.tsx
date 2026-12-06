@@ -215,6 +215,7 @@ export function BottomSheetDialog({
 								onTap={() => dismiss('handle')}
 								handleLabel={handleLabel}
 								closeLabel={closeLabel}
+								hasCloseButton={Boolean(title)}
 								unstyled={unstyled}
 							/>
 						)}

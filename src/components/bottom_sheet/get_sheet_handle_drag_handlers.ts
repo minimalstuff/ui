@@ -3,12 +3,12 @@ import { type MouseEvent, type PointerEvent } from 'react';
 import { type SheetDragCore } from '#components/bottom_sheet/use_sheet_drag_core';
 
 interface SheetHandleHandlers {
-	onPointerDown: (event: PointerEvent<HTMLButtonElement>) => void;
-	onPointerMove: (event: PointerEvent<HTMLButtonElement>) => void;
-	onPointerUp: (event: PointerEvent<HTMLButtonElement>) => void;
+	onPointerDown: (event: PointerEvent<HTMLElement>) => void;
+	onPointerMove: (event: PointerEvent<HTMLElement>) => void;
+	onPointerUp: (event: PointerEvent<HTMLElement>) => void;
 	onPointerCancel: () => void;
-	onMouseDown: (event: MouseEvent<HTMLButtonElement>) => void;
-	onClick: (event: MouseEvent<HTMLButtonElement>) => void;
+	onMouseDown: (event: MouseEvent<HTMLElement>) => void;
+	onClick: (event: MouseEvent<HTMLElement>) => void;
 }
 
 /**
@@ -23,22 +23,22 @@ export function getSheetHandleDragHandlers(
 	core: Readonly<SheetDragCore>,
 	onTap: () => void
 ): SheetHandleHandlers {
-	const handlePointerDown = (event: PointerEvent<HTMLButtonElement>) => {
+	const handlePointerDown = (event: PointerEvent<HTMLElement>) => {
 		if (!event.isPrimary) return;
 		event.currentTarget.setPointerCapture(event.pointerId);
 		core.begin(event.clientY);
 	};
 
-	const handlePointerMove = (event: PointerEvent<HTMLButtonElement>) =>
+	const handlePointerMove = (event: PointerEvent<HTMLElement>) =>
 		core.track(event.clientY);
 
-	const handlePointerUp = (event: PointerEvent<HTMLButtonElement>) =>
+	const handlePointerUp = (event: PointerEvent<HTMLElement>) =>
 		core.release(event.clientY);
 
-	const handleMouseDown = (event: MouseEvent<HTMLButtonElement>) =>
+	const handleMouseDown = (event: MouseEvent<HTMLElement>) =>
 		event.preventDefault();
 
-	const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
+	const handleClick = (event: MouseEvent<HTMLElement>) => {
 		const wasDragged = core.consumeWasDragged();
 		if (wasDragged && event.detail > 0) return;
 		onTap();

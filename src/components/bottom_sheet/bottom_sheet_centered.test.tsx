@@ -178,7 +178,7 @@ describe('BottomSheet crossing sm while open', () => {
 
 	test('should give the dialog the focus a removed handle held', () => {
 		resizeViewport('phone');
-		const { dialog } = renderCenteredSheet();
+		const { dialog } = renderCenteredSheet({ handleLabel: 'Apply and close' });
 		getHandle(dialog)?.focus();
 		resizeViewport('wide');
 		expect(dialog).toHaveFocus();

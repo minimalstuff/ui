@@ -71,6 +71,15 @@ describe('Badge', () => {
 		);
 	});
 
+	test('should pad a small count by 6px on each side', () => {
+		render(
+			<Badge shape="count" size="sm">
+				12
+			</Badge>
+		);
+		expect(screen.getByText('12')).toHaveClass('ms-px-1.5');
+	});
+
 	test('should keep an explicit radius when a count is given one', () => {
 		render(
 			<Badge shape="count" radius="sm">

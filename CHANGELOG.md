@@ -4,6 +4,11 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ## [Unreleased]
 
+### Changed
+
+- `Badge` with `shape="count"` and `size="sm"` now has 6px of horizontal padding instead of 4px, like the `md` size: a single digit is no longer a circle (about 22px wide for 20px tall), and "12" goes from 22px to 26px wide.
+- `BottomSheet`: with a `title` and no `handleLabel`, the handle is hidden from screen readers, since the close button in the header already has the same name. Tap and drag on the handle still close the sheet. A sheet without a `title`, or with a `handleLabel`, keeps the handle as a named button; it is a `div` instead of a `button` in the hidden case, so a test that queried it by role must use the close button.
+
 ## [6.0.0-next.1] - 2026-12-06
 
 ### Added

@@ -177,14 +177,48 @@ describe('BottomSheet dismissal', () => {
 		expect(handle).toHaveAttribute('tabindex', '-1');
 	});
 
-	test('should name the handle by closeLabel without a handleLabel', () => {
-		renderSheet({ closeLabel: 'Dismiss' });
-		expect(getHandle()).toHaveAccessibleName('Dismiss');
+	test('should leave a single Close button when the sheet has a title and no handleLabel', () => {
+		renderSheet();
+		expect(screen.getAllByRole('button', { name: 'Close' })).toEqual([
+			getCloseButton(),
+		]);
 	});
 
-	test('should name the handle by the close label without any prop', () => {
+	test('should hide the handle from screen readers when the sheet has a title and no handleLabel', () => {
 		renderSheet();
-		expect(getHandle()).toHaveAccessibleName('Close');
+		const handle = getHandle();
+		expect(handle).toHaveAttribute('aria-hidden', 'true');
+		expect(handle?.tagName).not.toBe('BUTTON');
+	});
+
+	test('should close with handle when the hidden handle is tapped', () => {
+		const { onClose } = renderSheet();
+		fireEvent.click(getHandle() ?? document.body);
+		expect(onClose.mock.calls).toEqual([['handle']]);
+	});
+
+	test('should keep the handle a button named by handleLabel when the sheet has a title', () => {
+		renderSheet({ handleLabel: 'Apply and close' });
+		expect(getHandle()).toHaveAccessibleName('Apply and close');
+		expect(getHandle()?.tagName).toBe('BUTTON');
+	});
+
+	test('should keep the handle a button named by closeLabel when the sheet has no title', () => {
+		render(
+			<BottomSheet
+				isOpen
+				onClose={vi.fn<() => void>()}
+				aria-label="Details"
+				closeLabel="Dismiss"
+			>
+				Body
+			</BottomSheet>
+		);
+		const handle = screen
+			.getByRole('dialog', { name: 'Details' })
+			.querySelector('[data-sheet-handle]');
+		expect(handle).toHaveAccessibleName('Dismiss');
+		expect(handle?.tagName).toBe('BUTTON');
 	});
 });
 
