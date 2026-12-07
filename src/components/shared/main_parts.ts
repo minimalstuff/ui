@@ -117,6 +117,10 @@ export const MAIN_PARTS: Readonly<
 	NavRailButton: mainPartsOf<'NavRailButton'>({
 		'nav-rail-button': 'className',
 	}),
+	NavRailMenu: mainPartsOf<'NavRailMenu'>({
+		'nav-rail-menu-button': 'className',
+		'nav-rail-menu-panel': 'panelClassName',
+	}),
 	Notice: mainPartsOf<'Notice'>({
 		notice: 'className',
 		'notice-content': 'contentClassName',

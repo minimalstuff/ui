@@ -29,6 +29,7 @@ import { type MultiComboboxProps } from '#components/multi_combobox/multi_combob
 import { type NavRailProps } from '#components/nav_rail/nav_rail';
 import { type NavRailButtonProps } from '#components/nav_rail/nav_rail_button';
 import { type NavRailLinkProps } from '#components/nav_rail/nav_rail_link';
+import { type NavRailMenuProps } from '#components/nav_rail/nav_rail_menu';
 import { type NoticeProps } from '#components/notice/notice';
 import { type PopoverProps } from '#components/popover/popover';
 import { type RadioOptionsProps } from '#components/radio_options/radio_options';
@@ -230,6 +231,9 @@ describe('UIComponentDefaults', () => {
 		>();
 		expectTypeOf<NavRailButtonProps>().toExtend<
 			NonNullable<UIComponentDefaults['NavRailButton']>
+		>();
+		expectTypeOf<NavRailMenuProps>().toExtend<
+			NonNullable<UIComponentDefaults['NavRailMenu']>
 		>();
 		expectTypeOf<TabBarProps>().toExtend<
 			NonNullable<UIComponentDefaults['TabBar']>

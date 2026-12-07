@@ -219,6 +219,11 @@ export {
 	type NavRailButtonProps,
 } from './nav_rail/nav_rail_button';
 export {
+	NavRailMenu,
+	type NavRailMenuDefaults,
+	type NavRailMenuProps,
+} from './nav_rail/nav_rail_menu';
+export {
 	NavRailLink,
 	type NavRailLinkDefaults,
 	type NavRailLinkProps,

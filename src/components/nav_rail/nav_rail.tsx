@@ -23,14 +23,14 @@ export type NavRailProps = Omit<
 > & {
 	/** Names the navigation landmark, for example "Main". Required: a page with another `nav` needs them told apart. */
 	'aria-label': string;
-	/** `NavRailLink`s and `NavRailButton`s. */
+	/** `NavRailLink`s, `NavRailButton`s and `NavRailMenu`s. */
 	children: ReactNode;
 	/** Free content above the list, centred, typically a logo linking home. */
 	header?: ReactNode;
 	/**
 	 * A second list pinned to the bottom. Pass `NavRailLink`s and
-	 * `NavRailButton`s; wrap anything else, such as an account `Menu` with its
-	 * own trigger, in an `<li>` of your own.
+	 * `NavRailButton`s and `NavRailMenu`s (an account menu); wrap anything else
+	 * in an `<li>` of your own.
 	 */
 	footer?: ReactNode;
 } & NavRailDefaults;

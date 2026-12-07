@@ -25,6 +25,7 @@ type MenuSurfaceInitialFocus = 'first' | 'last';
 export type MenuSurfaceSlotPrefix =
 	| 'menu'
 	| 'split-button-menu'
+	| 'nav-rail-menu'
 	| 'context-menu';
 
 interface MenuSurfaceProps {

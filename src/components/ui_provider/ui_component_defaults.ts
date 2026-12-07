@@ -27,6 +27,7 @@ import { type MultiComboboxDefaults } from '#components/multi_combobox/multi_com
 import { type NavRailButtonDefaults } from '#components/nav_rail/nav_rail_button_defaults';
 import { type NavRailDefaults } from '#components/nav_rail/nav_rail_defaults';
 import { type NavRailLinkDefaults } from '#components/nav_rail/nav_rail_link_defaults';
+import { type NavRailMenuDefaults } from '#components/nav_rail/nav_rail_menu_defaults';
 import { type NoticeDefaults } from '#components/notice/notice_defaults';
 import { type PopoverDefaults } from '#components/popover/popover_defaults';
 import { type RadioOptionsDefaults } from '#components/radio_options/radio_options_defaults';
@@ -68,6 +69,7 @@ export type UIComponentDefaults = {
 	NavRail?: NavRailDefaults;
 	NavRailLink?: NavRailLinkDefaults;
 	NavRailButton?: NavRailButtonDefaults;
+	NavRailMenu?: NavRailMenuDefaults;
 	TabBarLink?: TabBarLinkDefaults;
 	TabBarButton?: TabBarButtonDefaults;
 	TabBar?: TabBarDefaults;

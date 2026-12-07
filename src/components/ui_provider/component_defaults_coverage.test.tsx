@@ -37,6 +37,7 @@ import { MultiCombobox } from '#components/multi_combobox/multi_combobox';
 import { NavRail } from '#components/nav_rail/nav_rail';
 import { NavRailButton } from '#components/nav_rail/nav_rail_button';
 import { NavRailLink } from '#components/nav_rail/nav_rail_link';
+import { NavRailMenu } from '#components/nav_rail/nav_rail_menu';
 import { Notice } from '#components/notice/notice';
 import { Popover } from '#components/popover/popover';
 import { RadioOptions } from '#components/radio_options/radio_options';
@@ -1436,6 +1437,54 @@ const ROWS = [
 			className: {
 				defaults: { NavRailButton: { className: 'from-provider' } },
 				slot: 'nav-rail-button',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'NavRailMenu',
+		mount: (defaults) => {
+			mountInProvider(
+				defaults,
+				<NavRail aria-label="Main">
+					<NavRailMenu icon="ms-icon-check" label="Account">
+						<MenuItem onClick={noop}>Profile</MenuItem>
+					</NavRailMenu>
+				</NavRail>
+			);
+			act(() => {
+				fireEvent.click(screen.getByRole('button', { name: 'Account' }));
+			});
+		},
+		checks: {
+			side: {
+				defaults: { NavRailMenu: { side: 'top' } },
+				slot: 'nav-rail-menu-panel',
+				placements: ['top-end'],
+			},
+			align: {
+				defaults: { NavRailMenu: { align: 'start' } },
+				slot: 'nav-rail-menu-panel',
+				placements: ['right-start'],
+			},
+			panelClassName: {
+				defaults: { NavRailMenu: { panelClassName: 'from-provider' } },
+				slot: 'nav-rail-menu-panel',
+				hasClasses: ['from-provider'],
+			},
+			radius: {
+				defaults: { NavRailMenu: { radius: 'none' } },
+				slot: 'nav-rail-menu-button-pill',
+				hasClasses: ['ms-rounded-none'],
+			},
+			unstyled: {
+				defaults: { NavRailMenu: { unstyled: true } },
+				slot: 'nav-rail-menu-button',
+				lacksClasses: ['ms-text-xs'],
+			},
+			className: {
+				defaults: { NavRailMenu: { className: 'from-provider' } },
+				slot: 'nav-rail-menu-button',
 				hasClasses: ['from-provider'],
 			},
 		},

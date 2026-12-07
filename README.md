@@ -359,9 +359,10 @@ html {
   footer={
     <>
       <NavRailLink href="/settings" icon="i-mdi-cog">Settings</NavRailLink>
-      <li className="flex justify-center">
-        <Menu trigger={<IconButton icon="i-mdi-account" aria-label="Account" />}>…</Menu>
-      </li>
+      <NavRailMenu avatar={<Avatar name={user.name} decorative size="xs" />} label="Account">
+        <MenuItem onClick={openProfile}>Profile</MenuItem>
+        <MenuItem onClick={signOut}>Sign out</MenuItem>
+      </NavRailMenu>
     </>
   }
 >
@@ -369,6 +370,8 @@ html {
   <NavRailButton icon="i-mdi-magnify" aria-expanded={isSearchOpen} onClick={toggleSearch}>Search</NavRailButton>
 </NavRail>
 ```
+
+`NavRailMenu` is the account or "More" menu of the rail: a list item holding a `Menu` whose trigger looks like a `NavRailButton`, with the same width, height and focus ring as the links. `label` names the button and `children` are the `MenuItem`s. It takes `icon` or `avatar`, `badge`, `className`, `radius` and `unstyled` like `NavRailButton`, and `side` (default `right`), `align` (default `end`) and `panelClassName` like `Menu`. Do not pass a `NavRailButton` as the `trigger` of a `Menu` or `Popover`: it renders its own `<li>`.
 
 ## Why
 

@@ -31,3 +31,13 @@ export const NAV_RAIL_BUTTON_VARIANT: NavItemVariant = {
 	activeItemClasses: ACTIVE_ITEM_CLASSES,
 	activePillClasses: ACTIVE_PILL_CLASSES,
 };
+
+export const NAV_RAIL_MENU_VARIANT: NavItemVariant = {
+	slot: 'nav-rail-menu-button',
+	pillSlot: 'nav-rail-menu-button-pill',
+	iconSlot: 'nav-rail-menu-button-icon',
+	badgeSlot: 'nav-rail-item-badge',
+	labelSlot: 'nav-rail-item-label',
+	activeItemClasses: ACTIVE_ITEM_CLASSES,
+	activePillClasses: ACTIVE_PILL_CLASSES,
+};

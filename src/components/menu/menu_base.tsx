@@ -72,7 +72,7 @@ export type { MenuDefaults, MenuSide } from '#components/menu/menu_defaults';
 
 /** The props of `MenuBase`: those of `Menu`, plus the component it is a part of, which names its slots. */
 export type MenuBaseProps = MenuProps & {
-	slotPrefix?: 'menu' | 'split-button-menu';
+	slotPrefix?: 'menu' | 'split-button-menu' | 'nav-rail-menu';
 };
 
 /**

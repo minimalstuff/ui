@@ -33,6 +33,7 @@ import { MultiCombobox } from '#components/multi_combobox/multi_combobox';
 import { NavRail } from '#components/nav_rail/nav_rail';
 import { NavRailButton } from '#components/nav_rail/nav_rail_button';
 import { NavRailLink } from '#components/nav_rail/nav_rail_link';
+import { NavRailMenu } from '#components/nav_rail/nav_rail_menu';
 import { Notice } from '#components/notice/notice';
 import { Popover } from '#components/popover/popover';
 import { RadioOptions } from '#components/radio_options/radio_options';
@@ -342,9 +343,23 @@ describe('data-ms-slot', () => {
 						Home
 					</NavRailLink>
 				</NavRail>
+				<NavRail
+					aria-label="Rail with a menu"
+					footer={
+						<NavRailMenu icon="ms-icon-check" label="Account">
+							<MenuItem onClick={noop}>Profile</MenuItem>
+						</NavRailMenu>
+					}
+				>
+					<NavRailLink href="/" icon="ms-icon-check">
+						Home
+					</NavRailLink>
+				</NavRail>
 				<ThemeToggle />
 			</>
 		);
+
+		fireEvent.click(screen.getByRole('button', { name: 'Account' }));
 
 		expect(recordRenderedSlotNames()).toBeGreaterThan(0);
 	});

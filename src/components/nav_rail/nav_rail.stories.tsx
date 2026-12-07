@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { CSSProperties } from 'react';
-import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 
 import { Avatar } from '#components/avatar/avatar';
 import { Badge } from '#components/badge/badge';
@@ -10,6 +10,7 @@ import { MenuItem } from '#components/menu_item/menu_item';
 import { NavRail } from '#components/nav_rail/nav_rail';
 import { NavRailButton } from '#components/nav_rail/nav_rail_button';
 import { NavRailLink } from '#components/nav_rail/nav_rail_link';
+import { NavRailMenu } from '#components/nav_rail/nav_rail_menu';
 import { TabBar } from '#components/tab_bar/tab_bar';
 import { TabBarLink } from '#components/tab_bar/tab_bar_link';
 import { expectFocusOn } from '#storybook/play_helpers';
@@ -288,12 +289,13 @@ export const AvatarButtonOnGlassRail: Story = {
 				<NavRail
 					aria-label="Primary"
 					footer={
-						<NavRailButton
+						<NavRailMenu
 							avatar={<Avatar name="Sonny Dev" decorative size="xs" />}
-							aria-haspopup="menu"
+							label="Account"
 						>
-							Account
-						</NavRailButton>
+							<MenuItem onClick={fn()}>Profile</MenuItem>
+							<MenuItem onClick={fn()}>Sign out</MenuItem>
+						</NavRailMenu>
 					}
 				>
 					<NavRailLink

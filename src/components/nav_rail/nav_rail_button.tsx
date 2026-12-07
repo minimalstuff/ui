@@ -41,8 +41,9 @@ export type { NavRailButtonDefaults } from '#components/nav_rail/nav_rail_button
  * While the surface it opens is shown, set `aria-expanded="true"`: the item
  * then looks like the current link. Do not pass it as the `trigger` of `Menu`
  * or `Popover`, which wrap their trigger in an element that would sit between
- * the list and its item: open a controlled surface such as `BottomSheet` from
- * `onClick`, and set `aria-haspopup="dialog"` and `aria-expanded` yourself.
+ * the list and its item. For a menu use `NavRailMenu`; for a controlled surface
+ * such as `BottomSheet`, open it from `onClick` and set `aria-haspopup="dialog"`
+ * and `aria-expanded` yourself.
  * `ref` and every other prop reach the `<button>`.
  */
 export function NavRailButton(
