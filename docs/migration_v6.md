@@ -325,6 +325,14 @@ For a rule that applies to every instance, set the token in your theme. The othe
 - **New class props** for the main parts (`headerClassName`, `footerClassName`, `closeButtonClassName`, `confirmButtonClassName`...): see the [CHANGELOG](../CHANGELOG.md). `CopyButton` takes `size`, `variant`, `color`, `radius`, `unstyled` and `className`.
 - **`UIProvider components`** and **`useButtonClassName`** are new, see [theming.md](theming.md#set-default-props-with-uiprovider). A `<Link>` styled with `buttonClassName` can use `useButtonClassName` to follow the provider.
 - **Icons**: the icons the library draws are masks of `--ms-icon-<key>`. Icon classes you pass through `icon` props keep working.
+- **`ThemeToggle` labels**: the accessible name and the tooltip now say the action ("Switch to dark theme"), not the current state ("Current theme: light"). Rename `labels={{ currentTheme }}` to `switchTheme(nextTheme)`, worded as an action, and make a `getAriaLabel` describe the theme the button switches to, which is what it now receives:
+
+  ```bash
+  rg -n -e 'currentTheme' -e 'getAriaLabel' -e 'Current theme' --glob '*.tsx' --glob '*.ts'
+  ```
+
+- **`BottomSheetProps`**: it is a union that requires a `title` or an `aria-label` (a sheet with an `aria-label` has no header row). An `interface` can no longer extend it (use an intersection), `Omit` and `Pick` over it merge the two cases and no longer type-check when spread back (apply them to one case, `Extract<BottomSheetProps, { title: NonNullable<React.ReactNode> }>` for a titled sheet), and a `title` that may be `null` or `undefined` has to be narrowed first. `onClose` also receives the reason (`'escape'`, `'backdrop'`, `'close-button'`, `'handle'` or `'drag'`); a callback without a parameter keeps working.
+- **`TabBarLink` labels**: they stay on one line and end with an ellipsis instead of wrapping. Shorten labels that do not fit their column; the accessible name keeps the whole label.
 
 ## 10. Exits and tests
 
@@ -338,6 +346,8 @@ A `Modal`, `ConfirmModal`, `Drawer`, `BottomSheet`, `SidePanel`, `Menu`, `Contex
 
 - A dialog, menu or popover that is closing is `inert`: it cannot be focused or clicked, and a closing menu cannot run an item twice. A test that clicks during the exit now does nothing. Wait for the element to leave, or assert before closing.
 - Tests that asserted library class names (`toHaveClass('shadow-lg')`) must assert the slot (`data-ms-slot`) or the computed style instead.
+- Tests that query the `ThemeToggle` by its old name (`getByRole('button', { name: 'Current theme: light' })`) use the new one, which names the next theme of the `light` → `dark` → `system` cycle.
+- Tests that query the handle of a `BottomSheet` by role: with a `title` and no `handleLabel`, the handle is hidden from screen readers and is not a button, so query the close button. With a `handleLabel`, or without a `title`, the handle is a named button whose name can match the close button's: target the close button by `data-ms-slot="bottom-sheet-close"`.
 
 ## 11. Changes of default rendering
 
