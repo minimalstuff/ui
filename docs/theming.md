@@ -238,6 +238,7 @@ A hook is a token for one component. Set it on `:root` to change every instance,
 
 - **Dialogs** (`Modal`, `ConfirmModal`, `Drawer`, `BottomSheet`, `SidePanel`): `--ms-dialog-bg`, `--ms-dialog-border-width`, `--ms-dialog-border-color`, `--ms-dialog-padding-x`, `--ms-dialog-padding-top`, `--ms-dialog-padding-bottom`, `--ms-dialog-content-color`, `--ms-dialog-footer-padding-x`, `--ms-dialog-footer-padding-y`, `--ms-dialog-footer-border-color`.
 - **Modal and ConfirmModal**: `--ms-modal-width`, `--ms-modal-max-width-sm`, `-md`, `-lg` and `-xl`, `--ms-modal-max-height`. Set one width per size, never a single max width on `:root`.
+- **SidePanel**: `--ms-side-panel-width-sm`, `-md` and `-lg` (360px, 420px and 520px by default, never wider than the container). Set one width per size, for example `--ms-side-panel-width-sm: 300px` for a narrow search panel.
 - **Floating surfaces** (`Menu`, `ContextMenu`, `Popover`, `Combobox`, `MultiCombobox`, and the toasts for the background): `--ms-floating-bg`, `--ms-floating-border-color`.
 - **Badge**: `--ms-badge-bg`, `--ms-badge-color`, `--ms-badge-border-color` (in place of the colours of its `color` and `variant`).
 - **NavRail**: `--ms-nav-rail-width` (a left safe area wider than the rail padding is added to it), `--ms-nav-rail-bg`, `--ms-nav-rail-backdrop-filter` (a whole value such as `blur(12px)`, `none` by default), `--ms-nav-rail-border-color`, `--ms-nav-rail-active-color` and `--ms-nav-rail-active-pill-bg` (current link or expanded button).

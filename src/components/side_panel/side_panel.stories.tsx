@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useRef, useState } from 'react';
+import { type CSSProperties, useRef, useState } from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 import { Button } from '#components/button/button';
@@ -150,6 +150,41 @@ export const Dark: Story = {
 
 export const NeverOverlay: Story = {
 	args: { overlayBelow: 'never' },
+};
+
+const NARROW_WIDTH_PX = 300;
+
+/** A search column narrower than the `sm` size: set the hook of the size once, here on the page. */
+export const NarrowWidthFromHook: Story = {
+	args: {
+		size: 'sm',
+		overlayBelow: 'never',
+		collapseIcon: 'i-mdi-page-layout-sidebar-left',
+	},
+	decorators: [
+		(StoryFragment) => (
+			<div
+				style={
+					{
+						'--ms-side-panel-width-sm': `${NARROW_WIDTH_PX}px`,
+					} as CSSProperties
+				}
+			>
+				<StoryFragment />
+			</div>
+		),
+	],
+	play: async ({ canvasElement }) => {
+		const panel = within(canvasElement).getByRole('complementary', {
+			name: 'Details',
+		});
+		await expect(panel.getBoundingClientRect().width).toBe(NARROW_WIDTH_PX);
+		await expect(
+			within(panel)
+				.getByRole('button', { name: 'Collapse panel' })
+				.querySelector('.i-mdi-page-layout-sidebar-left')
+		).not.toBeNull();
+	},
 };
 
 export const OpensFixedOverTheCard: Story = {

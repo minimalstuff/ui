@@ -122,6 +122,27 @@ const LISTED_TOKEN_DEFINITIONS: readonly ListedTokenDefinition[] = [
 		description: 'Colour of the line above the footer of a dialog.',
 	},
 	{
+		name: '--ms-side-panel-width-sm',
+		kind: 'hook',
+		component: 'SidePanel',
+		fallback: '22.5rem',
+		description: 'Width of a `sm` side panel, never wider than its container.',
+	},
+	{
+		name: '--ms-side-panel-width-md',
+		kind: 'hook',
+		component: 'SidePanel',
+		fallback: '26.25rem',
+		description: 'Width of a `md` side panel, never wider than its container.',
+	},
+	{
+		name: '--ms-side-panel-width-lg',
+		kind: 'hook',
+		component: 'SidePanel',
+		fallback: '32.5rem',
+		description: 'Width of a `lg` side panel, never wider than its container.',
+	},
+	{
 		name: '--ms-modal-width',
 		kind: 'hook',
 		component: 'Modal and ConfirmModal',

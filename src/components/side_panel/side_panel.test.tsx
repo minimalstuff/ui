@@ -130,6 +130,19 @@ describe('SidePanel', () => {
 		).toBeInTheDocument();
 	});
 
+	test('should draw the collapse button from collapseIcon instead of the chevron', () => {
+		renderPage({ collapseIcon: 'i-test-collapse' });
+		const button = screen.getByRole('button', { name: 'Collapse panel' });
+		expect(button.querySelector('.i-test-collapse')).toBeInTheDocument();
+		expect(button.querySelector('.ms-icon-chevron-right')).toBeNull();
+	});
+
+	test('should draw a chevron toward its side when collapseIcon is absent', () => {
+		renderPage({ side: 'left' });
+		const button = screen.getByRole('button', { name: 'Collapse panel' });
+		expect(button.querySelector('.ms-icon-chevron-left')).toBeInTheDocument();
+	});
+
 	test('should render the actions and the footer', () => {
 		renderPage({
 			actions: <span>2 to review</span>,

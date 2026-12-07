@@ -51,6 +51,7 @@ export function SidePanelAside({
 	initialFocusRef,
 	returnFocusRef,
 	collapseLabel,
+	collapseIcon,
 	radius,
 	className,
 	panelClassName,
@@ -121,6 +122,7 @@ export function SidePanelAside({
 				side={side}
 				onCollapse={onClose}
 				collapseLabel={collapseLabel}
+				collapseIcon={collapseIcon}
 				unstyled={unstyled}
 				className={headerClassName}
 				collapseButtonClassName={collapseButtonClassName}

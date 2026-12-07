@@ -48,6 +48,30 @@ describe('Avatar', () => {
 		expect(screen.getByRole('img', { name: 'Sonny Dev' })).toBeInTheDocument();
 	});
 
+	test('hides itself from assistive tech when decorative, even with a name', () => {
+		const { container } = render(<Avatar name="Sonny Dev" decorative />);
+
+		expect(screen.queryByRole('img')).not.toBeInTheDocument();
+		expect(container.firstChild).toHaveAttribute('aria-hidden', 'true');
+		expect(container.firstChild).not.toHaveAttribute('aria-label');
+	});
+
+	test('keeps the initial of the name when decorative', () => {
+		const { container } = render(<Avatar name="Sonny Dev" decorative />);
+		expect(container.firstChild).toHaveTextContent('S');
+	});
+
+	test('reads the name once when a decorative avatar sits next to it', () => {
+		render(
+			<p>
+				<Avatar name="Sonny Dev" decorative />
+				<span>Sonny Dev</span>
+			</p>
+		);
+		expect(screen.getAllByText('Sonny Dev')).toHaveLength(1);
+		expect(screen.queryByLabelText('Sonny Dev')).not.toBeInTheDocument();
+	});
+
 	test('applies the requested size', () => {
 		render(<Avatar name="Sonny" size="lg" />);
 		expect(screen.getByRole('img')).toHaveClass('ms-h-12');

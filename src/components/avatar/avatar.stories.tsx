@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect } from 'storybook/test';
 
 import { Avatar } from '#components/avatar/avatar';
 
@@ -118,4 +119,19 @@ export const WithName: Story = {
 			<span>Sonny Dev</span>
 		</div>
 	),
+};
+
+/** The name is written next to the avatar: `decorative` keeps the screen reader from reading it twice. */
+export const DecorativeNextToName: Story = {
+	render: () => (
+		<div className="flex items-center gap-3 text-sm text-gray-700 dark:text-gray-300">
+			<Avatar name="Sonny Dev" decorative />
+			<span>Sonny Dev</span>
+		</div>
+	),
+	play: async ({ canvasElement }) => {
+		const avatar = canvasElement.querySelector('[data-ms-slot="avatar"]');
+		await expect(avatar).toHaveAttribute('aria-hidden', 'true');
+		await expect(avatar).not.toHaveAttribute('aria-label');
+	},
 };

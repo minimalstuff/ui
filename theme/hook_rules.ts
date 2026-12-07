@@ -23,6 +23,9 @@ type HookRuleDefinition = readonly [
 
 const SIDE_PANEL_BORDER_WIDTH = 'var(--ms-border-width)';
 const SIDE_PANEL_BORDER_COLOR = 'var(--ms-color-border)';
+const SIDE_PANEL_WIDTH_SM = '22.5rem';
+const SIDE_PANEL_WIDTH_MD = '26.25rem';
+const SIDE_PANEL_WIDTH_LG = '32.5rem';
 const UNTITLED_MODAL_PADDING_TOP = 'calc(var(--ms-spacing) * 6)';
 const MODAL_MAX_HEIGHT_FROM_SM =
 	'calc(100vh - calc(var(--ms-spacing) * 40) - env(safe-area-inset-top) - env(safe-area-inset-bottom))';
@@ -259,6 +262,18 @@ const HOOK_RULE_DEFINITIONS: readonly HookRuleDefinition[] = [
 	['ms-theme-toggle-light', [['color', '--ms-theme-toggle-light-color']]],
 	['ms-theme-toggle-dark', [['color', '--ms-theme-toggle-dark-color']]],
 	['ms-theme-toggle-system', [['color', '--ms-theme-toggle-system-color']]],
+	[
+		'ms-side-panel-width-sm',
+		[['width', '--ms-side-panel-width-sm', SIDE_PANEL_WIDTH_SM]],
+	],
+	[
+		'ms-side-panel-width-md',
+		[['width', '--ms-side-panel-width-md', SIDE_PANEL_WIDTH_MD]],
+	],
+	[
+		'ms-side-panel-width-lg',
+		[['width', '--ms-side-panel-width-lg', SIDE_PANEL_WIDTH_LG]],
+	],
 	['ms-modal-width', [['width', '--ms-modal-width']]],
 	[
 		'ms-modal-max-width-sm',

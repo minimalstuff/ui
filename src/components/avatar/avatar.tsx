@@ -24,6 +24,8 @@ const SIZE_CLASSES: Record<AvatarSize, string> = {
 export interface AvatarProps extends AvatarDefaults {
 	name: string;
 	src?: string;
+	/** Hides the avatar from assistive tech and gives it no accessible name. Use it when the name is written next to the avatar, so a screen reader does not read it twice. The initial still derives from `name`. */
+	decorative?: boolean;
 }
 
 export type { AvatarDefaults } from '#components/avatar/avatar_defaults';
@@ -53,6 +55,9 @@ function deriveInitial(name: string): string {
  * missing (deleted accounts, rate limits), and a broken-image glyph in a
  * circle looks like a bug. Pointing `src` at a different URL retries.
  *
+ * Next to the visible name of the person, set `decorative`: the avatar then
+ * leaves the accessibility tree and the name is read once.
+ *
  * A missing name is the caller's call to make: this renders whatever `name`
  * starts with, and an empty circle for a blank string, rather than inventing
  * a placeholder identity.
@@ -61,6 +66,7 @@ export function Avatar(avatarProps: Readonly<AvatarProps>) {
 	const {
 		name,
 		src,
+		decorative = false,
 		size = 'sm',
 		color = 'primary',
 		radius,
@@ -71,8 +77,8 @@ export function Avatar(avatarProps: Readonly<AvatarProps>) {
 	const isShowingImage = src !== undefined && src !== failedSource;
 	// An `img` role with no accessible name is an error, not a nameless
 	// picture: a blank name means there is nobody to announce, so the whole
-	// circle becomes decoration instead.
-	const hasName = name.trim().length > 0;
+	// circle becomes decoration instead, as does an avatar marked `decorative`.
+	const isAnnounced = !decorative && name.trim().length > 0;
 
 	const handleImageError = () => setFailedSource(src ?? null);
 
@@ -90,9 +96,9 @@ export function Avatar(avatarProps: Readonly<AvatarProps>) {
 
 	return (
 		<span
-			role={hasName ? 'img' : undefined}
-			aria-label={hasName ? name : undefined}
-			aria-hidden={hasName ? undefined : true}
+			role={isAnnounced ? 'img' : undefined}
+			aria-label={isAnnounced ? name : undefined}
+			aria-hidden={isAnnounced ? undefined : true}
 			className={clsx(
 				'ms-inline-flex ms-flex-shrink-0 ms-items-center ms-justify-center ms-overflow-hidden',
 				SIZE_CLASSES[size],

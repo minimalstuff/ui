@@ -13,6 +13,8 @@ export type SidePanelDefaults = {
 	size?: SidePanelSize;
 	/** The width below which the panel covers the page (fixed, with a shadow, sliding in) instead of sitting in the layout flow: `xl` is 1280px, `lg` 1024px, `never` keeps it in the flow at every width. It has no backdrop, so below the breakpoint it hides part of the page: do not open it by default there. */
 	overlayBelow?: SidePanelOverlayBelow;
+	/** UnoCSS icon class of the collapse button, for example `i-tabler-layout-sidebar-left-collapse`. Absent, it is a chevron pointing toward `side`. */
+	collapseIcon?: string;
 	/** Applied to the corners on the edge facing the page only. Absent, it reads the `edge` family (`--ms-radius-edge`). */
 	radius?: Radius;
 	/** Applied to the scrollable body. */

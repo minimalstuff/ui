@@ -22,6 +22,7 @@ type SidePanelHeaderProps = {
 	side: SidePanelSide;
 	onCollapse: () => void;
 	collapseLabel: string | undefined;
+	collapseIcon: string | undefined;
 	unstyled: boolean;
 	className?: string;
 	collapseButtonClassName?: string;
@@ -36,6 +37,7 @@ export function SidePanelHeader({
 	side,
 	onCollapse,
 	collapseLabel,
+	collapseIcon,
 	unstyled,
 	className,
 	collapseButtonClassName,
@@ -70,7 +72,7 @@ export function SidePanelHeader({
 			{actions}
 			{unstyled ? (
 				<IconButtonBase
-					icon={COLLAPSE_ICONS[side]}
+					icon={collapseIcon ?? COLLAPSE_ICONS[side]}
 					onClick={onCollapse}
 					aria-label={collapseAriaLabel}
 					className={clsx('ms-min-h-6 ms-min-w-6', collapseButtonClassName)}
@@ -79,7 +81,7 @@ export function SidePanelHeader({
 				/>
 			) : (
 				<IconButtonBase
-					icon={COLLAPSE_ICONS[side]}
+					icon={collapseIcon ?? COLLAPSE_ICONS[side]}
 					onClick={onCollapse}
 					aria-label={collapseAriaLabel}
 					variant="subtle"

@@ -4,6 +4,13 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ## [Unreleased]
 
+### Added
+
+- `SidePanel` reads `--ms-side-panel-width-sm`, `-md` and `-lg` (360px, 420px and 520px by default, still capped at its container): set `--ms-side-panel-width-sm: 300px` for a narrower panel. Unset, panels look as before.
+- `SidePanel` takes `collapseIcon`, a UnoCSS icon class for the collapse button in place of the chevron (also settable through `UIProvider`).
+- `NavRailButton` takes `avatar` in place of `icon`: a node drawn in the icon pill, typically `<Avatar decorative size="xs" />` for an account button. The label names the button.
+- `Avatar` takes `decorative`: the avatar leaves the accessibility tree and has no accessible name, so a name written next to it is read once.
+
 ## [6.0.0-next.2] - 2026-12-06
 
 ### Changed

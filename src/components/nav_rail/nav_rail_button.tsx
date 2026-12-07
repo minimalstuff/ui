@@ -5,12 +5,22 @@ import { NAV_RAIL_BUTTON_VARIANT } from '#components/nav_rail/nav_rail_item_vari
 import { NavItemButton } from '#components/shared/nav_item_button';
 import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 
+type NavRailButtonGraphic =
+	| {
+			/** UnoCSS icon class, for example `i-mdi-dots-horizontal`. Decorative: the label names the button. */
+			icon: string;
+			avatar?: never;
+	  }
+	| {
+			/** Replaces the icon, for example the user's `<Avatar decorative size="xs" />` on an account button. It sits in the same pill, centred; the label names the button, so give the avatar `decorative`. */
+			avatar: ReactNode;
+			icon?: never;
+	  };
+
 export type NavRailButtonProps = Omit<
 	ComponentPropsWithRef<'button'>,
 	'children' | 'type'
 > & {
-	/** UnoCSS icon class, for example `i-mdi-dots-horizontal`. Decorative: the label names the button. */
-	icon: string;
 	/** The short label, on one line. It ends with an ellipsis when its column is too narrow, so keep it short. */
 	children: ReactNode;
 	/**
@@ -20,7 +30,8 @@ export type NavRailButtonProps = Omit<
 	 * such as "More, 3 to review". Never a coloured dot alone.
 	 */
 	badge?: ReactNode;
-} & NavRailButtonDefaults;
+} & NavRailButtonGraphic &
+	NavRailButtonDefaults;
 
 export type { NavRailButtonDefaults } from '#components/nav_rail/nav_rail_button_defaults';
 

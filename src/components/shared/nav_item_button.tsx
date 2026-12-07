@@ -16,7 +16,8 @@ type NavItemButtonProps = Omit<
 	'children' | 'type'
 > & {
 	variant: NavItemVariant;
-	icon: string;
+	icon?: string;
+	avatar?: ReactNode;
 	children: ReactNode;
 	badge?: ReactNode;
 	radius?: Radius;
@@ -26,6 +27,7 @@ type NavItemButtonProps = Omit<
 export function NavItemButton({
 	variant,
 	icon,
+	avatar,
 	badge,
 	children,
 	radius,
@@ -52,6 +54,7 @@ export function NavItemButton({
 				<NavItemContent
 					variant={variant}
 					icon={icon}
+					avatar={avatar}
 					badge={badge}
 					radius={radius}
 					unstyled={unstyled}

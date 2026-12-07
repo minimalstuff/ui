@@ -13,7 +13,8 @@ import { slotAttribute } from '#components/shared/ui_slot';
 
 type NavItemContentProps = {
 	variant: NavItemVariant;
-	icon: string;
+	icon: string | undefined;
+	avatar: ReactNode;
 	badge: ReactNode;
 	radius: Radius | undefined;
 	unstyled: boolean;
@@ -24,6 +25,7 @@ type NavItemContentProps = {
 export function NavItemContent({
 	variant,
 	icon,
+	avatar,
 	badge,
 	radius,
 	unstyled,
@@ -50,11 +52,13 @@ export function NavItemContent({
 				)}
 				{...slotAttribute(variant.pillSlot)}
 			>
-				<span
-					className={clsx(icon, 'ms-icon-size-6')}
-					aria-hidden="true"
-					{...slotAttribute(variant.iconSlot)}
-				/>
+				{avatar ?? (
+					<span
+						className={clsx(icon, 'ms-icon-size-6')}
+						aria-hidden="true"
+						{...slotAttribute(variant.iconSlot)}
+					/>
+				)}
 				{hasBadge && (
 					<span
 						className={NAV_ITEM_BADGE_CLASSES}

@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { CSSProperties } from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 
+import { Avatar } from '#components/avatar/avatar';
 import { Badge } from '#components/badge/badge';
 import { IconButton } from '#components/icon_button/icon_button';
 import { Menu } from '#components/menu/menu';
@@ -267,6 +268,54 @@ export const SameColoursAsTheTabBar: Story = {
 		await expect(railStyle.backgroundColor).toBe(barStyle.backgroundColor);
 		await expect(railStyle.borderRightColor).toBe(barStyle.borderTopColor);
 		await expect(railStyle.borderRightWidth).toBe(barStyle.borderTopWidth);
+	},
+};
+
+const TAKUMI_LIKE_HOOKS = {
+	'--ms-nav-rail-width': '84px',
+	'--ms-nav-rail-bg':
+		'color-mix(in oklab, var(--ms-color-surface-overlay) 60%, transparent)',
+	'--ms-nav-rail-backdrop-filter': 'blur(14px)',
+	background:
+		'linear-gradient(135deg, var(--ms-color-primary), var(--ms-color-success))',
+} as CSSProperties;
+
+/** An account button showing the user's avatar in the pill, next to a warning counter, on a narrower glass rail. */
+export const AvatarButtonOnGlassRail: Story = {
+	render: () => (
+		<div style={TAKUMI_LIKE_HOOKS}>
+			<div style={{ display: 'flex', height: TALL_HEIGHT }}>
+				<NavRail
+					aria-label="Primary"
+					footer={
+						<NavRailButton
+							avatar={<Avatar name="Sonny Dev" decorative size="xs" />}
+							aria-haspopup="menu"
+						>
+							Account
+						</NavRailButton>
+					}
+				>
+					<NavRailLink
+						href="#sort"
+						icon="i-mdi-cards"
+						aria-label="Sort, 7 to sort"
+						badge={
+							<Badge shape="count" size="xs" color="warning" variant="solid">
+								7
+							</Badge>
+						}
+					>
+						Sort
+					</NavRailLink>
+				</NavRail>
+			</div>
+		</div>
+	),
+	play: async ({ canvas }) => {
+		const rail = canvas.getByRole('navigation', { name: 'Primary' });
+		await expect(rail.getBoundingClientRect().width).toBe(84);
+		await expect(canvas.getByRole('button', { name: 'Account' })).toBeVisible();
 	},
 };
 

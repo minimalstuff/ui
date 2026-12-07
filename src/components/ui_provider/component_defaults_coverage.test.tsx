@@ -1306,7 +1306,7 @@ const ROWS = [
 			size: {
 				defaults: { SidePanel: { size: 'lg' } },
 				slot: 'side-panel',
-				hasClasses: ['ms-w-[32.5rem]'],
+				hasClasses: ['ms-side-panel-width-lg'],
 			},
 			side: {
 				defaults: { SidePanel: { side: 'left' } },
@@ -1317,6 +1317,11 @@ const ROWS = [
 				defaults: { SidePanel: { overlayBelow: 'never' } },
 				slot: 'side-panel',
 				hasClasses: ['ms-sticky'],
+			},
+			collapseIcon: {
+				defaults: { SidePanel: { collapseIcon: 'i-from-provider' } },
+				slot: 'icon-button-icon',
+				hasClasses: ['i-from-provider'],
 			},
 			collapseButtonClassName: {
 				defaults: { SidePanel: { collapseButtonClassName: 'from-provider' } },

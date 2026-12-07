@@ -5,11 +5,11 @@ export type SidePanelSize = 'sm' | 'md' | 'lg';
 /** The viewport width below which the panel overlays the page instead of sitting in its flow: `lg` is 1024px, `xl` 1280px, `never` keeps it in the flow at every width. */
 export type SidePanelOverlayBelow = 'lg' | 'xl' | 'never';
 
-/** Same widths as `Drawer`. */
+/** Same default widths as `Drawer`, each readable from its own hook. */
 export const SIZE_CLASSES: Record<SidePanelSize, string> = {
-	sm: 'ms-w-[22.5rem] ms-max-w-full',
-	md: 'ms-w-[26.25rem] ms-max-w-full',
-	lg: 'ms-w-[32.5rem] ms-max-w-full',
+	sm: 'ms-side-panel-width-sm ms-max-w-full',
+	md: 'ms-side-panel-width-md ms-max-w-full',
+	lg: 'ms-side-panel-width-lg ms-max-w-full',
 };
 
 const IN_FLOW_LAYOUT = 'ms-sticky ms-top-0 ms-h-dvh ms-flex-none';

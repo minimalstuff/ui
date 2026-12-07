@@ -11,6 +11,7 @@ import { createRef, type ReactNode } from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
+import { Avatar } from '#components/avatar/avatar';
 import { IconButton } from '#components/icon_button/icon_button';
 import { Menu } from '#components/menu/menu';
 import { MenuItem } from '#components/menu_item/menu_item';
@@ -170,6 +171,26 @@ describe('NavRailButton', () => {
 		expect(handleClick).toHaveBeenCalledOnce();
 		expect(button).toHaveAttribute('type', 'button');
 		expect(ref.current).toBe(button);
+	});
+
+	test('should draw the avatar in the pill in place of the icon, and be named by the label', () => {
+		const { container } = render(
+			<NavRail aria-label="Main">
+				<NavRailButton
+					avatar={<Avatar name="Sonny Dev" decorative size="xs" />}
+				>
+					Account
+				</NavRailButton>
+			</NavRail>
+		);
+		const pill = container.querySelector(
+			'[data-ms-slot="nav-rail-button-pill"]'
+		);
+		expect(screen.getByRole('button')).toHaveAccessibleName('Account');
+		expect(pill?.querySelector('[data-ms-slot="avatar"]')).toBeInTheDocument();
+		expect(
+			container.querySelector('[data-ms-slot="nav-rail-button-icon"]')
+		).toBeNull();
 	});
 
 	test('should make the badge part of the accessible name, after the label', () => {

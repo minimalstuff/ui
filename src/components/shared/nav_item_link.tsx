@@ -12,7 +12,8 @@ import { slotAttribute } from '#components/shared/ui_slot';
 
 type NavItemLinkProps = Omit<ComponentPropsWithRef<'a'>, 'children'> & {
 	variant: NavItemVariant;
-	icon: string;
+	icon?: string;
+	avatar?: ReactNode;
 	children: ReactNode;
 	badge?: ReactNode;
 	radius?: Radius;
@@ -22,6 +23,7 @@ type NavItemLinkProps = Omit<ComponentPropsWithRef<'a'>, 'children'> & {
 export function NavItemLink({
 	variant,
 	icon,
+	avatar,
 	badge,
 	children,
 	radius,
@@ -43,6 +45,7 @@ export function NavItemLink({
 				<NavItemContent
 					variant={variant}
 					icon={icon}
+					avatar={avatar}
 					badge={badge}
 					radius={radius}
 					unstyled={unstyled}
