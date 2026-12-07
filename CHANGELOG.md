@@ -4,6 +4,10 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ## [Unreleased]
 
+### Changed
+
+- 6.0.0 is the stable release of the `6.0.0-next` series and adds nothing to `6.0.0-next.4`. Coming from 5.x, follow `docs/migration_v6.md` and read the `6.0.0-next.0` to `6.0.0-next.4` sections below: together they list every change since 5.10.0.
+
 ## [6.0.0-next.4] - 2026-12-07
 
 ### Added
