@@ -4,6 +4,8 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ## [Unreleased]
 
+## [6.0.0] - 2026-12-07
+
 ### Changed
 
 - 6.0.0 is the stable release of the `6.0.0-next` series and adds nothing to `6.0.0-next.4`. Coming from 5.x, follow `docs/migration_v6.md` and read the `6.0.0-next.0` to `6.0.0-next.4` sections below: together they list every change since 5.10.0.
@@ -810,7 +812,8 @@ No user-visible changes.
 - Hooks: `useClientOnly` and the `withClientOnly` HOC run logic or render only on the client, `useIsClient` tells whether the component is mounted on the client, and `useRunAfterAnimation` runs a callback once a CSS animation ends.
 - Utilities and types: `applyTheme` applies the light or dark theme to the document, and the `Theme` type.
 
-[Unreleased]: https://github.com/minimalstuff/ui/compare/6.0.0-next.4...HEAD
+[Unreleased]: https://github.com/minimalstuff/ui/compare/6.0.0...HEAD
+[6.0.0]: https://github.com/minimalstuff/ui/compare/6.0.0-next.4...6.0.0
 [6.0.0-next.4]: https://github.com/minimalstuff/ui/compare/6.0.0-next.3...6.0.0-next.4
 [6.0.0-next.3]: https://github.com/minimalstuff/ui/compare/6.0.0-next.2...6.0.0-next.3
 [6.0.0-next.2]: https://github.com/minimalstuff/ui/compare/6.0.0-next.1...6.0.0-next.2
