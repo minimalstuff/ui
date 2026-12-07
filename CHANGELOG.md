@@ -4,6 +4,8 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ## [Unreleased]
 
+## [6.0.0-next.4] - 2026-12-07
+
 ### Added
 
 - `NavRailMenu`: an account or "More" menu for the `NavRail`. A list item holding a `Menu` whose button is drawn like a `NavRailButton` (same width, height, focus ring, `icon` or `avatar`, `badge`), with `label` for the button and `children` for the menu items. `side` defaults to `right` and `align` to `end`; `panelClassName` styles the panel, and `UIProvider` can set its defaults (`NavRailMenu`). Its slots are `nav-rail-menu`, `nav-rail-menu-button`, `nav-rail-menu-button-pill`, `nav-rail-menu-button-icon` and `nav-rail-menu-panel`. Use it in place of a `NavRailButton` passed as the trigger of a `Menu`, which produced a `<li>` inside a `<span>`.
@@ -804,7 +806,8 @@ No user-visible changes.
 - Hooks: `useClientOnly` and the `withClientOnly` HOC run logic or render only on the client, `useIsClient` tells whether the component is mounted on the client, and `useRunAfterAnimation` runs a callback once a CSS animation ends.
 - Utilities and types: `applyTheme` applies the light or dark theme to the document, and the `Theme` type.
 
-[Unreleased]: https://github.com/minimalstuff/ui/compare/6.0.0-next.3...HEAD
+[Unreleased]: https://github.com/minimalstuff/ui/compare/6.0.0-next.4...HEAD
+[6.0.0-next.4]: https://github.com/minimalstuff/ui/compare/6.0.0-next.3...6.0.0-next.4
 [6.0.0-next.3]: https://github.com/minimalstuff/ui/compare/6.0.0-next.2...6.0.0-next.3
 [6.0.0-next.2]: https://github.com/minimalstuff/ui/compare/6.0.0-next.1...6.0.0-next.2
 [6.0.0-next.1]: https://github.com/minimalstuff/ui/compare/6.0.0-next.0...6.0.0-next.1
