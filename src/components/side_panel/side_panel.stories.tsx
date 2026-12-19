@@ -11,7 +11,7 @@ import {
 } from '#components/side_panel/side_panel';
 import { setViewport } from '#storybook/browser_page';
 import { expectFocusOn } from '#storybook/play_helpers';
-import { withMotionEnabled } from '#storybook/play_tokens';
+import { withMotionEnabled, withTokens } from '#storybook/play_tokens';
 
 const DESKTOP_VIEWPORT = { width: 1440, height: 900 };
 const DETAIL_PROPERTIES = ['Status', 'Owner', 'Updated'];
@@ -467,25 +467,28 @@ export const NeverOverlayColumnAnimates: Story = {
 		),
 };
 
+/** The long transition keeps the panel mounted while a loaded machine reads its styles. */
 export const OverlayStillSlidesOut: Story = {
 	...OverlayBelowBreakpoint,
 	globals: { motion: 'full' },
 	tags: ['!dev', '!autodocs'],
 	play: ({ canvasElement }) =>
 		withViewport(LAPTOP_VIEWPORT, () =>
-			withMotionEnabled(async () => {
-				const canvas = within(canvasElement);
-				const panel = canvas.getByRole('complementary', { name: 'Details' });
-				await userEvent.click(
-					canvas.getByRole('button', { name: 'Collapse panel' })
-				);
-				await expect(getWidthTransition(panel)).toBeUndefined();
-				await expect(getComputedStyle(panel).transitionProperty).toContain(
-					'translate'
-				);
-				await expect(panel.getBoundingClientRect().width).toBe(PANEL_WIDTH_PX);
-				await waitFor(() => expect(panel).not.toBeInTheDocument());
-			})
+			withTokens({ '--ms-duration-normal': '2s' }, () =>
+				withMotionEnabled(async () => {
+					const canvas = within(canvasElement);
+					const panel = canvas.getByRole('complementary', { name: 'Details' });
+					await userEvent.click(
+						canvas.getByRole('button', { name: 'Collapse panel' })
+					);
+					await expect(getWidthTransition(panel)).toBeUndefined();
+					await expect(getComputedStyle(panel).transitionProperty).toContain(
+						'translate'
+					);
+					await expect(panel.offsetWidth).toBe(PANEL_WIDTH_PX);
+					await waitFor(() => expect(panel).not.toBeInTheDocument());
+				})
+			)
 		),
 };
 

@@ -28,6 +28,8 @@ const NARROW_VIEWPORT = { width: 600, height: 800 };
 const EXPANDED_WIDTH_PX = 256;
 const ICONS_WIDTH_PX = 52;
 const RAIL_WIDTH_PX = 88;
+/** Longer than the tooltip's 100 ms pointer-leave grace. */
+const PAST_POINTER_LEAVE_GRACE_MS = 300;
 
 type EntriesPageProps = Pick<
 	SidebarProps,
@@ -39,6 +41,10 @@ type EntriesPageProps = Pick<
 /** As a client-side router does: a real navigation would leave the story. */
 function stayOnPage(event: MouseEvent): void {
 	event.preventDefault();
+}
+
+function wait(durationMs: number): Promise<void> {
+	return new Promise((resolve) => setTimeout(resolve, durationMs));
 }
 
 const InboxCount = () => (
@@ -306,8 +312,11 @@ export const ShowsTheLabelInATooltip: Story = {
 			const column = getColumn(canvasElement);
 			const inbox = getInbox(column);
 			const search = within(column).getByRole('button', { name: 'Search' });
+			// One instance keeps the pointer position: moving to the tooltip leaves
+			// the entry and enters the tooltip with no gap for the grace to expire in.
+			const pointer = userEvent.setup();
 
-			await userEvent.hover(inbox);
+			await pointer.hover(inbox);
 			const tooltip = await expectTooltip(canvasElement, 'Inbox');
 			await waitFor(() =>
 				expect(tooltip.getBoundingClientRect().left).toBeGreaterThanOrEqual(
@@ -315,10 +324,10 @@ export const ShowsTheLabelInATooltip: Story = {
 				)
 			);
 			await expect(inbox).not.toHaveAttribute('aria-describedby');
-			await userEvent.unhover(inbox);
-			await userEvent.hover(tooltip);
+			await pointer.hover(tooltip);
+			await wait(PAST_POINTER_LEAVE_GRACE_MS);
 			await expect(tooltip).toBeVisible();
-			await userEvent.unhover(tooltip);
+			await pointer.unhover(tooltip);
 			await expectNoTooltip(canvasElement);
 
 			getToggle(canvasElement).focus();
