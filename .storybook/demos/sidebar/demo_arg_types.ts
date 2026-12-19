@@ -128,6 +128,13 @@ export const SIDEBAR_ARG_TYPES: Partial<ArgTypes<SidebarDemoArgs>> = {
 		control: 'boolean',
 		table: ENTRIES,
 	},
+	showFoldButton: {
+		name: '"Collapse sidebar" button',
+		control: 'boolean',
+		description:
+			'Optional: an entry of the demo, built on `useSidebar`. The sidebar renders no such button itself, a `SidebarToggle` is enough to fold the column.',
+		table: { category: 'Demo' },
+	},
 	hasAvatar: {
 		name: 'avatar instead of icon',
 		control: 'boolean',

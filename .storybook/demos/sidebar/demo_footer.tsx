@@ -74,7 +74,7 @@ export function DemoFooter(entryArgs: Readonly<SidebarDemoEntryArgs>) {
 			>
 				Settings
 			</SidebarLink>
-			<FoldButton {...entryArgs} />
+			{entryArgs.showFoldButton && <FoldButton {...entryArgs} />}
 			<AccountMenu {...entryArgs} />
 		</>
 	);

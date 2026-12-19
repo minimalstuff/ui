@@ -77,6 +77,7 @@ const meta = {
 		sectionTitle: 'Shortcuts',
 		sectionUnstyled: false,
 		entryUnstyled: false,
+		showFoldButton: true,
 		hasAvatar: true,
 		menuAlign: 'end',
 		toggleUnstyled: false,
@@ -185,6 +186,25 @@ export const CentresTheMarkInRail: Story = {
 	args: { ...Rail.args, label: 'Main' },
 	tags: ['!dev', '!autodocs'],
 	play: ({ canvasElement }) => expectCentredMark(canvasElement),
+};
+
+export const WorksWithoutAFoldButton: Story = {
+	...FullApp,
+	args: { showFoldButton: false },
+	tags: ['!dev', '!autodocs'],
+	play: ({ canvasElement }) =>
+		withViewport(DESKTOP_VIEWPORT, async () => {
+			const toggle = getToggle(canvasElement);
+			await expect(
+				within(getColumn(canvasElement)).queryByRole('button', {
+					name: 'Collapse sidebar',
+				})
+			).not.toBeInTheDocument();
+
+			await userEvent.click(toggle);
+
+			await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+		}),
 };
 
 async function withViewport(

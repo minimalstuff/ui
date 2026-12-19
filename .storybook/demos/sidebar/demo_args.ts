@@ -13,6 +13,7 @@ export type SidebarDemoEntryArgs = {
 	entryRadius?: Radius | undefined;
 	entryUnstyled: boolean;
 	sectionUnstyled: boolean;
+	showFoldButton: boolean;
 	hasAvatar: boolean;
 	menuSide?: MenuSide | undefined;
 	menuAlign: MenuAlign;
