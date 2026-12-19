@@ -47,7 +47,7 @@ const LongBody = () => (
 
 const CancelAndSave = (
 	<>
-		<Button variant="outline" color="neutral" size="sm">
+		<Button variant="subtle" color="neutral" size="sm">
 			Cancel
 		</Button>
 		<Button size="sm">Save</Button>
@@ -319,7 +319,7 @@ export const WithForm: Story = {
 		children: <ProfileForm />,
 		footer: (
 			<>
-				<Button variant="outline" color="neutral" size="sm">
+				<Button variant="subtle" color="neutral" size="sm">
 					Cancel
 				</Button>
 				<Button size="sm" type="submit" form={FORM_ID}>

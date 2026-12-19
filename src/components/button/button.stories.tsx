@@ -132,6 +132,42 @@ export const WithIcons: Story = {
 	},
 };
 
+export const VariantHierarchy: Story = {
+	render: () => (
+		<div className="flex flex-col items-start gap-6">
+			<div
+				role="group"
+				aria-label="Primary and secondary"
+				className="flex gap-2"
+			>
+				<Button variant="subtle" color="neutral">
+					Cancel
+				</Button>
+				<Button>Save</Button>
+			</div>
+			<div role="group" aria-label="Toggles" className="flex gap-2">
+				<Button variant="outline" color="neutral" pressed>
+					Bold
+				</Button>
+				<Button variant="outline" color="neutral" pressed={false}>
+					Italic
+				</Button>
+			</div>
+			<div role="toolbar" aria-label="Row actions" className="flex gap-1">
+				<Button variant="ghost" color="neutral" size="sm">
+					Edit
+				</Button>
+				<Button variant="ghost" color="neutral" size="sm">
+					Duplicate
+				</Button>
+			</div>
+		</div>
+	),
+	args: {
+		children: '',
+	},
+};
+
 export const VariantColorMatrix: Story = {
 	render: () => (
 		<div className="flex flex-col gap-3">

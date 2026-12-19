@@ -13,6 +13,14 @@ export type ButtonStyle =
 	| { unstyled: true }
 	| {
 			unstyled?: false | undefined;
+			/**
+			 * Visual weight, chosen by the role of the action:
+			 * - `solid` (the default of `Button`): the primary action, one per view or dialog.
+			 * - `subtle`: secondary actions, Cancel included.
+			 * - `outline`: actions on a tinted surface (`Alert`, `Notice`), where a
+			 *   subtle fill would not show, and toggle buttons (`pressed`).
+			 * - `ghost`: repeated or dense controls (toolbar, list row, header).
+			 */
 			variant?: ButtonVariant | undefined;
 			color?: ButtonColor | undefined;
 			/** Corner radius. Absent, it reads the `control` family (`--ms-radius-control`); a step reads `--ms-radius-<step>`. */

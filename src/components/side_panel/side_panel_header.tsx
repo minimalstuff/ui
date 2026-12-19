@@ -84,7 +84,7 @@ export function SidePanelHeader({
 					icon={collapseIcon ?? COLLAPSE_ICONS[side]}
 					onClick={onCollapse}
 					aria-label={collapseAriaLabel}
-					variant="subtle"
+					variant="ghost"
 					size="sm"
 					radius="full"
 					className={clsx('-ms-mr-1', collapseButtonClassName)}

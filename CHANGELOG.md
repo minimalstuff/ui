@@ -4,6 +4,12 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ## [Unreleased]
 
+### Changed
+
+- `ConfirmModal`: the cancel button is `subtle` (filled) instead of `outline`.
+- `Modal`, `Drawer`, `BottomSheet` and `SidePanel`: the header buttons (close, full screen, collapse) are `ghost`, without a fill at rest.
+- `variant` is documented with the role each value is for: `solid` primary, `subtle` secondary, `outline` on tinted surfaces and toggles, `ghost` for dense controls.
+
 ## [6.0.0] - 2026-12-07
 
 ### Changed

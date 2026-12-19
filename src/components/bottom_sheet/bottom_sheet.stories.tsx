@@ -187,13 +187,13 @@ export const ActionSheet: Story = {
 		footer: undefined,
 		children: (
 			<div className="flex flex-col gap-2">
-				<Button variant="outline" color="neutral">
+				<Button variant="subtle" color="neutral">
 					Copy link
 				</Button>
-				<Button variant="outline" color="neutral">
+				<Button variant="subtle" color="neutral">
 					Send by email
 				</Button>
-				<Button variant="outline" color="neutral">
+				<Button variant="subtle" color="neutral">
 					Download
 				</Button>
 			</div>
@@ -404,10 +404,10 @@ function HeaderlessSheetTrigger() {
 			>
 				<div className="flex flex-col gap-2 pt-1">
 					<p className="font-semibold">A title the content draws</p>
-					<Button variant="outline" color="neutral">
+					<Button variant="subtle" color="neutral">
 						Add to list
 					</Button>
-					<Button variant="outline" color="neutral">
+					<Button variant="subtle" color="neutral">
 						Share
 					</Button>
 				</div>

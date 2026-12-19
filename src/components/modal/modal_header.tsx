@@ -63,7 +63,7 @@ export function ModalHeader({
 					icon="ms-icon-close"
 					onClick={handleCloseClick}
 					aria-label={closeAriaLabel}
-					variant="subtle"
+					variant="ghost"
 					size="sm"
 					radius="full"
 					className={clsx('-ms-mr-1', closeButtonClassName)}

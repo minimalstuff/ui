@@ -45,7 +45,7 @@ export function BottomSheetExpandButton({
 			icon={icon}
 			onClick={onToggle}
 			aria-label={ariaLabel}
-			variant="subtle"
+			variant="ghost"
 			size="sm"
 			radius="full"
 			className={className}

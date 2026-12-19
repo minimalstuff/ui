@@ -36,6 +36,15 @@ export function App() {
 
 The `@minimalstuff/ui/style.css` import is required for styles and icons to render. Load it before your app's own stylesheet, so your classes and tokens win over the library's (see [Theme](#theme)).
 
+### Choose a button variant
+
+| Variant | Role |
+| --- | --- |
+| `solid` (the default of `Button`) | The primary action, one per view or dialog |
+| `subtle` | Secondary actions, Cancel included |
+| `outline` | Actions on a tinted surface (`Alert`, `Notice`), and toggle buttons (`pressed`) |
+| `ghost` | Repeated or dense controls: toolbar, list row, header |
+
 ### Use it with Tailwind v4
 
 `style.css` ships its reset (`margin: 0; padding: 0` on every element) outside any CSS layer. Tailwind v4 puts its utilities in `@layer utilities`, and unlayered styles beat layered ones: with a plain import, `mt-8` computes to `0px`. Put the library in its own layer, declared between `base` and `components`, and drop the JavaScript imports of its stylesheets:

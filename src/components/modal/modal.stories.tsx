@@ -388,7 +388,7 @@ export const InitialFocus: Story = {
 				The host key for 203.0.113.7 is not known. Verify its fingerprint before
 				trusting it; focus starts on Reject rather than the first button.
 				<ModalFooter>
-					<Button variant="outline" color="neutral" size="sm">
+					<Button variant="subtle" color="neutral" size="sm">
 						Copy fingerprint
 					</Button>
 					<Button
@@ -435,7 +435,7 @@ export const WithFooter: Story = {
 			<>
 				This modal has a footer with action buttons.
 				<ModalFooter>
-					<Button variant="outline" color="neutral" size="sm">
+					<Button variant="subtle" color="neutral" size="sm">
 						Cancel
 					</Button>
 					<Button size="sm">Save</Button>
@@ -463,7 +463,7 @@ export const LongContentWithFooter: Story = {
 					</p>
 				))}
 				<ModalFooter>
-					<Button variant="outline" color="neutral" size="sm">
+					<Button variant="subtle" color="neutral" size="sm">
 						Cancel
 					</Button>
 					<Button size="sm">Confirm</Button>
@@ -489,7 +489,7 @@ export const FixedHeight: Story = {
 					))}
 				</div>
 				<ModalFooter>
-					<Button variant="outline" color="neutral" size="sm">
+					<Button variant="subtle" color="neutral" size="sm">
 						Cancel
 					</Button>
 					<Button size="sm">Save</Button>
@@ -603,7 +603,7 @@ function SettingsForm({ onCancel }: Readonly<SettingsFormProps>) {
 				items={items}
 			/>
 			<ModalFooter>
-				<Button variant="outline" color="neutral" size="sm" onClick={onCancel}>
+				<Button variant="subtle" color="neutral" size="sm" onClick={onCancel}>
 					Annuler
 				</Button>
 				<Button size="sm" type="submit" form={SETTINGS_FORM_ID}>
@@ -692,7 +692,7 @@ export const SmallForm: Story = {
 					/>
 				</div>
 				<ModalFooter>
-					<Button variant="outline" color="neutral" size="sm">
+					<Button variant="subtle" color="neutral" size="sm">
 						Cancel
 					</Button>
 					<Button size="sm">Create</Button>
@@ -726,7 +726,7 @@ function GuardedSettingsForm({ onCancel }: Readonly<{ onCancel: () => void }>) {
 				onChange={(event) => setDisplayName(event.target.value)}
 			/>
 			<ModalFooter>
-				<Button variant="outline" color="neutral" size="sm" onClick={onCancel}>
+				<Button variant="subtle" color="neutral" size="sm" onClick={onCancel}>
 					Cancel
 				</Button>
 				<Button size="sm">Save</Button>
@@ -807,7 +807,7 @@ const NestedFormContent = () => (
 			<Textarea label="Description" rows={3} />
 		</div>
 		<ModalFooter>
-			<Button variant="outline" color="neutral" size="sm">
+			<Button variant="subtle" color="neutral" size="sm">
 				Cancel
 			</Button>
 			<Button size="sm">Create</Button>
@@ -884,7 +884,7 @@ export const LongForm: Story = {
 					/>
 				</div>
 				<ModalFooter>
-					<Button variant="outline" color="neutral" size="sm">
+					<Button variant="subtle" color="neutral" size="sm">
 						Cancel
 					</Button>
 					<Button size="sm">Save profile</Button>

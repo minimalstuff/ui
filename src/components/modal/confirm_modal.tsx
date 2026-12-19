@@ -121,7 +121,7 @@ export const ConfirmModal = createCallable<
 						<ButtonBase
 							ref={cancelButtonRef}
 							slotName="confirm-modal-cancel"
-							variant="outline"
+							variant="subtle"
 							color="neutral"
 							onClick={handleCancel}
 							disabled={isConfirming}
