@@ -45,7 +45,7 @@ const RADIUS_FAMILIES: readonly (readonly [
 		FULL_RADIUS,
 		'Avatar, the items of TabBar and NavRail, the chips of MultiCombobox, the radio dot and the Switch track and thumb',
 	],
-	['edge', 'var(--ms-radius-none)', 'Drawer and SidePanel'],
+	['edge', 'var(--ms-radius-none)', 'Drawer, SidePanel and Sidebar'],
 ];
 
 export const RADIUS_FAMILY_TOKENS: readonly ValueToken[] = RADIUS_FAMILIES.map(

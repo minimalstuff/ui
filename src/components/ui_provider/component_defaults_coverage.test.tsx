@@ -4,7 +4,15 @@ import { useFloating } from '@floating-ui/react-dom';
 import type * as FloatingUiModule from '@floating-ui/react-dom';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
-import { beforeEach, describe, expect, expectTypeOf, test, vi } from 'vitest';
+import {
+	afterEach,
+	beforeEach,
+	describe,
+	expect,
+	expectTypeOf,
+	test,
+	vi,
+} from 'vitest';
 
 import { Alert } from '#components/alert/alert';
 import { AppBar } from '#components/app_bar/app_bar';
@@ -48,6 +56,9 @@ import { MAIN_PARTS } from '#components/shared/main_parts';
 import { UI_SLOT_NAMES } from '#components/shared/ui_slot';
 import { type UISlotName } from '#components/shared/ui_slot';
 import { SidePanel } from '#components/side_panel/side_panel';
+import { Sidebar } from '#components/sidebar/sidebar';
+import { SidebarProvider } from '#components/sidebar/sidebar_provider';
+import { SidebarToggle } from '#components/sidebar/sidebar_toggle';
 import { Spinner } from '#components/spinner/spinner';
 import { SplitButton } from '#components/split_button/split_button';
 import { Switch } from '#components/switch/switch';
@@ -142,6 +153,43 @@ function findSlot(root: HTMLElement, slotName: string): HTMLElement {
 	);
 	if (!element) throw new Error(`No element has the slot ${slotName}.`);
 	return element;
+}
+
+function mountSidebar(
+	defaults: UIComponentDefaults,
+	{
+		isOpen = true,
+		onWidthChange,
+	}: Readonly<{ isOpen?: boolean; onWidthChange?: () => void }> = {}
+): void {
+	mountInProvider(
+		defaults,
+		<SidebarProvider isOpen={isOpen} onOpenChange={noop}>
+			<SidebarToggle />
+			<Sidebar
+				label="Main"
+				header="Head"
+				footer="Foot"
+				onWidthChange={onWidthChange}
+			>
+				Body
+			</Sidebar>
+		</SidebarProvider>
+	);
+}
+
+/** Every media query fails, so the sidebar opens over the page. */
+async function mountOverlaySidebar(
+	defaults: UIComponentDefaults
+): Promise<void> {
+	vi.stubGlobal('matchMedia', () => ({
+		matches: false,
+		addEventListener: noop,
+		removeEventListener: noop,
+	}));
+	mountSidebar(defaults);
+	fireEvent.click(findSlot(document.body, 'sidebar-toggle'));
+	await screen.findByRole('dialog');
 }
 
 const FRUITS = [
@@ -1301,6 +1349,136 @@ const ROWS = [
 		},
 	}),
 	defineRow({
+		name: 'Sidebar',
+		mount: (defaults) => mountSidebar(defaults),
+		checks: {
+			overlayBelow: {
+				defaults: { Sidebar: { overlayBelow: 'xl' } },
+				slot: 'sidebar',
+				hasClasses: ['ms-sidebar-column-xl'],
+			},
+			collapsed: {
+				defaults: { Sidebar: { collapsed: 'hidden' } },
+				slot: 'sidebar',
+				hasClasses: ['ms-invisible'],
+				mount: (defaults) => mountSidebar(defaults, { isOpen: false }),
+			},
+			side: {
+				defaults: { Sidebar: { side: 'right' } },
+				slot: 'sidebar',
+				hasClasses: ['ms-border-l', 'ms-rounded-l-edge'],
+			},
+			radius: {
+				defaults: { Sidebar: { radius: 'lg' } },
+				slot: 'sidebar',
+				hasClasses: ['ms-rounded-r-lg'],
+			},
+			className: {
+				defaults: { Sidebar: { className: 'from-provider' } },
+				slot: 'sidebar',
+				hasClasses: ['from-provider'],
+			},
+			headerClassName: {
+				defaults: { Sidebar: { headerClassName: 'from-provider' } },
+				slot: 'sidebar-header',
+				hasClasses: ['from-provider'],
+			},
+			contentClassName: {
+				defaults: { Sidebar: { contentClassName: 'from-provider' } },
+				slot: 'sidebar-content',
+				hasClasses: ['from-provider'],
+			},
+			footerClassName: {
+				defaults: { Sidebar: { footerClassName: 'from-provider' } },
+				slot: 'sidebar-footer',
+				hasClasses: ['from-provider'],
+			},
+			overlayClassName: {
+				defaults: { Sidebar: { overlayClassName: 'from-provider' } },
+				slot: 'sidebar-overlay-panel',
+				hasClasses: ['from-provider'],
+				mount: mountOverlaySidebar,
+			},
+			backdropClassName: {
+				defaults: { Sidebar: { backdropClassName: 'from-provider' } },
+				slot: 'sidebar-overlay-backdrop',
+				hasClasses: ['from-provider'],
+				mount: mountOverlaySidebar,
+			},
+			closeButtonClassName: {
+				defaults: { Sidebar: { closeButtonClassName: 'from-provider' } },
+				slot: 'sidebar-overlay-close',
+				hasClasses: ['from-provider'],
+				mount: mountOverlaySidebar,
+			},
+			unstyled: {
+				defaults: { Sidebar: { unstyled: true } },
+				slot: 'sidebar',
+				lacksClasses: ['ms-scheme'],
+			},
+			minWidth: {
+				defaults: { Sidebar: { minWidth: 300 } },
+				slot: 'sidebar-resize-handle',
+				hasAttributes: { 'aria-valuemin': '300' },
+				mount: (defaults) => mountSidebar(defaults, { onWidthChange: noop }),
+			},
+			maxWidth: {
+				defaults: { Sidebar: { maxWidth: 400 } },
+				slot: 'sidebar-resize-handle',
+				hasAttributes: { 'aria-valuemax': '400' },
+				mount: (defaults) => mountSidebar(defaults, { onWidthChange: noop }),
+			},
+			resizeHandleClassName: {
+				defaults: { Sidebar: { resizeHandleClassName: 'from-provider' } },
+				slot: 'sidebar-resize-handle',
+				hasClasses: ['from-provider'],
+				mount: (defaults) => mountSidebar(defaults, { onWidthChange: noop }),
+			},
+		},
+	}),
+	defineRow({
+		name: 'SidebarToggle',
+		mount: (defaults) =>
+			mountInProvider(
+				defaults,
+				<SidebarProvider isOpen onOpenChange={noop}>
+					<SidebarToggle />
+				</SidebarProvider>
+			),
+		checks: {
+			size: {
+				defaults: { SidebarToggle: { size: 'lg' } },
+				slot: 'sidebar-toggle',
+				hasClasses: ['ms-p-3'],
+			},
+			className: {
+				defaults: { SidebarToggle: { className: 'from-provider' } },
+				slot: 'sidebar-toggle',
+				hasClasses: ['from-provider'],
+			},
+			unstyled: {
+				defaults: { SidebarToggle: { unstyled: true } },
+				slot: 'sidebar-toggle',
+				lacksClasses: ['ms-scheme'],
+			},
+			variant: {
+				defaults: { SidebarToggle: { variant: 'solid' } },
+				slot: 'sidebar-toggle',
+				hasClasses: ['ms-bg-neutral'],
+			},
+			color: {
+				defaults: { SidebarToggle: { color: 'danger' } },
+				slot: 'sidebar-toggle',
+				hasClasses: ['ms-border-danger-border'],
+			},
+			radius: {
+				defaults: { SidebarToggle: { radius: 'full' } },
+				slot: 'sidebar-toggle',
+				hasClasses: ['ms-rounded-full'],
+			},
+		},
+	}),
+	defineRow({
 		name: 'SidePanel',
 		mount: (defaults) =>
 			mountInProvider(
@@ -2076,6 +2254,10 @@ beforeEach(() => {
 	vi.mocked(useFloating).mockClear();
 });
 
+afterEach(() => {
+	vi.unstubAllGlobals();
+});
+
 describe('component defaults reach the component', () => {
 	describe.each(ROWS)('$name', (row) => {
 		test.each(Object.entries(row.checks))(
@@ -2117,6 +2299,7 @@ const EXPORTS_WITHOUT_DEFAULTS: Readonly<Record<string, string>> = {
 	ClientOnly: 'renders its children only on the client, no element',
 	ModalFooter: 'portals its children into the footer of the dialog, no element',
 	ModalProvider: 'mounts the modal root, no element',
+	SidebarProvider: 'holds the state the sidebar parts share, no element',
 	ToastProvider:
 		'deprecated wrapper: it renders a Toaster, which follows the Toaster entry',
 	UIProvider: 'it is the provider that holds the defaults',

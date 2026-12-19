@@ -1,0 +1,44 @@
+import type { SidebarDefaults } from '#components/sidebar/sidebar_defaults';
+import type {
+	ComponentState,
+	StateManifest,
+} from '#storybook/states/state_manifest.ts';
+
+type SidebarState = SidebarDefaults & {
+	label: string;
+	isOpen?: boolean;
+	hasHeaderAndFooter?: boolean;
+	isResizable?: boolean;
+};
+
+const SIDES = ['left', 'right'] as const;
+const RADII = ['none', 'sm', 'md', 'lg', 'xl', 'full'] as const;
+
+function createState(
+	name: string,
+	props: Readonly<Omit<SidebarState, 'label'>>
+): ComponentState<SidebarState> {
+	return { name, props: { label: name, ...props } };
+}
+
+const RADIUS_STATES = SIDES.flatMap((side) =>
+	RADII.map((radius) =>
+		createState(`${side} radius ${radius}`, { side, radius })
+	)
+);
+
+const SIDE_STATES = SIDES.flatMap((side) => [
+	createState(`${side} header and footer`, { side, hasHeaderAndFooter: true }),
+	createState(`${side} collapsed`, { side, isOpen: false }),
+	createState(`${side} resizable`, { side, isResizable: true }),
+]);
+
+export const SIDEBAR_STATES: StateManifest<SidebarState> = {
+	component: 'Sidebar',
+	pseudoStates: ['hover', 'active', 'focus-visible'],
+	states: [
+		...SIDE_STATES,
+		...RADIUS_STATES,
+		createState('unstyled', { unstyled: true, hasHeaderAndFooter: true }),
+	],
+};

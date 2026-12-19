@@ -318,6 +318,14 @@ const LISTED_TOKEN_DEFINITIONS: readonly ListedTokenDefinition[] = [
 			'Minimum height of a tab; the larger of it and --ms-control-min-height wins.',
 	},
 	{
+		name: '--ms-sidebar-width',
+		kind: 'hook',
+		component: 'Sidebar',
+		fallback: '16rem',
+		description:
+			'Width of the sidebar column, and the widest its small screen drawer gets.',
+	},
+	{
 		name: '--ms-nav-rail-width',
 		kind: 'hook',
 		component: 'NavRail',

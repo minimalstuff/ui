@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom/vitest';
 
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import { beforeEach, describe, expect, test } from 'vitest';
+import { beforeEach, describe, expect, test, vi } from 'vitest';
 
 import { Alert } from '#components/alert/alert';
 import { BottomSheet } from '#components/bottom_sheet/bottom_sheet';
@@ -17,6 +17,9 @@ import { Modal } from '#components/modal/modal';
 import { ModalProvider } from '#components/modal_provider/modal_provider';
 import { installExitTransition } from '#components/shared/exit_test_style';
 import { SidePanel } from '#components/side_panel/side_panel';
+import { Sidebar } from '#components/sidebar/sidebar';
+import { SidebarProvider } from '#components/sidebar/sidebar_provider';
+import { SidebarToggle } from '#components/sidebar/sidebar_toggle';
 import { SplitButton } from '#components/split_button/split_button';
 import { Textarea } from '#components/textarea/textarea';
 import { ThemeToggle } from '#components/theme_toggle/theme_toggle';
@@ -269,5 +272,37 @@ describe('internal compositions ignore the defaults of their own type', () => {
 		expect(findSlot('alert-dismiss')).not.toHaveClass(LEAK);
 		expect(findSlot('toaster-dismiss')).not.toHaveClass(LEAK);
 		expect(findSlot('toaster-action')).not.toHaveClass(LEAK);
+	});
+
+	test('should not apply the IconButton or Drawer defaults to the parts of a Sidebar', async () => {
+		vi.stubGlobal('matchMedia', () => ({
+			matches: false,
+			addEventListener: noop,
+			removeEventListener: noop,
+		}));
+		render(
+			<UIProvider
+				components={{
+					IconButton: { className: LEAK },
+					Drawer: { panelClassName: LEAK, closeButtonClassName: LEAK },
+				}}
+			>
+				<SidebarProvider isOpen onOpenChange={noop}>
+					<SidebarToggle />
+					<Sidebar label="Main">Body</Sidebar>
+				</SidebarProvider>
+			</UIProvider>
+		);
+		fireEvent.click(findSlot('sidebar-toggle'));
+		await screen.findByRole('dialog');
+
+		for (const slotName of [
+			'sidebar-toggle',
+			'sidebar-overlay-panel',
+			'sidebar-overlay-close',
+		]) {
+			expect(findSlot(slotName)).not.toHaveClass(LEAK);
+		}
+		vi.unstubAllGlobals();
 	});
 });

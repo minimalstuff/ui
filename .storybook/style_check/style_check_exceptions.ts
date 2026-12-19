@@ -29,7 +29,15 @@ type SlotStoryException = {
 const PINNED_CONTENT_REASON =
 	'the shell that keeps the SidePanel content at the panel width while the column moves';
 
+const SIDEBAR_PINNED_CONTENT_REASON =
+	'the shell that keeps the Sidebar content at its width while the column moves';
+
 const SLOT_EXCEPTIONS: readonly SlotException[] = [
+	{ selector: '.ms-sidebar-width', reason: SIDEBAR_PINNED_CONTENT_REASON },
+	...['left', 'right'].map((side) => ({
+		selector: `.ms-sidebar-inset-${side}`,
+		reason: SIDEBAR_PINNED_CONTENT_REASON,
+	})),
 	...['sm', 'md', 'lg'].map((size) => ({
 		selector: `.ms-side-panel-width-${size}`,
 		reason: PINNED_CONTENT_REASON,

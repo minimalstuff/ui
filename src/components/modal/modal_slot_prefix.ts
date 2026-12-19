@@ -5,7 +5,8 @@ export type ModalSlotPrefix =
 	| 'modal'
 	| 'confirm-modal'
 	| 'drawer'
-	| 'bottom-sheet';
+	| 'bottom-sheet'
+	| 'sidebar-overlay';
 
 type ModalSlotPart =
 	| 'backdrop'

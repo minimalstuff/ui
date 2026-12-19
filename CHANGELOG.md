@@ -6,6 +6,7 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ### Added
 
+- `Sidebar`, with `SidebarProvider`, `SidebarToggle` and `useSidebar`: a navigation column with free content, shown and hidden by a button placed anywhere, sticky in the page on wide screens and opened over it as a drawer below `overlayBelow` (`md` by default), resizable when `onWidthChange` is given. New labels `showNavigation` and `hideNavigation`.
 - `SidePanel` and `Drawer` are resizable as soon as they get `onWidthChange`: drag the inner edge, use the arrow keys on it (Shift for larger steps, Home, End, Enter for the default width), or click its grip to go to the next width. Your app stores the width and passes it back as `width` (in px); double-click restores the default width of `size` and calls `onWidthChange(undefined)`. `minWidth` and `maxWidth` (280 and 720 by default, also settable through `UIProvider`) bound it, `resizeHandleClassName` styles the handle, and the labels are `resizePanel` and `resizePanelHint`. No handle below 640px.
 - `Spinner` takes `shape="ring"`, a spinning ring in place of the dots (also settable through `UIProvider`). Under `prefers-reduced-motion` the ring stays still and pulses slowly.
 - `Spinner` takes `decorative`: no `role="status"`, no label, `aria-hidden`. Use it next to a text that already states the status, so screen readers hear it once. It announces nothing: if that text must be heard when it changes, announce it from your own live region. It cannot be combined with `label`.

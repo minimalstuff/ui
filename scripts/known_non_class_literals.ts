@@ -198,6 +198,21 @@ const KNOWN_NON_CLASS_LITERALS: readonly KnownNonClassLiteral[] = [
 		value: 'Drag or click to resize',
 		reason: 'English UI label',
 	},
+	{
+		filePath: 'src/components/sidebar/sidebar.tsx',
+		value: 'hidden',
+		reason: VARIANT_VALUE,
+	},
+	{
+		filePath: 'src/components/sidebar/sidebar_collapsed_mode.ts',
+		value: 'hidden',
+		reason: VARIANT_VALUE,
+	},
+	{
+		filePath: 'src/components/sidebar/sidebar_collapsed_mode_context.ts',
+		value: 'hidden',
+		reason: VARIANT_VALUE,
+	},
 ];
 
 export function isKnownNonClassLiteral(

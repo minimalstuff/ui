@@ -1,0 +1,119 @@
+import clsx from 'clsx';
+import { useRef } from 'react';
+
+import {
+	INNER_EDGE_RADIUS_CLASSES,
+	SAFE_AREA_CLASSES,
+} from '#components/drawer/drawer_styles';
+import { PanelResizeHandle } from '#components/shared/panel_resize/panel_resize_handle';
+import { usePanelResize } from '#components/shared/panel_resize/use_panel_resize';
+import { THIN_SCROLLBAR_SCOPE } from '#components/shared/surface_tokens';
+import { slotAttribute } from '#components/shared/ui_slot';
+import { SidebarColumnSections } from '#components/sidebar/sidebar_column_sections';
+import type { ResolvedSidebarProps } from '#components/sidebar/sidebar_props';
+import {
+	COLLAPSED_CLASSES,
+	COLUMN_BORDER_CLASSES,
+	COLUMN_DISPLAY_CLASSES,
+	COLUMN_LAYOUT_CLASSES,
+	COLUMN_STYLE_CLASSES,
+	CONTENT_ANCHOR_CLASSES,
+	CONTENT_INSET_CLASSES,
+	TRANSITION_CLASSES,
+} from '#components/sidebar/sidebar_styles';
+import { useSidebarCollapseFocus } from '#components/sidebar/use_sidebar_collapse_focus';
+import { useSidebarContext } from '#components/sidebar/use_sidebar_context';
+import { useSidebarMotion } from '#components/sidebar/use_sidebar_motion';
+
+const DEFAULT_MIN_WIDTH = 200;
+const DEFAULT_MAX_WIDTH = 500;
+
+/** @internal the column of `Sidebar` in the page. It stays mounted when collapsed, and empty below the breakpoint. */
+export function SidebarColumn({
+	as: Landmark,
+	side,
+	unstyled,
+	label,
+	children,
+	radius,
+	className,
+	width,
+	onWidthChange,
+	minWidth = DEFAULT_MIN_WIDTH,
+	maxWidth = DEFAULT_MAX_WIDTH,
+	resizeHandleClassName,
+	...sectionProps
+}: Readonly<ResolvedSidebarProps>) {
+	const { isOpen, isOverlay, sidebarId, overlayBelow } = useSidebarContext();
+	const columnRef = useRef<HTMLElement>(null);
+	const isCollapsed = !isOverlay && !isOpen;
+	const isMoving = useSidebarMotion(isCollapsed, columnRef);
+	useSidebarCollapseFocus(isCollapsed, columnRef, sidebarId);
+	const { widthStyle, isDragging, isNarrowViewport, handle } = usePanelResize({
+		side,
+		width,
+		onWidthChange: isCollapsed || isOverlay ? undefined : onWidthChange,
+		minWidth,
+		maxWidth,
+		panelRef: columnRef,
+	});
+	const shownWidthStyle = isNarrowViewport ? undefined : widthStyle;
+
+	return (
+		<Landmark
+			ref={columnRef}
+			// Over the page the id belongs to the dialog.
+			id={isOverlay ? undefined : sidebarId}
+			style={shownWidthStyle}
+			aria-label={label}
+			data-state={isCollapsed ? 'closed' : 'open'}
+			inert={isCollapsed}
+			className={clsx(
+				COLUMN_LAYOUT_CLASSES,
+				COLUMN_DISPLAY_CLASSES[overlayBelow],
+				!unstyled && [
+					COLUMN_STYLE_CLASSES,
+					COLUMN_BORDER_CLASSES[side],
+					INNER_EDGE_RADIUS_CLASSES[side][radius ?? 'family'],
+					THIN_SCROLLBAR_SCOPE,
+				],
+				isMoving && !isDragging && TRANSITION_CLASSES,
+				isCollapsed && COLLAPSED_CLASSES,
+				className
+			)}
+			{...slotAttribute('sidebar')}
+		>
+			<div
+				style={shownWidthStyle}
+				className={clsx(
+					'ms-sidebar-width ms-max-w-[100vw] ms-flex ms-flex-col ms-flex-1 ms-min-h-0',
+					CONTENT_ANCHOR_CLASSES[side],
+					SAFE_AREA_CLASSES[side],
+					!unstyled && CONTENT_INSET_CLASSES[side]
+				)}
+			>
+				{!isOverlay && (
+					<SidebarColumnSections
+						{...sectionProps}
+						label={label}
+						unstyled={unstyled}
+						hasEndHandle={handle !== null && side === 'left'}
+					>
+						{children}
+					</SidebarColumnSections>
+				)}
+			</div>
+			{handle && (
+				<PanelResizeHandle
+					handle={handle}
+					side={side}
+					panelId={sidebarId}
+					slotPrefix="sidebar"
+					sizeClassName="ms-sidebar-width"
+					unstyled={unstyled}
+					className={resizeHandleClassName}
+				/>
+			)}
+		</Landmark>
+	);
+}

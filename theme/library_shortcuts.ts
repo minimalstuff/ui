@@ -36,6 +36,13 @@ function buildSidePanelShortcuts(breakpoint: string): Record<string, string> {
 	};
 }
 
+/** The column of `Sidebar` shows from the breakpoint up only: below it, the sidebar is a drawer. */
+function buildSidebarShortcuts(breakpoint: string): Record<string, string> {
+	return {
+		[`ms-sidebar-column-${breakpoint}`]: `ms-hidden ${breakpoint}:ms-flex`,
+	};
+}
+
 /**
  * Library-namespaced `ms-*` shortcuts hold every base + media-variant
  * combination. A consumer stylesheet loaded after `style.css` never generates
@@ -151,6 +158,15 @@ export const LIBRARY_SHORTCUTS: Readonly<Record<string, string>> = {
 	'ms-side-panel-collapsed-never': 'motion-safe:!ms-w-0',
 	'ms-side-panel-transition-never':
 		'ms-[transition-property:width] ms-duration-normal ms-ease-out motion-reduce:ms-transition-none',
+	'ms-sidebar-overlay-width':
+		'ms-sidebar-width ms-max-w-[calc(100%_-_var(--ms-spacing)*12)]',
+	'ms-sidebar-transition':
+		'ms-[transition-property:width,visibility] ms-duration-normal ms-ease-out motion-reduce:ms-transition-none',
+	'ms-sidebar-inset-left': 'ms-pr-[var(--ms-border-width)]',
+	'ms-sidebar-inset-right': 'ms-pl-[var(--ms-border-width)]',
+	...buildSidebarShortcuts('md'),
+	...buildSidebarShortcuts('lg'),
+	...buildSidebarShortcuts('xl'),
 	...buildSidePanelShortcuts('lg'),
 	...buildSidePanelShortcuts('xl'),
 };

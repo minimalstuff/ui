@@ -7,7 +7,7 @@ type ComponentDimension = {
 };
 
 const PANEL_WIDTH_REASON =
-	'width of a Drawer or SidePanel size: panel widths are outside the theme (spec 4.12), set per instance with a class on the panel';
+	'width of a Drawer or SidePanel size, or of the Sidebar column: panel widths are outside the theme (spec 4.12), set per instance with a class on the panel';
 const TOASTER_WIDTH_REASON =
 	'width of the Toaster column: widths are outside the theme (spec 4.12), set per instance with a class on the toaster';
 const VISUALLY_HIDDEN_REASON =
@@ -20,6 +20,7 @@ const VISUALLY_HIDDEN_REASON =
  * measure. One entry per property class and value.
  */
 const COMPONENT_DIMENSIONS: readonly ComponentDimension[] = [
+	{ propertyClass: 'dimension', value: '16rem', reason: PANEL_WIDTH_REASON },
 	{ propertyClass: 'dimension', value: '22.5rem', reason: PANEL_WIDTH_REASON },
 	{ propertyClass: 'dimension', value: '26.25rem', reason: PANEL_WIDTH_REASON },
 	{ propertyClass: 'dimension', value: '32.5rem', reason: PANEL_WIDTH_REASON },

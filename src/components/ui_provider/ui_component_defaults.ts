@@ -34,6 +34,8 @@ import { type RadioOptionsDefaults } from '#components/radio_options/radio_optio
 import { type SegmentedControlDefaults } from '#components/segmented_control/segmented_control_defaults';
 import { type SelectDefaults } from '#components/select/select_defaults';
 import { type SidePanelDefaults } from '#components/side_panel/side_panel_defaults';
+import { type SidebarDefaults } from '#components/sidebar/sidebar_defaults';
+import { type SidebarToggleDefaults } from '#components/sidebar/sidebar_toggle_defaults';
 import { type SpinnerDefaults } from '#components/spinner/spinner_defaults';
 import { type SplitButtonDefaults } from '#components/split_button/split_button_defaults';
 import { type SwitchDefaults } from '#components/switch/switch_defaults';
@@ -75,6 +77,8 @@ export type UIComponentDefaults = {
 	TabBar?: TabBarDefaults;
 	AppBar?: AppBarDefaults;
 	Toolbar?: ToolbarDefaults;
+	Sidebar?: SidebarDefaults;
+	SidebarToggle?: SidebarToggleDefaults;
 	SidePanel?: SidePanelDefaults;
 	BottomSheet?: BottomSheetDefaults;
 	Drawer?: DrawerDefaults;

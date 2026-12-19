@@ -1,0 +1,53 @@
+import clsx from 'clsx';
+
+import { OVERLAY_BG, SURFACE_BORDER } from '#components/shared/surface_tokens';
+import { type SidebarOverlayBelow } from '#components/sidebar/sidebar_overlay_below';
+import { type SidebarSide } from '#components/sidebar/sidebar_side';
+
+/** Below the breakpoint the column is hidden by CSS, so a server render never shows it on a small screen. */
+export const COLUMN_DISPLAY_CLASSES: Record<SidebarOverlayBelow, string> = {
+	md: 'ms-sidebar-column-md',
+	lg: 'ms-sidebar-column-lg',
+	xl: 'ms-sidebar-column-xl',
+	never: 'ms-flex',
+};
+
+export const COLUMN_LAYOUT_CLASSES =
+	'ms-sidebar-width ms-flex-col ms-flex-none ms-sticky ms-top-0 ms-max-h-dvh ms-min-w-0 ms-overflow-clip';
+
+export const COLUMN_STYLE_CLASSES = clsx(
+	'ms-scheme ms-font-base ms-text-sm ms-text-ink',
+	OVERLAY_BG,
+	SURFACE_BORDER
+);
+
+/** The border sits on the edge facing the page. */
+export const COLUMN_BORDER_CLASSES: Record<SidebarSide, string> = {
+	left: 'ms-border-r',
+	right: 'ms-border-l',
+};
+
+/** The content stays against the edge facing the page, so it moves with that edge as the column narrows. */
+export const CONTENT_ANCHOR_CLASSES: Record<SidebarSide, string> = {
+	left: 'ms-self-end',
+	right: 'ms-self-start',
+};
+
+/** Takes from the content width what the column border takes from its own. */
+export const CONTENT_INSET_CLASSES: Record<SidebarSide, string> = {
+	left: 'ms-sidebar-inset-left',
+	right: 'ms-sidebar-inset-right',
+};
+
+/** `visibility` waits for the end of the width transition when the column closes. */
+export const COLLAPSED_CLASSES = '!ms-w-0 !ms-border-0 ms-invisible';
+
+export const TRANSITION_CLASSES = 'ms-sidebar-transition';
+
+export const HEADER_CLASSES = 'ms-flex-shrink-0';
+
+export const HEADER_PADDING_CLASSES = 'ms-px-2 ms-pt-2';
+
+export const CONTENT_PADDING_CLASSES = 'ms-p-2';
+
+export const FOOTER_STYLE_CLASSES = clsx('ms-border-t ms-p-2', SURFACE_BORDER);

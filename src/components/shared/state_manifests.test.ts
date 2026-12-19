@@ -9,6 +9,7 @@ const EXPORTS_WITHOUT_STATES: Readonly<Record<string, string>> = {
 	ClientOnly: 'renders its children only on the client, no element',
 	ModalFooter: 'portals its children into the footer of the dialog, no element',
 	ModalProvider: 'mounts the modal root, no element',
+	SidebarProvider: 'holds the state the sidebar parts share, no element',
 	ToastProvider:
 		'deprecated wrapper: it renders a Toaster, which has its own manifest',
 	UIProvider: 'it is the provider that holds the defaults',

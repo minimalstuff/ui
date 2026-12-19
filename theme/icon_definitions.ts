@@ -35,6 +35,7 @@ export const ICON_DEFINITIONS: readonly IconDefinition[] = [
 	{ key: 'copy', collection: 'mdi', name: 'content-copy' },
 	{ key: 'expand', collection: 'mdi', name: 'fullscreen' },
 	{ key: 'collapse', collection: 'mdi', name: 'fullscreen-exit' },
+	{ key: 'sidebar', collection: 'tabler', name: 'layout-sidebar' },
 	{ key: 'help', collection: 'mdi', name: 'help-circle' },
 	{ key: 'info', collection: 'mdi', name: 'information-outline' },
 	{ key: 'success', collection: 'mdi', name: 'check-circle-outline' },

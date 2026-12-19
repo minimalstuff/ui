@@ -31,6 +31,7 @@ const BADGE_MAXIMUM_GZIP_BYTES = 2500;
 const MODAL_MAXIMUM_GZIP_BYTES = 13400;
 const DRAWER_MAXIMUM_GZIP_BYTES = 10400;
 const SIDE_PANEL_MAXIMUM_GZIP_BYTES = 8900;
+const SIDEBAR_MAXIMUM_GZIP_BYTES = 11600;
 const COMPONENT_DIRECTORY_PATTERN = /[\\/]components[\\/]([^\\/]+)[\\/]/;
 const BUTTON_COMPONENT_DIRECTORIES = ['button', 'shared', 'ui_provider'];
 const ALL_HEAVY_DEPENDENCIES = [
@@ -63,6 +64,11 @@ const TREE_SHAKEN_ENTRIES: readonly EntryExpectation[] = [
 	{
 		exportName: 'SidePanel',
 		maximumGzipBytes: SIDE_PANEL_MAXIMUM_GZIP_BYTES,
+		forbiddenDependencies: [POSITIONING_DEPENDENCY],
+	},
+	{
+		exportName: 'Sidebar',
+		maximumGzipBytes: SIDEBAR_MAXIMUM_GZIP_BYTES,
 		forbiddenDependencies: [POSITIONING_DEPENDENCY],
 	},
 ];

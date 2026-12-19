@@ -143,6 +143,19 @@ export const MAIN_PARTS: Readonly<
 		select: 'wrapperClassName',
 		'select-field': 'className',
 	}),
+	Sidebar: mainPartsOf<'Sidebar'>({
+		sidebar: 'className',
+		'sidebar-header': 'headerClassName',
+		'sidebar-content': 'contentClassName',
+		'sidebar-footer': 'footerClassName',
+		'sidebar-overlay-panel': 'overlayClassName',
+		'sidebar-overlay-backdrop': 'backdropClassName',
+		'sidebar-overlay-close': 'closeButtonClassName',
+		'sidebar-resize-handle': 'resizeHandleClassName',
+	}),
+	SidebarToggle: mainPartsOf<'SidebarToggle'>({
+		'sidebar-toggle': 'className',
+	}),
 	SidePanel: mainPartsOf<'SidePanel'>({
 		'side-panel': 'panelClassName',
 		'side-panel-header': 'headerClassName',

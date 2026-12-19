@@ -4,6 +4,24 @@ A small, unambitious React component library, styled with UnoCSS and focused on 
 
 Browse every component in the [Storybook](https://minimalstuff.github.io/ui/) (latest release), or the [`next` Storybook](https://minimalstuff.github.io/ui/next/) built from `main`.
 
+### Sidebar
+
+`Sidebar` is a navigation column whose content is yours, with optional `header` and `footer`. `SidebarProvider` holds its state and `SidebarToggle` shows and hides it from anywhere inside the provider. From the `overlayBelow` breakpoint up (`md`, 768 px, by default) it is a sticky column of the page, so put it in a flex row next to `<main>`, and your app holds and stores `isOpen`. Below it, the same content opens over the page as a modal drawer that starts closed and closes on a link click, on Escape and on a click outside.
+
+```tsx
+<SidebarProvider isOpen={isSidebarOpen} onOpenChange={setIsSidebarOpen}>
+  <AppBar start={<SidebarToggle />} title="My app" />
+  <div className="flex">
+    <Sidebar label="Main" header={<Logo />} footer={<Account />}>
+      <a href="/tunnels">Tunnels</a>
+    </Sidebar>
+    <main className="min-w-0 flex-1">…</main>
+  </div>
+</SidebarProvider>
+```
+
+A collapsed column stays mounted and inert, and focus that was inside moves to the toggle. Pass `onWidthChange` to let users resize it, and store the width. `useSidebar()` gives `toggle`, `close` (the drawer only), `isOverlay`, `isCollapsed` and `collapsedMode`. Keyboard shortcuts are up to your app.
+
 ## Why
 
 - **Purpose:** one set of components shared by its author's apps, so each app does not rebuild its own dialogs, menus, comboboxes, toasts and form fields, nor their keyboard and screen-reader behaviour.

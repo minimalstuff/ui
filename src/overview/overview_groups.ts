@@ -30,6 +30,7 @@ import * as RadioOptionsStories from '#components/radio_options/radio_options.st
 import * as SegmentedControlStories from '#components/segmented_control/segmented_control.stories';
 import * as SelectStories from '#components/select/select.stories';
 import * as SidePanelStories from '#components/side_panel/side_panel.stories';
+import * as SidebarStories from '#components/sidebar/sidebar.stories';
 import * as SpinnerStories from '#components/spinner/spinner.stories';
 import * as SplitButtonStories from '#components/split_button/split_button.stories';
 import * as SwitchStories from '#components/switch/switch.stories';
@@ -120,6 +121,7 @@ const BottomSheet = composeStory(
 	BottomSheetStories.Default,
 	BottomSheetStories.default
 );
+const Sidebar = composeStory(SidebarStories.Default, SidebarStories.default);
 const SidePanel = composeStory(
 	SidePanelStories.Default,
 	SidePanelStories.default
@@ -167,6 +169,7 @@ export const OVERVIEW_GROUPS: readonly OverviewGroup[] = [
 			{ name: 'Highlight', Story: Highlight },
 			{ name: 'Tabs', Story: Tabs },
 			{ name: 'NavRail', Story: NavRail },
+			{ name: 'Sidebar', Story: Sidebar, isWide: true },
 			{ name: 'TabBar', Story: TabBar, isWide: true },
 			{ name: 'Toolbar', Story: Toolbar },
 		],

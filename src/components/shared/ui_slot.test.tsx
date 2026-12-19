@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom/vitest';
 
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import { beforeEach, describe, expect, test } from 'vitest';
+import { beforeEach, describe, expect, test, vi } from 'vitest';
 
 import { Alert } from '#components/alert/alert';
 import { AppBar } from '#components/app_bar/app_bar';
@@ -42,6 +42,9 @@ import { Select } from '#components/select/select';
 import { installExitTransition } from '#components/shared/exit_test_style';
 import { UI_SLOT_NAMES } from '#components/shared/ui_slot';
 import { SidePanel } from '#components/side_panel/side_panel';
+import { Sidebar } from '#components/sidebar/sidebar';
+import { SidebarProvider } from '#components/sidebar/sidebar_provider';
+import { SidebarToggle } from '#components/sidebar/sidebar_toggle';
 import { Spinner } from '#components/spinner/spinner';
 import { SplitButton } from '#components/split_button/split_button';
 import { Switch } from '#components/switch/switch';
@@ -423,6 +426,36 @@ describe('data-ms-slot', () => {
 		await screen.findByText('Saved');
 
 		expect(findSlotElement('toaster-action')).toBeInTheDocument();
+	});
+
+	test('should name the parts of the sidebar, in the page and over it', async () => {
+		render(
+			<SidebarProvider isOpen onOpenChange={noop}>
+				<Sidebar label="Main" header="Head" footer="Foot" onWidthChange={noop}>
+					Body
+				</Sidebar>
+			</SidebarProvider>
+		);
+		expect(recordRenderedSlotNames()).toBeGreaterThan(0);
+
+		vi.stubGlobal('matchMedia', () => ({
+			matches: false,
+			addEventListener: noop,
+			removeEventListener: noop,
+		}));
+		render(
+			<SidebarProvider isOpen onOpenChange={noop}>
+				<SidebarToggle />
+				<Sidebar label="Over" header="Head" footer="Foot">
+					Body
+				</Sidebar>
+			</SidebarProvider>
+		);
+		fireEvent.click(findSlotElement('sidebar-toggle'));
+		await screen.findByRole('dialog');
+
+		expect(recordRenderedSlotNames()).toBeGreaterThan(0);
+		vi.unstubAllGlobals();
 	});
 
 	test('should have rendered exactly the slot names of the list', () => {

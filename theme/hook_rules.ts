@@ -275,6 +275,7 @@ const HOOK_RULE_DEFINITIONS: readonly HookRuleDefinition[] = [
 		'ms-side-panel-width-lg',
 		[['width', '--ms-side-panel-width-lg', SIDE_PANEL_WIDTH_LG]],
 	],
+	['ms-sidebar-width', [['width', '--ms-sidebar-width']]],
 	['ms-modal-width', [['width', '--ms-modal-width']]],
 	[
 		'ms-modal-max-width-sm',

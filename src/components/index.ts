@@ -188,6 +188,24 @@ export {
 export { Select, type SelectDefaults, type SelectProps } from './select/select';
 export type { SelectOption } from './select/select';
 export {
+	Sidebar,
+	type SidebarCollapsedMode,
+	type SidebarDefaults,
+	type SidebarOverlayBelow,
+	type SidebarProps,
+	type SidebarSide,
+} from './sidebar/sidebar';
+export {
+	SidebarProvider,
+	type SidebarProviderProps,
+} from './sidebar/sidebar_provider';
+export {
+	SidebarToggle,
+	type SidebarToggleDefaults,
+	type SidebarToggleProps,
+} from './sidebar/sidebar_toggle';
+export { useSidebar, type UseSidebarReturn } from './sidebar/use_sidebar';
+export {
 	SidePanel,
 	type SidePanelDefaults,
 	type SidePanelProps,

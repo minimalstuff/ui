@@ -16,7 +16,7 @@ type PanelResizeHandleProps = {
 	handle: PanelResizeHandleState;
 	side: PanelSide;
 	panelId: string;
-	slotPrefix: 'side-panel' | 'drawer';
+	slotPrefix: 'side-panel' | 'drawer' | 'sidebar';
 	/** Class giving the width of `size`, read by the grip to find the default width. */
 	sizeClassName: string;
 	unstyled: boolean;
