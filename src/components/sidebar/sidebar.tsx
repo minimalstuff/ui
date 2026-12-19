@@ -1,4 +1,6 @@
-import { SidebarCollapsedModeContext } from '#components/sidebar/sidebar_collapsed_mode_context';
+import { useMemo } from 'react';
+
+import { SidebarAppearanceContext } from '#components/sidebar/sidebar_appearance_context';
 import { SidebarColumn } from '#components/sidebar/sidebar_column';
 import { SidebarOverlay } from '#components/sidebar/sidebar_overlay';
 import type { SidebarProps } from '#components/sidebar/sidebar_props';
@@ -17,12 +19,15 @@ export type { SidebarSide } from '#components/sidebar/sidebar_side';
  * `SidebarProvider`: from the provider's `overlayBelow` breakpoint up it is a
  * sticky column of the page, below it it opens over the page as a drawer,
  * which closes on a link click, on Escape and on a click outside. A collapsed
- * column stays mounted, out of reach of the keyboard and of screen readers.
+ * column stays mounted: with `collapsed="hidden"` it is out of reach of the
+ * keyboard and of screen readers, with `icons` or `rail` it narrows and its
+ * `SidebarLink`, `SidebarButton` and `SidebarMenu` entries stay usable.
  * Give `onWidthChange` to let users resize the column.
  */
 export function Sidebar(sidebarProps: Readonly<SidebarProps>) {
 	const {
 		collapsed = 'hidden',
+		collapsedTooltips = true,
 		side = 'left',
 		as = 'nav',
 		unstyled = false,
@@ -30,11 +35,19 @@ export function Sidebar(sidebarProps: Readonly<SidebarProps>) {
 	} = useComponentDefaults<typeof sidebarProps>('Sidebar', sidebarProps);
 	const { isOverlay } = useSidebarContext();
 	const resolvedProps = { ...restProps, side, as, unstyled };
+	const appearance = useMemo(
+		() => ({
+			collapsedMode: collapsed,
+			side,
+			hasCollapsedTooltips: collapsedTooltips,
+		}),
+		[collapsed, side, collapsedTooltips]
+	);
 
 	return (
-		<SidebarCollapsedModeContext value={collapsed}>
+		<SidebarAppearanceContext value={appearance}>
 			<SidebarColumn {...resolvedProps} />
 			{isOverlay && <SidebarOverlay {...resolvedProps} />}
-		</SidebarCollapsedModeContext>
+		</SidebarAppearanceContext>
 	);
 }

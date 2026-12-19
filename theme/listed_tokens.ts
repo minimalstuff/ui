@@ -326,6 +326,14 @@ const LISTED_TOKEN_DEFINITIONS: readonly ListedTokenDefinition[] = [
 			'Width of the sidebar column, and the widest its small screen drawer gets.',
 	},
 	{
+		name: '--ms-sidebar-icons-width',
+		kind: 'hook',
+		component: 'Sidebar',
+		fallback: 'calc(var(--ms-spacing) * 14)',
+		description:
+			'Width of a sidebar column collapsed to icons. The safe area of its edge is added to it.',
+	},
+	{
 		name: '--ms-nav-rail-width',
 		kind: 'hook',
 		component: 'NavRail',

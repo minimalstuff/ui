@@ -2,11 +2,7 @@ import clsx from 'clsx';
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 
 import { NavItemContent } from '#components/shared/nav_item_content';
-import {
-	NAV_ITEM_BUTTON_RESET_CLASSES,
-	NAV_ITEM_LAYOUT_CLASSES,
-	NAV_ITEM_STYLE_CLASSES,
-} from '#components/shared/nav_item_styles';
+import { STACKED_NAV_ITEM_DRAWING } from '#components/shared/nav_item_styles';
 import type { NavItemVariant } from '#components/shared/nav_item_variant';
 import type { Radius } from '#components/shared/radius';
 import { slotAttribute } from '#components/shared/ui_slot';
@@ -36,15 +32,17 @@ export function NavItemButtonElement({
 	className,
 	...rest
 }: Readonly<NavItemButtonProps>) {
+	const drawing = variant.drawing ?? STACKED_NAV_ITEM_DRAWING;
+
 	return (
 		<button
 			{...rest}
 			type="button"
 			className={clsx(
-				NAV_ITEM_LAYOUT_CLASSES,
+				drawing.layoutClasses,
 				!unstyled && [
-					NAV_ITEM_BUTTON_RESET_CLASSES,
-					NAV_ITEM_STYLE_CLASSES,
+					drawing.buttonResetClasses,
+					drawing.styleClasses,
 					variant.activeItemClasses,
 				],
 				className

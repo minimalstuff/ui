@@ -26,7 +26,10 @@ type SidebarColumnSectionsProps = Pick<
 	children: ReactNode;
 	columnRef: RefObject<HTMLElement | null>;
 	hasFocusRef: RefObject<boolean>;
-	isCollapsed: boolean;
+	/** `true` when the column is collapsed out of view. */
+	isHidden: boolean;
+	/** `true` when the column is collapsed to icons or to a rail. */
+	isNarrowed: boolean;
 	/** Keeps the scrollbar clear of a resize handle on the right edge. */
 	hasEndHandle: boolean;
 };
@@ -44,12 +47,13 @@ export function SidebarColumnSections({
 	hasEndHandle,
 	columnRef,
 	hasFocusRef,
-	isCollapsed,
+	isHidden,
+	isNarrowed,
 }: Readonly<SidebarColumnSectionsProps>) {
 	const { sidebarId } = useSidebarContext();
 	const { ref, scrollableProps, focusClassName } = useKeyboardScrollRegion({
 		label,
-		isInert: isCollapsed,
+		isInert: isHidden,
 	});
 	useSidebarRemovalFocus(
 		() => (hasFocusRef.current ? columnRef.current : null),
@@ -77,6 +81,7 @@ export function SidebarColumnSections({
 					'ms-flex-1 ms-overflow-y-auto ms-min-h-0',
 					!unstyled && CONTENT_PADDING_CLASSES,
 					hasEndHandle && 'ms-mr-3',
+					isNarrowed && 'ms-overflow-x-hidden',
 					focusClassName,
 					contentClassName
 				)}

@@ -10,6 +10,8 @@ export type SidebarDefaults = PanelResizeDefaults & {
 	overlayBelow?: SidebarOverlayBelow;
 	/** `hidden` when omitted. */
 	collapsed?: SidebarCollapsedMode;
+	/** Whether the entries of a column collapsed to `icons` show their label in a tooltip. `true` when omitted. */
+	collapsedTooltips?: boolean;
 	/** The edge of the page the sidebar is on. `left` when omitted. */
 	side?: SidebarSide;
 	/** Applied to the corners on the edge facing the page only. Absent, it reads the `edge` family (`--ms-radius-edge`). */

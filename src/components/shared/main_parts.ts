@@ -156,6 +156,20 @@ export const MAIN_PARTS: Readonly<
 	SidebarToggle: mainPartsOf<'SidebarToggle'>({
 		'sidebar-toggle': 'className',
 	}),
+	SidebarLink: mainPartsOf<'SidebarLink'>({
+		'sidebar-link': 'className',
+	}),
+	SidebarButton: mainPartsOf<'SidebarButton'>({
+		'sidebar-button': 'className',
+	}),
+	SidebarMenu: mainPartsOf<'SidebarMenu'>({
+		'sidebar-menu-button': 'className',
+		'sidebar-menu-panel': 'panelClassName',
+	}),
+	SidebarSection: mainPartsOf<'SidebarSection'>({
+		'sidebar-section': 'className',
+		'sidebar-section-title': 'titleClassName',
+	}),
 	SidePanel: mainPartsOf<'SidePanel'>({
 		'side-panel': 'panelClassName',
 		'side-panel-header': 'headerClassName',

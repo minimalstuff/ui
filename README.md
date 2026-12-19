@@ -22,7 +22,19 @@ Browse every component in the [Storybook](https://minimalstuff.github.io/ui/) (l
 
 On a small screen the content only exists while the drawer is open, so keep what must survive a close (expanded groups, search text) in your own state, and call `useSidebar().close` from the navigation itself: an effect inside the sidebar would run as the drawer opens. Outside it, `close` keeps its identity, so it can be an effect dependency. A server cannot know the width: there, the content renders in the hidden column and unmounts on hydration.
 
-A collapsed column stays mounted and inert, and focus that was inside moves to the toggle. Pass `onWidthChange` to let users resize it, and store the width. `useSidebar()` gives `toggle`, `close` (the drawer only), `isOverlay`, `isCollapsed` and `collapsedMode`. Keyboard shortcuts are up to your app.
+Fill it with `SidebarLink`, `SidebarButton`, `SidebarMenu` (an account menu, say) and `SidebarSection`, or with your own content:
+
+```tsx
+<Sidebar label="Main" collapsed="icons" footer={<SidebarMenu icon="i-mdi-account" label="Account">…</SidebarMenu>}>
+  <SidebarSection title="Projects">
+    <SidebarLink href="/tunnels" icon="i-mdi-pipe" aria-current="page">
+      Tunnels
+    </SidebarLink>
+  </SidebarSection>
+</Sidebar>
+```
+
+`collapsed` says what closing the column leaves: nothing (`'hidden'`, the default), a strip of icons with their labels in tooltips (`'icons'`), or the items of a `NavRail` (`'rail'`). A hidden column stays mounted and inert, and focus that was inside moves to the toggle. A narrowed one keeps your entries and their focus; your own content can adapt with `useSidebar()`. Pass `onWidthChange` to let users resize it, and store the width. `useSidebar()` gives `toggle`, `close` (the drawer only), `isOverlay`, `isCollapsed` and `collapsedMode`. Keyboard shortcuts are up to your app.
 
 ## Why
 

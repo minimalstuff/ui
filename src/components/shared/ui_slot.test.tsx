@@ -43,7 +43,11 @@ import { installExitTransition } from '#components/shared/exit_test_style';
 import { UI_SLOT_NAMES } from '#components/shared/ui_slot';
 import { SidePanel } from '#components/side_panel/side_panel';
 import { Sidebar } from '#components/sidebar/sidebar';
+import { SidebarButton } from '#components/sidebar/sidebar_button';
+import { SidebarLink } from '#components/sidebar/sidebar_link';
+import { SidebarMenu } from '#components/sidebar/sidebar_menu';
 import { SidebarProvider } from '#components/sidebar/sidebar_provider';
+import { SidebarSection } from '#components/sidebar/sidebar_section';
 import { SidebarToggle } from '#components/sidebar/sidebar_toggle';
 import { Spinner } from '#components/spinner/spinner';
 import { SplitButton } from '#components/split_button/split_button';
@@ -456,6 +460,27 @@ describe('data-ms-slot', () => {
 
 		expect(recordRenderedSlotNames()).toBeGreaterThan(0);
 		vi.unstubAllGlobals();
+	});
+
+	test('should name the parts of the sidebar entries', () => {
+		render(
+			<SidebarProvider isOpen={false} onOpenChange={noop}>
+				<Sidebar label="Main" collapsed="icons">
+					<SidebarSection title="Projects">
+						<SidebarLink href="/" icon="ms-icon-check" end="3" actions="Edit">
+							Inbox
+						</SidebarLink>
+						<SidebarButton icon="ms-icon-check">Search</SidebarButton>
+					</SidebarSection>
+					<SidebarMenu icon="ms-icon-check" label="Account">
+						<MenuItem onClick={noop}>Profile</MenuItem>
+					</SidebarMenu>
+				</Sidebar>
+			</SidebarProvider>
+		);
+		fireEvent.click(findSlotElement('sidebar-menu-button'));
+
+		expect(recordRenderedSlotNames()).toBeGreaterThan(0);
 	});
 
 	test('should have rendered exactly the slot names of the list', () => {

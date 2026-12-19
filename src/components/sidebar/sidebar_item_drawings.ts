@@ -1,0 +1,86 @@
+import clsx from 'clsx';
+
+import { ACTIVE_ITEM_FOCUS_OUTLINE } from '#components/shared/focus_styles';
+import type { NavItemDrawing } from '#components/shared/nav_item_drawing';
+import { STACKED_NAV_ITEM_DRAWING } from '#components/shared/nav_item_styles';
+import type { SidebarNarrowedMode } from '#components/sidebar/sidebar_collapsed_mode';
+
+/** A row when the column is expanded, else the drawing of the narrowed mode. */
+export type SidebarItemDrawingName = 'line' | SidebarNarrowedMode;
+
+type SidebarItemDrawing = Readonly<{
+	drawing: NavItemDrawing;
+	activeItemClasses: string;
+	activePillClasses: string;
+}>;
+
+/** A row or an icon alone is highlighted as a whole, the pill being no box of its own. */
+const HIGHLIGHTED_ITEM = {
+	activeItemClasses: clsx(
+		'aria-[current=page]:ms-bg-selected-soft aria-[pressed=true]:ms-bg-selected-soft aria-[expanded=true]:ms-bg-selected-soft',
+		'aria-[current=page]:ms-text-selected-ink aria-[pressed=true]:ms-text-selected-ink aria-[expanded=true]:ms-text-selected-ink',
+		'aria-[current=page]:ms-font-semibold aria-[pressed=true]:ms-font-semibold aria-[expanded=true]:ms-font-semibold'
+	),
+	activePillClasses: '',
+};
+
+const HIGHLIGHTED_STYLE_CLASSES = clsx(
+	'ms-min-h-9 ms-py-0 ms-text-sm ms-text-ink ms-no-underline ms-transition-colors ms-duration-normal',
+	'[&:not([aria-current=page]):not([aria-pressed=true]):not([aria-expanded=true]):hover]:ms-bg-neutral-soft',
+	ACTIVE_ITEM_FOCUS_OUTLINE
+);
+
+const HIGHLIGHTED_DRAWING = {
+	buttonResetClasses:
+		'ms-cursor-pointer ms-border-0 ms-bg-transparent ms-font-base',
+	pillLayoutClasses: 'ms-contents',
+	pillStyleClasses: '',
+	iconClasses: 'ms-order-first ms-shrink-0 ms-icon-size-5',
+};
+
+const LINE_DRAWING: NavItemDrawing = {
+	...HIGHLIGHTED_DRAWING,
+	layoutClasses:
+		'ms-group ms-relative ms-flex ms-min-w-0 ms-flex-1 ms-items-center ms-gap-3 ms-text-start',
+	styleClasses: clsx(HIGHLIGHTED_STYLE_CLASSES, 'ms-px-2.5'),
+	badgeClasses: 'ms-flex ms-shrink-0',
+	labelClasses: 'ms-flex-1 ms-truncate',
+};
+
+const ICONS_DRAWING: NavItemDrawing = {
+	...HIGHLIGHTED_DRAWING,
+	layoutClasses:
+		'ms-group ms-relative ms-flex ms-min-w-0 ms-flex-1 ms-items-center ms-justify-center',
+	styleClasses: clsx(HIGHLIGHTED_STYLE_CLASSES, 'ms-px-0'),
+	badgeClasses: 'ms-absolute ms-top-0 ms-right-0 ms-flex',
+	labelClasses: 'ms-sr-only',
+};
+
+/** The item of a `NavRail`, which a pressed button highlights too. */
+const RAIL_DRAWING: NavItemDrawing = {
+	...STACKED_NAV_ITEM_DRAWING,
+	styleClasses: clsx(
+		'ms-min-h-14 ms-px-0.5 ms-text-xs ms-text-ink-subtle ms-no-underline',
+		'[&:not([aria-current=page]):not([aria-pressed=true]):not([aria-expanded=true]):hover]:ms-text-ink',
+		'aria-[current=page]:ms-font-semibold aria-[pressed=true]:ms-font-semibold aria-[expanded=true]:ms-font-semibold',
+		ACTIVE_ITEM_FOCUS_OUTLINE
+	),
+	pillStyleClasses: clsx(
+		'ms-h-7 ms-w-14 ms-transition-colors ms-duration-normal',
+		'group-[:not([aria-current=page]):not([aria-pressed=true]):not([aria-expanded=true]):hover]:ms-bg-neutral-soft'
+	),
+};
+
+export const SIDEBAR_ITEM_DRAWINGS: Readonly<
+	Record<SidebarItemDrawingName, SidebarItemDrawing>
+> = {
+	line: { drawing: LINE_DRAWING, ...HIGHLIGHTED_ITEM },
+	icons: { drawing: ICONS_DRAWING, ...HIGHLIGHTED_ITEM },
+	rail: {
+		drawing: RAIL_DRAWING,
+		activeItemClasses:
+			'aria-[current=page]:ms-text-selected-ink aria-[pressed=true]:ms-text-selected-ink aria-[expanded=true]:ms-text-selected-ink',
+		activePillClasses:
+			'group-[[aria-current=page]]:ms-bg-selected-soft group-[[aria-pressed=true]]:ms-bg-selected-soft group-[[aria-expanded=true]]:ms-bg-selected-soft',
+	},
+};

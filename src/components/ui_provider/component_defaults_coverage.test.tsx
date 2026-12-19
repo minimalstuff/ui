@@ -57,7 +57,11 @@ import { UI_SLOT_NAMES } from '#components/shared/ui_slot';
 import { type UISlotName } from '#components/shared/ui_slot';
 import { SidePanel } from '#components/side_panel/side_panel';
 import { Sidebar } from '#components/sidebar/sidebar';
+import { SidebarButton } from '#components/sidebar/sidebar_button';
+import { SidebarLink } from '#components/sidebar/sidebar_link';
+import { SidebarMenu } from '#components/sidebar/sidebar_menu';
 import { SidebarProvider } from '#components/sidebar/sidebar_provider';
+import { SidebarSection } from '#components/sidebar/sidebar_section';
 import { SidebarToggle } from '#components/sidebar/sidebar_toggle';
 import { Spinner } from '#components/spinner/spinner';
 import { SplitButton } from '#components/split_button/split_button';
@@ -190,6 +194,49 @@ async function mountOverlaySidebar(
 	mountSidebar(defaults);
 	fireEvent.click(findSlot(document.body, 'sidebar-toggle'));
 	await screen.findByRole('dialog');
+}
+
+function mountSidebarEntry(
+	defaults: UIComponentDefaults,
+	entry: ReactNode,
+	{
+		isOpen = true,
+		collapsed,
+	}: Readonly<{ isOpen?: boolean; collapsed?: 'icons' }> = {}
+): void {
+	mountInProvider(
+		defaults,
+		<SidebarProvider isOpen={isOpen} onOpenChange={noop}>
+			<Sidebar label="Main" collapsed={collapsed}>
+				{entry}
+			</Sidebar>
+		</SidebarProvider>
+	);
+}
+
+/** Hovers the entry of a column collapsed to icons, and expects no tooltip. */
+function mountIconsSidebarWithoutTooltip(defaults: UIComponentDefaults): void {
+	mountSidebarEntry(
+		defaults,
+		<SidebarLink href="/" icon="ms-icon-check">
+			Inbox
+		</SidebarLink>,
+		{ isOpen: false, collapsed: 'icons' }
+	);
+	fireEvent.pointerEnter(findSlot(document.body, 'tooltip'));
+	expect(screen.queryByRole('tooltip')).toBeNull();
+}
+
+function mountSidebarMenu(defaults: UIComponentDefaults): void {
+	mountSidebarEntry(
+		defaults,
+		<SidebarMenu icon="ms-icon-check" label="Account">
+			<MenuItem onClick={noop}>Profile</MenuItem>
+		</SidebarMenu>
+	);
+	act(() => {
+		fireEvent.click(screen.getByRole('button', { name: 'Account' }));
+	});
 }
 
 const FRUITS = [
@@ -1358,10 +1405,16 @@ const ROWS = [
 				hasClasses: ['ms-sidebar-column-xl'],
 			},
 			collapsed: {
-				defaults: { Sidebar: { collapsed: 'hidden' } },
+				defaults: { Sidebar: { collapsed: 'icons' } },
 				slot: 'sidebar',
-				hasClasses: ['ms-invisible'],
+				hasClasses: ['ms-sidebar-icons-width-left'],
 				mount: (defaults) => mountSidebar(defaults, { isOpen: false }),
+			},
+			collapsedTooltips: {
+				defaults: { Sidebar: { collapsedTooltips: false } },
+				slot: 'sidebar',
+				hasClasses: ['ms-sidebar-icons-width-left'],
+				mount: mountIconsSidebarWithoutTooltip,
 			},
 			side: {
 				defaults: { Sidebar: { side: 'right' } },
@@ -1433,6 +1486,119 @@ const ROWS = [
 				slot: 'sidebar-resize-handle',
 				hasClasses: ['from-provider'],
 				mount: (defaults) => mountSidebar(defaults, { onWidthChange: noop }),
+			},
+		},
+	}),
+	defineRow({
+		name: 'SidebarLink',
+		mount: (defaults) =>
+			mountSidebarEntry(
+				defaults,
+				<SidebarLink href="/" icon="ms-icon-check">
+					Inbox
+				</SidebarLink>
+			),
+		checks: {
+			radius: {
+				defaults: { SidebarLink: { radius: 'none' } },
+				slot: 'sidebar-link',
+				hasClasses: ['ms-rounded-none'],
+			},
+			unstyled: {
+				defaults: { SidebarLink: { unstyled: true } },
+				slot: 'sidebar-link',
+				lacksClasses: ['ms-text-sm'],
+			},
+			className: {
+				defaults: { SidebarLink: { className: 'from-provider' } },
+				slot: 'sidebar-link',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'SidebarButton',
+		mount: (defaults) =>
+			mountSidebarEntry(
+				defaults,
+				<SidebarButton icon="ms-icon-check">Search</SidebarButton>
+			),
+		checks: {
+			radius: {
+				defaults: { SidebarButton: { radius: 'none' } },
+				slot: 'sidebar-button',
+				hasClasses: ['ms-rounded-none'],
+			},
+			unstyled: {
+				defaults: { SidebarButton: { unstyled: true } },
+				slot: 'sidebar-button',
+				lacksClasses: ['ms-text-sm'],
+			},
+			className: {
+				defaults: { SidebarButton: { className: 'from-provider' } },
+				slot: 'sidebar-button',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'SidebarMenu',
+		mount: mountSidebarMenu,
+		checks: {
+			side: {
+				defaults: { SidebarMenu: { side: 'top' } },
+				slot: 'sidebar-menu-panel',
+				placements: ['top-end'],
+			},
+			align: {
+				defaults: { SidebarMenu: { align: 'start' } },
+				slot: 'sidebar-menu-panel',
+				placements: ['right-start'],
+			},
+			panelClassName: {
+				defaults: { SidebarMenu: { panelClassName: 'from-provider' } },
+				slot: 'sidebar-menu-panel',
+				hasClasses: ['from-provider'],
+			},
+			radius: {
+				defaults: { SidebarMenu: { radius: 'none' } },
+				slot: 'sidebar-menu-button',
+				hasClasses: ['ms-rounded-none'],
+			},
+			unstyled: {
+				defaults: { SidebarMenu: { unstyled: true } },
+				slot: 'sidebar-menu-button',
+				lacksClasses: ['ms-text-sm'],
+			},
+			className: {
+				defaults: { SidebarMenu: { className: 'from-provider' } },
+				slot: 'sidebar-menu-button',
+				hasClasses: ['from-provider'],
+			},
+		},
+	}),
+	defineRow({
+		name: 'SidebarSection',
+		mount: (defaults) =>
+			mountSidebarEntry(
+				defaults,
+				<SidebarSection title="Projects">Body</SidebarSection>
+			),
+		checks: {
+			unstyled: {
+				defaults: { SidebarSection: { unstyled: true } },
+				slot: 'sidebar-section-title',
+				lacksClasses: ['ms-font-semibold'],
+			},
+			className: {
+				defaults: { SidebarSection: { className: 'from-provider' } },
+				slot: 'sidebar-section',
+				hasClasses: ['from-provider'],
+			},
+			titleClassName: {
+				defaults: { SidebarSection: { titleClassName: 'from-provider' } },
+				slot: 'sidebar-section-title',
+				hasClasses: ['from-provider'],
 			},
 		},
 	}),

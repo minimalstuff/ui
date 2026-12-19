@@ -1,7 +1,7 @@
 import { useContext } from 'react';
 
+import { SidebarAppearanceContext } from '#components/sidebar/sidebar_appearance_context';
 import { type SidebarCollapsedMode } from '#components/sidebar/sidebar_collapsed_mode';
-import { SidebarCollapsedModeContext } from '#components/sidebar/sidebar_collapsed_mode_context';
 import { useSidebarContext } from '#components/sidebar/use_sidebar_context';
 
 export type UseSidebarReturn = {
@@ -19,7 +19,7 @@ export type UseSidebarReturn = {
 /** The state of the closest `SidebarProvider`. */
 export function useSidebar(): UseSidebarReturn {
 	const { isOpen, isOverlay, toggle, close } = useSidebarContext();
-	const collapsedMode = useContext(SidebarCollapsedModeContext);
+	const { collapsedMode } = useContext(SidebarAppearanceContext);
 
 	return {
 		isOverlay,

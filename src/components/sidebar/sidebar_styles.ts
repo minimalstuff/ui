@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 
 import { OVERLAY_BG, SURFACE_BORDER } from '#components/shared/surface_tokens';
+import { type SidebarNarrowedMode } from '#components/sidebar/sidebar_collapsed_mode';
 import { type SidebarOverlayBelow } from '#components/sidebar/sidebar_overlay_below';
 import { type SidebarSide } from '#components/sidebar/sidebar_side';
 
@@ -13,7 +14,7 @@ export const COLUMN_DISPLAY_CLASSES: Record<SidebarOverlayBelow, string> = {
 };
 
 export const COLUMN_LAYOUT_CLASSES =
-	'ms-sidebar-width ms-flex-col ms-flex-none ms-sticky ms-top-0 ms-max-h-dvh ms-min-w-0 ms-overflow-clip';
+	'ms-flex-col ms-flex-none ms-sticky ms-top-0 ms-max-h-dvh ms-min-w-0 ms-overflow-clip';
 
 export const COLUMN_STYLE_CLASSES = clsx(
 	'ms-scheme ms-font-base ms-text-sm ms-text-ink',
@@ -31,6 +32,30 @@ export const COLUMN_BORDER_CLASSES: Record<SidebarSide, string> = {
 export const CONTENT_ANCHOR_CLASSES: Record<SidebarSide, string> = {
 	left: 'ms-self-end',
 	right: 'ms-self-start',
+};
+
+/** The width of a narrowed column, plus the safe area of the edge it is on. */
+export const NARROWED_WIDTH_CLASSES: Record<
+	SidebarNarrowedMode,
+	Record<SidebarSide, string>
+> = {
+	icons: {
+		left: 'ms-sidebar-icons-width-left',
+		right: 'ms-sidebar-icons-width-right',
+	},
+	rail: {
+		left: 'ms-sidebar-rail-width-left',
+		right: 'ms-sidebar-rail-width-right',
+	},
+};
+
+/**
+ * Narrowed content takes its new layout at once and stays against the edge of
+ * the screen, so it does not move while the column does.
+ */
+export const NARROWED_ANCHOR_CLASSES: Record<SidebarSide, string> = {
+	left: 'ms-self-start',
+	right: 'ms-self-end',
 };
 
 /** Takes from the content width what the column border takes from its own. */

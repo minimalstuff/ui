@@ -196,9 +196,29 @@ export {
 	type SidebarSide,
 } from './sidebar/sidebar';
 export {
+	SidebarButton,
+	type SidebarButtonDefaults,
+	type SidebarButtonProps,
+} from './sidebar/sidebar_button';
+export {
+	SidebarLink,
+	type SidebarLinkDefaults,
+	type SidebarLinkProps,
+} from './sidebar/sidebar_link';
+export {
+	SidebarMenu,
+	type SidebarMenuDefaults,
+	type SidebarMenuProps,
+} from './sidebar/sidebar_menu';
+export {
 	SidebarProvider,
 	type SidebarProviderProps,
 } from './sidebar/sidebar_provider';
+export {
+	SidebarSection,
+	type SidebarSectionDefaults,
+	type SidebarSectionProps,
+} from './sidebar/sidebar_section';
 export {
 	SidebarToggle,
 	type SidebarToggleDefaults,

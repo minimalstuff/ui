@@ -26,6 +26,7 @@ export type MenuSurfaceSlotPrefix =
 	| 'menu'
 	| 'split-button-menu'
 	| 'nav-rail-menu'
+	| 'sidebar-menu'
 	| 'context-menu';
 
 interface MenuSurfaceProps {

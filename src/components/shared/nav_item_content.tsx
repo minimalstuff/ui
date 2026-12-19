@@ -1,12 +1,7 @@
 import clsx from 'clsx';
 import type { ReactNode } from 'react';
 
-import {
-	NAV_ITEM_BADGE_CLASSES,
-	NAV_ITEM_LABEL_CLASSES,
-	NAV_ITEM_PILL_LAYOUT_CLASSES,
-	NAV_ITEM_PILL_STYLE_CLASSES,
-} from '#components/shared/nav_item_styles';
+import { STACKED_NAV_ITEM_DRAWING } from '#components/shared/nav_item_styles';
 import type { NavItemVariant } from '#components/shared/nav_item_variant';
 import { getRadiusClass, type Radius } from '#components/shared/radius';
 import { slotAttribute } from '#components/shared/ui_slot';
@@ -21,7 +16,7 @@ type NavItemContentProps = {
 	children: ReactNode;
 };
 
-/** The label comes first in the DOM so the accessible name reads "label, then badge"; the pill is drawn above it. */
+/** The label comes first in the DOM so the accessible name reads "label, then badge"; the drawing places the pill. */
 export function NavItemContent({
 	variant,
 	icon,
@@ -32,20 +27,21 @@ export function NavItemContent({
 	children,
 }: Readonly<NavItemContentProps>) {
 	const hasBadge = badge !== undefined && badge !== null && badge !== false;
+	const drawing = variant.drawing ?? STACKED_NAV_ITEM_DRAWING;
 
 	return (
 		<>
 			<span
-				className={NAV_ITEM_LABEL_CLASSES}
+				className={drawing.labelClasses}
 				{...slotAttribute(variant.labelSlot)}
 			>
 				{children}
 			</span>{' '}
 			<span
 				className={clsx(
-					NAV_ITEM_PILL_LAYOUT_CLASSES,
+					drawing.pillLayoutClasses,
 					!unstyled && [
-						NAV_ITEM_PILL_STYLE_CLASSES,
+						drawing.pillStyleClasses,
 						variant.activePillClasses,
 						getRadiusClass(radius, 'pill'),
 					]
@@ -54,14 +50,14 @@ export function NavItemContent({
 			>
 				{avatar ?? (
 					<span
-						className={clsx(icon, 'ms-icon-size-6')}
+						className={clsx(icon, drawing.iconClasses)}
 						aria-hidden="true"
 						{...slotAttribute(variant.iconSlot)}
 					/>
 				)}
 				{hasBadge && (
 					<span
-						className={NAV_ITEM_BADGE_CLASSES}
+						className={drawing.badgeClasses}
 						{...slotAttribute(variant.badgeSlot)}
 					>
 						{badge}

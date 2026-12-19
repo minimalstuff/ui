@@ -103,6 +103,20 @@ function buildBadgeToneDefinitions(color: string): HookRuleDefinition[] {
 	]);
 }
 
+/** A rail has the width of a `NavRail`. Each edge adds its own safe area, which the content pads. */
+function listNarrowedSidebarWidths(): readonly HookRuleDefinition[] {
+	const hooks = [
+		['icons', '--ms-sidebar-icons-width'],
+		['rail', '--ms-nav-rail-width'],
+	];
+	return hooks.flatMap(([mode, hook]) =>
+		['left', 'right'].map((side): HookRuleDefinition => [
+			`ms-sidebar-${mode}-width-${side}`,
+			[['width', hook, undefined, undefined, `env(safe-area-inset-${side})`]],
+		])
+	);
+}
+
 const HOOK_RULE_DEFINITIONS: readonly HookRuleDefinition[] = [
 	['ms-dialog-bg', [['background-color', '--ms-dialog-bg']]],
 	['ms-dialog-border-color', [['border-color', '--ms-dialog-border-color']]],
@@ -276,6 +290,7 @@ const HOOK_RULE_DEFINITIONS: readonly HookRuleDefinition[] = [
 		[['width', '--ms-side-panel-width-lg', SIDE_PANEL_WIDTH_LG]],
 	],
 	['ms-sidebar-width', [['width', '--ms-sidebar-width']]],
+	...listNarrowedSidebarWidths(),
 	['ms-modal-width', [['width', '--ms-modal-width']]],
 	[
 		'ms-modal-max-width-sm',

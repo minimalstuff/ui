@@ -19,12 +19,15 @@ import {
 	COLUMN_STYLE_CLASSES,
 	CONTENT_ANCHOR_CLASSES,
 	CONTENT_INSET_CLASSES,
+	NARROWED_ANCHOR_CLASSES,
+	NARROWED_WIDTH_CLASSES,
 	TRANSITION_CLASSES,
 } from '#components/sidebar/sidebar_styles';
 import { useColumnFocusMemory } from '#components/sidebar/use_column_focus_memory';
 import { useSidebarCollapseFocus } from '#components/sidebar/use_sidebar_collapse_focus';
 import { useSidebarContext } from '#components/sidebar/use_sidebar_context';
 import { useSidebarMotion } from '#components/sidebar/use_sidebar_motion';
+import { useSidebarNarrowedMode } from '#components/sidebar/use_sidebar_narrowed_mode';
 
 const DEFAULT_MIN_WIDTH = 200;
 const DEFAULT_MAX_WIDTH = 500;
@@ -48,9 +51,17 @@ export function SidebarColumn({
 	const { isOpen, isOverlay, sidebarId, overlayBelow } = useSidebarContext();
 	const columnRef = useRef<HTMLElement>(null);
 	const isCollapsed = !isOverlay && !isOpen;
+	const narrowedMode = useSidebarNarrowedMode();
+	const isHidden = isCollapsed && narrowedMode === null;
 	const isMoving = useSidebarMotion(isCollapsed, columnRef);
-	useSidebarCollapseFocus(isCollapsed, columnRef, sidebarId);
 	const { hasFocusRef, onFocus, onBlur } = useColumnFocusMemory();
+	useSidebarCollapseFocus({
+		isCollapsed,
+		isHidden,
+		columnRef,
+		hasFocusRef,
+		sidebarId,
+	});
 	const { widthStyle, isDragging, isNarrowViewport, handle } = usePanelResize({
 		side,
 		width,
@@ -59,7 +70,15 @@ export function SidebarColumn({
 		maxWidth,
 		panelRef: columnRef,
 	});
-	const shownWidthStyle = isNarrowViewport ? undefined : widthStyle;
+	const shownWidthStyle =
+		isNarrowViewport || narrowedMode ? undefined : widthStyle;
+	const widthClassName = narrowedMode
+		? NARROWED_WIDTH_CLASSES[narrowedMode][side]
+		: 'ms-sidebar-width';
+	const anchorClassName = narrowedMode
+		? NARROWED_ANCHOR_CLASSES[side]
+		: CONTENT_ANCHOR_CLASSES[side];
+	const shownHandle = isOverlay || narrowedMode ? null : handle;
 
 	return (
 		<Landmark
@@ -69,10 +88,11 @@ export function SidebarColumn({
 			style={shownWidthStyle}
 			aria-label={label}
 			data-state={isCollapsed ? 'closed' : 'open'}
-			inert={isCollapsed}
+			inert={isHidden}
 			onFocus={onFocus}
 			onBlur={onBlur}
 			className={clsx(
+				widthClassName,
 				COLUMN_LAYOUT_CLASSES,
 				COLUMN_DISPLAY_CLASSES[overlayBelow],
 				!unstyled && [
@@ -82,7 +102,7 @@ export function SidebarColumn({
 					THIN_SCROLLBAR_SCOPE,
 				],
 				isMoving && !isDragging && TRANSITION_CLASSES,
-				isCollapsed && COLLAPSED_CLASSES,
+				isHidden && COLLAPSED_CLASSES,
 				className
 			)}
 			{...slotAttribute('sidebar')}
@@ -90,8 +110,9 @@ export function SidebarColumn({
 			<div
 				style={shownWidthStyle}
 				className={clsx(
-					'ms-sidebar-width ms-max-w-[100vw] ms-flex ms-flex-col ms-flex-1 ms-min-h-0',
-					CONTENT_ANCHOR_CLASSES[side],
+					widthClassName,
+					'ms-max-w-[100vw] ms-flex ms-flex-col ms-flex-1 ms-min-h-0',
+					anchorClassName,
 					SAFE_AREA_CLASSES[side],
 					!unstyled && CONTENT_INSET_CLASSES[side]
 				)}
@@ -101,18 +122,19 @@ export function SidebarColumn({
 						{...sectionProps}
 						columnRef={columnRef}
 						hasFocusRef={hasFocusRef}
-						isCollapsed={isCollapsed}
+						isHidden={isHidden}
+						isNarrowed={narrowedMode !== null}
 						label={label}
 						unstyled={unstyled}
-						hasEndHandle={handle !== null && side === 'left'}
+						hasEndHandle={shownHandle !== null && side === 'left'}
 					>
 						{children}
 					</SidebarColumnSections>
 				)}
 			</div>
-			{handle && !isOverlay && (
+			{shownHandle && (
 				<PanelResizeHandle
-					handle={handle}
+					handle={shownHandle}
 					side={side}
 					panelId={sidebarId}
 					slotPrefix="sidebar"

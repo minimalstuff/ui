@@ -34,7 +34,11 @@ import { type RadioOptionsDefaults } from '#components/radio_options/radio_optio
 import { type SegmentedControlDefaults } from '#components/segmented_control/segmented_control_defaults';
 import { type SelectDefaults } from '#components/select/select_defaults';
 import { type SidePanelDefaults } from '#components/side_panel/side_panel_defaults';
+import { type SidebarButtonDefaults } from '#components/sidebar/sidebar_button_defaults';
 import { type SidebarDefaults } from '#components/sidebar/sidebar_defaults';
+import { type SidebarLinkDefaults } from '#components/sidebar/sidebar_link_defaults';
+import { type SidebarMenuDefaults } from '#components/sidebar/sidebar_menu_defaults';
+import { type SidebarSectionDefaults } from '#components/sidebar/sidebar_section_defaults';
 import { type SidebarToggleDefaults } from '#components/sidebar/sidebar_toggle_defaults';
 import { type SpinnerDefaults } from '#components/spinner/spinner_defaults';
 import { type SplitButtonDefaults } from '#components/split_button/split_button_defaults';
@@ -79,6 +83,10 @@ export type UIComponentDefaults = {
 	Toolbar?: ToolbarDefaults;
 	Sidebar?: SidebarDefaults;
 	SidebarToggle?: SidebarToggleDefaults;
+	SidebarLink?: SidebarLinkDefaults;
+	SidebarButton?: SidebarButtonDefaults;
+	SidebarMenu?: SidebarMenuDefaults;
+	SidebarSection?: SidebarSectionDefaults;
 	SidePanel?: SidePanelDefaults;
 	BottomSheet?: BottomSheetDefaults;
 	Drawer?: DrawerDefaults;
