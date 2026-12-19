@@ -286,6 +286,7 @@ export default defineConfig({
 							movePointerOutOfStory,
 							forceStoryPseudoState,
 							clearStoryPseudoStates,
+							emulateStoryMedia,
 						},
 						instances: [
 							{

@@ -4,11 +4,15 @@
  * box (Checkbox, Switch, RadioOptions) draw the same ring on the box when the
  * input inside it is `:focus-visible`, so a mouse click shows no ring; menu
  * items and listbox options draw an inner outline.
+ *
+ * The recipes that draw on `focus-visible` do not carry `ms-outline-hidden`: the
+ * browser shows no ring of its own without `focus-visible`, and the fallback of
+ * that class in forced colours would draw the focus outline at rest.
  */
 
 /** Pair with a `focus-visible:outline-*` colour from `BUTTON_COLOR_TOKENS`. */
 export const BUTTON_FOCUS_OUTLINE =
-	'ms-outline-hidden focus-visible:ms-outline-focus-width focus-visible:ms-outline-offset-focus-width';
+	'focus-visible:ms-outline-focus-width focus-visible:ms-outline-offset-focus-width';
 
 /** Pair with exactly one of the two ring colours below: both would compete for `--un-ring-color`. */
 export const FIELD_FOCUS_RING =
@@ -28,7 +32,7 @@ export const CONTROL_FOCUS_RING_ERROR_COLOR =
  * the outline follows `focus-visible`.
  */
 export const ACTIVE_ITEM_FOCUS_OUTLINE =
-	'ms-outline-hidden focus-visible:ms-outline-focus-width focus-visible:ms-outline-offset-focus-width-inward focus-visible:ms-outline-focus';
+	'focus-visible:ms-outline-focus-width focus-visible:ms-outline-offset-focus-width-inward focus-visible:ms-outline-focus';
 
 /**
  * `Combobox`/`MultiCombobox` listbox options. The active option never gets DOM

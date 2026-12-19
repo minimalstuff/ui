@@ -91,7 +91,7 @@ const FOCUS_OUTLINE_BY_ORIENTATION: Record<TabsOrientation, string> = {
 		BUTTON_COLOR_TOKENS.primary.focusOutline
 	),
 	vertical: clsx(
-		'ms-outline-hidden focus-visible:ms-outline-focus-width',
+		'focus-visible:ms-outline-focus-width',
 		INSET_FOCUS_OUTLINE_OFFSET,
 		BUTTON_COLOR_TOKENS.primary.focusOutline
 	),

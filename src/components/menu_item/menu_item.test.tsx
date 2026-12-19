@@ -405,7 +405,6 @@ describe('MenuItem', () => {
 				'gap-2',
 				'transition-colors',
 				'focus-visible:ms-bg-item-active',
-				'outline-hidden',
 				'focus-visible:outline-2',
 				'focus-visible:ms-outline-focus',
 				'hover:enabled:ms-bg-neutral-soft',

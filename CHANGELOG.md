@@ -22,6 +22,10 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 - `SidePanel` now animates when it sits in the page (from `overlayBelow` up, and with `overlayBelow="never"`): its column widens from 0 as it opens and narrows back as it closes, over `duration-normal`, while the page reflows. It stays instant under `prefers-reduced-motion`, for a panel already open on the first render and with `unstyled`. Set the panel width through the `--ms-side-panel-width-*` hooks, as a length: a width set by `panelClassName`, or a percentage, rewraps the content during the animation. Its header, body and footer now sit in a wrapper `<div>` inside the `<aside>`: a selector such as `aside > [data-ms-slot="side-panel-content"]` needs to drop the `>`.
 - The buttons of an `info` `Alert` and of an `info` toast (action and close) use the `info` colour instead of `primary`: nothing changes visually unless your theme gives the two different colours.
 
+### Fixed
+
+- Buttons, icon buttons, menu items, tabs and `Sidebar` entries no longer show an outline at rest in forced colours mode (Windows high contrast), so keyboard focus can be told apart. Borderless ones lose the frame they had by accident. Text fields and controls such as `Checkbox` keep theirs, and nothing changes outside forced colours.
+
 ## [6.0.0] - 2026-12-07
 
 ### Changed
