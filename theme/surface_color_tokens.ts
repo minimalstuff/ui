@@ -127,7 +127,7 @@ const SURFACE_TOKEN_DEFINITIONS: readonly SurfaceTokenDefinition[] = [
 		role: 'on-selected',
 		origin: 'base',
 		light: plain('white'),
-		dark: shade('gray', 950),
+		dark: plain('white'),
 		description: 'Check mark, dash and switch thumb.',
 	},
 	{

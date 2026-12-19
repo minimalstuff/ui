@@ -11,14 +11,14 @@ const MINIMUM_STATE_CONTRAST = 3;
 const COLOR_MODES: readonly ColorMode[] = ['light', 'dark'];
 
 const TEXT_ON_FILL_PAIRS = [
-	['on-selected', 'selected'],
 	['on-neutral', 'neutral'],
 	['on-neutral', 'neutral-hover'],
 	['on-primary', 'primary'],
 	['on-primary', 'primary-hover'],
 ] as const;
 
-const STATE_ON_SURFACE_PAIRS = [
+const STATE_PAIRS = [
+	['on-selected', 'selected'],
 	['selected', 'surface'],
 	['selected', 'surface-overlay'],
 ] as const;
@@ -47,18 +47,25 @@ test.each(
 
 test.each(
 	COLOR_MODES.flatMap((mode) =>
-		STATE_ON_SURFACE_PAIRS.map(
-			([state, surface]) => [state, surface, mode] as const
-		)
+		STATE_PAIRS.map(([mark, ground]) => [mark, ground, mode] as const)
 	)
 )(
 	'should keep %s visible on %s in the default %s theme',
-	(stateRole, surfaceRole, mode) => {
+	(markRole, groundRole, mode) => {
 		const ratio = getContrastRatio(
-			readThemeColor(stateRole, mode),
-			readThemeColor(surfaceRole, mode)
+			readThemeColor(markRole, mode),
+			readThemeColor(groundRole, mode)
 		);
 
 		expect(ratio).toBeGreaterThanOrEqual(MINIMUM_STATE_CONTRAST);
 	}
 );
+
+test('should keep the unchecked Switch thumb visible on its track in the default dark theme', () => {
+	const ratio = getContrastRatio(
+		readThemeColor('on-selected', 'dark'),
+		readThemeColor('neutral', 'dark')
+	);
+
+	expect(ratio).toBeGreaterThanOrEqual(MINIMUM_STATE_CONTRAST);
+});

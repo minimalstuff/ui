@@ -13,6 +13,7 @@ import {
 export type ContrastPairType =
 	| 'on-tone'
 	| 'on-fixed'
+	| 'on-selected'
 	| 'ink'
 	| 'tone-ink'
 	| 'selected-ink'
@@ -26,10 +27,11 @@ export type ContrastPair = {
 	readonly ratio: number;
 };
 
-/** Text takes 4.5:1, a ring or a fill that marks a state 3:1 (WCAG 1.4.3 and 1.4.11). */
+/** Text takes 4.5:1; a ring, a fill that marks a state or a mark drawn on it 3:1 (WCAG 1.4.3 and 1.4.11). */
 export const MINIMUM_RATIOS: Readonly<Record<ContrastPairType, number>> = {
 	'on-tone': 4.5,
 	'on-fixed': 4.5,
+	'on-selected': 3,
 	ink: 4.5,
 	'tone-ink': 4.5,
 	'selected-ink': 4.5,
@@ -49,7 +51,6 @@ const SURFACES = ['surface', 'surface-overlay'] as const;
 const INKS = ['ink', 'ink-muted', 'ink-subtle'] as const;
 const FIXED_PAIRS = [
 	['on-surface-inverse', 'surface-inverse'],
-	['on-selected', 'selected'],
 	['on-highlight', 'highlight'],
 ] as const;
 
@@ -153,6 +154,12 @@ export function measureThemeContrast(
 				background,
 				getContrastRatio(read(foreground), read(background))
 			)
+		),
+		pair(
+			'on-selected',
+			'on-selected',
+			'selected',
+			getContrastRatio(read('on-selected'), read('selected'))
 		),
 		...INKS.flatMap((ink) => measureOnSurfaces(read, 'ink', ink, SURFACES)),
 		...TONES.flatMap((tone) => [

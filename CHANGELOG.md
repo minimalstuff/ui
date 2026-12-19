@@ -16,7 +16,7 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ### Changed
 
-- In dark mode, the default `selected` colour is a lighter blue (blue-500), so that checked `Checkbox` and `Radio`, an active `Switch`, the tab indicator and the `OptionCard` border reach 3:1 on the surface; the check mark, the dash and the `Switch` thumb (`on-selected`) turn dark (gray-950). A theme that sets its own dark `selected` also sees `item-active` (focused menu item and active listbox option) derived a little darker.
+- In dark mode, the default `selected` colour is a lighter blue (blue-500), so that checked `Checkbox` and `Radio`, an active `Switch`, the tab indicator and the `OptionCard` border reach 3:1 on the surface. The check mark, the dash and the `Switch` thumb stay white. A theme that sets its own dark `selected` also sees `item-active` (focused menu item and active listbox option) derived a little darker.
 - `ConfirmModal`: the cancel button is `subtle` (filled) instead of `outline`.
 - `Modal`, `Drawer`, `BottomSheet` and `SidePanel`: the header buttons (close, full screen, collapse) are `ghost`, without a fill at rest.
 - `variant` is documented with the role each value is for: `solid` primary, `subtle` secondary, `outline` on tinted surfaces and toggles, `ghost` for dense controls.
