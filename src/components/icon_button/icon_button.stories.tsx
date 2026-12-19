@@ -37,7 +37,7 @@ const meta = {
 		},
 		color: {
 			control: 'select',
-			options: ['primary', 'neutral', 'danger', 'success', 'warning'],
+			options: ['primary', 'neutral', 'danger', 'success', 'warning', 'info'],
 			description: 'Color intent of the button',
 		},
 		size: {
@@ -185,7 +185,14 @@ export const VariantColorMatrix: Story = {
 			{(['solid', 'outline', 'ghost', 'subtle'] as const).map((variant) => (
 				<div key={variant} className="flex flex-wrap items-center gap-3">
 					{(
-						['primary', 'neutral', 'danger', 'success', 'warning'] as const
+						[
+							'primary',
+							'neutral',
+							'danger',
+							'success',
+							'warning',
+							'info',
+						] as const
 					).map((color) => (
 						<IconButton
 							key={color}

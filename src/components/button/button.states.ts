@@ -11,7 +11,7 @@ type ButtonState = ButtonDefaults & {
 };
 
 const VARIANTS = ['solid', 'outline', 'ghost', 'subtle'] as const;
-const COLORS = ['primary', 'neutral', 'danger', 'success'] as const;
+const COLORS = ['primary', 'neutral', 'danger', 'success', 'info'] as const;
 
 const LOOKS: readonly ComponentState<ButtonState>[] = VARIANTS.flatMap(
 	(variant) =>

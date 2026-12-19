@@ -31,6 +31,7 @@ export const CONFIRM_MODAL_STATES: StateManifest<ConfirmModalState> = {
 			confirmColor: 'success',
 			radius: 'xl',
 		}),
+		createState('color info', { confirmColor: 'info' }),
 		createState('confirming', { isLoading: true }),
 	],
 };

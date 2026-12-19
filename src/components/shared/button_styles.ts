@@ -6,7 +6,8 @@ export type ButtonColor =
 	| 'neutral'
 	| 'danger'
 	| 'success'
-	| 'warning';
+	| 'warning'
+	| 'info';
 
 interface ButtonColorTokens {
 	solid: string;
@@ -82,6 +83,19 @@ export const BUTTON_COLOR_TOKENS: Record<ButtonColor, ButtonColorTokens> = {
 			'ms-border-transparent ms-bg-warning-soft ms-text-warning-ink interactive:hover:ms-bg-warning-soft-hover interactive:active:ms-bg-warning-soft-active',
 		pressedSolid:
 			'ms-border-transparent ms-bg-warning-active ms-text-on-warning ms-ring-focus-width ms-ring-inset ms-ring-on-warning',
+		focusOutline: 'focus-visible:ms-outline-focus',
+	},
+	info: {
+		solid:
+			'ms-border-transparent ms-bg-info ms-text-on-info interactive:hover:ms-bg-info-hover interactive:active:ms-bg-info-active',
+		outline:
+			'ms-border-info-border ms-bg-transparent ms-text-info-ink interactive:hover:ms-bg-info-soft interactive:active:ms-bg-info-soft-hover',
+		ghost:
+			'ms-border-transparent ms-bg-transparent ms-text-info-ink interactive:hover:ms-bg-info-soft interactive:active:ms-bg-info-soft-hover',
+		subtle:
+			'ms-border-transparent ms-bg-info-soft ms-text-info-ink interactive:hover:ms-bg-info-soft-hover interactive:active:ms-bg-info-soft-active',
+		pressedSolid:
+			'ms-border-transparent ms-bg-info-active ms-text-on-info ms-ring-focus-width ms-ring-inset ms-ring-on-info',
 		focusOutline: 'focus-visible:ms-outline-focus',
 	},
 };

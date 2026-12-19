@@ -6,7 +6,14 @@ import type {
 
 type AvatarState = AvatarDefaults & { hasImage?: boolean };
 
-const COLORS = ['primary', 'neutral', 'danger', 'success', 'warning'] as const;
+const COLORS = [
+	'primary',
+	'neutral',
+	'danger',
+	'success',
+	'warning',
+	'info',
+] as const;
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
 
 const COLOR_STATES: readonly ComponentState<AvatarState>[] = COLORS.map(

@@ -23,7 +23,7 @@ export const ALERT_DEFAULT_ICONS: Record<AlertTone, string> = {
 };
 
 export const ALERT_BUTTON_COLORS: Record<AlertTone, ButtonColor> = {
-	info: 'primary',
+	info: 'info',
 	success: 'success',
 	warning: 'warning',
 	danger: 'danger',

@@ -66,6 +66,7 @@ const BADGE_COLORS = [
 	'danger',
 	'success',
 	'warning',
+	'info',
 ] as const;
 
 type BadgeTone = readonly [

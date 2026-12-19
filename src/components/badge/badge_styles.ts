@@ -69,4 +69,9 @@ export const BADGE_TONE_CLASSES: Record<
 		outline: 'ms-badge-outline-warning',
 		subtle: 'ms-badge-subtle-warning',
 	},
+	info: {
+		solid: 'ms-badge-solid-info',
+		outline: 'ms-badge-outline-info',
+		subtle: 'ms-badge-subtle-info',
+	},
 };

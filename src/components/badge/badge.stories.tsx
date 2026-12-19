@@ -14,7 +14,7 @@ const meta = {
 	argTypes: {
 		color: {
 			control: 'select',
-			options: ['primary', 'neutral', 'success', 'danger', 'warning'],
+			options: ['primary', 'neutral', 'success', 'danger', 'warning', 'info'],
 		},
 		variant: {
 			control: 'select',
@@ -55,6 +55,7 @@ export const AllColors: Story = {
 			<Badge color="success">Success</Badge>
 			<Badge color="danger">Danger</Badge>
 			<Badge color="warning">Warning</Badge>
+			<Badge color="info">Info</Badge>
 		</div>
 	),
 };

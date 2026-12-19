@@ -25,7 +25,7 @@ const meta = {
 		},
 		color: {
 			control: 'select',
-			options: ['primary', 'neutral', 'danger', 'success', 'warning'],
+			options: ['primary', 'neutral', 'danger', 'success', 'warning', 'info'],
 		},
 		size: { control: 'select', options: ['xs', 'sm', 'md', 'lg'] },
 		radius: {
@@ -105,7 +105,14 @@ export const Variants: Story = {
 			{(['solid', 'outline', 'ghost', 'subtle'] as const).map((variant) => (
 				<div key={variant} className="flex flex-wrap items-center gap-3">
 					{(
-						['primary', 'neutral', 'danger', 'success', 'warning'] as const
+						[
+							'primary',
+							'neutral',
+							'danger',
+							'success',
+							'warning',
+							'info',
+						] as const
 					).map((color) => (
 						<SplitButton
 							key={color}

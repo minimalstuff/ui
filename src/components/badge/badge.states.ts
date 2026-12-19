@@ -5,7 +5,14 @@ import type {
 } from '#storybook/states/state_manifest.ts';
 
 const VARIANTS = ['solid', 'outline', 'subtle'] as const;
-const COLORS = ['primary', 'neutral', 'danger', 'success', 'warning'] as const;
+const COLORS = [
+	'primary',
+	'neutral',
+	'danger',
+	'success',
+	'warning',
+	'info',
+] as const;
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
 
 const LOOKS: readonly ComponentState<BadgeDefaults>[] = VARIANTS.flatMap(

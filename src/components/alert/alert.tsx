@@ -35,7 +35,7 @@ export interface AlertProps
 	/**
 	 * Buttons shown under the text. Recommended: a primary `Button`
 	 * `variant="solid"` and a secondary `variant="outline"`, both with the
-	 * tone's `color` (info: `primary`, success: `success`, warning: `warning`,
+	 * tone's `color` (info: `info`, success: `success`, warning: `warning`,
 	 * danger: `danger`). Avoid `ghost` and `subtle`: a subtle fill equals the
 	 * alert fill and is invisible at rest.
 	 */

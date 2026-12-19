@@ -208,6 +208,23 @@ describe('Button', () => {
 		});
 	});
 
+	describe('info color', () => {
+		test.each([
+			['solid', 'ms-bg-info'],
+			['outline', 'ms-border-info-border'],
+		] as const)(
+			'should carry the info classes when %s',
+			(variant, infoClass) => {
+				render(
+					<Button variant={variant} color="info">
+						Details
+					</Button>
+				);
+				expect(screen.getByRole('button')).toHaveClass(infoClass);
+			}
+		);
+	});
+
 	describe('buttonClassName', () => {
 		const VARIANTS = ['solid', 'outline', 'ghost', 'subtle'] as const;
 		const COLORS = [
@@ -216,6 +233,7 @@ describe('Button', () => {
 			'danger',
 			'success',
 			'warning',
+			'info',
 		] as const;
 
 		test.each(VARIANTS)(

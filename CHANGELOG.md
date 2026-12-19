@@ -4,11 +4,16 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ## [Unreleased]
 
+### Added
+
+- `Button`, `IconButton`, `SplitButton`, `CopyButton`, `Badge`, `Avatar` and `ConfirmModal` (`confirmColor`) accept `color="info"`, drawn with the `info` colour tokens: the same blue as `primary` by default, until your theme sets them apart. A `Record<ButtonColor, …>` or `Record<BadgeColor, …>` of your own needs an `info` entry to type-check.
+
 ### Changed
 
 - `ConfirmModal`: the cancel button is `subtle` (filled) instead of `outline`.
 - `Modal`, `Drawer`, `BottomSheet` and `SidePanel`: the header buttons (close, full screen, collapse) are `ghost`, without a fill at rest.
 - `variant` is documented with the role each value is for: `solid` primary, `subtle` secondary, `outline` on tinted surfaces and toggles, `ghost` for dense controls.
+- The buttons of an `info` `Alert` and of an `info` toast (action and close) use the `info` colour instead of `primary`: nothing changes visually unless your theme gives the two different colours.
 
 ## [6.0.0] - 2026-12-07
 

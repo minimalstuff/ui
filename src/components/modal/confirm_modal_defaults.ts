@@ -3,7 +3,7 @@ import { type Radius } from '#components/shared/radius';
 
 export type ConfirmModalColor = Extract<
 	ButtonColor,
-	'primary' | 'danger' | 'success'
+	'primary' | 'danger' | 'success' | 'info'
 >;
 
 /**

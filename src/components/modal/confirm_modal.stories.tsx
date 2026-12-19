@@ -41,7 +41,7 @@ const meta = {
 		},
 		confirmColor: {
 			control: 'select',
-			options: ['primary', 'danger', 'success'],
+			options: ['primary', 'danger', 'success', 'info'],
 			description: 'Confirm button color',
 		},
 		radius: {

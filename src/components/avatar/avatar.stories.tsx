@@ -28,7 +28,7 @@ const meta = {
 		},
 		color: {
 			control: 'select',
-			options: ['primary', 'neutral', 'danger', 'success', 'warning'],
+			options: ['primary', 'neutral', 'danger', 'success', 'warning', 'info'],
 		},
 		radius: {
 			control: 'select',
@@ -69,6 +69,7 @@ export const Colors: Story = {
 			<Avatar name="Danger" color="danger" />
 			<Avatar name="Success" color="success" />
 			<Avatar name="Warning" color="warning" />
+			<Avatar name="Info" color="info" />
 		</div>
 	),
 };

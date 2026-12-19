@@ -13,7 +13,14 @@ type IconButtonState = IconButtonDefaults & {
 };
 
 const VARIANTS = ['solid', 'outline', 'ghost', 'subtle'] as const;
-const COLORS = ['primary', 'neutral', 'danger', 'success', 'warning'] as const;
+const COLORS = [
+	'primary',
+	'neutral',
+	'danger',
+	'success',
+	'warning',
+	'info',
+] as const;
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
 const RADII = ['none', 'sm', 'md', 'lg', 'xl', 'full'] as const;
 

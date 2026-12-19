@@ -8,12 +8,14 @@ const BADGE_ICON: Record<ConfirmModalColor, string> = {
 	danger: 'ms-icon-danger',
 	primary: 'ms-icon-help',
 	success: 'ms-icon-success',
+	info: 'ms-icon-info',
 };
 
 const BADGE_COLOR_CLASSES: Record<ConfirmModalColor, string> = {
 	danger: 'ms-bg-danger-soft ms-text-danger-ink',
 	primary: 'ms-bg-info-soft ms-text-info-ink',
 	success: 'ms-bg-success-soft ms-text-success-ink',
+	info: 'ms-bg-info-soft ms-text-info-ink',
 };
 
 /** @internal the badge-and-title header of `ConfirmModal` — not part of the public API. */

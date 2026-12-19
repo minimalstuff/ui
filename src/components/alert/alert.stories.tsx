@@ -84,10 +84,10 @@ export const WithActions: Story = {
 		children: 'Add it to your home screen to use it offline.',
 		actions: (
 			<>
-				<Button size="sm" variant="solid" color="primary">
+				<Button size="sm" variant="solid" color="info">
 					Install
 				</Button>
-				<Button size="sm" variant="outline" color="primary">
+				<Button size="sm" variant="outline" color="info">
 					Later
 				</Button>
 			</>
