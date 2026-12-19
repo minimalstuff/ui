@@ -4,6 +4,7 @@ import { useEffect, useState, type ComponentPropsWithRef } from 'react';
 import { type ControlSize } from '#components/shared/sizes';
 import { slotAttribute } from '#components/shared/ui_slot';
 import { type SpinnerDefaults } from '#components/spinner/spinner_defaults';
+import { SpinnerIcon } from '#components/spinner/spinner_icon';
 import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 import { useLabels } from '#components/ui_provider/use_labels';
 
@@ -26,17 +27,38 @@ const ICON_SIZE_CLASSES: Record<ControlSize, string> = {
 	lg: 'ms-icon-size-6',
 };
 
-export type SpinnerProps = Omit<ComponentPropsWithRef<'span'>, 'children'> & {
-	/** Visible text next to the icon. Without it, `labels.loading` is announced instead. */
-	label?: string;
-} & SpinnerDefaults;
+type SpinnerAnnouncement =
+	| {
+			decorative?: false;
+			/** Visible text next to the icon. Without it, `labels.loading` is announced instead. */
+			label?: string;
+	  }
+	| {
+			/**
+			 * Hides the spinner from assistive technology: no `role="status"`, no
+			 * label, `aria-hidden`. For a spinner next to a text that already says
+			 * what is going on. It announces nothing: if that text must be heard when
+			 * it changes, announce it from your own live region.
+			 */
+			decorative: true;
+			label?: never;
+	  };
 
-export type { SpinnerDefaults } from '#components/spinner/spinner_defaults';
+export type SpinnerProps = Omit<ComponentPropsWithRef<'span'>, 'children'> &
+	SpinnerAnnouncement &
+	SpinnerDefaults;
+
+export type {
+	SpinnerDefaults,
+	SpinnerShape,
+} from '#components/spinner/spinner_defaults';
 
 /**
- * A loading indicator exposed as a `role="status"` live region. It uses the
- * icon `Button` shows while loading; under `prefers-reduced-motion` it swaps
- * to a static icon.
+ * A loading indicator exposed as a `role="status"` live region, unless it is
+ * `decorative`. With `shape="dots"` it uses the icon `Button` shows while
+ * loading and swaps to a static icon under `prefers-reduced-motion`; with
+ * `shape="ring"` it spins a ring, which pulses in place instead under
+ * `prefers-reduced-motion`.
  *
  * The region is empty on first render and filled right after mount, because
  * many screen readers ignore a live region inserted already filled. The most
@@ -47,6 +69,8 @@ export function Spinner(spinnerProps: Readonly<SpinnerProps>) {
 	const {
 		size = 'md',
 		label,
+		shape = 'dots',
+		decorative = false,
 		unstyled = false,
 		className,
 		iconClassName,
@@ -57,40 +81,33 @@ export function Spinner(spinnerProps: Readonly<SpinnerProps>) {
 	const [isAnnounced, setIsAnnounced] = useState(false);
 
 	useEffect(() => {
+		if (decorative) return;
 		const timeoutId = setTimeout(
 			() => setIsAnnounced(true),
 			ANNOUNCEMENT_DELAY
 		);
-		return () => clearTimeout(timeoutId);
-	}, []);
+		return () => {
+			clearTimeout(timeoutId);
+			setIsAnnounced(false);
+		};
+	}, [decorative]);
 
 	const text = label ?? labels.loading;
 	const iconClasses = clsx(!unstyled && ICON_SIZE_CLASSES[size], iconClassName);
 
 	return (
 		<span
-			role="status"
+			role={decorative ? undefined : 'status'}
 			{...rest}
+			{...(decorative && { 'aria-hidden': true })}
 			className={clsx(
 				!unstyled && [ROOT_CLASSES, SIZE_CLASSES[size]],
 				className
 			)}
 			{...slotAttribute('spinner')}
 		>
-			<span
-				className={clsx(
-					'ms-icon-loading-dots ms-spinner-animated',
-					iconClasses
-				)}
-				aria-hidden="true"
-				{...slotAttribute('spinner-icon')}
-			/>
-			<span
-				className={clsx('ms-icon-loading ms-spinner-static', iconClasses)}
-				aria-hidden="true"
-				{...slotAttribute('spinner-icon')}
-			/>
-			{isAnnounced && (
+			<SpinnerIcon shape={shape} className={iconClasses} />
+			{isAnnounced && !decorative && (
 				<span
 					className={label === undefined ? 'ms-sr-only' : labelClassName}
 					{...slotAttribute('spinner-label')}

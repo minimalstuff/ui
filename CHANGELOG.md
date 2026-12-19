@@ -6,6 +6,8 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ### Added
 
+- `Spinner` takes `shape="ring"`, a spinning ring in place of the dots (also settable through `UIProvider`). Under `prefers-reduced-motion` the ring stays still and pulses slowly.
+- `Spinner` takes `decorative`: no `role="status"`, no label, `aria-hidden`. Use it next to a text that already states the status, so screen readers hear it once. It announces nothing: if that text must be heard when it changes, announce it from your own live region. It cannot be combined with `label`.
 - `Button`, `IconButton`, `SplitButton`, `CopyButton`, `Badge`, `Avatar` and `ConfirmModal` (`confirmColor`) accept `color="info"`, drawn with the `info` colour tokens: the same blue as `primary` by default, until your theme sets them apart. A `Record<ButtonColor, …>` or `Record<BadgeColor, …>` of your own needs an `info` entry to type-check.
 
 ### Changed

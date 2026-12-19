@@ -224,3 +224,21 @@ test('should allow a font size on the spacing scale, and refuse a free one', () 
 test('should take any value for a structural property', () => {
 	expect(isStyleValueAllowed('structure', 'flex')).toBe(true);
 });
+
+test('should allow the two loops of the spinner ring and no other period', () => {
+	expect(isStyleValueAllowed('motion', '1s linear infinite ms-spin')).toBe(
+		true
+	);
+	expect(
+		isStyleValueAllowed('motion', '2s ease-in-out infinite ms-pulse')
+	).toBe(true);
+	expect(
+		isStyleValueAllowed(
+			'motion',
+			'2s ease-in-out 0s infinite normal none running ms-pulse'
+		)
+	).toBe(true);
+	expect(isStyleValueAllowed('motion', '3s linear infinite ms-spin')).toBe(
+		false
+	);
+});

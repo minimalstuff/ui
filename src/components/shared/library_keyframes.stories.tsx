@@ -14,7 +14,12 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const EXPECTED_KEYFRAMES = ['ms-tabs-panel-in', 'ms-toast-timer'] as const;
+const EXPECTED_KEYFRAMES = [
+	'ms-pulse',
+	'ms-spin',
+	'ms-tabs-panel-in',
+	'ms-toast-timer',
+] as const;
 
 export const LibraryKeyframes: Story = {
 	name: 'Library Keyframes Hold No Style Value',

@@ -206,6 +206,7 @@ export {
 	Spinner,
 	type SpinnerDefaults,
 	type SpinnerProps,
+	type SpinnerShape,
 } from './spinner/spinner';
 export { Switch, type SwitchDefaults, type SwitchProps } from './switch/switch';
 export {

@@ -17,6 +17,9 @@ const EFFECT_CONSTANT = /^(?:0|1|none|inherit|initial|unset)$/;
 const MOTION_CONSTANT =
 	/^(?:-?(?:100|50)%|0|1|-?1|none|linear|infinite|initial|inherit|-?\d+deg)$/;
 const TOAST_TIMER_ANIMATION = /^1s linear ms-[a-z-]+$/;
+/** The loops of the spinner ring, as written and as the CSSOM serializes them: their periods are no transition of a theme. */
+const SPINNER_RING_ANIMATION =
+	/^(?:1s linear(?: 0s)? infinite(?: normal none running)? ms-spin|2s ease-in-out(?: 0s)? infinite(?: normal none running)? ms-pulse)$/;
 const SPACING_STEP = /calc\(var\(--ms-spacing\)\s*\*\s*-?[\d.]+\)/g;
 /** A font size on the spacing scale: `ms-icon-size-*` makes the `1em` of an app's icon class that length. */
 const SINGLE_SPACING_STEP = /^calc\(var\(--ms-spacing\)\s*\*\s*[\d.]+\)$/;
@@ -82,6 +85,7 @@ function isTokenOrConstant(value: string, constant: RegExp): boolean {
 function isMotionValue(value: string): boolean {
 	if (MOTION_CONSTANT.test(value.trim())) return true;
 	if (TOAST_TIMER_ANIMATION.test(value.trim())) return true;
+	if (SPINNER_RING_ANIMATION.test(value.trim())) return true;
 	const remainder = stripWidthArithmetic(
 		stripTokenReads(value.replace(SPACING_STEP, ''))
 	)

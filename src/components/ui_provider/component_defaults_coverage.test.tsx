@@ -1929,6 +1929,11 @@ const ROWS = [
 				slot: 'spinner',
 				hasClasses: ['ms-text-base'],
 			},
+			shape: {
+				defaults: { Spinner: { shape: 'ring' } },
+				slot: 'spinner-icon',
+				hasClasses: ['ms-spinner-ring'],
+			},
 			unstyled: {
 				defaults: { Spinner: { unstyled: true } },
 				slot: 'spinner',

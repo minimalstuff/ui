@@ -64,6 +64,8 @@ export const LIBRARY_SHORTCUTS: Readonly<Record<string, string>> = {
 		'interactive:active:ms-scale-[var(--ms-press-scale)] motion-reduce:interactive:active:ms-scale-100',
 	'ms-spinner-animated': 'motion-reduce:ms-hidden',
 	'ms-spinner-static': 'ms-hidden motion-reduce:ms-inline-block',
+	'ms-spinner-ring':
+		'ms-inline-block ms-animate-ms-spin motion-reduce:ms-animate-ms-pulse',
 	'ms-modal-panel-closed':
 		'ms-opacity-0 ms-scale-enter ms-enter-offset-y motion-reduce:ms-scale-100 motion-reduce:ms-translate-y-0',
 	'ms-floating-panel-scroll':

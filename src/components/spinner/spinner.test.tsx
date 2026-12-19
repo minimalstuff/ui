@@ -92,6 +92,27 @@ describe('Spinner', () => {
 		expect(screen.getByRole('status')).toHaveClass('custom', 'ms-inline-flex');
 	});
 
+	test('should expose no status role and render no label when decorative', () => {
+		vi.useFakeTimers();
+		const { container } = render(<Spinner decorative />);
+		act(() => {
+			vi.advanceTimersByTime(0);
+		});
+
+		expect(screen.queryByRole('status')).not.toBeInTheDocument();
+		expect(container.firstChild).toHaveAttribute('aria-hidden', 'true');
+		expect(container.textContent).toBe('');
+	});
+
+	test('should draw a single ring icon when shape is ring', () => {
+		const { container } = render(<Spinner shape="ring" />);
+		expect(container.querySelectorAll('[aria-hidden="true"]')).toHaveLength(1);
+		expect(container.querySelector('.ms-icon-loading')).toHaveClass(
+			'ms-spinner-ring',
+			'ms-icon-size-5'
+		);
+	});
+
 	test('should have no accessibility violations', async () => {
 		const { container } = render(<Spinner label="Saving" />);
 		await waitFor(() => expect(screen.getByText('Saving')).toBeInTheDocument());

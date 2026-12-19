@@ -31,6 +31,27 @@ const KEYFRAME_EXCEPTIONS: readonly KeyframeException[] = [
 		reason:
 			'the panel ends at its resting position: the enter offset is the token',
 	},
+	{
+		keyframes: 'ms-pulse',
+		property: 'opacity',
+		value: '0.45',
+		reason:
+			'depth of the reduced motion pulse of the spinner ring: the signal that it is still working, not a theme style',
+	},
+	{
+		keyframes: 'ms-spin',
+		property: 'transform',
+		value: 'rotate(0deg)',
+		reason:
+			'one full turn of the spinner ring: an endpoint of the loop, not a style',
+	},
+	{
+		keyframes: 'ms-spin',
+		property: 'transform',
+		value: 'rotate(360deg)',
+		reason:
+			'one full turn of the spinner ring: an endpoint of the loop, not a style',
+	},
 ];
 
 export function isKeyframeException(

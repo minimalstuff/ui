@@ -139,6 +139,16 @@ const KNOWN_NON_CLASS_LITERALS: readonly KnownNonClassLiteral[] = [
 		reason: VARIANT_VALUE,
 	},
 	{
+		filePath: 'src/components/spinner/spinner_defaults.ts',
+		value: 'ring',
+		reason: VARIANT_VALUE,
+	},
+	{
+		filePath: 'src/components/spinner/spinner_icon.tsx',
+		value: 'ring',
+		reason: VARIANT_VALUE,
+	},
+	{
 		filePath: 'src/components/tabs/tab_button.tsx',
 		value: 'tab',
 		reason: ARIA_ROLE,
