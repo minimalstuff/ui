@@ -4,7 +4,7 @@ import { type Radius } from '#components/shared/radius';
 
 /** The props of `SidebarMenu` that `UIProvider` can set for every sidebar menu below it. */
 export type SidebarMenuDefaults = {
-	/** Corners of the highlight, of the pill on a rail. Absent, it reads the `item` family, `pill` on a rail. */
+	/** Corners of the highlight, of the pill on a rail. Absent, it reads the `control` family, `pill` on a rail. */
 	radius?: Radius;
 	/** Strips colours, highlight and typography of the button and of its menu. */
 	unstyled?: boolean;

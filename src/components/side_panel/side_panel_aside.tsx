@@ -29,6 +29,7 @@ import {
 	PANEL_BORDER_COLOR,
 	PINNED_CONTENT_CLASSES,
 	PINNED_INSET_CLASSES,
+	RAISED_CLASSES,
 	SIZE_CLASSES,
 	TRANSITION_CLASSES,
 } from '#components/side_panel/side_panel_styles';
@@ -119,6 +120,11 @@ export function SidePanelAside({
 
 	const isOffscreen = !isOpen || !hasEntered;
 	const isCollapsed = !isOpen || (!hasEntered && !isOpenSinceMount);
+	// The handle hangs over the edge: the content clips itself in the panel's place.
+	const canHandleOverhang = handle !== null && isSettled;
+	const settledOverflowClassName = canHandleOverhang
+		? 'ms-overflow-visible'
+		: 'ms-overflow-hidden';
 
 	return (
 		<aside
@@ -130,8 +136,9 @@ export function SidePanelAside({
 			inert={!isOpen}
 			className={clsx(
 				'ms-flex ms-flex-col ms-min-w-0',
-				isSettled ? 'ms-overflow-hidden' : 'ms-overflow-clip',
+				isSettled ? settledOverflowClassName : 'ms-overflow-clip',
 				LAYOUT_CLASSES[overlayBelow],
+				canHandleOverhang && side === 'left' && RAISED_CLASSES[overlayBelow],
 				EDGE_CLASSES[overlayBelow][side],
 				SIZE_CLASSES[size],
 				SAFE_AREA_CLASSES[side],
@@ -155,6 +162,7 @@ export function SidePanelAside({
 				style={isSettled || isNarrowViewport ? undefined : widthStyle}
 				className={clsx(
 					'ms-flex ms-flex-col ms-flex-1 ms-min-h-0',
+					canHandleOverhang && 'ms-overflow-clip ms-rounded-[inherit]',
 					!isSettled && [
 						PINNED_CONTENT_CLASSES[size],
 						CONTENT_ANCHOR_CLASSES[side],
@@ -182,7 +190,7 @@ export function SidePanelAside({
 						'ms-flex-1 ms-overflow-y-auto ms-min-h-0',
 						!unstyled && DIALOG_CONTENT,
 						// Keeps the scrollbar clear of a handle on the right edge.
-						handle && side === 'left' && 'ms-mr-3',
+						handle && side === 'left' && 'ms-mr-1.5',
 						focusClassName,
 						className
 					)}

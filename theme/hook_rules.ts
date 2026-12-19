@@ -119,6 +119,11 @@ function listNarrowedSidebarWidths(): readonly HookRuleDefinition[] {
 
 const HOOK_RULE_DEFINITIONS: readonly HookRuleDefinition[] = [
 	['ms-dialog-bg', [['background-color', '--ms-dialog-bg']]],
+	// The small screen drawer of `Sidebar` keeps the surface of its column.
+	[
+		'ms-dialog-bg-sidebar',
+		[['background-color', '--ms-dialog-bg', 'var(--ms-color-surface)']],
+	],
 	['ms-dialog-border-color', [['border-color', '--ms-dialog-border-color']]],
 	[
 		'ms-dialog-border-color-panel',

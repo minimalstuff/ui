@@ -1635,7 +1635,7 @@ const ROWS = [
 			color: {
 				defaults: { SidebarToggle: { color: 'danger' } },
 				slot: 'sidebar-toggle',
-				hasClasses: ['ms-border-danger-border'],
+				hasClasses: ['ms-text-danger-ink'],
 			},
 			radius: {
 				defaults: { SidebarToggle: { radius: 'full' } },

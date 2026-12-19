@@ -40,7 +40,7 @@ export function SidebarSection(
 			{...groupProps}
 			role="group"
 			aria-labelledby={titleId}
-			className={clsx(!unstyled && 'ms-py-1', className)}
+			className={clsx(!unstyled && 'ms-pt-1', className)}
 			{...slotAttribute('sidebar-section')}
 		>
 			<SidebarSectionTitle

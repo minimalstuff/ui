@@ -41,6 +41,8 @@ type DrawerDialogProps = Omit<DrawerProps, 'isOpen' | 'onClose' | 'size'> &
 		slotPrefix: ModalSlotPrefix;
 		/** Gives the width of the panel. */
 		sizeClassName: string;
+		/** Background of the panel, when it is not the one of the other dialogs. */
+		backgroundClassName?: string;
 		/** Id of the dialog panel, when a control outside it points at it. */
 		panelId?: string;
 		isEnded: boolean;
@@ -53,6 +55,7 @@ type DrawerDialogProps = Omit<DrawerProps, 'isOpen' | 'onClose' | 'size'> &
 export function DrawerDialog({
 	slotPrefix,
 	sizeClassName,
+	backgroundClassName = DIALOG_BG,
 	panelId: providedPanelId,
 	isEnded,
 	onExitComplete,
@@ -166,14 +169,16 @@ export function DrawerDialog({
 						data-state={isVisible ? 'open' : 'closed'}
 						inert={isEnded}
 						className={clsx(
-							'ms-fixed ms-inset-y-0 ms-h-full ms-flex ms-flex-col ms-overflow-hidden',
+							'ms-fixed ms-inset-y-0 ms-h-full ms-flex ms-flex-col',
+							// A resize handle hangs over the edge of the panel.
+							handle ? 'ms-overflow-visible' : 'ms-overflow-hidden',
 							SIDE_CLASSES[side],
 							SAFE_AREA_CLASSES[side],
 							sizeClassName,
 							'focus:ms-outline-none',
 							!unstyled && [
 								'ms-scheme ms-font-base',
-								DIALOG_BG,
+								backgroundClassName,
 								DIALOG_BORDER_COLOR,
 								BORDER_CLASSES[side],
 								THIN_SCROLLBAR_SCOPE,
@@ -196,7 +201,7 @@ export function DrawerDialog({
 							closeLabel={closeLabel}
 							unstyled={unstyled}
 							slotPrefix={slotPrefix}
-							className={headerClassName}
+							className={clsx(handle && 'ms-overflow-x-clip', headerClassName)}
 							closeButtonClassName={closeButtonClassName}
 						/>
 						<div
@@ -206,7 +211,7 @@ export function DrawerDialog({
 								'ms-flex-1 ms-overflow-y-auto ms-min-h-0',
 								!unstyled && DIALOG_CONTENT,
 								// Keeps the scrollbar clear of a handle on the right edge.
-								handle && side === 'left' && 'ms-mr-3',
+								handle && side === 'left' && 'ms-mr-1.5',
 								focusClassName,
 								className
 							)}
@@ -220,7 +225,7 @@ export function DrawerDialog({
 							onSlotChange={setFooterSlot}
 							unstyled={unstyled}
 							slotPrefix={slotPrefix}
-							className={footerClassName}
+							className={clsx(handle && 'ms-overflow-x-clip', footerClassName)}
 						>
 							{footer}
 						</ModalFooterSlot>

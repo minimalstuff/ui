@@ -22,7 +22,7 @@ export function SidebarItemRow({
 		<div
 			className={clsx(
 				'ms-flex ms-min-w-0 ms-items-center',
-				!unstyled && 'ms-gap-1 ms-py-0.5'
+				!unstyled && 'ms-gap-1 ms-py-0.25'
 			)}
 			{...slotAttribute('sidebar-item')}
 		>

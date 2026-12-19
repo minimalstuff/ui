@@ -42,6 +42,11 @@ export const ICON_DEFINITIONS: readonly IconDefinition[] = [
 	{ key: 'warning', collection: 'mdi', name: 'alert-outline' },
 	{ key: 'danger', collection: 'mdi', name: 'alert-circle-outline' },
 	{
+		key: 'spinner-ring',
+		viewBoxSize: 24,
+		body: "<path d='M12 2a10 10 0 1 1-10 10' fill='none' stroke='currentColor' stroke-width='2.5' stroke-linecap='round'/>",
+	},
+	{
 		key: 'checkbox-check',
 		viewBoxSize: 12,
 		body: `<polyline points='2 6 5 9 10 3' ${CHECKBOX_STROKE} stroke-linecap='round' stroke-linejoin='round'/>`,

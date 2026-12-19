@@ -329,7 +329,7 @@ const LISTED_TOKEN_DEFINITIONS: readonly ListedTokenDefinition[] = [
 		name: '--ms-sidebar-icons-width',
 		kind: 'hook',
 		component: 'Sidebar',
-		fallback: 'calc(var(--ms-spacing) * 14)',
+		fallback: 'calc(var(--ms-spacing) * 13)',
 		description:
 			'Width of a sidebar column collapsed to icons. The safe area of its edge is added to it.',
 	},

@@ -23,10 +23,10 @@ export function SidebarToggle(
 	sidebarToggleProps: Readonly<SidebarToggleProps>
 ) {
 	const {
-		size = 'md',
+		size = 'sm',
 		unstyled = false,
 		radius,
-		variant,
+		variant = 'ghost',
 		color,
 		onClick,
 		...buttonProps

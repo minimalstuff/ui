@@ -32,6 +32,7 @@ function buildSidePanelShortcuts(breakpoint: string): Record<string, string> {
 		[`ms-side-panel-offscreen-left-${breakpoint}`]: `-ms-translate-x-full ${breakpoint}:ms-translate-x-0 motion-reduce:ms-translate-x-0`,
 		[`ms-side-panel-closed-${breakpoint}`]: `${breakpoint}:motion-reduce:data-[state=closed]:ms-hidden motion-reduce:data-[state=closed]:ms-invisible`,
 		[`ms-side-panel-collapsed-${breakpoint}`]: `${breakpoint}:motion-safe:!ms-w-0`,
+		[`ms-side-panel-raised-${breakpoint}`]: `${breakpoint}:!ms-z-10`,
 		[`ms-side-panel-transition-${breakpoint}`]: `ms-transition-transform ${breakpoint}:ms-[transition-property:width] ms-duration-normal ms-ease-out motion-reduce:!ms-transition-none`,
 	};
 }
@@ -50,8 +51,9 @@ function buildSidebarShortcuts(breakpoint: string): Record<string, string> {
  */
 export const LIBRARY_SHORTCUTS: Readonly<Record<string, string>> = {
 	'ms-scheme': 'ms-[color-scheme:var(--ms-color-scheme)]',
+	// The two lines are the pill's `::after`; its outline is the focus indicator of the handle.
 	'ms-resize-pill':
-		'ms-block ms-w-2 ms-h-9 ms-rounded-pill ms-border ms-border-border-strong ms-bg-surface-overlay ms-opacity-100 [@media(hover:hover)]:ms-opacity-0 ms-transition-opacity ms-duration-fast group-[:hover]:ms-opacity-100 group-[:focus-visible]:ms-opacity-100 group-[[data-dragging]]:ms-opacity-100 motion-reduce:ms-transition-none',
+		"ms-block ms-relative ms-w-2 ms-h-9 ms-rounded-pill ms-border ms-border-border ms-bg-surface after:ms-content-[''] after:ms-absolute after:ms-inset-x-0.5 after:ms-inset-y-2 after:ms-border-l after:ms-border-r after:ms-border-ink-subtle group-[:focus-visible]:ms-outline-solid group-[:focus-visible]:ms-outline-focus-width group-[:focus-visible]:ms-outline-offset-focus-width group-[:focus-visible]:ms-outline-focus ms-opacity-100 [@media(hover:hover)]:ms-opacity-0 ms-transition-opacity ms-duration-fast group-[:hover]:ms-opacity-100 group-[:focus-visible]:ms-opacity-100 group-[[data-dragging]]:ms-opacity-100 motion-reduce:ms-transition-none",
 	'ms-drawer-width-sm': 'ms-w-full sm:ms-w-[22.5rem]',
 	'ms-drawer-width-md': 'ms-w-full sm:ms-w-[26.25rem]',
 	'ms-drawer-width-lg': 'ms-w-full sm:ms-w-[32.5rem]',
@@ -77,6 +79,9 @@ export const LIBRARY_SHORTCUTS: Readonly<Record<string, string>> = {
 	'ms-spinner-static': 'ms-hidden motion-reduce:ms-inline-block',
 	'ms-spinner-ring':
 		'ms-inline-block ms-animate-ms-spin motion-reduce:ms-animate-ms-pulse',
+	// Inside a control the ring takes its text colour, so it stays visible on a filled one.
+	'ms-spinner-ring-color':
+		'ms-text-primary [button_&]:ms-text-inherit [a_&]:ms-text-inherit [[role=button]_&]:ms-text-inherit [[data-ms-slot=badge]_&]:ms-text-inherit',
 	'ms-modal-panel-closed':
 		'ms-opacity-0 ms-scale-enter ms-enter-offset-y motion-reduce:ms-scale-100 motion-reduce:ms-translate-y-0',
 	'ms-floating-panel-scroll':
@@ -154,6 +159,7 @@ export const LIBRARY_SHORTCUTS: Readonly<Record<string, string>> = {
 		'ms-pr-[calc(var(--ms-dialog-border-width,var(--ms-border-width))_+_env(safe-area-inset-right))]',
 	'ms-side-panel-pinned-inset-left':
 		'ms-pl-[calc(var(--ms-dialog-border-width,var(--ms-border-width))_+_env(safe-area-inset-left))]',
+	'ms-side-panel-raised-never': '!ms-z-10',
 	'ms-side-panel-closed-never': 'motion-reduce:data-[state=closed]:ms-hidden',
 	'ms-side-panel-collapsed-never': 'motion-safe:!ms-w-0',
 	'ms-side-panel-transition-never':
@@ -162,6 +168,15 @@ export const LIBRARY_SHORTCUTS: Readonly<Record<string, string>> = {
 		'ms-sidebar-width ms-max-w-[calc(100%_-_var(--ms-spacing)*12)]',
 	'ms-sidebar-transition':
 		'ms-[transition-property:width,visibility] ms-duration-normal ms-ease-out motion-reduce:ms-transition-none',
+	// A navigation menu is denser than a dialog: the paddings of the column, and a title the size of its entries.
+	'ms-sidebar-overlay-header':
+		'!ms-px-2.5 !ms-py-2 ms-border-b ms-border-border [&_h2]:ms-text-sm [&_h2]:ms-font-semibold',
+	'ms-sidebar-overlay-body': '!ms-px-1.5 !ms-py-2',
+	'ms-sidebar-overlay-footer':
+		'!ms-px-1.5 !ms-pt-1.5 !ms-pb-2 !ms-border-border',
+	// A counter sits on the corner of its icon once collapsed, so a `Badge` is drawn smaller there.
+	'ms-sidebar-compact-badge':
+		'[&_[data-ms-slot=badge]]:ms-h-3.5 [&_[data-ms-slot=badge]]:ms-min-w-3.5 [&_[data-ms-slot=badge]]:ms-px-0.25',
 	'ms-sidebar-inset-left': 'ms-pr-[var(--ms-border-width)]',
 	'ms-sidebar-inset-right': 'ms-pl-[var(--ms-border-width)]',
 	...buildSidebarShortcuts('md'),

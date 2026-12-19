@@ -39,6 +39,13 @@ export const LAYOUT_CLASSES: Record<SidePanelOverlayBelow, string> = {
 	never: IN_FLOW_LAYOUT,
 };
 
+/** Keeps the half of a resize handle that hangs over the page above its positioned content. */
+export const RAISED_CLASSES: Record<SidePanelOverlayBelow, string> = {
+	lg: 'ms-side-panel-raised-lg',
+	xl: 'ms-side-panel-raised-xl',
+	never: 'ms-side-panel-raised-never',
+};
+
 export const EDGE_CLASSES: Record<
 	SidePanelOverlayBelow,
 	Record<SidePanelSide, string>

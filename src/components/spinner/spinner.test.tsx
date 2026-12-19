@@ -104,12 +104,20 @@ describe('Spinner', () => {
 		expect(container.textContent).toBe('');
 	});
 
-	test('should draw a single ring icon when shape is ring', () => {
+	test('should draw a single coloured ring icon when shape is ring', () => {
 		const { container } = render(<Spinner shape="ring" />);
 		expect(container.querySelectorAll('[aria-hidden="true"]')).toHaveLength(1);
-		expect(container.querySelector('.ms-icon-loading')).toHaveClass(
+		expect(container.querySelector('.ms-icon-spinner-ring')).toHaveClass(
 			'ms-spinner-ring',
+			'ms-spinner-ring-color',
 			'ms-icon-size-5'
+		);
+	});
+
+	test('should leave the colour of an unstyled ring to the app', () => {
+		const { container } = render(<Spinner shape="ring" unstyled />);
+		expect(container.querySelector('.ms-icon-spinner-ring')).not.toHaveClass(
+			'ms-spinner-ring-color'
 		);
 	});
 

@@ -9,6 +9,7 @@ import {
 	FOOTER_STYLE_CLASSES,
 	HEADER_CLASSES,
 	HEADER_PADDING_CLASSES,
+	NARROWED_CONTENT_CLASSES,
 } from '#components/sidebar/sidebar_styles';
 import { useSidebarContext } from '#components/sidebar/use_sidebar_context';
 import { useSidebarRemovalFocus } from '#components/sidebar/use_sidebar_removal_focus';
@@ -80,8 +81,8 @@ export function SidebarColumnSections({
 				className={clsx(
 					'ms-flex-1 ms-overflow-y-auto ms-min-h-0',
 					!unstyled && CONTENT_PADDING_CLASSES,
-					hasEndHandle && 'ms-mr-3',
-					isNarrowed && 'ms-overflow-x-hidden',
+					hasEndHandle && ['ms-mr-1', !unstyled && '!ms-pr-1'],
+					isNarrowed && NARROWED_CONTENT_CLASSES,
 					focusClassName,
 					contentClassName
 				)}

@@ -15,7 +15,7 @@ const RADIUS_FAMILIES: readonly (readonly [
 	[
 		'control',
 		'var(--ms-radius-md)',
-		'Button, IconButton, SplitButton, CopyButton, Input, Textarea, Select, Combobox and MultiCombobox',
+		'Button, IconButton, SplitButton, CopyButton, Input, Textarea, Select, Combobox, MultiCombobox and the entries of Sidebar',
 	],
 	[
 		'selector',

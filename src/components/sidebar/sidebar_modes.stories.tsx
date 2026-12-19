@@ -26,7 +26,7 @@ import { withMotionEnabled } from '#storybook/play_tokens';
 const DESKTOP_VIEWPORT = { width: 1440, height: 900 };
 const NARROW_VIEWPORT = { width: 600, height: 800 };
 const EXPANDED_WIDTH_PX = 256;
-const ICONS_WIDTH_PX = 56;
+const ICONS_WIDTH_PX = 52;
 const RAIL_WIDTH_PX = 88;
 
 type EntriesPageProps = Pick<

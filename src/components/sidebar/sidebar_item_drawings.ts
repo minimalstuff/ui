@@ -25,7 +25,7 @@ const HIGHLIGHTED_ITEM = {
 };
 
 const HIGHLIGHTED_STYLE_CLASSES = clsx(
-	'ms-min-h-9 ms-py-0 ms-text-sm ms-text-ink ms-no-underline ms-transition-colors ms-duration-normal',
+	'ms-py-0 ms-text-sm ms-text-ink ms-no-underline ms-transition-colors ms-duration-normal',
 	'[&:not([aria-current=page]):not([aria-pressed=true]):not([aria-expanded=true]):hover]:ms-bg-neutral-soft',
 	ACTIVE_ITEM_FOCUS_OUTLINE
 );
@@ -35,14 +35,14 @@ const HIGHLIGHTED_DRAWING = {
 		'ms-cursor-pointer ms-border-0 ms-bg-transparent ms-font-base',
 	pillLayoutClasses: 'ms-contents',
 	pillStyleClasses: '',
-	iconClasses: 'ms-order-first ms-shrink-0 ms-icon-size-5',
+	iconClasses: 'ms-order-first ms-shrink-0 ms-icon-size-4.5',
 };
 
 const LINE_DRAWING: NavItemDrawing = {
 	...HIGHLIGHTED_DRAWING,
 	layoutClasses:
-		'ms-group ms-relative ms-flex ms-min-w-0 ms-flex-1 ms-items-center ms-gap-3 ms-text-start',
-	styleClasses: clsx(HIGHLIGHTED_STYLE_CLASSES, 'ms-px-2.5'),
+		'ms-group ms-relative ms-flex ms-min-w-0 ms-flex-1 ms-items-center ms-gap-2.5 ms-text-start',
+	styleClasses: clsx(HIGHLIGHTED_STYLE_CLASSES, 'ms-min-h-8 ms-px-2'),
 	badgeClasses: 'ms-flex ms-shrink-0',
 	labelClasses: 'ms-flex-1 ms-truncate',
 };
@@ -51,8 +51,9 @@ const ICONS_DRAWING: NavItemDrawing = {
 	...HIGHLIGHTED_DRAWING,
 	layoutClasses:
 		'ms-group ms-relative ms-flex ms-min-w-0 ms-flex-1 ms-items-center ms-justify-center',
-	styleClasses: clsx(HIGHLIGHTED_STYLE_CLASSES, 'ms-px-0'),
-	badgeClasses: 'ms-absolute ms-top-0 ms-right-0 ms-flex',
+	styleClasses: clsx(HIGHLIGHTED_STYLE_CLASSES, 'ms-min-h-8.5 ms-px-0'),
+	badgeClasses:
+		'ms-sidebar-compact-badge ms-absolute ms-top-0.5 -ms-right-1 ms-flex',
 	labelClasses: 'ms-sr-only',
 };
 
@@ -65,14 +66,17 @@ const FORCED_COLORS_ACTIVE_CLASSES = clsx(
 /** The item of a `NavRail`, which a pressed button highlights too. */
 const RAIL_DRAWING: NavItemDrawing = {
 	...STACKED_NAV_ITEM_DRAWING,
+	layoutClasses:
+		'ms-group ms-flex ms-min-w-0 ms-flex-1 ms-flex-col ms-items-center ms-justify-center ms-gap-0.5 ms-text-center',
+	iconClasses: 'ms-icon-size-4.5',
+	badgeClasses: `ms-sidebar-compact-badge ${STACKED_NAV_ITEM_DRAWING.badgeClasses}`,
 	styleClasses: clsx(
-		'ms-min-h-14 ms-px-0.5 ms-text-xs ms-text-ink-subtle ms-no-underline',
-		'[&:not([aria-current=page]):not([aria-pressed=true]):not([aria-expanded=true]):hover]:ms-text-ink',
+		'ms-min-h-13 ms-px-0.5 ms-text-xs ms-text-ink ms-no-underline',
 		'aria-[current=page]:ms-font-semibold aria-[pressed=true]:ms-font-semibold aria-[expanded=true]:ms-font-semibold',
 		ACTIVE_ITEM_FOCUS_OUTLINE
 	),
 	pillStyleClasses: clsx(
-		'ms-h-7 ms-w-14 ms-transition-colors ms-duration-normal',
+		'ms-h-5.5 ms-w-9.5 ms-transition-colors ms-duration-normal',
 		'group-[:not([aria-current=page]):not([aria-pressed=true]):not([aria-expanded=true]):hover]:ms-bg-neutral-soft'
 	),
 };

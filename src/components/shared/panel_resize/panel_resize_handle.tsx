@@ -1,7 +1,6 @@
 import clsx from 'clsx';
 import { useState } from 'react';
 
-import { ACTIVE_ITEM_FOCUS_OUTLINE } from '#components/shared/focus_styles';
 import type { PanelSide } from '#components/shared/panel_resize/panel_side';
 import { useHintTooltip } from '#components/shared/panel_resize/use_hint_tooltip';
 import type { PanelResizeHandleState } from '#components/shared/panel_resize/use_panel_resize';
@@ -23,9 +22,10 @@ type PanelResizeHandleProps = {
 	className: string | undefined;
 };
 
+/** Half of the strip hangs over the page, so the pill sits across the edge. */
 const EDGE_CLASSES: Record<PanelSide, string> = {
-	right: 'ms-left-0',
-	left: 'ms-right-0',
+	right: '-ms-left-1.5',
+	left: '-ms-right-1.5',
 };
 
 /** @internal the strip along the edge facing the page: drag it, use the arrows on it, click its grip or double-click it. */
@@ -59,7 +59,8 @@ export function PanelResizeHandle({
 			data-dragging={isDragging || undefined}
 			className={clsx(
 				'ms-group ms-relative ms-w-full ms-h-full ms-cursor-col-resize ms-touch-none ms-select-none',
-				!unstyled && ACTIVE_ITEM_FOCUS_OUTLINE,
+				// The pill draws the focus outline, not the whole strip.
+				!unstyled && 'focus:ms-outline-hidden',
 				className
 			)}
 			{...handlers}
@@ -68,8 +69,7 @@ export function PanelResizeHandle({
 			<span
 				aria-hidden="true"
 				className={clsx(
-					'ms-absolute ms-inset-y-0 ms-w-0.5',
-					EDGE_CLASSES[side],
+					'ms-absolute ms-inset-y-0 ms-left-1/2 -ms-translate-x-1/2 ms-w-0.5',
 					!unstyled && [
 						isDragging
 							? 'ms-bg-primary'
@@ -81,11 +81,7 @@ export function PanelResizeHandle({
 			<span
 				aria-hidden="true"
 				data-resize-grip=""
-				className={clsx(
-					'ms-absolute ms-top-1/2 -ms-translate-y-1/2 ms-flex ms-w-6 ms-h-9 ms-items-center',
-					side === 'right' ? 'ms-justify-start' : 'ms-justify-end',
-					EDGE_CLASSES[side]
-				)}
+				className="ms-absolute ms-top-1/2 ms-left-1/2 -ms-translate-x-1/2 -ms-translate-y-1/2 ms-flex ms-w-6 ms-h-9 ms-items-center ms-justify-center"
 				{...slotAttribute(`${slotPrefix}-resize-grip`)}
 			>
 				{!unstyled && (

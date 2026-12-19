@@ -79,6 +79,8 @@ export function SidebarColumn({
 		? NARROWED_ANCHOR_CLASSES[side]
 		: CONTENT_ANCHOR_CLASSES[side];
 	const shownHandle = isOverlay || narrowedMode ? null : handle;
+	// The handle hangs over the edge: the content clips itself in the column's place.
+	const canHandleOverhang = shownHandle !== null && !isHidden && !isMoving;
 
 	return (
 		<Landmark
@@ -94,6 +96,7 @@ export function SidebarColumn({
 			className={clsx(
 				widthClassName,
 				COLUMN_LAYOUT_CLASSES,
+				canHandleOverhang ? 'ms-overflow-visible ms-z-10' : 'ms-overflow-clip',
 				COLUMN_DISPLAY_CLASSES[overlayBelow],
 				!unstyled && [
 					COLUMN_STYLE_CLASSES,
@@ -114,6 +117,7 @@ export function SidebarColumn({
 					'ms-max-w-[100vw] ms-flex ms-flex-col ms-flex-1 ms-min-h-0',
 					anchorClassName,
 					SAFE_AREA_CLASSES[side],
+					canHandleOverhang && 'ms-overflow-clip ms-rounded-[inherit]',
 					!unstyled && CONTENT_INSET_CLASSES[side]
 				)}
 			>

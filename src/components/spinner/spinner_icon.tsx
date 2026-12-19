@@ -12,7 +12,7 @@ export function SpinnerIcon({ shape, className }: Readonly<SpinnerIconProps>) {
 	if (shape === 'ring') {
 		return (
 			<span
-				className={clsx('ms-icon-loading ms-spinner-ring', className)}
+				className={clsx('ms-icon-spinner-ring ms-spinner-ring', className)}
 				aria-hidden="true"
 				{...slotAttribute('spinner-icon')}
 			/>

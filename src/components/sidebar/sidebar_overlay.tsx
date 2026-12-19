@@ -52,6 +52,10 @@ export function SidebarOverlay({
 		<DrawerDialog
 			slotPrefix="sidebar-overlay"
 			sizeClassName="ms-sidebar-overlay-width"
+			backgroundClassName="ms-dialog-bg-sidebar"
+			headerClassName={unstyled ? undefined : 'ms-sidebar-overlay-header'}
+			className={unstyled ? undefined : 'ms-sidebar-overlay-body'}
+			footerClassName={unstyled ? undefined : 'ms-sidebar-overlay-footer'}
 			panelId={sidebarId}
 			title={label}
 			side={side}

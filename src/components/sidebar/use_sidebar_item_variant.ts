@@ -40,7 +40,7 @@ export function useSidebarItemVariant(
 		activeItemClasses: clsx(
 			activeItemClasses,
 			// On a rail the radius is the pill's, which the shared item rounds.
-			drawingName !== 'rail' && getRadiusClass(radius, 'item')
+			drawingName !== 'rail' && getRadiusClass(radius, 'control')
 		),
 		activePillClasses,
 	};

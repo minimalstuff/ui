@@ -27,7 +27,10 @@ export function SidebarSectionTitle({
 				<div
 					aria-hidden="true"
 					className={clsx(
-						!unstyled && ['ms-mx-2 ms-my-1 ms-border-t', SURFACE_BORDER]
+						!unstyled && [
+							'ms-mx-1.5 ms-mt-1 ms-mb-2 ms-border-t',
+							SURFACE_BORDER,
+						]
 					)}
 					{...slotAttribute('sidebar-section-separator')}
 				/>
@@ -40,7 +43,7 @@ export function SidebarSectionTitle({
 						: [
 								'ms-truncate',
 								!unstyled &&
-									'ms-px-2.5 ms-py-1 ms-text-xs ms-font-semibold ms-text-ink-subtle',
+									'ms-px-2 ms-pt-1.5 ms-pb-0.5 ms-text-xs ms-font-semibold ms-text-ink-subtle',
 							],
 					className
 				)}

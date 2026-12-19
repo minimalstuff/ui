@@ -3,7 +3,10 @@ import { useEffect, useState, type ComponentPropsWithRef } from 'react';
 
 import { type ControlSize } from '#components/shared/sizes';
 import { slotAttribute } from '#components/shared/ui_slot';
-import { type SpinnerDefaults } from '#components/spinner/spinner_defaults';
+import {
+	type SpinnerDefaults,
+	type SpinnerShape,
+} from '#components/spinner/spinner_defaults';
 import { SpinnerIcon } from '#components/spinner/spinner_icon';
 import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 import { useLabels } from '#components/ui_provider/use_labels';
@@ -18,6 +21,11 @@ const SIZE_CLASSES: Record<ControlSize, string> = {
 	sm: 'ms-text-sm',
 	md: 'ms-text-sm',
 	lg: 'ms-text-base',
+};
+
+const SHAPE_COLOR_CLASSES: Record<SpinnerShape, string> = {
+	dots: '',
+	ring: 'ms-spinner-ring-color',
 };
 
 const ICON_SIZE_CLASSES: Record<ControlSize, string> = {
@@ -57,8 +65,10 @@ export type {
  * A loading indicator exposed as a `role="status"` live region, unless it is
  * `decorative`. With `shape="dots"` it uses the icon `Button` shows while
  * loading and swaps to a static icon under `prefers-reduced-motion`; with
- * `shape="ring"` it spins a ring, which pulses in place instead under
- * `prefers-reduced-motion`.
+ * `shape="ring"` it spins a three-quarter ring, which pulses in place instead
+ * under `prefers-reduced-motion`. The ring is drawn in the primary colour, and
+ * takes the text colour inside a button, a link or a `Badge` so it stays
+ * visible on a filled one.
  *
  * The region is empty on first render and filled right after mount, because
  * many screen readers ignore a live region inserted already filled. The most
@@ -93,7 +103,10 @@ export function Spinner(spinnerProps: Readonly<SpinnerProps>) {
 	}, [decorative]);
 
 	const text = label ?? labels.loading;
-	const iconClasses = clsx(!unstyled && ICON_SIZE_CLASSES[size], iconClassName);
+	const iconClasses = clsx(
+		!unstyled && [ICON_SIZE_CLASSES[size], SHAPE_COLOR_CLASSES[shape]],
+		iconClassName
+	);
 
 	return (
 		<span
