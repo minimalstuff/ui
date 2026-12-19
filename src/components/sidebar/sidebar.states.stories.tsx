@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { userEvent, within } from 'storybook/test';
+import { useState } from 'react';
+import { expect, userEvent, within } from 'storybook/test';
 
 import { Sidebar } from '#components/sidebar/sidebar';
 import { SIDEBAR_STATES } from '#components/sidebar/sidebar.states';
@@ -8,6 +9,7 @@ import type { SidebarSide } from '#components/sidebar/sidebar_side';
 import { SidebarToggle } from '#components/sidebar/sidebar_toggle';
 import { getPortalScope, waitForDialogOpen } from '#storybook/play_helpers';
 import { expectStatesRendered } from '#storybook/states/expect_states_rendered.ts';
+import { HoldExitStyle } from '#storybook/states/hold_exit_style';
 import { StatesGallery } from '#storybook/states/states_gallery';
 
 type SidebarStateProps = (typeof SIDEBAR_STATES.states)[number]['props'];
@@ -89,6 +91,42 @@ async function openOverlay(canvasElement: HTMLElement): Promise<void> {
 		await getPortalScope(canvasElement).findByRole('dialog')
 	);
 }
+
+const COLLAPSING_COLUMN_SELECTOR = '[data-ms-slot=sidebar][data-state=closed]';
+
+function CollapsingSidebar() {
+	const [isOpen, setIsOpen] = useState(true);
+
+	return (
+		<SidebarProvider
+			isOpen={isOpen}
+			onOpenChange={setIsOpen}
+			overlayBelow="never"
+		>
+			<HoldExitStyle selector={COLLAPSING_COLUMN_SELECTOR} />
+			<SidebarToggle />
+			<Sidebar label="Collapsing">
+				<a href="#item">Item</a>
+			</Sidebar>
+		</SidebarProvider>
+	);
+}
+
+/** The column held while it narrows, the only time it carries its transition. */
+export const Collapsing: Story = {
+	parameters: {
+		styleCheck: {
+			conditions: [{ motion: 'reduce' }, { motion: 'no-preference' }],
+		},
+	},
+	render: () => <CollapsingSidebar />,
+	play: async ({ canvasElement }) => {
+		await userEvent.click(within(canvasElement).getByRole('button'));
+		await expect(
+			canvasElement.querySelector(COLLAPSING_COLUMN_SELECTOR)
+		).toHaveClass('ms-sidebar-transition');
+	},
+};
 
 export const OverlayLeft: Story = {
 	parameters: { styleCheck: { conditions: [{ viewportWidth: 400 }] } },

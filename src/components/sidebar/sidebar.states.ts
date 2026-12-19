@@ -38,6 +38,8 @@ export const SIDEBAR_STATES: StateManifest<SidebarState> = {
 	pseudoStates: ['hover', 'active', 'focus-visible'],
 	states: [
 		...SIDE_STATES,
+		createState('column from lg', { overlayBelow: 'lg' }),
+		createState('column from xl', { overlayBelow: 'xl' }),
 		...RADIUS_STATES,
 		createState('unstyled', { unstyled: true, hasHeaderAndFooter: true }),
 	],

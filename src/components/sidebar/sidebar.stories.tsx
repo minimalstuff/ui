@@ -20,6 +20,7 @@ import { withMotionEnabled } from '#storybook/play_tokens';
 
 const DESKTOP_VIEWPORT = { width: 1440, height: 900 };
 const NARROW_VIEWPORT = { width: 600, height: 800 };
+const SMALL_SCREEN_VIEWPORT = { width: 700, height: 800 };
 const DEFAULT_WIDTH_PX = 256;
 const KEYBOARD_STEP_PX = 16;
 const MIN_WIDTH_PX = 200;
@@ -353,7 +354,21 @@ export const KeepsFocusWhenTheScreenNarrows: Story = {
 
 			await setViewport(NARROW_VIEWPORT.width, NARROW_VIEWPORT.height);
 
-			await expectFocusOn(getToggle(canvasElement));
+			await waitFor(() => expectFocusOn(getToggle(canvasElement)));
+		}),
+};
+
+/** Still wide enough for the resize handle, but below the breakpoint. */
+export const KeepsFocusWhenTheScreenNarrowsUnderTheHandle: Story = {
+	...Resizable,
+	tags: ['!dev', '!autodocs'],
+	play: ({ canvasElement }) =>
+		withViewport(DESKTOP_VIEWPORT, async () => {
+			within(getColumn(canvasElement)).getByRole('separator').focus();
+
+			await setViewport(SMALL_SCREEN_VIEWPORT.width, NARROW_VIEWPORT.height);
+
+			await waitFor(() => expectFocusOn(getToggle(canvasElement)));
 		}),
 };
 

@@ -268,6 +268,16 @@ describe('Sidebar over the page', () => {
 		expect(getToggle()).toHaveFocus();
 	});
 
+	test('should move focus to the toggle when the screen narrows under the resize handle', async () => {
+		const media = stubScreen(true);
+		render(<Page onWidthChange={noop} />);
+		screen.getByRole('separator').focus();
+
+		await act(async () => media.resize(false));
+
+		expect(getToggle()).toHaveFocus();
+	});
+
 	test('should leave focus alone when it was outside the sidebar as the screen changes', async () => {
 		const media = stubScreen(true);
 		render(<Page />);

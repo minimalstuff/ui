@@ -110,7 +110,7 @@ export function SidebarColumn({
 					</SidebarColumnSections>
 				)}
 			</div>
-			{handle && (
+			{handle && !isOverlay && (
 				<PanelResizeHandle
 					handle={handle}
 					side={side}
