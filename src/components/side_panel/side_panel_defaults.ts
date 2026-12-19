@@ -19,7 +19,7 @@ export type SidePanelDefaults = {
 	radius?: Radius;
 	/** Applied to the scrollable body. */
 	className?: string;
-	/** Applied to the `<aside>`. It carries `data-state="open"` or `"closed"`, so `data-[state=closed]:` variants can style the exit. A `transform` on the open panel makes it the containing block of `position: fixed` descendants: keep it off the open state. */
+	/** Applied to the `<aside>`. It carries `data-state="open"` or `"closed"`, so `data-[state=closed]:` variants can style the exit. A `transform` on the open panel makes it the containing block of `position: fixed` descendants: keep it off the open state. Set the width through the `--ms-side-panel-width-*` hooks, as a length: a width set here, or a percentage, rewraps the content while the column moves. */
 	panelClassName?: string;
 	/** Class on the title row, which holds the title, the actions and the collapse button. */
 	headerClassName?: string;

@@ -18,19 +18,27 @@ import { SidePanelHeader } from '#components/side_panel/side_panel_header';
 import type { SidePanelProps } from '#components/side_panel/side_panel_props';
 import {
 	CLOSED_CLASSES,
+	COLLAPSED_CLASSES,
+	CONTENT_ANCHOR_CLASSES,
 	EDGE_CLASSES,
 	LAYOUT_CLASSES,
 	OFFSCREEN_CLASSES,
 	PAGE_FACING_BORDER_CLASSES,
 	PANEL_BORDER_COLOR,
+	PINNED_CONTENT_CLASSES,
+	PINNED_INSET_CLASSES,
 	SIZE_CLASSES,
+	TRANSITION_CLASSES,
 } from '#components/side_panel/side_panel_styles';
 import { useSidePanelEntered } from '#components/side_panel/use_side_panel_entered';
 import { useSidePanelEscape } from '#components/side_panel/use_side_panel_escape';
 import { useSidePanelFocus } from '#components/side_panel/use_side_panel_focus';
+import { useSidePanelSettled } from '#components/side_panel/use_side_panel_settled';
 
 type SidePanelAsideProps = SidePanelProps &
 	Required<Pick<SidePanelProps, 'side' | 'size' | 'overlayBelow'>> & {
+		/** `true` until the panel first closes, when it was open on the first render. */
+		isOpenSinceMount: boolean;
 		/** Called once the exit transition has ended after `isOpen` turned `false`. */
 		onExitComplete: () => void;
 	};
@@ -38,6 +46,7 @@ type SidePanelAsideProps = SidePanelProps &
 /** @internal the mounted `<aside>` of `SidePanel`, which unmounts after its exit: not part of the public API. */
 export function SidePanelAside({
 	isOpen,
+	isOpenSinceMount,
 	onClose,
 	title,
 	children,
@@ -85,7 +94,14 @@ export function SidePanelAside({
 		onExited: onExitComplete,
 	});
 
+	const isSettled = useSidePanelSettled({
+		isOpen,
+		hasEntered,
+		panelRef,
+	});
+
 	const isOffscreen = !isOpen || !hasEntered;
+	const isCollapsed = !isOpen || (!hasEntered && !isOpenSinceMount);
 
 	return (
 		<aside
@@ -94,13 +110,15 @@ export function SidePanelAside({
 			data-state={isOpen ? 'open' : 'closed'}
 			inert={!isOpen}
 			className={clsx(
-				'ms-flex ms-flex-col ms-overflow-hidden',
+				'ms-flex ms-flex-col ms-min-w-0',
+				isSettled ? 'ms-overflow-hidden' : 'ms-overflow-clip',
 				LAYOUT_CLASSES[overlayBelow],
 				EDGE_CLASSES[overlayBelow][side],
 				SIZE_CLASSES[size],
 				SAFE_AREA_CLASSES[side],
 				CLOSED_CLASSES[overlayBelow],
 				isOffscreen && OFFSCREEN_CLASSES[overlayBelow][side],
+				isCollapsed && COLLAPSED_CLASSES[overlayBelow],
 				!unstyled && [
 					'ms-scheme ms-font-base',
 					DIALOG_BG,
@@ -108,50 +126,61 @@ export function SidePanelAside({
 					PAGE_FACING_BORDER_CLASSES[side],
 					THIN_SCROLLBAR_SCOPE,
 					INNER_EDGE_RADIUS_CLASSES[side][radius ?? 'family'],
-					'ms-side-panel-transition',
+					!isSettled && TRANSITION_CLASSES[overlayBelow],
 				],
 				panelClassName
 			)}
 			{...slotAttribute('side-panel')}
 		>
-			<SidePanelHeader
-				titleId={titleId}
-				headingRef={headingRef}
-				title={title}
-				actions={actions}
-				side={side}
-				onCollapse={onClose}
-				collapseLabel={collapseLabel}
-				collapseIcon={collapseIcon}
-				unstyled={unstyled}
-				className={headerClassName}
-				collapseButtonClassName={collapseButtonClassName}
-			/>
 			<div
-				ref={scrollRegionRef}
-				{...scrollableProps}
 				className={clsx(
-					'ms-flex-1 ms-overflow-y-auto ms-min-h-0',
-					!unstyled && DIALOG_CONTENT,
-					focusClassName,
-					className
+					'ms-flex ms-flex-col ms-flex-1 ms-min-h-0',
+					!isSettled && [
+						PINNED_CONTENT_CLASSES[size],
+						CONTENT_ANCHOR_CLASSES[side],
+						!unstyled && PINNED_INSET_CLASSES[side],
+					]
 				)}
-				{...slotAttribute('side-panel-content')}
 			>
-				{children}
-			</div>
-			{footer && (
+				<SidePanelHeader
+					titleId={titleId}
+					headingRef={headingRef}
+					title={title}
+					actions={actions}
+					side={side}
+					onCollapse={onClose}
+					collapseLabel={collapseLabel}
+					collapseIcon={collapseIcon}
+					unstyled={unstyled}
+					className={headerClassName}
+					collapseButtonClassName={collapseButtonClassName}
+				/>
 				<div
+					ref={scrollRegionRef}
+					{...scrollableProps}
 					className={clsx(
-						'ms-flex-shrink-0',
-						!unstyled && DIALOG_FOOTER,
-						footerClassName
+						'ms-flex-1 ms-overflow-y-auto ms-min-h-0',
+						!unstyled && DIALOG_CONTENT,
+						focusClassName,
+						className
 					)}
-					{...slotAttribute('side-panel-footer')}
+					{...slotAttribute('side-panel-content')}
 				>
-					{footer}
+					{children}
 				</div>
-			)}
+				{footer && (
+					<div
+						className={clsx(
+							'ms-flex-shrink-0',
+							!unstyled && DIALOG_FOOTER,
+							footerClassName
+						)}
+						{...slotAttribute('side-panel-footer')}
+					>
+						{footer}
+					</div>
+				)}
+			</div>
 		</aside>
 	);
 }

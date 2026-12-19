@@ -105,6 +105,25 @@ describe('SidePanel', () => {
 		).not.toBeInTheDocument();
 	});
 
+	test('should take its column at once when open on the first render', () => {
+		renderPage();
+
+		expect(screen.getByRole('complementary')).not.toHaveClass(
+			'ms-side-panel-collapsed-xl'
+		);
+	});
+
+	test('should start from an empty column when it reopens after a close', () => {
+		const { rerenderPanel } = renderPage();
+
+		rerenderPanel({ isOpen: false });
+		rerenderPanel({ isOpen: true });
+
+		expect(screen.getByRole('complementary')).toHaveClass(
+			'ms-side-panel-collapsed-xl'
+		);
+	});
+
 	test('should have no axe violations', async () => {
 		renderPage({ footer: <button type="button">Send</button> });
 		expect(await axe(document.body)).toHaveNoViolations();

@@ -21,7 +21,7 @@ const TOASTER_ITEM_PHONE_BOTTOM =
 /**
  * `SidePanel` shortcuts for one breakpoint: below it the panel is fixed over
  * the page and slides, from it up the panel is a sticky column in the page
- * flow and appears and disappears instantly.
+ * flow whose width grows from 0 and shrinks back.
  */
 function buildSidePanelShortcuts(breakpoint: string): Record<string, string> {
 	return {
@@ -30,7 +30,9 @@ function buildSidePanelShortcuts(breakpoint: string): Record<string, string> {
 		[`ms-side-panel-edge-left-${breakpoint}`]: `ms-left-0 ${breakpoint}:ms-left-auto`,
 		[`ms-side-panel-offscreen-right-${breakpoint}`]: `ms-translate-x-full ${breakpoint}:ms-translate-x-0 motion-reduce:ms-translate-x-0`,
 		[`ms-side-panel-offscreen-left-${breakpoint}`]: `-ms-translate-x-full ${breakpoint}:ms-translate-x-0 motion-reduce:ms-translate-x-0`,
-		[`ms-side-panel-closed-${breakpoint}`]: `${breakpoint}:data-[state=closed]:ms-hidden motion-reduce:data-[state=closed]:ms-invisible`,
+		[`ms-side-panel-closed-${breakpoint}`]: `${breakpoint}:motion-reduce:data-[state=closed]:ms-hidden motion-reduce:data-[state=closed]:ms-invisible`,
+		[`ms-side-panel-collapsed-${breakpoint}`]: `${breakpoint}:motion-safe:!ms-w-0`,
+		[`ms-side-panel-transition-${breakpoint}`]: `ms-transition-transform ${breakpoint}:ms-[transition-property:width] ms-duration-normal ms-ease-out motion-reduce:!ms-transition-none`,
 	};
 }
 
@@ -139,8 +141,14 @@ export const LIBRARY_SHORTCUTS: Readonly<Record<string, string>> = {
 		'ms-modal-max-height-phone sm:ms-modal-max-height-wide',
 	'ms-modal-backdrop-full':
 		'ms-pt-[env(safe-area-inset-top)] ms-pr-[env(safe-area-inset-right)] ms-pb-[env(safe-area-inset-bottom)] ms-pl-[env(safe-area-inset-left)]',
-	'ms-side-panel-transition':
-		'ms-transition-transform ms-duration-normal ms-ease-out motion-reduce:ms-transition-none',
+	'ms-side-panel-pinned-inset-right':
+		'ms-pr-[calc(var(--ms-dialog-border-width,var(--ms-border-width))_+_env(safe-area-inset-right))]',
+	'ms-side-panel-pinned-inset-left':
+		'ms-pl-[calc(var(--ms-dialog-border-width,var(--ms-border-width))_+_env(safe-area-inset-left))]',
+	'ms-side-panel-closed-never': 'motion-reduce:data-[state=closed]:ms-hidden',
+	'ms-side-panel-collapsed-never': 'motion-safe:!ms-w-0',
+	'ms-side-panel-transition-never':
+		'ms-[transition-property:width] ms-duration-normal ms-ease-out motion-reduce:ms-transition-none',
 	...buildSidePanelShortcuts('lg'),
 	...buildSidePanelShortcuts('xl'),
 };

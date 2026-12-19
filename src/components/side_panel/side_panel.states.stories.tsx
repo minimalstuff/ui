@@ -45,6 +45,7 @@ function PanelState({ state }: Readonly<{ state: SidePanelStateProps }>) {
 		<SidePanelAside
 			{...defaults}
 			isOpen={false}
+			isOpenSinceMount={false}
 			side={side}
 			size={size}
 			overlayBelow={overlayBelow}
@@ -87,4 +88,14 @@ export const RadiusSteps: Story = {
 	),
 	play: ({ canvasElement }) =>
 		expectStatesRendered(canvasElement, SIDE_PANEL_RADIUS_STATES),
+};
+
+export const ClosingColumnAtWideWidth: Story = {
+	tags: ['!dev', '!autodocs'],
+	parameters: {
+		styleCheck: {
+			conditions: [{ viewportWidth: 1300, motion: 'no-preference' }],
+		},
+	},
+	render: () => <PanelState state={{ label: 'closing', isOpen: false }} />,
 };

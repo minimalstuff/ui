@@ -15,6 +15,7 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 - `ConfirmModal`: the cancel button is `subtle` (filled) instead of `outline`.
 - `Modal`, `Drawer`, `BottomSheet` and `SidePanel`: the header buttons (close, full screen, collapse) are `ghost`, without a fill at rest.
 - `variant` is documented with the role each value is for: `solid` primary, `subtle` secondary, `outline` on tinted surfaces and toggles, `ghost` for dense controls.
+- `SidePanel` now animates when it sits in the page (from `overlayBelow` up, and with `overlayBelow="never"`): its column widens from 0 as it opens and narrows back as it closes, over `duration-normal`, while the page reflows. It stays instant under `prefers-reduced-motion`, for a panel already open on the first render and with `unstyled`. Set the panel width through the `--ms-side-panel-width-*` hooks, as a length: a width set by `panelClassName`, or a percentage, rewraps the content during the animation. Its header, body and footer now sit in a wrapper `<div>` inside the `<aside>`: a selector such as `aside > [data-ms-slot="side-panel-content"]` needs to drop the `>`.
 - The buttons of an `info` `Alert` and of an `info` toast (action and close) use the `info` colour instead of `primary`: nothing changes visually unless your theme gives the two different colours.
 
 ## [6.0.0] - 2026-12-07

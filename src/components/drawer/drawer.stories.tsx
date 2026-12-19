@@ -16,6 +16,7 @@ import {
 	waitForRemoval,
 	waitPastModalExitAnimation,
 } from '#storybook/play_helpers';
+import { withMotionEnabled } from '#storybook/play_tokens';
 
 type DrawerTriggerProps = Omit<DrawerProps, 'isOpen' | 'onClose'>;
 
@@ -382,6 +383,40 @@ export const NestedDrawersClosedTogetherReturnFocus: Story = {
 
 		await waitFor(() => expect(body.queryByRole('dialog')).toBeNull());
 		await expectFocusOn(opener);
+	},
+};
+
+async function expectSliding(panel: HTMLElement): Promise<void> {
+	await waitFor(() =>
+		expect(
+			panel
+				.getAnimations()
+				.map((animation) =>
+					animation instanceof CSSTransition ? animation.transitionProperty : ''
+				)
+		).toContain('translate')
+	);
+}
+
+export const SlidesInAndOut: Story = {
+	globals: { motion: 'full' },
+	tags: ['!dev', '!autodocs'],
+	play: async ({ canvasElement }) => {
+		await withMotionEnabled(async () => {
+			const canvas = within(canvasElement);
+			const body = getPortalScope(canvasElement);
+
+			await userEvent.click(
+				canvas.getByRole('button', { name: 'Open drawer' })
+			);
+			const panel = await body.findByRole('dialog', { name: 'Settings' });
+			await expectSliding(panel);
+			await waitForDialogOpen(panel);
+
+			await userEvent.click(body.getByRole('button', { name: 'Close' }));
+			await expectSliding(panel);
+			await waitForRemoval(() => body.queryByRole('dialog'));
+		});
 	},
 };
 

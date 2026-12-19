@@ -26,7 +26,19 @@ type SlotStoryException = {
  * Rules that style an element which carries no `data-ms-slot`, one entry per
  * selector, one reason each.
  */
-const SLOT_EXCEPTIONS: readonly SlotException[] = [];
+const PINNED_CONTENT_REASON =
+	'the shell that keeps the SidePanel content at the panel width while the column moves';
+
+const SLOT_EXCEPTIONS: readonly SlotException[] = [
+	...['sm', 'md', 'lg'].map((size) => ({
+		selector: `.ms-side-panel-width-${size}`,
+		reason: PINNED_CONTENT_REASON,
+	})),
+	...['left', 'right'].map((side) => ({
+		selector: `.ms-side-panel-pinned-inset-${side}`,
+		reason: PINNED_CONTENT_REASON,
+	})),
+];
 
 /**
  * Stories whose own markup carries classes of the library, so the elements

@@ -10,6 +10,7 @@ import {
 } from '#components/side_panel/side_panel';
 import { setViewport } from '#storybook/browser_page';
 import { expectFocusOn } from '#storybook/play_helpers';
+import { withMotionEnabled } from '#storybook/play_tokens';
 
 const DESKTOP_VIEWPORT = { width: 1440, height: 900 };
 const DETAIL_PROPERTIES = ['Status', 'Owner', 'Updated'];
@@ -214,6 +215,141 @@ export const InlineAtDesktopWidth: Story = {
 			);
 		});
 	},
+};
+
+const PANEL_WIDTH_PX = 420;
+
+function getWidthTransition(panel: HTMLElement): Animation | undefined {
+	return panel
+		.getAnimations()
+		.find(
+			(animation) =>
+				animation instanceof CSSTransition &&
+				animation.transitionProperty === 'width'
+		);
+}
+
+function getHeaderWidth(panel: HTMLElement): number {
+	const header = panel.querySelector('[data-ms-slot="side-panel-header"]');
+	if (!header) throw new Error('expected a panel header');
+	return header.getBoundingClientRect().width;
+}
+
+async function expectColumnMoving(
+	panel: HTMLElement,
+	settledHeaderWidth: number
+): Promise<void> {
+	await waitFor(() => expect(getWidthTransition(panel)).toBeDefined());
+	await expect(getComputedStyle(panel).transitionProperty).toContain('width');
+	await expect(getHeaderWidth(panel)).toBe(settledHeaderWidth);
+}
+
+async function expectColumnSettled(panel: HTMLElement): Promise<void> {
+	await waitFor(() =>
+		expect(getComputedStyle(panel).transitionDuration).toBe('0s')
+	);
+	await expect(panel.getBoundingClientRect().width).toBe(PANEL_WIDTH_PX);
+}
+
+async function closeAndReopenInline(canvasElement: HTMLElement): Promise<void> {
+	const canvas = within(canvasElement);
+	const panel = canvas.getByRole('complementary', { name: 'Details' });
+	await expectColumnSettled(panel);
+	const settledHeaderWidth = getHeaderWidth(panel);
+
+	await userEvent.click(canvas.getByRole('button', { name: 'Collapse panel' }));
+	await expect(panel).toHaveAttribute('inert');
+	await expectColumnMoving(panel, settledHeaderWidth);
+	await waitFor(() => expect(panel).not.toBeInTheDocument());
+
+	await userEvent.click(canvas.getByRole('button', { name: 'Show details' }));
+	const reopened = await canvas.findByRole('complementary', {
+		name: 'Details',
+	});
+	await expectColumnMoving(reopened, settledHeaderWidth);
+	await expectColumnSettled(reopened);
+	await expect(getHeaderWidth(reopened)).toBe(settledHeaderWidth);
+}
+
+export const InlineColumnAnimatesAtDesktopWidth: Story = {
+	...Inline,
+	globals: { motion: 'full' },
+	tags: ['!dev', '!autodocs'],
+	play: ({ canvasElement }) =>
+		withViewport(DESKTOP_VIEWPORT, () =>
+			withMotionEnabled(() => closeAndReopenInline(canvasElement))
+		),
+};
+
+export const LeftColumnAnimatesAtDesktopWidth: Story = {
+	...LeftSide,
+	globals: { motion: 'full' },
+	tags: ['!dev', '!autodocs'],
+	play: ({ canvasElement }) =>
+		withViewport(DESKTOP_VIEWPORT, () =>
+			withMotionEnabled(() => closeAndReopenInline(canvasElement))
+		),
+};
+
+export const NeverOverlayColumnAnimates: Story = {
+	...NeverOverlay,
+	globals: { motion: 'full' },
+	tags: ['!dev', '!autodocs'],
+	play: ({ canvasElement }) =>
+		withViewport(LAPTOP_VIEWPORT, () =>
+			withMotionEnabled(() => closeAndReopenInline(canvasElement))
+		),
+};
+
+export const OverlayStillSlidesOut: Story = {
+	...OverlayBelowBreakpoint,
+	globals: { motion: 'full' },
+	tags: ['!dev', '!autodocs'],
+	play: ({ canvasElement }) =>
+		withViewport(LAPTOP_VIEWPORT, () =>
+			withMotionEnabled(async () => {
+				const canvas = within(canvasElement);
+				const panel = canvas.getByRole('complementary', { name: 'Details' });
+				await userEvent.click(
+					canvas.getByRole('button', { name: 'Collapse panel' })
+				);
+				await expect(getWidthTransition(panel)).toBeUndefined();
+				await expect(getComputedStyle(panel).transitionProperty).toContain(
+					'translate'
+				);
+				await expect(panel.getBoundingClientRect().width).toBe(PANEL_WIDTH_PX);
+				await waitFor(() => expect(panel).not.toBeInTheDocument());
+			})
+		),
+};
+
+export const NoColumnAnimationUnderReducedMotion: Story = {
+	...Inline,
+	globals: { motion: 'reduced' },
+	tags: ['!dev', '!autodocs'],
+	play: ({ canvasElement }) =>
+		withViewport(DESKTOP_VIEWPORT, () =>
+			withMotionEnabled(async () => {
+				const canvas = within(canvasElement);
+				const panel = canvas.getByRole('complementary', { name: 'Details' });
+				await userEvent.click(
+					canvas.getByRole('button', { name: 'Collapse panel' })
+				);
+				await expect(getWidthTransition(panel)).toBeUndefined();
+				await waitFor(() => expect(panel).not.toBeInTheDocument());
+
+				await userEvent.click(
+					canvas.getByRole('button', { name: 'Show details' })
+				);
+				const reopened = await canvas.findByRole('complementary', {
+					name: 'Details',
+				});
+				await expect(reopened.getBoundingClientRect().width).toBe(
+					PANEL_WIDTH_PX
+				);
+				await expect(reopened.getAnimations()).toHaveLength(0);
+			})
+		),
 };
 
 export const OverlayBelowBreakpointIsFixed: Story = {
