@@ -22,8 +22,16 @@ type DrawerStateProps = (typeof DRAWER_STATES.states)[number]['props'];
 
 function ignoreClose(): void {}
 
+function ignoreWidthChange(): void {}
+
 function OpenedDrawer({ state }: Readonly<{ state: DrawerStateProps }>) {
-	const { label, hasFooter = false, isDismissible = true, ...defaults } = state;
+	const {
+		label,
+		hasFooter = false,
+		isDismissible = true,
+		isResizable = false,
+		...defaults
+	} = state;
 
 	return (
 		<>
@@ -32,6 +40,7 @@ function OpenedDrawer({ state }: Readonly<{ state: DrawerStateProps }>) {
 				{...defaults}
 				isOpen
 				onClose={ignoreClose}
+				onWidthChange={isResizable ? ignoreWidthChange : undefined}
 				title={label}
 				dismissible={isDismissible}
 				footer={hasFooter ? <Button>Save</Button> : undefined}

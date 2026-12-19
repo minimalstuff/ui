@@ -79,6 +79,7 @@ export const MAIN_PARTS: Readonly<
 		'drawer-content': 'className',
 		'drawer-footer': 'footerClassName',
 		'drawer-close': 'closeButtonClassName',
+		'drawer-resize-handle': 'resizeHandleClassName',
 	}),
 	Highlight: mainPartsOf<'Highlight'>({ 'highlight-mark': 'markClassName' }),
 	IconButton: mainPartsOf<'IconButton'>({ 'icon-button': 'className' }),
@@ -148,6 +149,7 @@ export const MAIN_PARTS: Readonly<
 		'side-panel-content': 'className',
 		'side-panel-footer': 'footerClassName',
 		'side-panel-collapse': 'collapseButtonClassName',
+		'side-panel-resize-handle': 'resizeHandleClassName',
 	}),
 	Spinner: mainPartsOf<'Spinner'>({
 		spinner: 'className',

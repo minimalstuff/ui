@@ -2,10 +2,11 @@ import {
 	type DrawerSide,
 	type DrawerSize,
 } from '#components/drawer/drawer_styles';
+import type { PanelResizeDefaults } from '#components/shared/panel_resize/panel_resize_props';
 import { type Radius } from '#components/shared/radius';
 
 /** The props of `Drawer` that `UIProvider` can set for every drawer. */
-export type DrawerDefaults = {
+export type DrawerDefaults = PanelResizeDefaults & {
 	size?: DrawerSize;
 	/** The edge of the viewport the panel is attached to. */
 	side?: DrawerSide;

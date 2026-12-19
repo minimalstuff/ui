@@ -11,6 +11,8 @@ import {
 	DIALOG_CONTENT,
 	DIALOG_FOOTER,
 } from '#components/shared/dialog_styles';
+import { PanelResizeHandle } from '#components/shared/panel_resize/panel_resize_handle';
+import { usePanelResize } from '#components/shared/panel_resize/use_panel_resize';
 import { THIN_SCROLLBAR_SCOPE } from '#components/shared/surface_tokens';
 import { slotAttribute } from '#components/shared/ui_slot';
 import { useWatchExit } from '#components/shared/use_watch_exit';
@@ -68,8 +70,14 @@ export function SidePanelAside({
 	footerClassName,
 	collapseButtonClassName,
 	unstyled = false,
+	width,
+	onWidthChange,
+	minWidth,
+	maxWidth,
+	resizeHandleClassName,
 }: Readonly<SidePanelAsideProps>) {
 	const titleId = useId();
+	const panelId = useId();
 	const panelRef = useRef<HTMLElement>(null);
 	const headingRef = useRef<HTMLHeadingElement>(null);
 	const hasEntered = useSidePanelEntered();
@@ -100,12 +108,23 @@ export function SidePanelAside({
 		panelRef,
 	});
 
+	const { widthStyle, isDragging, isNarrowViewport, handle } = usePanelResize({
+		side,
+		width,
+		onWidthChange,
+		minWidth,
+		maxWidth,
+		panelRef,
+	});
+
 	const isOffscreen = !isOpen || !hasEntered;
 	const isCollapsed = !isOpen || (!hasEntered && !isOpenSinceMount);
 
 	return (
 		<aside
 			ref={panelRef}
+			id={panelId}
+			style={isNarrowViewport ? undefined : widthStyle}
 			aria-labelledby={titleId}
 			data-state={isOpen ? 'open' : 'closed'}
 			inert={!isOpen}
@@ -126,13 +145,14 @@ export function SidePanelAside({
 					PAGE_FACING_BORDER_CLASSES[side],
 					THIN_SCROLLBAR_SCOPE,
 					INNER_EDGE_RADIUS_CLASSES[side][radius ?? 'family'],
-					!isSettled && TRANSITION_CLASSES[overlayBelow],
+					!isSettled && !isDragging && TRANSITION_CLASSES[overlayBelow],
 				],
 				panelClassName
 			)}
 			{...slotAttribute('side-panel')}
 		>
 			<div
+				style={isSettled || isNarrowViewport ? undefined : widthStyle}
 				className={clsx(
 					'ms-flex ms-flex-col ms-flex-1 ms-min-h-0',
 					!isSettled && [
@@ -161,6 +181,8 @@ export function SidePanelAside({
 					className={clsx(
 						'ms-flex-1 ms-overflow-y-auto ms-min-h-0',
 						!unstyled && DIALOG_CONTENT,
+						// Keeps the scrollbar clear of a handle on the right edge.
+						handle && side === 'left' && 'ms-mr-3',
 						focusClassName,
 						className
 					)}
@@ -181,6 +203,17 @@ export function SidePanelAside({
 					</div>
 				)}
 			</div>
+			{handle && (
+				<PanelResizeHandle
+					handle={handle}
+					side={side}
+					panelId={panelId}
+					slotPrefix="side-panel"
+					sizeClassName={SIZE_CLASSES[size]}
+					unstyled={unstyled}
+					className={resizeHandleClassName}
+				/>
+			)}
 		</aside>
 	);
 }

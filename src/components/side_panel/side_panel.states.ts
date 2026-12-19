@@ -8,6 +8,7 @@ type SidePanelState = SidePanelDefaults & {
 	label: string;
 	isOpen?: boolean;
 	hasFooter?: boolean;
+	isResizable?: boolean;
 };
 
 const SIDES = ['right', 'left'] as const;
@@ -46,6 +47,15 @@ export const SIDE_PANEL_STATES: StateManifest<SidePanelState> = {
 		...BREAKPOINT_STATES,
 		createState('with footer radius xl', { hasFooter: true, radius: 'xl' }),
 		createState('left radius none', { side: 'left', radius: 'none' }),
+		createState('right resizable', {
+			overlayBelow: 'never',
+			isResizable: true,
+		}),
+		createState('left resizable', {
+			side: 'left',
+			overlayBelow: 'never',
+			isResizable: true,
+		}),
 		createState('unstyled with footer', { unstyled: true, hasFooter: true }),
 	],
 };

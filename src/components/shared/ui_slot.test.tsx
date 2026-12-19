@@ -281,7 +281,13 @@ describe('data-ms-slot', () => {
 	test('should name the parts of the drawer, the bottom sheet and the side panel', () => {
 		render(
 			<>
-				<Drawer isOpen onClose={noop} title="Drawer" footer="Foot">
+				<Drawer
+					isOpen
+					onClose={noop}
+					onWidthChange={noop}
+					title="Drawer"
+					footer="Foot"
+				>
 					Body
 				</Drawer>
 				<BottomSheet
@@ -296,6 +302,7 @@ describe('data-ms-slot', () => {
 				<SidePanel
 					isOpen
 					onClose={noop}
+					onWidthChange={noop}
 					title="Panel"
 					footer="Foot"
 					actions={<span>Count</span>}

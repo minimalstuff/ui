@@ -15,6 +15,8 @@ export const FRENCH_UI_LABELS: UILabels = {
 	confirm: 'Confirmer',
 	cancel: 'Annuler',
 	collapsePanel: 'Replier le panneau',
+	resizePanel: 'Redimensionner le panneau',
+	resizePanelHint: 'Glisser ou cliquer pour redimensionner',
 	noResults: 'Aucun résultat',
 	clearSelection: 'Effacer la sélection',
 	search: 'Rechercher',

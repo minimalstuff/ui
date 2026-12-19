@@ -1,3 +1,4 @@
+import type { PanelResizeDefaults } from '#components/shared/panel_resize/panel_resize_props';
 import { type Radius } from '#components/shared/radius';
 import {
 	type SidePanelOverlayBelow,
@@ -6,7 +7,7 @@ import {
 } from '#components/side_panel/side_panel_styles';
 
 /** The props of `SidePanel` that `UIProvider` can set for every side panel. */
-export type SidePanelDefaults = {
+export type SidePanelDefaults = PanelResizeDefaults & {
 	/** The edge of the page the panel is docked to. */
 	side?: SidePanelSide;
 	/** Fixed width: `sm` 360px, `md` 420px, `lg` 520px, never wider than its container. */

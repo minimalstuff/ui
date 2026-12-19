@@ -1195,6 +1195,42 @@ const ROWS = [
 				slot: 'drawer-close',
 				hasClasses: ['from-provider'],
 			},
+			minWidth: {
+				defaults: { Drawer: { minWidth: 300 } },
+				slot: 'drawer-resize-handle',
+				hasAttributes: { 'aria-valuemin': '300' },
+				mount: (defaults) =>
+					mountInProvider(
+						defaults,
+						<Drawer isOpen onClose={noop} title="Title" onWidthChange={noop}>
+							Body
+						</Drawer>
+					),
+			},
+			maxWidth: {
+				defaults: { Drawer: { maxWidth: 500 } },
+				slot: 'drawer-resize-handle',
+				hasAttributes: { 'aria-valuemax': '500' },
+				mount: (defaults) =>
+					mountInProvider(
+						defaults,
+						<Drawer isOpen onClose={noop} title="Title" onWidthChange={noop}>
+							Body
+						</Drawer>
+					),
+			},
+			resizeHandleClassName: {
+				defaults: { Drawer: { resizeHandleClassName: 'from-provider' } },
+				slot: 'drawer-resize-handle',
+				hasClasses: ['from-provider'],
+				mount: (defaults) =>
+					mountInProvider(
+						defaults,
+						<Drawer isOpen onClose={noop} title="Title" onWidthChange={noop}>
+							Body
+						</Drawer>
+					),
+			},
 		},
 	}),
 	defineRow({
@@ -1328,6 +1364,42 @@ const ROWS = [
 				defaults: { SidePanel: { collapseButtonClassName: 'from-provider' } },
 				slot: 'side-panel-collapse',
 				hasClasses: ['from-provider'],
+			},
+			minWidth: {
+				defaults: { SidePanel: { minWidth: 300 } },
+				slot: 'side-panel-resize-handle',
+				hasAttributes: { 'aria-valuemin': '300' },
+				mount: (defaults) =>
+					mountInProvider(
+						defaults,
+						<SidePanel isOpen onClose={noop} title="Title" onWidthChange={noop}>
+							Body
+						</SidePanel>
+					),
+			},
+			maxWidth: {
+				defaults: { SidePanel: { maxWidth: 500 } },
+				slot: 'side-panel-resize-handle',
+				hasAttributes: { 'aria-valuemax': '500' },
+				mount: (defaults) =>
+					mountInProvider(
+						defaults,
+						<SidePanel isOpen onClose={noop} title="Title" onWidthChange={noop}>
+							Body
+						</SidePanel>
+					),
+			},
+			resizeHandleClassName: {
+				defaults: { SidePanel: { resizeHandleClassName: 'from-provider' } },
+				slot: 'side-panel-resize-handle',
+				hasClasses: ['from-provider'],
+				mount: (defaults) =>
+					mountInProvider(
+						defaults,
+						<SidePanel isOpen onClose={noop} title="Title" onWidthChange={noop}>
+							Body
+						</SidePanel>
+					),
 			},
 		},
 	}),

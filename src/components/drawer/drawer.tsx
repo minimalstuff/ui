@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { type ReactNode, type RefObject, useId, useMemo } from 'react';
+import { type ReactNode, type RefObject, useId, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
 
 import { type DrawerDefaults } from '#components/drawer/drawer_defaults';
@@ -24,6 +24,9 @@ import {
 	DIALOG_CONTENT,
 } from '#components/shared/dialog_styles';
 import { getMainElement } from '#components/shared/get_main_element';
+import { PanelResizeHandle } from '#components/shared/panel_resize/panel_resize_handle';
+import type { PanelResizeControl } from '#components/shared/panel_resize/panel_resize_props';
+import { usePanelResize } from '#components/shared/panel_resize/use_panel_resize';
 import { THIN_SCROLLBAR_SCOPE } from '#components/shared/surface_tokens';
 import { slotAttribute } from '#components/shared/ui_slot';
 import { useExitMount } from '#components/shared/use_exit_mount';
@@ -35,7 +38,7 @@ import { mergeRefs } from '#lib/merge_refs';
 export type { DrawerSide, DrawerSize } from '#components/drawer/drawer_styles';
 export type { DrawerDefaults } from '#components/drawer/drawer_defaults';
 
-export interface DrawerProps extends DrawerDefaults {
+export interface DrawerProps extends DrawerDefaults, PanelResizeControl {
 	isOpen: boolean;
 	onClose: () => void;
 	/** Names the dialog. */
@@ -83,9 +86,16 @@ function DrawerDialog({
 	closeLabel,
 	initialFocusRef,
 	returnFocusRef,
+	width,
+	onWidthChange,
+	minWidth,
+	maxWidth,
+	resizeHandleClassName,
 }: Readonly<DrawerDialogProps>) {
 	useDisableHotkeysWhileMounted();
 	const titleId = useId();
+	const panelId = useId();
+	const panelRef = useRef<HTMLDivElement>(null);
 	const { dismiss, registry } = useGuardedDismiss({
 		onDismiss: onClose,
 		isEnded,
@@ -120,6 +130,19 @@ function DrawerDialog({
 		[contentRef, scrollRegionRef]
 	);
 
+	const { widthStyle, isNarrowViewport, handle } = usePanelResize({
+		side,
+		width,
+		onWidthChange,
+		minWidth,
+		maxWidth,
+		panelRef,
+	});
+	const mergedDialogRef = useMemo(
+		() => mergeRefs(dialogRef, panelRef),
+		[dialogRef]
+	);
+
 	return (
 		<DismissGuardContext.Provider value={registry}>
 			{createPortal(
@@ -144,7 +167,10 @@ function DrawerDialog({
 						{...slotAttribute('drawer-backdrop')}
 					/>
 					<div
-						ref={dialogRef}
+						ref={mergedDialogRef}
+						id={panelId}
+						// The phone layout takes the whole width, whatever was stored.
+						style={isNarrowViewport ? undefined : widthStyle}
 						role="dialog"
 						aria-modal="true"
 						aria-labelledby={titleId}
@@ -191,6 +217,8 @@ function DrawerDialog({
 							className={clsx(
 								'ms-flex-1 ms-overflow-y-auto ms-min-h-0',
 								!unstyled && DIALOG_CONTENT,
+								// Keeps the scrollbar clear of a handle on the right edge.
+								handle && side === 'left' && 'ms-mr-3',
 								focusClassName,
 								className
 							)}
@@ -208,6 +236,17 @@ function DrawerDialog({
 						>
 							{footer}
 						</ModalFooterSlot>
+						{handle && (
+							<PanelResizeHandle
+								handle={handle}
+								side={side}
+								panelId={panelId}
+								slotPrefix="drawer"
+								sizeClassName={SIZE_CLASSES[size]}
+								unstyled={unstyled}
+								className={resizeHandleClassName}
+							/>
+						)}
 					</div>
 				</div>,
 				document.body

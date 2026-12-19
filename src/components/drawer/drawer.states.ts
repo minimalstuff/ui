@@ -8,6 +8,7 @@ type DrawerState = DrawerDefaults & {
 	label: string;
 	hasFooter?: boolean;
 	isDismissible?: boolean;
+	isResizable?: boolean;
 };
 
 const UNSTYLED_PANEL_CLASS = 'bg-white text-gray-900';
@@ -50,6 +51,8 @@ export const DRAWER_STATES: StateManifest<DrawerState> = {
 			size: 'lg',
 			radius: 'none',
 		}),
+		createState('right resizable', { side: 'right', isResizable: true }),
+		createState('left resizable', { side: 'left', isResizable: true }),
 		createState('right unstyled with footer', {
 			unstyled: true,
 			hasFooter: true,

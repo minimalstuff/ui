@@ -12,11 +12,14 @@ type SidePanelStateProps = (typeof SIDE_PANEL_STATES.states)[number]['props'];
 
 function ignoreClose(): void {}
 
+function ignoreWidthChange(): void {}
+
 function PanelState({ state }: Readonly<{ state: SidePanelStateProps }>) {
 	const {
 		label,
 		isOpen = true,
 		hasFooter = false,
+		isResizable = false,
 		side = 'right',
 		size = 'md',
 		overlayBelow = 'xl',
@@ -33,6 +36,7 @@ function PanelState({ state }: Readonly<{ state: SidePanelStateProps }>) {
 				size={size}
 				overlayBelow={overlayBelow}
 				onClose={ignoreClose}
+				onWidthChange={isResizable ? ignoreWidthChange : undefined}
 				title={label}
 				footer={footer}
 			>

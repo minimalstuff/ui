@@ -54,3 +54,38 @@ export async function pressKeys(keys: string): Promise<void> {
 	}
 	await browserApi.userEvent.keyboard(keys);
 }
+
+/** Clicks with the real mouse, so pointer capture and click retargeting apply. Outside Vitest it falls back to Storybook's `userEvent.click`. */
+export async function clickElement(
+	element: Element,
+	position?: Readonly<{ x: number; y: number }>
+): Promise<void> {
+	const browserApi = await loadBrowserApi();
+	if (!browserApi) {
+		await userEvent.click(element);
+		return;
+	}
+	await browserApi.userEvent.click(element, { position });
+}
+
+/** Double-clicks with the real mouse. Outside Vitest it falls back to Storybook's `userEvent.dblClick`. */
+export async function doubleClickElement(
+	element: Element,
+	position?: Readonly<{ x: number; y: number }>
+): Promise<void> {
+	const browserApi = await loadBrowserApi();
+	if (!browserApi) {
+		await userEvent.dblClick(element);
+		return;
+	}
+	await browserApi.userEvent.dblClick(element, { position });
+}
+
+/** Drags `source` onto `target` with the real mouse. A no-op outside Vitest. */
+export async function dragElementTo(
+	source: Element,
+	target: Element
+): Promise<void> {
+	const browserApi = await loadBrowserApi();
+	await browserApi?.userEvent.dragAndDrop(source, target);
+}

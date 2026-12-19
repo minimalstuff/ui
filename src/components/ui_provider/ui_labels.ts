@@ -15,6 +15,10 @@ export interface UILabels {
 	cancel: string;
 	/** Accessible name of the `SidePanel` collapse button. Optional: the English "Collapse panel" is used when omitted. */
 	collapsePanel?: string;
+	/** Accessible name of the resize handle of `SidePanel` and `Drawer`. Optional: the English "Resize panel" is used when omitted. */
+	resizePanel?: string;
+	/** Tooltip of that handle. Optional: the English "Drag or click to resize" is used when omitted. */
+	resizePanelHint?: string;
 	/** Empty state of `Combobox` and `MultiCombobox`. */
 	noResults: string;
 	/** Accessible name of the button clearing a selection. */
@@ -57,6 +61,8 @@ export interface UILabels {
 export const DEFAULT_ENTER_FULL_SCREEN_LABEL = 'Full screen';
 export const DEFAULT_EXIT_FULL_SCREEN_LABEL = 'Exit full screen';
 export const DEFAULT_COLLAPSE_PANEL_LABEL = 'Collapse panel';
+export const DEFAULT_RESIZE_PANEL_LABEL = 'Resize panel';
+export const DEFAULT_RESIZE_PANEL_HINT_LABEL = 'Drag or click to resize';
 export const DEFAULT_COPY_LABEL = 'Copy';
 export const DEFAULT_NOTIFICATIONS_LABEL = 'Notifications';
 export const DEFAULT_CLOSE_NOTIFICATION_LABEL = 'Close notification';
@@ -68,6 +74,8 @@ export const DEFAULT_LABELS: UILabels = {
 	confirm: 'Confirm',
 	cancel: 'Cancel',
 	collapsePanel: DEFAULT_COLLAPSE_PANEL_LABEL,
+	resizePanel: DEFAULT_RESIZE_PANEL_LABEL,
+	resizePanelHint: DEFAULT_RESIZE_PANEL_HINT_LABEL,
 	noResults: 'No results found',
 	clearSelection: 'Clear selection',
 	search: 'Search',

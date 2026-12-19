@@ -188,6 +188,16 @@ const KNOWN_NON_CLASS_LITERALS: readonly KnownNonClassLiteral[] = [
 		value: 'ease-in-out',
 		reason: 'easing of a Web Animations API call',
 	},
+	{
+		filePath: 'src/components/shared/panel_resize/use_viewport_width.ts',
+		value: 'resize',
+		reason: DOM_EVENT,
+	},
+	{
+		filePath: 'src/components/ui_provider/ui_labels.ts',
+		value: 'Drag or click to resize',
+		reason: 'English UI label',
+	},
 ];
 
 export function isKnownNonClassLiteral(
