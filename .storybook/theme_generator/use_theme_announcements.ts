@@ -20,7 +20,7 @@ type UseThemeAnnouncementsReturn = {
  * contrast state once it has changed and stopped moving.
  */
 export function useThemeAnnouncements(
-	issueCount: number
+	issueCount: number | null
 ): UseThemeAnnouncementsReturn {
 	const [message, setMessage] = useState('');
 	const refreshTimeout = useRef<ReturnType<typeof setTimeout>>(undefined);

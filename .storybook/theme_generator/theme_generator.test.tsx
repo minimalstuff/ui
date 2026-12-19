@@ -94,6 +94,19 @@ describe('ThemeGenerator', () => {
 		expect(readAnnouncement()).toMatch(/^\d+ contrast issues?\.$/);
 	});
 
+	test('should not announce a passing contrast when it cannot be measured', () => {
+		renderGenerator();
+
+		importStylesheet(':root { --ms-light-color-primary: rebeccapurple; }');
+		wait(CONTRAST_PAUSE);
+		wait(1);
+
+		expect(readAnnouncement()).toBe('Contrast not checked.');
+		expect(
+			screen.getByRole('button', { name: 'Contrast not checked' })
+		).toBeInTheDocument();
+	});
+
 	test('should move focus past the previews from the skip link', () => {
 		renderGenerator();
 

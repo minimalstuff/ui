@@ -30,6 +30,14 @@ const Failure = ({ measure, onReveal }: Readonly<FailureProps>) => (
 	</li>
 );
 
+function summarizeContrast(measured: number, failing: number): string {
+	if (measured === 0) {
+		return 'Contrast not checked: a colour of this theme is neither hex nor oklch().';
+	}
+	if (failing === 0) return `All ${measured} pairs reach the WCAG minimum.`;
+	return `${failing} of ${measured} pairs are below the WCAG minimum. Pick one to edit its colour.`;
+}
+
 /** The pairs below their WCAG minimum, each a button that opens the colour to fix. Never blocks an export. */
 export function ContrastSheet({
 	isOpen,
@@ -38,10 +46,7 @@ export function ContrastSheet({
 	onClose,
 }: Readonly<ContrastSheetProps>) {
 	const failing = measures.filter(({ isTooLow }) => isTooLow);
-	const summary =
-		failing.length > 0
-			? `${failing.length} of ${measures.length} pairs are below the WCAG minimum. Pick one to edit its colour.`
-			: `All ${measures.length} pairs reach the WCAG minimum.`;
+	const summary = summarizeContrast(measures.length, failing.length);
 
 	return (
 		<SheetDialog title="Contrast" isOpen={isOpen} onClose={onClose}>

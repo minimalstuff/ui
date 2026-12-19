@@ -1,11 +1,12 @@
 import { useState } from 'react';
 
+import { buildContrastLabel } from '#storybook/theme_generator/build_contrast_label.ts';
 import { SheetDialog } from '#storybook/theme_generator/sheet_dialog';
 
 type ExportSheetProps = {
 	isOpen: boolean;
 	stylesheet: string;
-	issueCount: number;
+	issueCount: number | null;
 	resolvedColorNames: readonly string[];
 	hasChanges: boolean;
 	onClose: () => void;
@@ -41,9 +42,9 @@ export function ExportSheet({
 				Only what differs from the stock theme. Load it after{' '}
 				<code>style.css</code> and <code>derive.css</code>.
 			</p>
-			{issueCount > 0 ? (
+			{issueCount !== 0 ? (
 				<p className="theme-gen-ratio" data-bad="true">
-					{issueCount} contrast issue{issueCount > 1 ? 's' : ''} in this theme.
+					{buildContrastLabel(issueCount)} in this theme.
 				</p>
 			) : null}
 			{resolvedColorNames.length > 0 ? (

@@ -5,7 +5,7 @@ type GeneratorToolbarProps = {
 	presetNames: readonly string[];
 	canUndo: boolean;
 	canRedo: boolean;
-	issueCount: number;
+	issueCount: number | null;
 	onPresetChange: (name: string) => void;
 	onUndo: () => void;
 	onRedo: () => void;
@@ -75,7 +75,7 @@ export function GeneratorToolbar({
 			<button
 				type="button"
 				className="theme-gen-button theme-gen-issues"
-				data-count={issueCount}
+				data-count={issueCount ?? 'unknown'}
 				onClick={onOpenContrast}
 			>
 				{buildContrastLabel(issueCount)}

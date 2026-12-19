@@ -67,7 +67,10 @@ export function ThemeGenerator({
 		() => measureContrast(history.theme),
 		[history.theme]
 	);
-	const issueCount = measures.filter(({ isTooLow }) => isTooLow).length;
+	const issueCount =
+		measures.length === 0
+			? null
+			: measures.filter(({ isTooLow }) => isTooLow).length;
 	const { message, announceAction } = useThemeAnnouncements(issueCount);
 	const stylesheet = useMemo(
 		() => buildThemeStylesheet(history.theme),
