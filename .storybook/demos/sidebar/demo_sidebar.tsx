@@ -16,7 +16,12 @@ function Brand() {
 	const { isCollapsed } = useSidebar();
 
 	return (
-		<div className="flex items-center gap-2 px-2 py-1 font-semibold text-gray-900 dark:text-gray-100">
+		<div
+			className={clsx(
+				'flex items-center gap-2 py-1 font-semibold text-gray-900 dark:text-gray-100',
+				isCollapsed ? 'justify-center' : 'px-2'
+			)}
+		>
 			<span
 				aria-hidden="true"
 				className="h-6 w-6 flex-none rounded-md bg-blue-600"

@@ -158,6 +158,35 @@ export const Dark: Story = {
 	globals: { theme: 'dark' },
 };
 
+/** The centre of the column, border left out: where its icons sit once narrowed. */
+async function expectCentredMark(canvasElement: HTMLElement): Promise<void> {
+	const column = getColumn(canvasElement);
+	const mark = column.querySelector(
+		'[data-ms-slot="sidebar-header"] [aria-hidden="true"]'
+	);
+	if (!mark) throw new Error('expected a mark in the header');
+	await waitFor(() => {
+		const columnCentre =
+			column.getBoundingClientRect().left + column.clientWidth / 2;
+		const { left, width } = mark.getBoundingClientRect();
+		return expect(left + width / 2).toBeCloseTo(columnCentre, 0);
+	});
+}
+
+export const CentresTheMarkInIcons: Story = {
+	...Icons,
+	args: { ...Icons.args, label: 'Main' },
+	tags: ['!dev', '!autodocs'],
+	play: ({ canvasElement }) => expectCentredMark(canvasElement),
+};
+
+export const CentresTheMarkInRail: Story = {
+	...Rail,
+	args: { ...Rail.args, label: 'Main' },
+	tags: ['!dev', '!autodocs'],
+	play: ({ canvasElement }) => expectCentredMark(canvasElement),
+};
+
 async function withViewport(
 	viewport: { width: number; height: number },
 	run: () => Promise<void>
