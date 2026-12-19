@@ -49,7 +49,7 @@ const IconButton = composeStory(
 	IconButtonStories.default
 );
 const CopyButton = composeStory(
-	CopyButtonStories.Default,
+	CopyButtonStories.CustomControl,
 	CopyButtonStories.default
 );
 const ThemeToggle = composeStory(
@@ -123,7 +123,7 @@ const BottomSheet = composeStory(
 );
 const Sidebar = composeStory(SidebarStories.Default, SidebarStories.default);
 const SidePanel = composeStory(
-	SidePanelStories.Default,
+	SidePanelStories.OverviewCard,
 	SidePanelStories.default
 );
 

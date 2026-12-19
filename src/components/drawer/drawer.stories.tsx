@@ -18,15 +18,39 @@ import {
 } from '#storybook/play_helpers';
 import { withMotionEnabled } from '#storybook/play_tokens';
 
-type DrawerTriggerProps = Omit<DrawerProps, 'isOpen' | 'onClose'>;
+type DrawerTriggerProps = Omit<
+	DrawerProps,
+	'isOpen' | 'onClose' | 'width' | 'onWidthChange'
+> & {
+	isResizable?: boolean;
+	hasFooter?: boolean;
+};
 
-function DrawerTrigger(props: DrawerTriggerProps) {
+function DrawerTrigger({
+	isResizable = false,
+	hasFooter = true,
+	footer,
+	children,
+	...drawerProps
+}: Readonly<DrawerTriggerProps>) {
 	const [isOpen, setIsOpen] = useState(false);
+	const [width, setWidth] = useState<number>();
+	const shownWidth = width === undefined ? 'default' : `${width} px`;
 
 	return (
 		<>
 			<Button onClick={() => setIsOpen(true)}>Open drawer</Button>
-			<Drawer {...props} isOpen={isOpen} onClose={() => setIsOpen(false)} />
+			<Drawer
+				{...drawerProps}
+				isOpen={isOpen}
+				onClose={() => setIsOpen(false)}
+				footer={hasFooter ? footer : undefined}
+				width={width}
+				onWidthChange={isResizable ? setWidth : undefined}
+			>
+				{isResizable && <p className="mb-4">Width: {shownWidth}</p>}
+				{children}
+			</Drawer>
 		</>
 	);
 }
@@ -55,6 +79,12 @@ const CancelAndSave = (
 	</>
 );
 
+const classArgType = (description: string, story: string) => ({
+	control: false as const,
+	description: `${description} See the ${story} story.`,
+	table: { category: 'Classes' },
+});
+
 const meta = {
 	title: 'Components/Drawer',
 	component: DrawerTrigger,
@@ -64,12 +94,12 @@ const meta = {
 	tags: ['autodocs'],
 	argTypes: {
 		size: {
-			control: 'select',
+			control: 'inline-radio',
 			options: ['sm', 'md', 'lg'],
-			description: 'Drawer width from the sm breakpoint up',
+			description: 'Drawer width from the sm breakpoint up: 360, 420 or 520px',
 		},
 		side: {
-			control: 'select',
+			control: 'inline-radio',
 			options: ['right', 'left'],
 			description: 'Edge the drawer is attached to',
 		},
@@ -82,11 +112,61 @@ const meta = {
 			control: 'text',
 			description: 'Header title',
 		},
+		isResizable: {
+			name: 'resizable (width + onWidthChange)',
+			control: 'boolean',
+			description:
+				'Passing `onWidthChange` shows a handle on the inner edge from 640px up: drag it, use the arrow keys, click to cycle minimum, default and maximum, double-click to reset.',
+		},
+		minWidth: {
+			control: { type: 'number', min: 200, step: 20 },
+			description: 'Smallest width of the handle, in px (280 when omitted)',
+		},
+		maxWidth: {
+			control: { type: 'number', min: 300, step: 20 },
+			description: 'Largest width of the handle, in px (720 when omitted)',
+		},
+		dismissible: {
+			control: 'boolean',
+			description:
+				'`false` hides the close button and blocks Escape and backdrop dismissal',
+		},
+		closeLabel: {
+			control: 'text',
+			description: 'Accessible name of the close button',
+		},
+		hasFooter: { name: 'footer', control: 'boolean' },
+		unstyled: {
+			control: 'boolean',
+			description:
+				'Strips the look, the slide and the backdrop tint: see the Unstyled story',
+		},
+		className: classArgType('Class on the scrolling body.', 'Custom Classes'),
+		headerClassName: classArgType('Class on the title row.', 'Custom Classes'),
+		footerClassName: classArgType('Class on the footer.', 'Custom Classes'),
+		closeButtonClassName: classArgType(
+			'Class on the close button.',
+			'Custom Classes'
+		),
+		resizeHandleClassName: classArgType(
+			'Class on the resize handle.',
+			'Custom Classes'
+		),
+		panelClassName: classArgType('Class on the dialog.', 'Unstyled'),
+		backdropClassName: classArgType('Class on the backdrop.', 'Unstyled'),
 	},
 	args: {
 		title: 'Settings',
 		children: <LongBody />,
 		footer: CancelAndSave,
+		size: 'md',
+		side: 'right',
+		isResizable: false,
+		minWidth: 280,
+		maxWidth: 720,
+		dismissible: true,
+		hasFooter: true,
+		unstyled: false,
 	},
 } satisfies Meta<typeof DrawerTrigger>;
 
@@ -94,7 +174,29 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
+/**
+ * Every option is in the Controls panel. The panel slides in and out; pick
+ * "Reduced" in the motion toolbar to see it open at once.
+ */
 export const Default: Story = {};
+
+/** Drag the inner edge, use the arrow keys, click its grip to cycle the widths, double-click to reset. */
+export const Resizable: Story = {
+	args: { isResizable: true },
+};
+
+/** The class props of the drawer; `backdropClassName` is in Unstyled. */
+export const CustomClasses: Story = {
+	args: {
+		isResizable: true,
+		panelClassName: 'bg-blue-50 dark:bg-blue-950',
+		headerClassName: 'bg-blue-100 dark:bg-blue-900',
+		className: 'font-mono',
+		footerClassName: 'bg-blue-100 dark:bg-blue-900',
+		closeButtonClassName: 'bg-blue-200 dark:bg-blue-800',
+		resizeHandleClassName: 'bg-blue-300 dark:bg-blue-700',
+	},
+};
 
 export const EscapeClosesTheDrawer: Story = {
 	...Default,

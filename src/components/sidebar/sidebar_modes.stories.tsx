@@ -97,23 +97,25 @@ function EntriesPage({
 
 	return (
 		<SidebarProvider isOpen={isOpen} onOpenChange={setIsOpen}>
-			<AppBar start={<SidebarToggle />} title="Tunneler" />
-			<div
-				className={`flex min-h-dvh ${sidebarProps.side === 'right' ? 'flex-row-reverse' : ''}`}
-			>
-				<Sidebar
-					{...sidebarProps}
-					label="Main"
-					footer={<AccountMenu />}
-					width={width}
-					onWidthChange={setWidth}
+			<div className="flex min-h-dvh flex-col">
+				<AppBar start={<SidebarToggle />} title="Tunneler" />
+				<div
+					className={`flex flex-1 ${sidebarProps.side === 'right' ? 'flex-row-reverse' : ''}`}
 				>
-					<Entries />
-				</Sidebar>
-				<main className="min-w-0 flex-1 p-6">
-					<h1 className="mb-4 text-lg font-medium">Tunnels</h1>
-					<p className="text-sm">The page stays next to the navigation.</p>
-				</main>
+					<Sidebar
+						{...sidebarProps}
+						label="Main"
+						footer={<AccountMenu />}
+						width={width}
+						onWidthChange={setWidth}
+					>
+						<Entries />
+					</Sidebar>
+					<main className="min-w-0 flex-1 p-6">
+						<h1 className="mb-4 text-lg font-medium">Tunnels</h1>
+						<p className="text-sm">The page stays next to the navigation.</p>
+					</main>
+				</div>
 			</div>
 		</SidebarProvider>
 	);

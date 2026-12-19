@@ -38,6 +38,11 @@ const meta = {
 			control: 'boolean',
 			description: 'Strips color, border and radius; keeps the size.',
 		},
+		decorative: {
+			control: 'boolean',
+			description:
+				'Hides the avatar from screen readers, next to the written name',
+		},
 	},
 	args: {
 		name: 'Sonny Dev',

@@ -35,6 +35,10 @@ const meta = {
 		children: {
 			control: 'text',
 		},
+		unstyled: {
+			control: 'boolean',
+			description: 'Strips the look and keeps `inline-flex items-center`',
+		},
 	},
 	args: {
 		children: 'Badge',

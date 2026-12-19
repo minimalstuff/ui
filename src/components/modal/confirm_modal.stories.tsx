@@ -153,3 +153,12 @@ export const CustomLabels: Story = {
 		cancelLabel: 'Discard',
 	},
 };
+
+export const Info: Story = {
+	args: {
+		title: 'Restart the tunnel?',
+		children: 'Connections drop for a few seconds.',
+		confirmLabel: 'Restart',
+		confirmColor: 'info',
+	},
+};

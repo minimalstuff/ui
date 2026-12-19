@@ -54,6 +54,11 @@ const meta = {
 			control: 'boolean',
 			description: 'Disable the button',
 		},
+		pressed: {
+			control: 'boolean',
+			description:
+				'Toggle state: sets aria-pressed and a pressed look. Leave undefined for a regular button',
+		},
 		tooltip: {
 			control: false,
 			description:

@@ -33,6 +33,10 @@ const meta = {
 			options: ['none', 'sm', 'md', 'lg', 'xl', 'full'],
 		},
 		menuAlign: { control: 'select', options: ['start', 'center', 'end'] },
+		children: { control: 'text' },
+		menuLabel: { control: 'text' },
+		menuIcon: { control: 'text' },
+		startIcon: { control: 'text' },
 		loading: { control: 'boolean' },
 		disabled: { control: 'boolean' },
 		unstyled: {

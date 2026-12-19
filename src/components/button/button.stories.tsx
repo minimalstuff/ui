@@ -61,6 +61,11 @@ const meta = {
 			control: 'boolean',
 			description: 'Disable the button',
 		},
+		disabledReason: {
+			control: 'text',
+			description:
+				'Keeps the button focusable but inert, and shows why below it',
+		},
 		startIcon: {
 			control: 'text',
 			description: 'Icon class rendered before the label (e.g. i-mdi-plus)',

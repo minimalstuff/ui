@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import clsx from 'clsx';
 import { type CSSProperties, useRef, useState } from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 
@@ -16,7 +17,21 @@ const DESKTOP_VIEWPORT = { width: 1440, height: 900 };
 const DETAIL_PROPERTIES = ['Status', 'Owner', 'Updated'];
 const LAPTOP_VIEWPORT = { width: 1024, height: 768 };
 
-type PageProps = Omit<SidePanelProps, 'isOpen' | 'onClose' | 'children'>;
+type PageProps = Omit<
+	SidePanelProps,
+	| 'isOpen'
+	| 'onClose'
+	| 'children'
+	| 'width'
+	| 'onWidthChange'
+	| 'actions'
+	| 'footer'
+> & {
+	initiallyOpen?: boolean;
+	isResizable?: boolean;
+	hasActions?: boolean;
+	hasFooter?: boolean;
+};
 
 function Composer() {
 	return (
@@ -29,11 +44,37 @@ function Composer() {
 	);
 }
 
-function PanelPage(props: Readonly<PageProps>) {
-	const [isOpen, setIsOpen] = useState(true);
+/** The open state and the width an app keeps for its panel. */
+function usePanelState(initiallyOpen: boolean) {
+	const [isOpen, setIsOpen] = useState(initiallyOpen);
+	const [shownOpening, setShownOpening] = useState(initiallyOpen);
+	const [width, setWidth] = useState<number>();
+
+	if (shownOpening !== initiallyOpen) {
+		setShownOpening(initiallyOpen);
+		setIsOpen(initiallyOpen);
+	}
+
+	return { isOpen, setIsOpen, width, setWidth };
+}
+
+function PanelPage({
+	initiallyOpen = true,
+	isResizable = false,
+	hasActions = true,
+	hasFooter = true,
+	...panelProps
+}: Readonly<PageProps>) {
+	const { isOpen, setIsOpen, width, setWidth } = usePanelState(initiallyOpen);
+	const shownWidth = width === undefined ? 'default' : `${width} px`;
 
 	return (
-		<div className="flex min-h-dvh">
+		<div
+			className={clsx(
+				'flex min-h-dvh',
+				panelProps.side === 'left' && 'flex-row-reverse'
+			)}
+		>
 			<main className="min-w-0 flex-1 p-6">
 				<h1 className="mb-4 text-lg font-medium">Today</h1>
 				<Button onClick={() => setIsOpen(true)} disabled={isOpen}>
@@ -43,8 +84,17 @@ function PanelPage(props: Readonly<PageProps>) {
 					The page keeps its own scroll and stays usable while the panel is
 					open.
 				</p>
+				{isResizable && <p className="mt-2 text-sm">Width: {shownWidth}</p>}
 			</main>
-			<SidePanel {...props} isOpen={isOpen} onClose={() => setIsOpen(false)}>
+			<SidePanel
+				{...panelProps}
+				actions={hasActions && <span className="text-xs">2 to review</span>}
+				footer={hasFooter && <Composer />}
+				isOpen={isOpen}
+				onClose={() => setIsOpen(false)}
+				width={width}
+				onWidthChange={isResizable ? setWidth : undefined}
+			>
 				{Array.from({ length: 30 }, (_, index) => (
 					<p key={index} className="mb-3">
 						{DETAIL_PROPERTIES[index % DETAIL_PROPERTIES.length]} {index + 1}:
@@ -57,27 +107,117 @@ function PanelPage(props: Readonly<PageProps>) {
 }
 PanelPage.displayName = 'SidePanel';
 
+const USAGE = `const [isOpen, setIsOpen] = useState(false);
+const [width, setWidth] = useState<number>();
+
+<div className="flex min-h-dvh">
+  <main className="min-w-0 flex-1">...</main>
+  <SidePanel
+    isOpen={isOpen}
+    onClose={() => setIsOpen(false)}
+    title="Details"
+    actions={<span>2 to review</span>}
+    footer={<Composer />}
+    width={width}
+    onWidthChange={setWidth}
+  >
+    ...
+  </SidePanel>
+</div>`;
+
+const classArgType = (description: string) => ({
+	control: false as const,
+	description: `${description} See the Custom Classes story.`,
+	table: { category: 'Classes' },
+});
+
 const meta = {
 	title: 'Components/SidePanel',
 	component: PanelPage,
-	parameters: { layout: 'fullscreen' },
+	parameters: {
+		layout: 'fullscreen',
+		docs: {
+			// A frame per story: a panel over the page is fixed to its viewport.
+			story: { inline: false, iframeHeight: '30rem' },
+			source: { code: USAGE, language: 'tsx' },
+		},
+	},
 	tags: ['autodocs'],
 	argTypes: {
-		side: { control: 'select', options: ['right', 'left'] },
-		size: { control: 'select', options: ['sm', 'md', 'lg'] },
-		overlayBelow: { control: 'select', options: ['lg', 'xl', 'never'] },
+		title: { control: 'text' },
+		side: { control: 'inline-radio', options: ['right', 'left'] },
+		size: {
+			control: 'inline-radio',
+			options: ['sm', 'md', 'lg'],
+			description: '360px, 420px or 520px (`md` when omitted).',
+		},
+		overlayBelow: {
+			control: 'inline-radio',
+			options: ['lg', 'xl', 'never'],
+			description:
+				'Below this width the panel covers the page instead of taking a column of it (`xl` when omitted).',
+		},
+		isResizable: {
+			name: 'resizable (width + onWidthChange)',
+			control: 'boolean',
+			description:
+				'Passing `onWidthChange` shows a handle on the inner edge from 640px up: drag it, use the arrow keys, click to cycle minimum, default and maximum, double-click to reset.',
+		},
+		minWidth: {
+			control: { type: 'number', min: 200, step: 20 },
+			description: 'Smallest width of the handle, in px (280 when omitted).',
+		},
+		maxWidth: {
+			control: { type: 'number', min: 300, step: 20 },
+			description: 'Largest width of the handle, in px (720 when omitted).',
+		},
+		initiallyOpen: {
+			name: 'isOpen (starting value)',
+			control: 'boolean',
+			description:
+				'Opening and closing animate the width of the column, or slide the panel over the page. Under reduced motion it changes at once.',
+		},
+		hasActions: { name: 'actions', control: 'boolean' },
+		hasFooter: { name: 'footer', control: 'boolean' },
+		focusOnOpen: {
+			control: 'boolean',
+			description: 'Moves focus into the panel when it opens.',
+		},
+		collapseIcon: {
+			control: 'select',
+			options: [
+				'i-tabler-layout-sidebar-left-collapse',
+				'i-mdi-close',
+				'i-mdi-page-layout-sidebar-left',
+			],
+			description: 'A chevron pointing toward `side` when omitted.',
+		},
+		collapseLabel: { control: 'text' },
 		radius: {
 			control: 'select',
 			options: ['none', 'sm', 'md', 'lg', 'xl', 'full'],
 		},
-		focusOnOpen: { control: 'boolean' },
 		unstyled: { control: 'boolean' },
-		title: { control: 'text' },
+		className: classArgType('Class on the scrolling body.'),
+		panelClassName: classArgType('Class on the `<aside>`.'),
+		headerClassName: classArgType('Class on the title row.'),
+		footerClassName: classArgType('Class on the footer.'),
+		collapseButtonClassName: classArgType('Class on the collapse button.'),
+		resizeHandleClassName: classArgType('Class on the resize handle.'),
 	},
 	args: {
 		title: 'Details',
-		actions: <span className="text-xs">2 to review</span>,
-		footer: <Composer />,
+		side: 'right',
+		size: 'md',
+		overlayBelow: 'xl',
+		initiallyOpen: true,
+		isResizable: false,
+		hasActions: true,
+		hasFooter: true,
+		focusOnOpen: false,
+		minWidth: 280,
+		maxWidth: 720,
+		unstyled: false,
 	},
 } satisfies Meta<typeof PanelPage>;
 
@@ -121,13 +261,31 @@ function OpenerDemo() {
 }
 OpenerDemo.displayName = 'SidePanel';
 
-/** A compact preview that fits a card: the panel is forced over the page instead of into a layout flow. See the other stories for the page layout. */
+/**
+ * Every option is in the Controls panel. Close the panel and open it again to
+ * see the column animate.
+ */
 export const Default: Story = {
+	args: { overlayBelow: 'never' },
+};
+
+/** The card of the overview page: the panel is forced over the page. */
+export const OverviewCard: Story = {
+	tags: ['!dev', '!autodocs'],
+	parameters: { layout: 'centered' },
 	render: () => <OpenerDemo />,
 };
 
-export const Inline: Story = {};
+/** Drag the inner edge, use the arrow keys, click its grip to cycle the widths, double-click to reset. */
+export const Resizable: Story = {
+	args: { overlayBelow: 'never', isResizable: true },
+};
 
+export const Inline: Story = {
+	tags: ['!autodocs'],
+};
+
+/** Below `overlayBelow` (`xl`, wider than this frame), the panel covers the page. */
 export const OverlayBelowBreakpoint: Story = {};
 
 export const OverlayBelowLarge: Story = {
@@ -135,22 +293,30 @@ export const OverlayBelowLarge: Story = {
 };
 
 export const LeftSide: Story = {
-	args: { side: 'left', radius: 'lg' },
-	decorators: [
-		(Story) => (
-			<div className="flex flex-row-reverse">
-				<Story />
-			</div>
-		),
-	],
+	args: { side: 'left', radius: 'lg', overlayBelow: 'xl' },
 };
 
 export const Dark: Story = {
+	args: { overlayBelow: 'never' },
 	globals: { theme: 'dark' },
 };
 
 export const NeverOverlay: Story = {
 	args: { overlayBelow: 'never' },
+};
+
+/** Every class prop of the panel. */
+export const CustomClasses: Story = {
+	args: {
+		overlayBelow: 'never',
+		isResizable: true,
+		panelClassName: 'bg-blue-50 dark:bg-blue-950',
+		headerClassName: 'bg-blue-100 dark:bg-blue-900',
+		className: 'font-mono',
+		footerClassName: 'bg-blue-100 dark:bg-blue-900',
+		collapseButtonClassName: 'bg-blue-200 dark:bg-blue-800',
+		resizeHandleClassName: 'bg-blue-300 dark:bg-blue-700',
+	},
 };
 
 const NARROW_WIDTH_PX = 300;
@@ -189,7 +355,7 @@ export const NarrowWidthFromHook: Story = {
 };
 
 export const OpensFixedOverTheCard: Story = {
-	...Default,
+	...OverviewCard,
 	tags: ['!dev', '!autodocs'],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);

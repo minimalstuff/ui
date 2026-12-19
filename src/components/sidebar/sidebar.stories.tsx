@@ -1,15 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { type MouseEvent, useState } from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 
-import { AppBar } from '#components/app_bar/app_bar';
-import { Button } from '#components/button/button';
-import { Sidebar, type SidebarProps } from '#components/sidebar/sidebar';
-import type { SidebarOverlayBelow } from '#components/sidebar/sidebar_overlay_below';
-import { SidebarProvider } from '#components/sidebar/sidebar_provider';
-import { SidebarToggle } from '#components/sidebar/sidebar_toggle';
-import { useSidebar } from '#components/sidebar/use_sidebar';
-import { doubleClickElement, setViewport } from '#storybook/browser_page';
+import { setViewport, doubleClickElement } from '#storybook/browser_page';
+import { SIDEBAR_ARG_TYPES } from '#storybook/demos/sidebar/demo_arg_types';
+import { SidebarDemoPage } from '#storybook/demos/sidebar/demo_page';
+import { SidebarDemoPreview } from '#storybook/demos/sidebar/demo_preview';
 import {
 	expectFocusOn,
 	getPortalScope,
@@ -25,158 +20,141 @@ const DEFAULT_WIDTH_PX = 256;
 const KEYBOARD_STEP_PX = 16;
 const MIN_WIDTH_PX = 200;
 const MAX_WIDTH_PX = 500;
-const PAGES = ['Overview', 'Tunnels', 'Domains', 'Tokens', 'Settings'];
 
-type PageProps = Omit<SidebarProps, 'label' | 'children' | 'header'> & {
-	overlayBelow?: SidebarOverlayBelow;
-	initiallyOpen?: boolean;
-	isResizable?: boolean;
+const USAGE = `const [isOpen, setIsOpen] = useState(true);
+const [width, setWidth] = useState<number>();
+
+<SidebarProvider isOpen={isOpen} onOpenChange={setIsOpen}>
+  <AppBar start={<SidebarToggle />} title="Tunneler" />
+  <Sidebar label="Main" collapsed="icons" width={width} onWidthChange={setWidth}
+    header={<Brand />}
+    footer={
+      <SidebarMenu label="Sonny" avatar={<Avatar name="Sonny Dev" decorative size="xs" />}>
+        <MenuItem onClick={signOut}>Sign out</MenuItem>
+      </SidebarMenu>
+    }>
+    <SidebarButton icon="i-mdi-magnify" onClick={openSearch}>Search</SidebarButton>
+    <SidebarLink href="/projects" icon="i-mdi-folder-outline"
+      aria-label="Projects, 12 open"
+      end={<Badge shape="count" size="xs" variant="solid">12</Badge>}
+      actions={<IconButton size="xs" icon="i-mdi-dots-horizontal" aria-label="Projects options" />}>
+      Projects
+    </SidebarLink>
+    <SidebarSection title="Shortcuts">
+      <SidebarLink href="/tunnels" icon="i-mdi-lan-connect">Active tunnels</SidebarLink>
+    </SidebarSection>
+  </Sidebar>
+</SidebarProvider>`;
+
+/** Whole pages get their own frame in the docs, with their own viewport. */
+const PAGE_DOCS = {
+	docs: { story: { inline: false, iframeHeight: '34rem' } },
 };
-
-function FoldButton() {
-	const { toggle } = useSidebar();
-	return (
-		<Button variant="ghost" size="sm" onClick={toggle}>
-			Fold the column
-		</Button>
-	);
-}
-
-/** As a client-side router does: a real navigation would leave the story. */
-function stayOnPage(event: MouseEvent): void {
-	event.preventDefault();
-}
-
-function PageLinks() {
-	return (
-		<ul className="flex flex-col gap-1">
-			{PAGES.map((page) => (
-				<li key={page}>
-					<a
-						className="block py-1"
-						href={`#${page.toLowerCase()}`}
-						onClick={stayOnPage}
-					>
-						{page}
-					</a>
-				</li>
-			))}
-		</ul>
-	);
-}
-
-function SidebarPage({
-	overlayBelow,
-	initiallyOpen = true,
-	isResizable = false,
-	...sidebarProps
-}: Readonly<PageProps>) {
-	const [isOpen, setIsOpen] = useState(initiallyOpen);
-	const [width, setWidth] = useState<number>();
-
-	return (
-		<SidebarProvider
-			isOpen={isOpen}
-			onOpenChange={setIsOpen}
-			overlayBelow={overlayBelow}
-		>
-			<AppBar start={<SidebarToggle />} title="Tunneler" />
-			<div className="flex min-h-dvh">
-				<Sidebar
-					{...sidebarProps}
-					label="Main"
-					header={<strong>Workspace</strong>}
-					footer={<FoldButton />}
-					width={width}
-					onWidthChange={isResizable ? setWidth : undefined}
-				>
-					<PageLinks />
-				</Sidebar>
-				<main className="min-w-0 flex-1 p-6">
-					<h1 className="mb-4 text-lg font-medium">Tunnels</h1>
-					<p className="text-sm">The page stays next to the navigation.</p>
-				</main>
-			</div>
-		</SidebarProvider>
-	);
-}
-SidebarPage.displayName = 'Sidebar';
-
-/** The column and its toggle alone, small enough for the overview. */
-function SidebarPreview({ side, radius, unstyled, as }: Readonly<PageProps>) {
-	const [isOpen, setIsOpen] = useState(true);
-
-	return (
-		<SidebarProvider
-			isOpen={isOpen}
-			onOpenChange={setIsOpen}
-			overlayBelow="never"
-		>
-			<div className="flex h-72 items-start gap-2">
-				<Sidebar
-					side={side}
-					radius={radius}
-					unstyled={unstyled}
-					as={as}
-					label="Workspace"
-					header={<strong>Workspace</strong>}
-					className="h-full"
-				>
-					<PageLinks />
-				</Sidebar>
-				<SidebarToggle />
-			</div>
-		</SidebarProvider>
-	);
-}
 
 const meta = {
 	title: 'Components/Sidebar',
-	component: SidebarPage,
-	parameters: { layout: 'fullscreen' },
-	tags: ['autodocs'],
-	argTypes: {
-		side: { control: 'select', options: ['left', 'right'] },
-		overlayBelow: { control: 'select', options: ['md', 'lg', 'xl', 'never'] },
-		radius: {
-			control: 'select',
-			options: ['none', 'sm', 'md', 'lg', 'xl', 'full'],
-		},
-		as: { control: 'select', options: ['nav', 'aside'] },
-		unstyled: { control: 'boolean' },
+	component: SidebarDemoPage,
+	parameters: {
+		layout: 'fullscreen',
+		docs: { source: { code: USAGE, language: 'tsx' } },
 	},
-} satisfies Meta<typeof SidebarPage>;
+	tags: ['autodocs'],
+	argTypes: SIDEBAR_ARG_TYPES,
+	args: {
+		label: 'Main',
+		side: 'left',
+		collapsed: 'hidden',
+		collapsedTooltips: true,
+		isResizable: false,
+		minWidth: 200,
+		maxWidth: 500,
+		as: 'nav',
+		unstyled: false,
+		overlayBelow: 'md',
+		initiallyOpen: true,
+		showCounters: true,
+		showActions: true,
+		sectionTitle: 'Shortcuts',
+		sectionUnstyled: false,
+		entryUnstyled: false,
+		hasAvatar: true,
+		menuAlign: 'end',
+		toggleUnstyled: false,
+	},
+} satisfies Meta<typeof SidebarDemoPage>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+/**
+ * Every option is in the Controls panel. Pick a `collapsed` mode, or press the
+ * toggle, to fold the column.
+ */
 export const Default: Story = {
-	render: (args) => <SidebarPreview {...args} />,
+	args: { label: 'Workspace', collapsed: 'icons', overlayBelow: 'never' },
+	render: (args) => <SidebarDemoPreview {...args} />,
 };
 
-/** A whole page: an `AppBar` holds the toggle, the column holds free content. */
-export const FullApp: Story = {};
+/** Folded to `icons`: the entries keep their icon, with their label in a tooltip. */
+export const Icons: Story = {
+	...Default,
+	args: { ...Default.args, initiallyOpen: false },
+};
+
+/** Folded to a `rail`: each icon above its label. */
+export const Rail: Story = {
+	...Default,
+	args: { ...Default.args, collapsed: 'rail', initiallyOpen: false },
+};
+
+/** Folded with `collapsed="hidden"`, the default: the column leaves the view. */
+export const Hidden: Story = {
+	...Default,
+	args: { ...Default.args, collapsed: 'hidden', initiallyOpen: false },
+};
+
+/** A whole page: an `AppBar` holds the toggle, the column sits next to the content. */
+export const FullApp: Story = {
+	parameters: PAGE_DOCS,
+};
+
+/** Drag the inner edge, use the arrow keys, click it to cycle the widths, double-click to reset. */
+export const Resizable: Story = {
+	...FullApp,
+	args: { isResizable: true, collapsed: 'icons' },
+};
 
 export const RightSide: Story = {
-	args: { side: 'right', radius: 'lg' },
-	decorators: [
-		(StoryFragment) => (
-			<div dir="ltr" className="[&_.flex.min-h-dvh]:flex-row-reverse">
-				<StoryFragment />
-			</div>
-		),
-	],
+	...FullApp,
+	args: { side: 'right', radius: 'lg', collapsed: 'icons' },
 };
 
-export const Resizable: Story = {
-	args: { isResizable: true },
+/** Below the breakpoint the sidebar opens over the page: press the toggle. */
+export const OverThePage: Story = {
+	...FullApp,
+	args: { overlayBelow: 'xl' },
+	globals: { viewport: { value: 'mobile2' } },
 };
 
-export const Collapsed: Story = {
-	args: { initiallyOpen: false },
+/** Every class prop of the column. The last three show over the page, on a narrow screen. */
+export const CustomClasses: Story = {
+	...FullApp,
+	args: {
+		isResizable: true,
+		className: 'bg-blue-50 dark:bg-blue-950',
+		headerClassName: 'bg-blue-100 dark:bg-blue-900',
+		contentClassName: 'bg-blue-50 dark:bg-blue-950',
+		footerClassName: 'bg-blue-100 dark:bg-blue-900',
+		resizeHandleClassName: 'bg-blue-300 dark:bg-blue-700',
+		overlayClassName: 'bg-blue-50 dark:bg-blue-950',
+		backdropClassName: 'bg-blue-900/60',
+		closeButtonClassName: 'bg-blue-200 dark:bg-blue-800',
+	},
 };
 
 export const Dark: Story = {
+	...FullApp,
+	args: { collapsed: 'icons' },
 	globals: { theme: 'dark' },
 };
 
@@ -230,7 +208,7 @@ async function collapseAndExpand(canvasElement: HTMLElement): Promise<void> {
 	await expectWidth(column, DEFAULT_WIDTH_PX);
 
 	await userEvent.click(
-		within(column).getByRole('button', { name: 'Fold the column' })
+		within(column).getByRole('button', { name: 'Collapse sidebar' })
 	);
 
 	await waitFor(() => expect(findWidthTransition(column)).toBeDefined());
@@ -249,6 +227,7 @@ async function collapseAndExpand(canvasElement: HTMLElement): Promise<void> {
 }
 
 export const CollapsesAtDesktopWidth: Story = {
+	...FullApp,
 	globals: { motion: 'full' },
 	tags: ['!dev', '!autodocs'],
 	play: ({ canvasElement }) =>
@@ -258,6 +237,7 @@ export const CollapsesAtDesktopWidth: Story = {
 };
 
 export const NoAnimationUnderReducedMotion: Story = {
+	...FullApp,
 	globals: { motion: 'reduced' },
 	tags: ['!dev', '!autodocs'],
 	play: ({ canvasElement }) =>
@@ -301,6 +281,7 @@ async function expectOverlayClosed(canvasElement: HTMLElement): Promise<void> {
 }
 
 export const OpensOverThePageAtNarrowWidth: Story = {
+	...FullApp,
 	tags: ['!dev', '!autodocs'],
 	play: ({ canvasElement }) =>
 		withViewport(NARROW_VIEWPORT, async () => {
@@ -311,9 +292,7 @@ export const OpensOverThePageAtNarrowWidth: Story = {
 			const dialog = await openOverlay(canvasElement);
 			await expect(dialog).toHaveAttribute('aria-modal', 'true');
 			await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-			await userEvent.click(
-				within(dialog).getByRole('link', { name: 'Domains' })
-			);
+			await userEvent.click(within(dialog).getByRole('link', { name: 'Team' }));
 			await expectOverlayClosed(canvasElement);
 
 			await openOverlay(canvasElement);
@@ -331,6 +310,7 @@ export const OpensOverThePageAtNarrowWidth: Story = {
 };
 
 export const ClosesWhenTheScreenWidens: Story = {
+	...FullApp,
 	tags: ['!dev', '!autodocs'],
 	play: ({ canvasElement }) =>
 		withViewport(NARROW_VIEWPORT, async () => {
@@ -347,10 +327,11 @@ export const ClosesWhenTheScreenWidens: Story = {
 };
 
 export const KeepsFocusWhenTheScreenNarrows: Story = {
+	...FullApp,
 	tags: ['!dev', '!autodocs'],
 	play: ({ canvasElement }) =>
 		withViewport(DESKTOP_VIEWPORT, async () => {
-			within(canvasElement).getByRole('link', { name: 'Tunnels' }).focus();
+			within(canvasElement).getByRole('link', { name: 'Team' }).focus();
 
 			await setViewport(NARROW_VIEWPORT.width, NARROW_VIEWPORT.height);
 

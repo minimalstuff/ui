@@ -34,11 +34,27 @@ const meta = {
 		},
 		unstyled: {
 			control: 'boolean',
-			description: 'Strip all built-in styling',
+			description:
+				'Strips the layout, the text size and the icon size: size the icon with `iconClassName`',
+		},
+		className: {
+			control: false,
+			description: 'Class on the root. See the Custom Classes story.',
+		},
+		iconClassName: {
+			control: false,
+			description: 'Class on the icon. See the Custom Classes story.',
+		},
+		labelClassName: {
+			control: false,
+			description: 'Class on the visible label. See the Custom Classes story.',
 		},
 	},
 	args: {
 		size: 'md',
+		shape: 'dots',
+		decorative: false,
+		unstyled: false,
 	},
 } satisfies Meta<typeof Spinner>;
 
@@ -62,6 +78,10 @@ async function expectRunningAnimation(animationName: string): Promise<void> {
 	}
 }
 
+/**
+ * Every option is in the Controls panel. Under reduced motion (motion toolbar)
+ * the dots become a still icon and the ring pulses in place.
+ */
 export const Default: Story = {};
 
 export const AnnouncesLoadingStatus: Story = {
@@ -78,10 +98,16 @@ export const WithLabel: Story = {
 };
 
 export const Sizes: Story = {
-	render: () => (
+	render: ({ shape, unstyled }) => (
 		<div className="flex items-center gap-6">
 			{(['xs', 'sm', 'md', 'lg'] as const).map((size) => (
-				<Spinner key={size} size={size} label={size} />
+				<Spinner
+					key={size}
+					size={size}
+					shape={shape}
+					unstyled={unstyled}
+					label={size}
+				/>
 			))}
 		</div>
 	),
@@ -105,11 +131,23 @@ export const RingPulsesUnderReducedMotion: Story = {
 	play: () => expectRunningAnimation('ms-pulse'),
 };
 
+/** Next to a text that already says what is going on: hidden from screen readers. */
 export const Decorative: Story = {
-	render: () => (
+	args: { shape: 'ring', size: 'xs' },
+	render: ({ shape, size, unstyled }) => (
 		<span className="flex items-center gap-2">
-			<Spinner decorative shape="ring" size="xs" />
+			<Spinner decorative shape={shape} size={size} unstyled={unstyled} />
 			Starting
 		</span>
 	),
+};
+
+/** Every class prop: the root, the icon and the visible label. */
+export const CustomClasses: Story = {
+	args: {
+		label: 'Saving changes',
+		className: 'rounded-md bg-blue-100 px-3 py-2 dark:bg-blue-900',
+		iconClassName: 'text-blue-700 dark:text-blue-300',
+		labelClassName: 'font-semibold',
+	},
 };
