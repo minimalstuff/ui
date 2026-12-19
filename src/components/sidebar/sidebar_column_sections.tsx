@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { type ReactNode } from 'react';
+import { type ReactNode, type RefObject } from 'react';
 
 import { useKeyboardScrollRegion } from '#components/modal/use_keyboard_scroll_region';
 import { slotAttribute } from '#components/shared/ui_slot';
@@ -10,6 +10,8 @@ import {
 	HEADER_CLASSES,
 	HEADER_PADDING_CLASSES,
 } from '#components/sidebar/sidebar_styles';
+import { useSidebarContext } from '#components/sidebar/use_sidebar_context';
+import { useSidebarRemovalFocus } from '#components/sidebar/use_sidebar_removal_focus';
 
 type SidebarColumnSectionsProps = Pick<
 	ResolvedSidebarProps,
@@ -22,6 +24,9 @@ type SidebarColumnSectionsProps = Pick<
 	| 'unstyled'
 > & {
 	children: ReactNode;
+	columnRef: RefObject<HTMLElement | null>;
+	hasFocusRef: RefObject<boolean>;
+	isCollapsed: boolean;
 	/** Keeps the scrollbar clear of a resize handle on the right edge. */
 	hasEndHandle: boolean;
 };
@@ -37,10 +42,19 @@ export function SidebarColumnSections({
 	footerClassName,
 	unstyled,
 	hasEndHandle,
+	columnRef,
+	hasFocusRef,
+	isCollapsed,
 }: Readonly<SidebarColumnSectionsProps>) {
+	const { sidebarId } = useSidebarContext();
 	const { ref, scrollableProps, focusClassName } = useKeyboardScrollRegion({
 		label,
+		isInert: isCollapsed,
 	});
+	useSidebarRemovalFocus(
+		() => (hasFocusRef.current ? columnRef.current : null),
+		sidebarId
+	);
 
 	return (
 		<>

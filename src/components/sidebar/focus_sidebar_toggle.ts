@@ -6,7 +6,7 @@ export function focusSidebarToggle(
 	column: HTMLElement
 ): void {
 	const toggles = document.querySelectorAll<HTMLElement>(
-		`[data-ms-slot="sidebar-toggle"][aria-controls="${sidebarId}"]`
+		`[data-ms-sidebar-toggle="${sidebarId}"]`
 	);
 	for (const toggle of toggles) {
 		if (column.contains(toggle)) continue;

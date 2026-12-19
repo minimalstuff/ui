@@ -1,5 +1,6 @@
-import { type ReactNode, useId, useState } from 'react';
+import { type ReactNode, useCallback, useId, useMemo, useState } from 'react';
 
+import { useStableCallback } from '#components/shared/use_stable_callback';
 import { SidebarContext } from '#components/sidebar/sidebar_context';
 import { type SidebarOverlayBelow } from '#components/sidebar/sidebar_overlay_below';
 import { useIsOverlay } from '#components/sidebar/use_is_overlay';
@@ -34,19 +35,23 @@ export function SidebarProvider({
 
 	if (!isOverlay && isOverlayOpen) setIsOverlayOpen(false);
 
-	return (
-		<SidebarContext
-			value={{
-				isOpen,
-				onOpenChange,
-				isOverlay,
-				isOverlayOpen,
-				setIsOverlayOpen,
-				sidebarId,
-				overlayBelow,
-			}}
-		>
-			{children}
-		</SidebarContext>
+	const toggle = useStableCallback(() => {
+		if (isOverlay) setIsOverlayOpen((wasOpen) => !wasOpen);
+		else onOpenChange(!isOpen);
+	});
+	const close = useCallback(() => setIsOverlayOpen(false), []);
+	const contextValue = useMemo(
+		() => ({
+			isOpen,
+			isOverlay,
+			isOverlayOpen,
+			toggle,
+			close,
+			sidebarId,
+			overlayBelow,
+		}),
+		[isOpen, isOverlay, isOverlayOpen, toggle, close, sidebarId, overlayBelow]
 	);
+
+	return <SidebarContext value={contextValue}>{children}</SidebarContext>;
 }

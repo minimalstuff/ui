@@ -7,6 +7,7 @@ import { useExitMount } from '#components/shared/use_exit_mount';
 import { isLinkClick } from '#components/sidebar/is_link_click';
 import type { ResolvedSidebarProps } from '#components/sidebar/sidebar_props';
 import { useSidebarContext } from '#components/sidebar/use_sidebar_context';
+import { useSidebarRemovalFocus } from '#components/sidebar/use_sidebar_removal_focus';
 
 /** @internal `Sidebar` below the breakpoint: a drawer, closed by its own controls and by the links inside. */
 export function SidebarOverlay({
@@ -25,12 +26,15 @@ export function SidebarOverlay({
 	backdropClassName,
 	closeButtonClassName,
 }: Readonly<ResolvedSidebarProps>) {
-	const { isOverlayOpen, setIsOverlayOpen, sidebarId } = useSidebarContext();
+	const { isOverlayOpen, close, sidebarId } = useSidebarContext();
 	const { isMounted, completeExit } = useExitMount(isOverlayOpen);
+	useSidebarRemovalFocus(() => {
+		const dialog = document.getElementById(sidebarId);
+		return dialog?.contains(document.activeElement) ? dialog : null;
+	}, sidebarId);
 
 	if (!isMounted) return null;
 
-	const close = () => setIsOverlayOpen(false);
 	const closeOnLinkClick = (event: MouseEvent<HTMLElement>) => {
 		if (isLinkClick(event)) close();
 	};

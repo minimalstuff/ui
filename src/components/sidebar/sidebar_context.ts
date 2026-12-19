@@ -5,11 +5,13 @@ import { type SidebarOverlayBelow } from '#components/sidebar/sidebar_overlay_be
 export type SidebarContextValue = {
 	/** Whether the column is expanded, as the app holds it. */
 	isOpen: boolean;
-	onOpenChange: (isOpen: boolean) => void;
 	/** `true` below the breakpoint, where the sidebar opens over the page. */
 	isOverlay: boolean;
 	isOverlayOpen: boolean;
-	setIsOverlayOpen: (isOverlayOpen: boolean) => void;
+	/** Stable, so an app can list it in the dependencies of an effect. */
+	toggle: () => void;
+	/** Stable too. Only closes the sidebar over the page. */
+	close: () => void;
 	/** Id of the column, or of the dialog over the page. */
 	sidebarId: string;
 	/** The `UIProvider` default or the prop of the provider. */

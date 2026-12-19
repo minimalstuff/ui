@@ -65,6 +65,8 @@ export function SidebarToggle(
 			aria-haspopup={isOverlay ? 'dialog' : undefined}
 			onClick={handleClick}
 			slotName="sidebar-toggle"
+			// `aria-controls` is absent while the drawer is closed.
+			data-ms-sidebar-toggle={sidebarId}
 		/>
 	);
 }

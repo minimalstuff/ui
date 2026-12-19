@@ -101,6 +101,34 @@ function SidebarPage({
 }
 SidebarPage.displayName = 'Sidebar';
 
+/** The column and its toggle alone, small enough for the overview. */
+function SidebarPreview({ side, radius, unstyled, as }: Readonly<PageProps>) {
+	const [isOpen, setIsOpen] = useState(true);
+
+	return (
+		<SidebarProvider
+			isOpen={isOpen}
+			onOpenChange={setIsOpen}
+			overlayBelow="never"
+		>
+			<div className="flex h-72 items-start gap-2">
+				<Sidebar
+					side={side}
+					radius={radius}
+					unstyled={unstyled}
+					as={as}
+					label="Workspace"
+					header={<strong>Workspace</strong>}
+					className="h-full"
+				>
+					<PageLinks />
+				</Sidebar>
+				<SidebarToggle />
+			</div>
+		</SidebarProvider>
+	);
+}
+
 const meta = {
 	title: 'Components/Sidebar',
 	component: SidebarPage,
@@ -122,7 +150,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-	args: { overlayBelow: 'never' },
+	render: (args) => <SidebarPreview {...args} />,
 };
 
 /** A whole page: an `AppBar` holds the toggle, the column holds free content. */
@@ -313,6 +341,19 @@ export const ClosesWhenTheScreenWidens: Story = {
 				getPortalScope(canvasElement).queryByRole('dialog')
 			);
 			await expectWidth(getColumn(canvasElement), DEFAULT_WIDTH_PX);
+			await expectFocusOn(getToggle(canvasElement));
+		}),
+};
+
+export const KeepsFocusWhenTheScreenNarrows: Story = {
+	tags: ['!dev', '!autodocs'],
+	play: ({ canvasElement }) =>
+		withViewport(DESKTOP_VIEWPORT, async () => {
+			within(canvasElement).getByRole('link', { name: 'Tunnels' }).focus();
+
+			await setViewport(NARROW_VIEWPORT.width, NARROW_VIEWPORT.height);
+
+			await expectFocusOn(getToggle(canvasElement));
 		}),
 };
 

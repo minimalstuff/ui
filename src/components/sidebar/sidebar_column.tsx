@@ -21,6 +21,7 @@ import {
 	CONTENT_INSET_CLASSES,
 	TRANSITION_CLASSES,
 } from '#components/sidebar/sidebar_styles';
+import { useColumnFocusMemory } from '#components/sidebar/use_column_focus_memory';
 import { useSidebarCollapseFocus } from '#components/sidebar/use_sidebar_collapse_focus';
 import { useSidebarContext } from '#components/sidebar/use_sidebar_context';
 import { useSidebarMotion } from '#components/sidebar/use_sidebar_motion';
@@ -49,10 +50,11 @@ export function SidebarColumn({
 	const isCollapsed = !isOverlay && !isOpen;
 	const isMoving = useSidebarMotion(isCollapsed, columnRef);
 	useSidebarCollapseFocus(isCollapsed, columnRef, sidebarId);
+	const { hasFocusRef, onFocus, onBlur } = useColumnFocusMemory();
 	const { widthStyle, isDragging, isNarrowViewport, handle } = usePanelResize({
 		side,
 		width,
-		onWidthChange: isCollapsed || isOverlay ? undefined : onWidthChange,
+		onWidthChange,
 		minWidth,
 		maxWidth,
 		panelRef: columnRef,
@@ -68,6 +70,8 @@ export function SidebarColumn({
 			aria-label={label}
 			data-state={isCollapsed ? 'closed' : 'open'}
 			inert={isCollapsed}
+			onFocus={onFocus}
+			onBlur={onBlur}
 			className={clsx(
 				COLUMN_LAYOUT_CLASSES,
 				COLUMN_DISPLAY_CLASSES[overlayBelow],
@@ -95,6 +99,9 @@ export function SidebarColumn({
 				{!isOverlay && (
 					<SidebarColumnSections
 						{...sectionProps}
+						columnRef={columnRef}
+						hasFocusRef={hasFocusRef}
+						isCollapsed={isCollapsed}
 						label={label}
 						unstyled={unstyled}
 						hasEndHandle={handle !== null && side === 'left'}

@@ -8,6 +8,8 @@ type KeyboardScrollRegionOptions = {
 	/** Names the scroll region; wins over `label`. */
 	labelledBy?: string;
 	label?: string;
+	/** An ancestor made the container inert: it is evaluated again once that ends. */
+	isInert?: boolean;
 };
 
 type KeyboardScrollRegionProps = {
@@ -86,20 +88,21 @@ function observeContainer(
 export function useKeyboardScrollRegion({
 	labelledBy,
 	label,
+	isInert = false,
 }: Readonly<KeyboardScrollRegionOptions>): KeyboardScrollRegion {
 	const [container, setContainer] = useState<HTMLElement | null>(null);
 	const [scrollableContainer, setScrollableContainer] =
 		useState<HTMLElement | null>(null);
 
 	useEffect(() => {
-		if (!container) return;
+		if (!container || isInert) return;
 		const evaluate = () =>
 			setScrollableContainer(
 				isScrollableWithoutTabbable(container) ? container : null
 			);
 		evaluate();
 		return observeContainer(container, evaluate);
-	}, [container]);
+	}, [container, isInert]);
 
 	const isKeyboardScrollable =
 		container !== null && scrollableContainer === container;

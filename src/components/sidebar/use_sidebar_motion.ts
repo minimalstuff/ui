@@ -1,6 +1,6 @@
-import { type RefObject, useState } from 'react';
+import { type RefObject, useEffect, useEffectEvent, useState } from 'react';
 
-import { useWatchExit } from '#components/shared/use_watch_exit';
+import { watchExit } from '#components/shared/watch_exit';
 
 /** `true` while the column widens or narrows, so only those moves are animated, not a resize. */
 export function useSidebarMotion(
@@ -13,11 +13,15 @@ export function useSidebarMotion(
 		setMotion({ isCollapsed, isMoving: true });
 	}
 
-	useWatchExit({
-		isExiting: motion.isMoving,
-		getElements: () => [columnRef.current],
-		onExited: () => setMotion({ isCollapsed, isMoving: false }),
-	});
+	const settle = useEffectEvent(() =>
+		setMotion({ isCollapsed, isMoving: false })
+	);
+
+	// Keyed on `motion`, not on `isMoving`: a move reversed midway restarts the wait.
+	useEffect(() => {
+		if (!motion.isMoving) return;
+		return watchExit([columnRef.current], settle);
+	}, [motion, columnRef]);
 
 	return motion.isMoving;
 }
