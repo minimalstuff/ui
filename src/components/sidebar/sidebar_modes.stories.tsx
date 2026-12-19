@@ -503,3 +503,36 @@ export const StaysExpandedOverThePage: Story = {
 			);
 		}),
 };
+
+export const AlignsTheFooterOverThePage: Story = {
+	tags: ['!dev', '!autodocs'],
+	play: ({ canvasElement }) =>
+		atViewport(NARROW_VIEWPORT, async () => {
+			const toggle = getToggle(canvasElement);
+			await waitFor(() =>
+				expect(toggle).toHaveAttribute('aria-haspopup', 'dialog')
+			);
+
+			await userEvent.click(toggle);
+
+			const dialog = await getPortalScope(canvasElement).findByRole('dialog', {
+				name: 'Main',
+			});
+			await waitForDialogOpen(dialog);
+			const entry = within(dialog).getByRole('button', { name: 'Search' });
+			const footerEntry = within(dialog).getByRole('button', {
+				name: 'Account',
+			});
+			await expect(footerEntry.getBoundingClientRect().left).toBeCloseTo(
+				entry.getBoundingClientRect().left
+			);
+			await expect(footerEntry.getBoundingClientRect().width).toBeCloseTo(
+				entry.getBoundingClientRect().width
+			);
+
+			await userEvent.keyboard('{Escape}');
+			await waitForRemoval(() =>
+				getPortalScope(canvasElement).queryByRole('dialog')
+			);
+		}),
+};

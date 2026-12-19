@@ -41,7 +41,7 @@ export function SidebarOverlay({
 	const pinnedFooter = footer ? (
 		<div
 			onClick={closeOnLinkClick}
-			className={footerClassName}
+			className={clsx('ms-min-w-0 ms-flex-1', footerClassName)}
 			{...slotAttribute('sidebar-footer')}
 		>
 			{footer}
