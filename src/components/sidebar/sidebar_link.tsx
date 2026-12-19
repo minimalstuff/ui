@@ -13,8 +13,9 @@ export type SidebarLinkProps = Omit<ComponentPropsWithRef<'a'>, 'children'> & {
 	/** The label. It names the link in every state of the sidebar. */
 	children: ReactNode;
 	/**
-	 * A counter at the end of the row, for example a `<Badge shape="count">`,
-	 * drawn on the icon once the sidebar is collapsed. Part of the link's
+	 * A counter at the end of the row, for example a
+	 * `<Badge shape="count" variant="solid">`, drawn on the icon once the sidebar
+	 * is collapsed: an opaque one stays readable there. Part of the link's
 	 * accessible name, so give the link a contextual `aria-label` that starts with
 	 * the visible label, such as "Inbox, 12 unread". No control here: see `actions`.
 	 */

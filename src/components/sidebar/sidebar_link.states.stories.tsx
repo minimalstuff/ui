@@ -32,7 +32,7 @@ function LinkState({ state }: Readonly<{ state: SidebarLinkStateProps }>) {
 				aria-current={isActive ? 'page' : undefined}
 				end={
 					count === undefined ? undefined : (
-						<Badge shape="count" size="xs">
+						<Badge shape="count" size="xs" variant="solid">
 							{count}
 						</Badge>
 					)

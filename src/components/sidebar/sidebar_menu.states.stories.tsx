@@ -44,7 +44,7 @@ function MenuState({ state }: Readonly<{ state: SidebarMenuStateProps }>) {
 					: { icon: 'ms-icon-info' })}
 				end={
 					count === undefined ? undefined : (
-						<Badge shape="count" size="xs">
+						<Badge shape="count" size="xs" variant="solid">
 							{count}
 						</Badge>
 					)

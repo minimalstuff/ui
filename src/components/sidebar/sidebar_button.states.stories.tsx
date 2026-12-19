@@ -31,7 +31,7 @@ function ButtonState({ state }: Readonly<{ state: SidebarButtonStateProps }>) {
 				aria-pressed={isActive}
 				end={
 					count === undefined ? undefined : (
-						<Badge shape="count" size="xs">
+						<Badge shape="count" size="xs" variant="solid">
 							{count}
 						</Badge>
 					)
