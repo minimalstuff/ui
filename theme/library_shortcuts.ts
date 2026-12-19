@@ -44,7 +44,7 @@ function buildSidePanelShortcuts(breakpoint: string): Record<string, string> {
 export const LIBRARY_SHORTCUTS: Readonly<Record<string, string>> = {
 	'ms-scheme': 'ms-[color-scheme:var(--ms-color-scheme)]',
 	'ms-resize-pill':
-		'ms-block ms-w-2 ms-h-9 ms-rounded-pill ms-border ms-border-border-strong ms-bg-surface-overlay ms-opacity-0 ms-transition-opacity ms-duration-fast group-[:hover]:ms-opacity-100 group-[:focus-visible]:ms-opacity-100 group-[[data-dragging]]:ms-opacity-100 [@media(hover:none)]:ms-opacity-100 motion-reduce:ms-transition-none',
+		'ms-block ms-w-2 ms-h-9 ms-rounded-pill ms-border ms-border-border-strong ms-bg-surface-overlay ms-opacity-100 [@media(hover:hover)]:ms-opacity-0 ms-transition-opacity ms-duration-fast group-[:hover]:ms-opacity-100 group-[:focus-visible]:ms-opacity-100 group-[[data-dragging]]:ms-opacity-100 motion-reduce:ms-transition-none',
 	'ms-drawer-width-sm': 'ms-w-full sm:ms-w-[22.5rem]',
 	'ms-drawer-width-md': 'ms-w-full sm:ms-w-[26.25rem]',
 	'ms-drawer-width-lg': 'ms-w-full sm:ms-w-[32.5rem]',
