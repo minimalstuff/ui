@@ -227,3 +227,13 @@ test('should paint an icon with the system text colour in forced colors, where i
 	expect(css).toContain('forced-color-adjust:none');
 	expect(css).toContain('background-color:CanvasText');
 });
+
+test('should watch the theme modules so a running dev server rebuilds the stylesheet', () => {
+	expect(libraryConfig.configDeps).toEqual(
+		expect.arrayContaining([
+			'theme/library_shortcuts.ts',
+			'theme/icon_definitions.ts',
+			'theme/derive/derivation_recipes.ts',
+		])
+	);
+});

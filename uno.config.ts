@@ -1,4 +1,5 @@
 import type { Theme } from '@unocss/preset-wind4';
+import { globSync } from 'node:fs';
 import { defineConfig, presetWind4, type Variant } from 'unocss';
 
 import { BORDER_FOCUS_RULES } from '#theme/border_focus_rules.ts';
@@ -46,7 +47,13 @@ const interactiveVariant: Variant = (matcher) => {
 	};
 };
 
+/** A running dev server reloads the config when one of the files it is built from changes. */
+const CONFIG_DEPENDENCIES = globSync('theme/**/*.ts', {
+	exclude: ['**/*.test.ts'],
+});
+
 export default defineConfig<Theme>({
+	configDeps: CONFIG_DEPENDENCIES,
 	mergeSelectors: false,
 	shortcuts: LIBRARY_SHORTCUTS,
 	rules: [
