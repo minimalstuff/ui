@@ -103,3 +103,23 @@ export const ClosingColumnAtWideWidth: Story = {
 	},
 	render: () => <PanelState state={{ label: 'closing', isOpen: false }} />,
 };
+
+export const ResizableColumnsAtWideWidth: Story = {
+	tags: ['!dev', '!autodocs'],
+	parameters: { styleCheck: { conditions: [{ viewportWidth: 1300 }] } },
+	render: () => (
+		<div className="flex gap-6">
+			{(['lg', 'xl'] as const).map((overlayBelow) => (
+				<PanelState
+					key={overlayBelow}
+					state={{
+						label: `left resizable below ${overlayBelow}`,
+						side: 'left',
+						overlayBelow,
+						isResizable: true,
+					}}
+				/>
+			))}
+		</div>
+	),
+};

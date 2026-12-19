@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, waitFor, within } from 'storybook/test';
 
+import { Badge } from '#components/badge/badge';
+import { Button } from '#components/button/button';
 import { Spinner } from '#components/spinner/spinner';
 import { DISABLE_MOTION_STYLE_ID } from '#storybook/style_snapshot/disable_motion_style_id.ts';
 
@@ -129,6 +131,29 @@ export const RingPulsesUnderReducedMotion: Story = {
 	tags: ['!dev', '!autodocs'],
 	globals: { motion: 'reduced' },
 	play: () => expectRunningAnimation('ms-pulse'),
+};
+
+/** Inside a button, a link or a badge the ring takes the text colour, so it stays visible on a filled one. */
+export const RingOnFilledSurfaces: Story = {
+	args: { shape: 'ring', size: 'xs' },
+	render: ({ shape, size, unstyled }) => {
+		const spinner = (
+			<Spinner decorative shape={shape} size={size} unstyled={unstyled} />
+		);
+		return (
+			<div className="flex items-center gap-4">
+				<Button>
+					{spinner}
+					Saving
+				</Button>
+				<a className="flex items-center gap-2" href="#status">
+					{spinner}
+					Status
+				</a>
+				<Badge variant="solid">{spinner}</Badge>
+			</div>
+		);
+	},
 };
 
 /** Next to a text that already says what is going on: hidden from screen readers. */
