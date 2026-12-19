@@ -1,5 +1,6 @@
 import { createContext } from 'react';
 
+import { type SidebarCollapsedMode } from '#components/sidebar/sidebar_collapsed_mode';
 import { type SidebarOverlayBelow } from '#components/sidebar/sidebar_overlay_below';
 
 export type SidebarContextValue = {
@@ -16,6 +17,10 @@ export type SidebarContextValue = {
 	sidebarId: string;
 	/** The `UIProvider` default or the prop of the provider. */
 	overlayBelow: SidebarOverlayBelow;
+	/** The `collapsed` mode of the `Sidebar`, for what sits outside of it. */
+	collapsedMode: SidebarCollapsedMode;
+	/** Stable. The `Sidebar` calls it with its mode. */
+	reportCollapsedMode: (collapsedMode: SidebarCollapsedMode) => void;
 };
 
 export const SidebarContext = createContext<SidebarContextValue | null>(null);

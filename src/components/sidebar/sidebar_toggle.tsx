@@ -4,12 +4,8 @@ import { IconButtonBase } from '#components/icon_button/icon_button_base';
 import { type SidebarToggleDefaults } from '#components/sidebar/sidebar_toggle_defaults';
 import { useSidebar } from '#components/sidebar/use_sidebar';
 import { useSidebarContext } from '#components/sidebar/use_sidebar_context';
-import {
-	DEFAULT_HIDE_NAVIGATION_LABEL,
-	DEFAULT_SHOW_NAVIGATION_LABEL,
-} from '#components/ui_provider/ui_labels';
+import { useSidebarToggleLabel } from '#components/sidebar/use_sidebar_toggle_label';
 import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
-import { useLabels } from '#components/ui_provider/use_labels';
 
 export type { SidebarToggleDefaults } from '#components/sidebar/sidebar_toggle_defaults';
 
@@ -40,12 +36,8 @@ export function SidebarToggle(
 	);
 	const { isOpen, isOverlayOpen, sidebarId } = useSidebarContext();
 	const { isOverlay, toggle } = useSidebar();
-	const labels = useLabels();
-
 	const isExpanded = isOverlay ? isOverlayOpen : isOpen;
-	const label = isExpanded
-		? (labels.hideNavigation ?? DEFAULT_HIDE_NAVIGATION_LABEL)
-		: (labels.showNavigation ?? DEFAULT_SHOW_NAVIGATION_LABEL);
+	const label = useSidebarToggleLabel(isExpanded);
 	const styleProps = unstyled ? { unstyled } : { radius, variant, color };
 	const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
 		onClick?.(event);

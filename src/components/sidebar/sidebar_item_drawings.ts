@@ -56,6 +56,12 @@ const ICONS_DRAWING: NavItemDrawing = {
 	labelClasses: 'ms-sr-only',
 };
 
+/** An icon alone says which one is current by colour only, which forced colours drop: a border remains. */
+const FORCED_COLORS_ACTIVE_CLASSES = clsx(
+	'aria-[current=page]:ms-border-thick aria-[pressed=true]:ms-border-thick aria-[expanded=true]:ms-border-thick',
+	'aria-[current=page]:ms-border-transparent aria-[pressed=true]:ms-border-transparent aria-[expanded=true]:ms-border-transparent'
+);
+
 /** The item of a `NavRail`, which a pressed button highlights too. */
 const RAIL_DRAWING: NavItemDrawing = {
 	...STACKED_NAV_ITEM_DRAWING,
@@ -75,7 +81,14 @@ export const SIDEBAR_ITEM_DRAWINGS: Readonly<
 	Record<SidebarItemDrawingName, SidebarItemDrawing>
 > = {
 	line: { drawing: LINE_DRAWING, ...HIGHLIGHTED_ITEM },
-	icons: { drawing: ICONS_DRAWING, ...HIGHLIGHTED_ITEM },
+	icons: {
+		drawing: ICONS_DRAWING,
+		activeItemClasses: clsx(
+			HIGHLIGHTED_ITEM.activeItemClasses,
+			FORCED_COLORS_ACTIVE_CLASSES
+		),
+		activePillClasses: '',
+	},
 	rail: {
 		drawing: RAIL_DRAWING,
 		activeItemClasses:

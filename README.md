@@ -34,7 +34,7 @@ Fill it with `SidebarLink`, `SidebarButton`, `SidebarMenu` (an account menu, say
 </Sidebar>
 ```
 
-`collapsed` says what closing the column leaves: nothing (`'hidden'`, the default), a strip of icons with their labels in tooltips (`'icons'`), or the items of a `NavRail` (`'rail'`). A hidden column stays mounted and inert, and focus that was inside moves to the toggle. A narrowed one keeps your entries and their focus; your own content can adapt with `useSidebar()`. Pass `onWidthChange` to let users resize it, and store the width. `useSidebar()` gives `toggle`, `close` (the drawer only), `isOverlay`, `isCollapsed` and `collapsedMode`. Keyboard shortcuts are up to your app.
+`collapsed` says what closing the column leaves: nothing (`'hidden'`, the default), a strip of icons with their labels in tooltips (`'icons'`), or the items of a `NavRail` (`'rail'`). A hidden column stays mounted and inert, and focus that was inside moves to the toggle. A narrowed one keeps your entries and their focus; your own content is clipped there but stays focusable, so hide or adapt what you can focus in it with `useSidebar().isCollapsed`. Pass `onWidthChange` to let users resize it, and store the width. `useSidebar()` gives `toggle`, `close` (the drawer only), `isOverlay`, `isCollapsed` and `collapsedMode`. Keyboard shortcuts are up to your app.
 
 ## Why
 

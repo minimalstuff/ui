@@ -42,7 +42,7 @@ function stayOnPage(event: MouseEvent): void {
 }
 
 const InboxCount = () => (
-	<Badge shape="count" size="xs">
+	<Badge shape="count" size="xs" variant="solid">
 		12
 	</Badge>
 );
@@ -227,9 +227,15 @@ async function expandAndCollapse(
 	const column = getColumn(canvasElement);
 	await expectWidth(column, collapsedWidth);
 	await expect(within(column).queryByRole('separator')).toBeNull();
+	await expect(getToggle(canvasElement)).toHaveAccessibleName(
+		'Expand navigation'
+	);
 
 	await expectAnimatedWidth(canvasElement, EXPANDED_WIDTH_PX);
 	await expect(within(column).getByRole('separator')).toBeVisible();
+	await expect(getToggle(canvasElement)).toHaveAccessibleName(
+		'Collapse navigation'
+	);
 
 	await expectAnimatedWidth(canvasElement, collapsedWidth);
 	await expect(column).not.toHaveAttribute('inert');
@@ -308,6 +314,9 @@ export const ShowsTheLabelInATooltip: Story = {
 			);
 			await expect(inbox).not.toHaveAttribute('aria-describedby');
 			await userEvent.unhover(inbox);
+			await userEvent.hover(tooltip);
+			await expect(tooltip).toBeVisible();
+			await userEvent.unhover(tooltip);
 			await expectNoTooltip(canvasElement);
 
 			getToggle(canvasElement).focus();
@@ -337,6 +346,15 @@ export const ShowsTheTooltipBeforeARightColumn: Story = {
 		}),
 };
 
+export const NarrowsARightColumnToARail: Story = {
+	args: { collapsed: 'rail', side: 'right' },
+	tags: ['!dev', '!autodocs'],
+	play: ({ canvasElement }) =>
+		atViewport(DESKTOP_VIEWPORT, () =>
+			expectWidth(getColumn(canvasElement), RAIL_WIDTH_PX)
+		),
+};
+
 export const ShowsNoTooltipWhenTurnedOff: Story = {
 	args: { collapsedTooltips: false },
 	tags: ['!dev', '!autodocs'],
@@ -359,6 +377,12 @@ export const DrawsIconsAlone: Story = {
 			await expect(label.getBoundingClientRect().width).toBeLessThanOrEqual(1);
 			const badge = getPart(inbox, 'sidebar-item-badge');
 			const icon = getPart(inbox, 'sidebar-link-icon');
+			await expect(getComputedStyle(inbox).borderTopWidth).toBe('2px');
+			await expect(inbox.offsetHeight).toBe(
+				within(getColumn(canvasElement)).getByRole('button', {
+					name: 'Search',
+				}).offsetHeight
+			);
 			await expect(badge.getBoundingClientRect().left).toBeLessThan(
 				icon.getBoundingClientRect().right + 8
 			);

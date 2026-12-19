@@ -10,8 +10,7 @@ export type SidebarAppearance = Readonly<{
 	hasCollapsedTooltips: boolean;
 }>;
 
-export const SidebarAppearanceContext = createContext<SidebarAppearance>({
-	collapsedMode: 'hidden',
-	side: 'left',
-	hasCollapsedTooltips: true,
-});
+/** `null` outside a `Sidebar`. */
+export const SidebarAppearanceContext = createContext<SidebarAppearance | null>(
+	null
+);

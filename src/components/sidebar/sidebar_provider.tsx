@@ -1,6 +1,7 @@
 import { type ReactNode, useCallback, useId, useMemo, useState } from 'react';
 
 import { useStableCallback } from '#components/shared/use_stable_callback';
+import { type SidebarCollapsedMode } from '#components/sidebar/sidebar_collapsed_mode';
 import { SidebarContext } from '#components/sidebar/sidebar_context';
 import { type SidebarOverlayBelow } from '#components/sidebar/sidebar_overlay_below';
 import { useIsOverlay } from '#components/sidebar/use_is_overlay';
@@ -32,6 +33,8 @@ export function SidebarProvider({
 	const isOverlay = useIsOverlay(overlayBelow);
 	const [isOverlayOpen, setIsOverlayOpen] = useState(false);
 	const sidebarId = useId();
+	const [collapsedMode, reportCollapsedMode] =
+		useState<SidebarCollapsedMode>('hidden');
 
 	if (!isOverlay && isOverlayOpen) setIsOverlayOpen(false);
 
@@ -49,8 +52,19 @@ export function SidebarProvider({
 			close,
 			sidebarId,
 			overlayBelow,
+			collapsedMode,
+			reportCollapsedMode,
 		}),
-		[isOpen, isOverlay, isOverlayOpen, toggle, close, sidebarId, overlayBelow]
+		[
+			isOpen,
+			isOverlay,
+			isOverlayOpen,
+			toggle,
+			close,
+			sidebarId,
+			overlayBelow,
+			collapsedMode,
+		]
 	);
 
 	return <SidebarContext value={contextValue}>{children}</SidebarContext>;

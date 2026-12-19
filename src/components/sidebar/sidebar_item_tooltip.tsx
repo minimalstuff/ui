@@ -1,6 +1,6 @@
-import { type ReactElement, type ReactNode, useContext } from 'react';
+import { type ReactElement, type ReactNode } from 'react';
 
-import { SidebarAppearanceContext } from '#components/sidebar/sidebar_appearance_context';
+import { useSidebarAppearance } from '#components/sidebar/use_sidebar_appearance';
 import { useSidebarNarrowedMode } from '#components/sidebar/use_sidebar_narrowed_mode';
 import { TooltipBase } from '#components/tooltip/tooltip_base';
 
@@ -23,7 +23,7 @@ export function SidebarItemTooltip({
 	unstyled,
 	children,
 }: Readonly<SidebarItemTooltipProps>) {
-	const { side, hasCollapsedTooltips } = useContext(SidebarAppearanceContext);
+	const { side, hasCollapsedTooltips } = useSidebarAppearance();
 	const isShownAsIcon = useSidebarNarrowedMode() === 'icons';
 
 	return (
@@ -32,6 +32,8 @@ export function SidebarItemTooltip({
 			position={side === 'left' ? 'right' : 'left'}
 			disabled={isDisabled || !isShownAsIcon || !hasCollapsedTooltips}
 			describeChild={false}
+			// The only visible label of the entry: the pointer can reach it (WCAG 1.4.13).
+			hoverable
 			unstyled={unstyled}
 			className="ms-min-w-0 ms-flex-1"
 			// The sticky column stacks under the page: a tooltip left inside it would too.

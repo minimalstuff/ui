@@ -19,6 +19,10 @@ export interface UILabels {
 	showNavigation?: string;
 	/** Accessible name of `SidebarToggle` while the sidebar is shown. Optional: the English "Hide navigation" is used when omitted. */
 	hideNavigation?: string;
+	/** Accessible name of `SidebarToggle` while the sidebar is collapsed to icons or to a rail. Optional: the English "Expand navigation" is used when omitted. */
+	expandNavigation?: string;
+	/** Accessible name of `SidebarToggle` while such a sidebar is expanded. Optional: the English "Collapse navigation" is used when omitted. */
+	collapseNavigation?: string;
 	/** Accessible name of the resize handle of `SidePanel`, `Drawer` and `Sidebar`. Optional: the English "Resize panel" is used when omitted. */
 	resizePanel?: string;
 	/** Tooltip of that handle. Optional: the English "Drag or click to resize" is used when omitted. */
@@ -67,6 +71,8 @@ export const DEFAULT_EXIT_FULL_SCREEN_LABEL = 'Exit full screen';
 export const DEFAULT_COLLAPSE_PANEL_LABEL = 'Collapse panel';
 export const DEFAULT_SHOW_NAVIGATION_LABEL = 'Show navigation';
 export const DEFAULT_HIDE_NAVIGATION_LABEL = 'Hide navigation';
+export const DEFAULT_EXPAND_NAVIGATION_LABEL = 'Expand navigation';
+export const DEFAULT_COLLAPSE_NAVIGATION_LABEL = 'Collapse navigation';
 export const DEFAULT_RESIZE_PANEL_LABEL = 'Resize panel';
 export const DEFAULT_RESIZE_PANEL_HINT_LABEL = 'Drag or click to resize';
 export const DEFAULT_COPY_LABEL = 'Copy';
@@ -82,6 +88,8 @@ export const DEFAULT_LABELS: UILabels = {
 	collapsePanel: DEFAULT_COLLAPSE_PANEL_LABEL,
 	showNavigation: DEFAULT_SHOW_NAVIGATION_LABEL,
 	hideNavigation: DEFAULT_HIDE_NAVIGATION_LABEL,
+	expandNavigation: DEFAULT_EXPAND_NAVIGATION_LABEL,
+	collapseNavigation: DEFAULT_COLLAPSE_NAVIGATION_LABEL,
 	resizePanel: DEFAULT_RESIZE_PANEL_LABEL,
 	resizePanelHint: DEFAULT_RESIZE_PANEL_HINT_LABEL,
 	noResults: 'No results found',

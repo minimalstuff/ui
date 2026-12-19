@@ -17,6 +17,8 @@ export const FRENCH_UI_LABELS: UILabels = {
 	collapsePanel: 'Replier le panneau',
 	showNavigation: 'Afficher la navigation',
 	hideNavigation: 'Masquer la navigation',
+	expandNavigation: 'Déplier la navigation',
+	collapseNavigation: 'Replier la navigation',
 	resizePanel: 'Redimensionner le panneau',
 	resizePanelHint: 'Glisser ou cliquer pour redimensionner',
 	noResults: 'Aucun résultat',

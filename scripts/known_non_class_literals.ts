@@ -209,7 +209,22 @@ const KNOWN_NON_CLASS_LITERALS: readonly KnownNonClassLiteral[] = [
 		reason: VARIANT_VALUE,
 	},
 	{
-		filePath: 'src/components/sidebar/sidebar_appearance_context.ts',
+		filePath: 'src/components/sidebar/sidebar_provider.tsx',
+		value: 'hidden',
+		reason: VARIANT_VALUE,
+	},
+	{
+		filePath: 'src/components/sidebar/use_report_collapsed_mode.ts',
+		value: 'hidden',
+		reason: VARIANT_VALUE,
+	},
+	{
+		filePath: 'src/components/sidebar/use_sidebar_appearance.ts',
+		value: 'hidden',
+		reason: VARIANT_VALUE,
+	},
+	{
+		filePath: 'src/components/sidebar/use_sidebar_toggle_label.ts',
 		value: 'hidden',
 		reason: VARIANT_VALUE,
 	},

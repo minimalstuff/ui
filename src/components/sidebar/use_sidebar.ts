@@ -18,8 +18,11 @@ export type UseSidebarReturn = {
 
 /** The state of the closest `SidebarProvider`. */
 export function useSidebar(): UseSidebarReturn {
-	const { isOpen, isOverlay, toggle, close } = useSidebarContext();
-	const { collapsedMode } = useContext(SidebarAppearanceContext);
+	const context = useSidebarContext();
+	const { isOpen, isOverlay, toggle, close } = context;
+	const appearance = useContext(SidebarAppearanceContext);
+	// Outside the `Sidebar`, only what it reported is known.
+	const collapsedMode = appearance?.collapsedMode ?? context.collapsedMode;
 
 	return {
 		isOverlay,

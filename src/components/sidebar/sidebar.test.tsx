@@ -320,3 +320,19 @@ describe('Sidebar without a provider', () => {
 		vi.restoreAllMocks();
 	});
 });
+
+describe('Sidebar that narrows', () => {
+	test('should tell its mode to what sits outside of it', () => {
+		render(<Page collapsed="icons" aside={<SidebarState />} />);
+
+		const [outsideState] = screen.getAllByRole('status');
+		expect(outsideState).toHaveTextContent('false false icons');
+		expect(getToggle()).toHaveAccessibleName('Collapse navigation');
+	});
+
+	test('should name the toggle after expanding once collapsed', () => {
+		render(<Page collapsed="rail" initiallyOpen={false} />);
+
+		expect(getToggle()).toHaveAccessibleName('Expand navigation');
+	});
+});
