@@ -26,6 +26,13 @@ function blurFocusedElement(): void {
 	}
 }
 
+function readStyles(
+	elements: readonly HTMLElement[],
+	property: string
+): string[] {
+	return elements.map((element) => readStyle(element, property));
+}
+
 async function expectOutlineOnlyOnKeyboardFocus(
 	elements: readonly HTMLElement[]
 ): Promise<void> {
@@ -34,14 +41,14 @@ async function expectOutlineOnlyOnKeyboardFocus(
 		forcedColors: 'active',
 	});
 	try {
-		for (const element of elements) {
-			await expect(readStyle(element, 'outline-style')).toBe('none');
-		}
+		await expect(readStyles(elements, 'outline-style')).toEqual(
+			elements.map(() => 'none')
+		);
 		await commands.forceStoryPseudoState('focus-visible');
-		for (const element of elements) {
-			await expect(readStyle(element, 'outline-style')).toBe('solid');
-			await expect(readStyle(element, 'outline-width')).not.toBe('0px');
-		}
+		await expect(readStyles(elements, 'outline-style')).toEqual(
+			elements.map(() => 'solid')
+		);
+		await expect(readStyles(elements, 'outline-width')).not.toContain('0px');
 	} finally {
 		await commands.clearStoryPseudoStates();
 		await commands.emulateStoryMedia({
