@@ -119,7 +119,7 @@ const SURFACE_TOKEN_DEFINITIONS: readonly SurfaceTokenDefinition[] = [
 		role: 'selected',
 		origin: 'base',
 		light: shade('blue', 600),
-		dark: shade('blue', 600),
+		dark: shade('blue', 500),
 		description:
 			'Checked box, active switch, radio dot, option card border and tab indicator.',
 	},
@@ -127,7 +127,7 @@ const SURFACE_TOKEN_DEFINITIONS: readonly SurfaceTokenDefinition[] = [
 		role: 'on-selected',
 		origin: 'base',
 		light: plain('white'),
-		dark: plain('white'),
+		dark: shade('gray', 950),
 		description: 'Check mark, dash and switch thumb.',
 	},
 	{

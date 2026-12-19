@@ -81,7 +81,7 @@ A theme provides 24 base colours, each in a light and a dark source. A base you 
 | `border` | gray-200 | gray-700 | Surface, card and tab borders. |
 | `focus` | blue-500 | blue-500 | Focus rings and outlines, active option outline. |
 | `selected` | blue-600 | blue-500 | Checked box, active switch, radio dot, option card border and tab indicator. |
-| `on-selected` | white | white | Check mark, dash and switch thumb. |
+| `on-selected` | white | gray-950 | Check mark, dash and switch thumb. |
 | `highlight` | yellow-200 | yellow-800 | Highlight fill. |
 | `on-highlight` | yellow-900 | yellow-100 | Highlight text. |
 | `backdrop` | black at 60% | black at 60% | Veil behind modal, drawer and bottom sheet. |

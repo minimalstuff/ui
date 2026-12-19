@@ -22,6 +22,14 @@ describe('measureContrast', () => {
 		).toBe(true);
 	});
 
+	test('should report no contrast issue for the stock theme in either mode', () => {
+		const failing = measureContrast(EMPTY_THEME).filter(
+			({ isTooLow }) => isTooLow
+		);
+
+		expect(failing).toEqual([]);
+	});
+
 	test('should flag a light ink that barely differs from the surface', () => {
 		const theme = new Map([['--ms-light-color-ink', '#e5e5e5']]);
 
