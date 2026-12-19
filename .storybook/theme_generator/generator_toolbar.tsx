@@ -1,3 +1,5 @@
+import { buildContrastLabel } from '#storybook/theme_generator/build_contrast_label.ts';
+
 type GeneratorToolbarProps = {
 	presetName: string;
 	presetNames: readonly string[];
@@ -32,10 +34,6 @@ export function GeneratorToolbar({
 }: Readonly<GeneratorToolbarProps>) {
 	const handlePreset = (event: React.ChangeEvent<HTMLSelectElement>) =>
 		onPresetChange(event.target.value);
-	const contrastLabel =
-		issueCount === 0
-			? 'Contrast passes'
-			: `${issueCount} contrast issue${issueCount > 1 ? 's' : ''}`;
 
 	return (
 		<header className="theme-gen-top">
@@ -57,16 +55,16 @@ export function GeneratorToolbar({
 			<button
 				type="button"
 				className="theme-gen-button"
-				disabled={!canUndo}
-				onClick={onUndo}
+				aria-disabled={!canUndo}
+				onClick={canUndo ? onUndo : undefined}
 			>
 				Undo
 			</button>
 			<button
 				type="button"
 				className="theme-gen-button"
-				disabled={!canRedo}
-				onClick={onRedo}
+				aria-disabled={!canRedo}
+				onClick={canRedo ? onRedo : undefined}
 			>
 				Redo
 			</button>
@@ -80,7 +78,7 @@ export function GeneratorToolbar({
 				data-count={issueCount}
 				onClick={onOpenContrast}
 			>
-				{contrastLabel}
+				{buildContrastLabel(issueCount)}
 			</button>
 			<button type="button" className="theme-gen-button" onClick={onOpenImport}>
 				Import CSS

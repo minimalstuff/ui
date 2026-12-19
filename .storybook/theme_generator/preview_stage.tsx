@@ -5,6 +5,7 @@ import { DashboardScene } from '#storybook/theme_generator/dashboard_scene';
 import { OverviewScene } from '#storybook/theme_generator/overview_scene';
 import { PreviewFrame } from '#storybook/theme_generator/preview_frame';
 import { SegmentedButtons } from '#storybook/theme_generator/segmented_buttons';
+import { SkippablePreviews } from '#storybook/theme_generator/skippable_previews';
 
 export type PreviewView = 'light' | 'dark' | 'split';
 
@@ -61,18 +62,20 @@ export function PreviewStage({
 					onChange={onViewChange}
 				/>
 			</div>
-			<div className="theme-gen-previews">
-				{modes.map((mode) => (
-					<PreviewFrame
-						key={mode}
-						mode={mode}
-						sheet={sheet}
-						title={`${scene} preview, ${mode} mode`}
-					>
-						<SceneComponent />
-					</PreviewFrame>
-				))}
-			</div>
+			<SkippablePreviews>
+				<div className="theme-gen-previews">
+					{modes.map((mode) => (
+						<PreviewFrame
+							key={mode}
+							mode={mode}
+							sheet={sheet}
+							title={`${scene} preview, ${mode} mode`}
+						>
+							<SceneComponent />
+						</PreviewFrame>
+					))}
+				</div>
+			</SkippablePreviews>
 		</div>
 	);
 }

@@ -47,6 +47,31 @@
 	padding: 0;
 }
 
+.theme-gen-visually-hidden,
+.theme-gen-skip:not(:focus) {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.theme-gen-skip {
+	align-self: flex-start;
+	margin: 0 14px 8px;
+	padding: 6px 11px;
+	border-radius: 7px;
+	background: var(--tg-bg);
+	color: var(--tg-ink);
+	font-weight: 500;
+	outline: 2px solid var(--tg-ink);
+}
+
+.theme-gen-skip-end {
+	margin-top: -6px;
+}
+
 .sbdocs-content:has(.theme-gen) {
 	max-width: none;
 }
@@ -87,18 +112,23 @@
 	cursor: pointer;
 }
 
-.theme-gen-button:hover:not(:disabled) {
+.theme-gen-button:hover:not(:disabled, [aria-disabled='true']) {
 	background: var(--tg-raised);
 	border-color: var(--tg-strong);
 }
 
-.theme-gen-button:disabled {
+.theme-gen-button:is(:disabled, [aria-disabled='true']) {
 	opacity: 0.45;
 	cursor: default;
 }
 
+/* Unavailable buttons keep focus: the opacity dims their ring too. */
+.theme-gen-button[aria-disabled='true']:focus-visible {
+	opacity: 0.7;
+}
+
 .theme-gen-primary,
-.theme-gen-primary:hover:not(:disabled) {
+.theme-gen-primary:hover:not(:disabled, [aria-disabled='true']) {
 	background: var(--tg-ink);
 	border-color: var(--tg-ink);
 	color: var(--tg-bg);

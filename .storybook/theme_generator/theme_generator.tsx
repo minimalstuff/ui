@@ -24,7 +24,9 @@ import {
 	buildThemeStylesheet,
 	listResolvedColorNames,
 	parseThemeDeclarations,
+	type ThemeDeclarations,
 } from '#storybook/theme_generator/theme_declarations.ts';
+import { useThemeAnnouncements } from '#storybook/theme_generator/use_theme_announcements.ts';
 import { useThemeHistory } from '#storybook/theme_generator/use_theme_history.ts';
 import type { ThemeReference } from '#theme/reference/theme_reference_types.ts';
 import type { ColorMode } from '#theme/token_names.ts';
@@ -66,6 +68,7 @@ export function ThemeGenerator({
 		[history.theme]
 	);
 	const issueCount = measures.filter(({ isTooLow }) => isTooLow).length;
+	const { message, announceAction } = useThemeAnnouncements(issueCount);
 	const stylesheet = useMemo(
 		() => buildThemeStylesheet(history.theme),
 		[history.theme]
@@ -78,6 +81,23 @@ export function ThemeGenerator({
 		const exampleKey = EXAMPLE_PRESET_NAMES[name];
 		const source = exampleKey ? exampleThemes[exampleKey] : '';
 		history.replaceTheme(parseThemeDeclarations(source ?? ''), name);
+		announceAction({ type: 'preset', presetName: name });
+	};
+	const handleUndo = () => {
+		history.undo();
+		announceAction({ type: 'undo' });
+	};
+	const handleRedo = () => {
+		history.redo();
+		announceAction({ type: 'redo' });
+	};
+	const handleReset = () => {
+		history.reset();
+		announceAction({ type: 'reset' });
+	};
+	const handleImport = (theme: ThemeDeclarations) => {
+		history.replaceTheme(theme);
+		announceAction({ type: 'import' });
 	};
 	const handleReveal = (measure: ContrastMeasure) => {
 		setDialog(null);
@@ -99,9 +119,9 @@ export function ThemeGenerator({
 				canRedo={history.canRedo}
 				issueCount={issueCount}
 				onPresetChange={handlePreset}
-				onUndo={history.undo}
-				onRedo={history.redo}
-				onReset={history.reset}
+				onUndo={handleUndo}
+				onRedo={handleRedo}
+				onReset={handleReset}
 				onOpenContrast={() => setDialog('contrast')}
 				onOpenImport={() => setDialog('import')}
 				onOpenExport={() => setDialog('export')}
@@ -132,7 +152,7 @@ export function ThemeGenerator({
 			/>
 			<ImportSheet
 				isOpen={dialog === 'import'}
-				onApply={history.replaceTheme}
+				onApply={handleImport}
 				onClose={closeDialog}
 			/>
 			<ContrastSheet
@@ -141,6 +161,12 @@ export function ThemeGenerator({
 				onReveal={handleReveal}
 				onClose={closeDialog}
 			/>
+			<output
+				className="theme-gen-visually-hidden"
+				data-testid="theme-gen-announcement"
+			>
+				{message}
+			</output>
 		</div>
 	);
 }
