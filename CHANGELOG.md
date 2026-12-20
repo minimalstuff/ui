@@ -4,6 +4,8 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ## [Unreleased]
 
+## [6.1.0] - 2026-12-20
+
 ### Added
 
 - `Sidebar`, with `SidebarProvider`, `SidebarToggle` (a small `ghost` button by default) and `useSidebar`: a navigation column with free content, shown and hidden by a button placed anywhere, sticky in the page on wide screens and opened over it as a drawer below `overlayBelow` (`md` by default), resizable when `onWidthChange` is given. New labels `showNavigation` and `hideNavigation`.
@@ -836,7 +838,8 @@ No user-visible changes.
 - Hooks: `useClientOnly` and the `withClientOnly` HOC run logic or render only on the client, `useIsClient` tells whether the component is mounted on the client, and `useRunAfterAnimation` runs a callback once a CSS animation ends.
 - Utilities and types: `applyTheme` applies the light or dark theme to the document, and the `Theme` type.
 
-[Unreleased]: https://github.com/minimalstuff/ui/compare/6.0.0...HEAD
+[Unreleased]: https://github.com/minimalstuff/ui/compare/6.1.0...HEAD
+[6.1.0]: https://github.com/minimalstuff/ui/compare/6.0.0...6.1.0
 [6.0.0]: https://github.com/minimalstuff/ui/compare/6.0.0-next.4...6.0.0
 [6.0.0-next.4]: https://github.com/minimalstuff/ui/compare/6.0.0-next.3...6.0.0-next.4
 [6.0.0-next.3]: https://github.com/minimalstuff/ui/compare/6.0.0-next.2...6.0.0-next.3
