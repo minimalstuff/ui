@@ -4,6 +4,8 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ## [Unreleased]
 
+## [6.2.0] - 2026-12-20
+
 ### Added
 
 - Every `icon` prop (and `startIcon`, `endIcon`, `menuIcon` of `Button` and `SplitButton`) accepts an element, such as an inline `<svg>`, as well as an icon class. The library sizes it like an icon class and hides it from screen readers. This lets an app that has no UnoCSS or Tailwind icon generator use its own SVGs; the README says so.
@@ -847,7 +849,8 @@ No user-visible changes.
 - Hooks: `useClientOnly` and the `withClientOnly` HOC run logic or render only on the client, `useIsClient` tells whether the component is mounted on the client, and `useRunAfterAnimation` runs a callback once a CSS animation ends.
 - Utilities and types: `applyTheme` applies the light or dark theme to the document, and the `Theme` type.
 
-[Unreleased]: https://github.com/minimalstuff/ui/compare/6.1.0...HEAD
+[Unreleased]: https://github.com/minimalstuff/ui/compare/6.2.0...HEAD
+[6.2.0]: https://github.com/minimalstuff/ui/compare/6.1.0...6.2.0
 [6.1.0]: https://github.com/minimalstuff/ui/compare/6.0.0...6.1.0
 [6.0.0]: https://github.com/minimalstuff/ui/compare/6.0.0-next.4...6.0.0
 [6.0.0-next.4]: https://github.com/minimalstuff/ui/compare/6.0.0-next.3...6.0.0-next.4
