@@ -21,6 +21,11 @@ export const SELECTION_PAIRS: readonly ColorPair[] = [
 		label: 'Inverse surface',
 		onRole: 'on-surface-inverse',
 	},
+	...[1, 2, 3, 4, 5, 6].map((position) => ({
+		role: `avatar-${position}`,
+		label: `Avatar ${position}`,
+		onRole: `on-avatar-${position}`,
+	})),
 ];
 
 export const SINGLE_ROLES = [

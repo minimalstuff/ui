@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
 
 import { Input } from '#components/input/input';
+import { Kbd } from '#components/kbd/kbd';
 
 const meta = {
 	title: 'Components/Input',
@@ -38,6 +39,15 @@ const meta = {
 		maxLength: {
 			control: 'number',
 			description: 'Maximum length',
+		},
+		startIcon: {
+			control: 'text',
+			description:
+				'Icon at the start of the field: an icon class or an element such as an svg',
+		},
+		end: {
+			control: false,
+			description: 'Content at the end of the field, such as a Kbd',
 		},
 		disabled: {
 			control: 'boolean',
@@ -207,5 +217,52 @@ export const RequiredWithError: Story = {
 		placeholder: 'you@example.com',
 		required: true,
 		error: 'This field is required',
+	},
+};
+
+export const WithStartIcon: Story = {
+	args: { label: 'Search', startIcon: 'ms-icon-search' },
+};
+
+export const WithStartIconAsSvg: Story = {
+	args: {
+		label: 'Search',
+		startIcon: (
+			<svg
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				strokeWidth="2"
+			>
+				<circle cx="11" cy="11" r="7" />
+				<path d="m20 20-4-4" />
+			</svg>
+		),
+	},
+};
+
+export const WithEnd: Story = {
+	args: { label: 'Search', end: <Kbd>Ctrl K</Kbd> },
+};
+
+/** The icon and the end content are decoration: the field keeps its label as name and takes every click. */
+export const WithStartIconAndEnd: Story = {
+	args: {
+		label: 'Search',
+		startIcon: 'ms-icon-search',
+		end: <Kbd>Ctrl K</Kbd>,
+	},
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const field = canvas.getByRole('textbox', { name: 'Search' });
+		await userEvent.type(field, 'tunnels');
+		await expect(field).toHaveValue('tunnels');
+		const end = canvasElement.querySelector('[data-ms-slot="input-end"]');
+		await expect(end?.getBoundingClientRect().left).toBeGreaterThan(
+			field.getBoundingClientRect().left
+		);
+		await expect(end?.getBoundingClientRect().right).toBeLessThanOrEqual(
+			field.getBoundingClientRect().right
+		);
 	},
 };

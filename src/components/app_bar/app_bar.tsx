@@ -2,17 +2,30 @@ import clsx from 'clsx';
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 
 import { type AppBarDefaults } from '#components/app_bar/app_bar_defaults';
+import {
+	getAppBarLayoutClasses,
+	getAppBarTitleLayoutClasses,
+} from '#components/app_bar/app_bar_layout';
 import { OVERLAY_BG, SURFACE_BORDER } from '#components/shared/surface_tokens';
 import { slotAttribute } from '#components/shared/ui_slot';
 import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 
 const BAR_CLASSES = clsx(
-	'ms-scheme ms-font-base ms-grid ms-min-h-8 ms-grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] ms-items-center ms-gap-3 ms-border-b ms-text-xs',
+	'ms-scheme ms-font-base ms-grid ms-items-center ms-gap-3 ms-border-b',
 	'ms-pl-[max(calc(var(--ms-spacing)_*_3),env(safe-area-inset-left))] ms-pr-[max(calc(var(--ms-spacing)_*_3),env(safe-area-inset-right))]',
 	'ms-text-ink-muted',
 	OVERLAY_BG,
 	SURFACE_BORDER
 );
+
+function hasContent(node: ReactNode): boolean {
+	return (
+		node !== undefined &&
+		node !== null &&
+		typeof node !== 'boolean' &&
+		node !== ''
+	);
+}
 
 export type AppBarProps = Omit<ComponentPropsWithRef<'header'>, 'title'> & {
 	start?: ReactNode;
@@ -36,6 +49,8 @@ export function AppBar(appBarProps: Readonly<AppBarProps>) {
 		start,
 		title,
 		end,
+		size = 'sm',
+		stackBelow = 'never',
 		startClassName,
 		titleClassName,
 		endClassName,
@@ -44,10 +59,19 @@ export function AppBar(appBarProps: Readonly<AppBarProps>) {
 		...rest
 	} = useComponentDefaults<typeof appBarProps>('AppBar', appBarProps);
 
+	const layoutStackBelow =
+		hasContent(start) || hasContent(end) ? stackBelow : 'never';
+
 	return (
 		<header
 			{...rest}
-			className={clsx(!unstyled && BAR_CLASSES, className)}
+			className={clsx(
+				!unstyled && [
+					BAR_CLASSES,
+					getAppBarLayoutClasses(size, layoutStackBelow),
+				],
+				className
+			)}
 			{...slotAttribute('app-bar')}
 		>
 			<div
@@ -62,6 +86,7 @@ export function AppBar(appBarProps: Readonly<AppBarProps>) {
 			<div
 				className={clsx(
 					'ms-min-w-0 ms-truncate ms-text-center',
+					!unstyled && getAppBarTitleLayoutClasses(layoutStackBelow),
 					titleClassName
 				)}
 				{...slotAttribute('app-bar-title')}

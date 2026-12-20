@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 import type { KeyboardEvent, Ref } from 'react';
 
+import { DecorativeIcon } from '#components/shared/decorative_icon';
 import type { Radius } from '#components/shared/radius';
 import type { ControlSize } from '#components/shared/sizes';
 import { slotAttribute } from '#components/shared/ui_slot';
@@ -90,14 +91,13 @@ export function TabButton({
 				/>
 			)}
 			{item.icon && (
-				<span
-					aria-hidden="true"
+				<DecorativeIcon
+					icon={item.icon}
 					className={clsx(
 						'ms-relative ms-shrink-0',
-						TAB_ICON_SIZE_CLASSES[size],
-						item.icon
+						TAB_ICON_SIZE_CLASSES[size]
 					)}
-					{...slotAttribute('tabs-icon')}
+					slot="tabs-icon"
 				/>
 			)}
 			<span className="ms-relative">{item.title}</span>

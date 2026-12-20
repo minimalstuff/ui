@@ -171,3 +171,55 @@ export const SizedByTheLibrary: Story = {
 		await expect(rendered).toEqual(rendered.map(toExpectedSize));
 	},
 };
+
+const SVG_ICON = (
+	<svg viewBox="0 0 24 24" fill="currentColor" data-svg-icon="">
+		<path d="M12 2 15 9l7 .6-5.3 4.6L18.2 22 12 18.3 5.8 22l1.5-7.8L2 9.6 9 9z" />
+	</svg>
+);
+
+function SvgSamples() {
+	return (
+		<>
+			<Sample name="Button md" size={16}>
+				<Button startIcon={SVG_ICON}>Save</Button>
+			</Sample>
+			<Sample name="IconButton md" size={20}>
+				<IconButton icon={SVG_ICON} aria-label="Star md" />
+			</Sample>
+			<Sample name="Chip md" size={16}>
+				<Chip icon={SVG_ICON} pressed={false} onClick={noop}>
+					Action
+				</Chip>
+			</Sample>
+			<Sample name="Alert" size={20}>
+				<Alert icon={SVG_ICON}>Saved</Alert>
+			</Sample>
+			<Sample name="NavRailLink" size={24}>
+				<NavRail aria-label="Side svg">
+					<NavRailLink href="#home" icon={SVG_ICON}>
+						Home
+					</NavRailLink>
+				</NavRail>
+			</Sample>
+		</>
+	);
+}
+
+/** An element passed as `icon` gets the same size as an icon class, and screen readers skip it. */
+export const SvgSizedByTheLibrary: Story = {
+	render: () => (
+		<div className="flex flex-col gap-3">
+			<SvgSamples />
+		</div>
+	),
+	play: async ({ canvasElement }) => {
+		const svgs = [...canvasElement.querySelectorAll('svg[data-svg-icon]')];
+		await expect(svgs).toHaveLength(5);
+		const rendered = getRenderedSizes(svgs);
+		await expect(rendered).toEqual(rendered.map(toExpectedSize));
+		await expect(
+			svgs.every((svg) => svg.closest('[aria-hidden="true"]') !== null)
+		).toBe(true);
+	},
+};

@@ -68,6 +68,14 @@ export function App() {
 
 The `@minimalstuff/ui/style.css` import is required for styles and icons to render. Load it before your app's own stylesheet, so your classes and tokens win over the library's (see [Theme](#theme)).
 
+### Icons: a class or an element
+
+Every prop that takes an `icon` (`Button` `startIcon` and `endIcon`, `IconButton`, `Alert`, `Notice`, the nav entries, `Tabs`, `Chip`...) accepts an icon class (`"i-mdi-home"`) or an element, typically an inline `<svg>`. The library hides it from assistive tech and sizes it like a class (`ms-icon-size-*`), so an element needs no wrapper and no `aria-hidden`. This is how to use the library without UnoCSS or Tailwind icons: pass the SVGs of the icon set you already use.
+
+```tsx
+<Button startIcon={<svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" fill="currentColor" /></svg>}>Home</Button>
+```
+
 ### Choose a button variant
 
 | Variant | Role |
@@ -239,7 +247,7 @@ A minimal theme sets the base colours, light and dark, in `app.css`. A base left
 }
 ```
 
-The 24 base colours are listed in [docs/theming.md](docs/theming.md#the-base-colours). Radius, borders, shadows, fonts, density, motion, effects and icons have tokens too, set the same way.
+The 36 base colours are listed in [docs/theming.md](docs/theming.md#the-base-colours). Radius, borders, shadows, fonts, density, motion, effects and icons have tokens too, set the same way.
 
 `derive.css` recomputes the colours derived from a base (hover and pressed states, tinted fills, text and border colours, muted text, the scrollbar) from your base colours, in both modes. Without it, a theme that changes a base keeps the stock hover, pressed and tint colours, so set those by hand. It needs relative colour syntax (Chrome 119, Safari 18, Firefox 128): older browsers keep the stock derived colours.
 

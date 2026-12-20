@@ -13,6 +13,7 @@ const COLORS = [
 	'success',
 	'warning',
 	'info',
+	'auto',
 ] as const;
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
 

@@ -57,7 +57,7 @@ Tailwind v4 (and UnoCSS with `outputToCssLayers`) emit utilities in a native CSS
 
 ## The base colours
 
-A theme provides 24 base colours, each in a light and a dark source. A base you leave out keeps its stock value. The colours derived from the bases (states, tints, text colours) are computed by [`derive.css`](#derivecss) or set by hand.
+A theme provides 36 base colours, each in a light and a dark source. A base you leave out keeps its stock value. The colours derived from the bases (states, tints, text colours) are computed by [`derive.css`](#derivecss) or set by hand.
 
 | Base | Stock light | Stock dark | Used for |
 | --- | --- | --- | --- |
@@ -84,6 +84,18 @@ A theme provides 24 base colours, each in a light and a dark source. A base you 
 | `on-selected` | white | white | Check mark, dash and switch thumb. |
 | `highlight` | yellow-200 | yellow-800 | Highlight fill. |
 | `on-highlight` | yellow-900 | yellow-100 | Highlight text. |
+| `avatar-1` | blue-700 | blue-600 | Fill of the automatic avatar colour 1 (blue). |
+| `on-avatar-1` | white | white | Initial on the automatic avatar colour 1. |
+| `avatar-2` | amber-300 | amber-300 | Fill of the automatic avatar colour 2 (amber). |
+| `on-avatar-2` | amber-950 | amber-950 | Initial on the automatic avatar colour 2. |
+| `avatar-3` | emerald-700 | emerald-700 | Fill of the automatic avatar colour 3 (emerald). |
+| `on-avatar-3` | white | white | Initial on the automatic avatar colour 3. |
+| `avatar-4` | pink-300 | pink-300 | Fill of the automatic avatar colour 4 (pink). |
+| `on-avatar-4` | pink-950 | pink-950 | Initial on the automatic avatar colour 4. |
+| `avatar-5` | violet-700 | violet-600 | Fill of the automatic avatar colour 5 (violet). |
+| `on-avatar-5` | white | white | Initial on the automatic avatar colour 5. |
+| `avatar-6` | cyan-300 | cyan-300 | Fill of the automatic avatar colour 6 (cyan). |
+| `on-avatar-6` | cyan-950 | cyan-950 | Initial on the automatic avatar colour 6. |
 | `backdrop` | black at 60% | black at 60% | Veil behind modal, drawer and bottom sheet. |
 
 The name of the source is `--ms-light-color-<base>` and `--ms-dark-color-<base>`. `primary`, `info` and `selected` are three bases that happen to share a colour: a rebrand sets all of those it wants to change.

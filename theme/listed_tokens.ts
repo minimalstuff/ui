@@ -543,6 +543,13 @@ const LISTED_TOKEN_DEFINITIONS: readonly ListedTokenDefinition[] = [
 		description: 'Offset of a bottom sheet while dragged, set by the library.',
 	},
 	{
+		name: '--ms-input-end-width',
+		kind: 'runtime',
+		component: 'Input',
+		description:
+			'Width of the end content of an Input, measured and set by the library on the field frame so the text never runs under it.',
+	},
+	{
 		name: '--ms-scrollbar-compensation',
 		kind: 'runtime',
 		component: 'Modal, Drawer, BottomSheet',

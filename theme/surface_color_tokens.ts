@@ -14,6 +14,55 @@ type SurfaceTokenDefinition = (
 	readonly description: string;
 };
 
+type AvatarHue = {
+	readonly hue: string;
+	readonly lightFill: number;
+	readonly darkFill: number;
+	readonly hasWhiteInk: boolean;
+};
+
+/**
+ * Alternating deep fills with white text and pale fills with dark text, so
+ * neighbouring avatars differ in luminosity and not only in hue.
+ */
+const AVATAR_HUES: readonly AvatarHue[] = [
+	{ hue: 'blue', lightFill: 700, darkFill: 600, hasWhiteInk: true },
+	{ hue: 'amber', lightFill: 300, darkFill: 300, hasWhiteInk: false },
+	{ hue: 'emerald', lightFill: 700, darkFill: 700, hasWhiteInk: true },
+	{ hue: 'pink', lightFill: 300, darkFill: 300, hasWhiteInk: false },
+	{ hue: 'violet', lightFill: 700, darkFill: 600, hasWhiteInk: true },
+	{ hue: 'cyan', lightFill: 300, darkFill: 300, hasWhiteInk: false },
+];
+
+const PALE_AVATAR_INK_SHADE = 950;
+
+function buildAvatarDefinitions(): readonly SurfaceTokenDefinition[] {
+	return AVATAR_HUES.flatMap(
+		({ hue, lightFill, darkFill, hasWhiteInk }, index) => {
+			const position = index + 1;
+			const ink = hasWhiteInk
+				? plain('white')
+				: shade(hue, PALE_AVATAR_INK_SHADE);
+			return [
+				{
+					role: `avatar-${position}`,
+					origin: 'base',
+					light: shade(hue, lightFill),
+					dark: shade(hue, darkFill),
+					description: `Fill of the automatic avatar colour ${position} (${hue}).`,
+				},
+				{
+					role: `on-avatar-${position}`,
+					origin: 'base',
+					light: ink,
+					dark: ink,
+					description: `Initial on the automatic avatar colour ${position}.`,
+				},
+			] satisfies readonly SurfaceTokenDefinition[];
+		}
+	);
+}
+
 const SURFACE_TOKEN_DEFINITIONS: readonly SurfaceTokenDefinition[] = [
 	{
 		role: 'surface',
@@ -168,6 +217,7 @@ const SURFACE_TOKEN_DEFINITIONS: readonly SurfaceTokenDefinition[] = [
 		dark: shade('yellow', 100),
 		description: 'Highlight text.',
 	},
+	...buildAvatarDefinitions(),
 	{
 		role: 'scrollbar',
 		origin: 'derived',

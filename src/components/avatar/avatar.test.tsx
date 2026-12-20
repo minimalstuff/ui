@@ -173,4 +173,64 @@ describe('Avatar', () => {
 			);
 		});
 	});
+
+	describe('color auto', () => {
+		const FIRST_NAMES = [
+			'Ada Lovelace',
+			'Grace Hopper',
+			'Alan Turing',
+			'Margaret Hamilton',
+			'Linus Torvalds',
+			'Katherine Johnson',
+			'Dennis Ritchie',
+			'Barbara Liskov',
+		];
+
+		function readAutoClasses(name: string): string {
+			const { container, unmount } = render(
+				<Avatar name={name} color="auto" />
+			);
+			const classes = (container.firstChild as HTMLElement).className
+				.split(' ')
+				.filter((className) => /^ms-(bg|text)-(on-)?avatar-\d$/.test(className))
+				.join(' ');
+			unmount();
+			return classes;
+		}
+
+		test('should give the same colour to the same name on every render', () => {
+			expect(readAutoClasses('Ada Lovelace')).toBe(
+				readAutoClasses('Ada Lovelace')
+			);
+		});
+
+		test('should ignore the spaces around the name when picking the colour', () => {
+			expect(readAutoClasses('  Ada Lovelace ')).toBe(
+				readAutoClasses('Ada Lovelace')
+			);
+		});
+
+		test('should pair the fill with its own text colour', () => {
+			const classes = readAutoClasses('Ada Lovelace');
+			const [, position] = /ms-bg-avatar-(\d)/.exec(classes) ?? [];
+
+			expect(classes).toContain(`ms-text-on-avatar-${position}`);
+		});
+
+		test('should spread different names over several colours', () => {
+			const distinct = new Set(FIRST_NAMES.map(readAutoClasses));
+
+			expect(distinct.size).toBeGreaterThanOrEqual(4);
+		});
+
+		test('should leave a picture without colour classes', () => {
+			const { container } = render(
+				<Avatar name="Ada" color="auto" src="/ada.png" />
+			);
+
+			expect((container.firstChild as HTMLElement).className).not.toContain(
+				'avatar-'
+			);
+		});
+	});
 });

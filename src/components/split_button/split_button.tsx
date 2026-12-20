@@ -9,6 +9,7 @@ import {
 	type ButtonColor,
 	type ButtonVariant,
 } from '#components/shared/button_styles';
+import type { IconValue } from '#components/shared/icon_value';
 import { type Radius } from '#components/shared/radius';
 import { slotAttribute } from '#components/shared/ui_slot';
 import { type SplitButtonDefaults } from '#components/split_button/split_button_defaults';
@@ -29,8 +30,10 @@ export type SplitButtonProps = {
 	menu: ReactNode;
 	/** Accessible name of the chevron trigger, also shown as its tooltip. */
 	menuLabel: string;
-	menuIcon?: string;
-	startIcon?: string;
+	/** Icon of the menu trigger: an icon class or an element such as an `<svg>`. */
+	menuIcon?: IconValue;
+	/** Icon before the label of the main button: an icon class or an element such as an `<svg>`. */
+	startIcon?: IconValue;
 	/** Shows the main button's loading state and keeps the menu closed. */
 	loading?: boolean;
 	/** Disables both halves. */

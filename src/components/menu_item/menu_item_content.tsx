@@ -1,8 +1,6 @@
-import clsx from 'clsx';
-
 import type { MenuItemBaseProps } from '#components/menu_item/menu_item_props';
+import { DecorativeIcon } from '#components/shared/decorative_icon';
 import { IconColorSlot } from '#components/shared/icon_color_slot';
-import { slotAttribute } from '#components/shared/ui_slot';
 
 /**
  * Leading part of a menu row: the optional icon, then the label. The icon is
@@ -22,10 +20,10 @@ export const MenuItemContent = ({
 				colorClassName={!danger && !unstyled ? 'ms-text-ink-subtle' : undefined}
 				slot="menu-item-icon-color"
 			>
-				<span
-					className={clsx(icon, 'ms-icon-size-4 ms-flex-shrink-0')}
-					aria-hidden="true"
-					{...slotAttribute('menu-item-icon')}
+				<DecorativeIcon
+					icon={icon}
+					className="ms-icon-size-4 ms-flex-shrink-0"
+					slot="menu-item-icon"
 				/>
 			</IconColorSlot>
 		)}

@@ -6,9 +6,11 @@ import type {
 } from 'react';
 
 import type { MenuItemDefaults } from '#components/menu_item/menu_item_defaults';
+import type { IconValue } from '#components/shared/icon_value';
 
 export type MenuItemBaseProps = {
-	icon?: string;
+	/** A decorative icon before the label: an icon class (for example `i-mdi-home`) or an element such as an `<svg>`. */
+	icon?: IconValue;
 	/**
 	 * Content pinned to the end of the row, dimmed by default — a `Kbd`, the
 	 * current value of a setting. Keep it inert: the whole row is already the

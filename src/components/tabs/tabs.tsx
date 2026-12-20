@@ -2,6 +2,7 @@ import '#components/tabs/tabs.css';
 
 import { type ReactNode, useId, useRef } from 'react';
 
+import type { IconValue } from '#components/shared/icon_value';
 import { slotAttribute } from '#components/shared/ui_slot';
 import { useControlledState } from '#components/shared/use_controlled_state';
 import { TabButton } from '#components/tabs/tab_button';
@@ -23,7 +24,8 @@ export interface TabItem {
 	title: string;
 	content: ReactNode;
 	disabled?: boolean;
-	icon?: string;
+	/** A decorative icon before the title: an icon class (for example `i-mdi-home`) or an element such as an `<svg>`. */
+	icon?: IconValue;
 	/**
 	 * Rendered after the title inside the tab button and part of the tab's
 	 * accessible name. Meant for short text such as an error count ("1 error"),

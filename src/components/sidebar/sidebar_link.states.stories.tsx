@@ -17,9 +17,18 @@ function LinkState({ state }: Readonly<{ state: SidebarLinkStateProps }>) {
 		isActive = false,
 		count,
 		hasActions = false,
+		hasIcon = true,
 		...props
 	} = state;
-	const name = [mode, isActive, count, hasActions, props.radius, props.unstyled]
+	const name = [
+		mode,
+		isActive,
+		count,
+		hasActions,
+		hasIcon,
+		props.radius,
+		props.unstyled,
+	]
 		.map(String)
 		.join(' ');
 
@@ -28,7 +37,7 @@ function LinkState({ state }: Readonly<{ state: SidebarLinkStateProps }>) {
 			<SidebarLink
 				{...props}
 				href="#"
-				icon="ms-icon-info"
+				icon={hasIcon ? 'ms-icon-info' : undefined}
 				aria-current={isActive ? 'page' : undefined}
 				end={
 					count === undefined ? undefined : (

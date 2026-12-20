@@ -2,12 +2,13 @@ import type { ComponentPropsWithRef, ReactNode } from 'react';
 
 import { NAV_RAIL_LINK_VARIANT } from '#components/nav_rail/nav_rail_item_variants';
 import { type NavRailLinkDefaults } from '#components/nav_rail/nav_rail_link_defaults';
+import type { IconValue } from '#components/shared/icon_value';
 import { NavItemLink } from '#components/shared/nav_item_link';
 import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 
 export type NavRailLinkProps = Omit<ComponentPropsWithRef<'a'>, 'children'> & {
-	/** UnoCSS icon class, for example `i-mdi-home`. Decorative: the label names the link. */
-	icon: string;
+	/** An icon class (for example `i-mdi-home`) or an element such as an `<svg>`. Decorative: the label names the link. */
+	icon: IconValue;
 	/** The short label, on one line. It ends with an ellipsis when its column is too narrow, so keep it short. */
 	children: ReactNode;
 	/**

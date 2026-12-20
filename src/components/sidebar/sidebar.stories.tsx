@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 
+import { Sidebar } from '#components/sidebar/sidebar';
+import { SidebarLink } from '#components/sidebar/sidebar_link';
+import { SidebarProvider } from '#components/sidebar/sidebar_provider';
 import { setViewport, doubleClickElement } from '#storybook/browser_page';
 import { SIDEBAR_ARG_TYPES } from '#storybook/demos/sidebar/demo_arg_types';
 import { SidebarDemoPage } from '#storybook/demos/sidebar/demo_page';
@@ -112,6 +115,45 @@ export const Rail: Story = {
 export const Hidden: Story = {
 	...Default,
 	args: { ...Default.args, collapsed: 'hidden', initiallyOpen: false },
+};
+
+/** Entries need no `icon`: none takes room in the open column, and the narrowed column shows the initial of the label. */
+export const EntriesWithoutIcon: Story = {
+	...Default,
+	tags: ['!dev', '!autodocs'],
+	render: () => (
+		<div className="flex h-64 gap-6">
+			{(['hidden', 'icons', 'rail'] as const).map((collapsed) => (
+				<SidebarProvider
+					key={collapsed}
+					isOpen={collapsed === 'hidden'}
+					onOpenChange={() => {}}
+					overlayBelow="never"
+				>
+					<Sidebar label={`Without icons, ${collapsed}`} collapsed={collapsed}>
+						<SidebarLink href="#tunnels" aria-current="page">
+							Tunnels
+						</SidebarLink>
+						<SidebarLink href="#projects">Projects</SidebarLink>
+					</Sidebar>
+				</SidebarProvider>
+			))}
+		</div>
+	),
+	play: async ({ canvasElement }) => {
+		const opened = within(
+			within(canvasElement).getByRole('navigation', {
+				name: 'Without icons, hidden',
+			})
+		);
+		await expect(opened.getByRole('link', { name: 'Tunnels' })).toBeVisible();
+		const graphics = opened
+			.getByRole('link', { name: 'Tunnels' })
+			.querySelectorAll('[data-ms-slot="sidebar-link-icon"]');
+		for (const graphic of graphics) {
+			await expect(graphic.getBoundingClientRect().width).toBe(0);
+		}
+	},
 };
 
 /** A whole page: an `AppBar` holds the toggle, the column sits next to the content. */

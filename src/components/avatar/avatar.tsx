@@ -1,14 +1,16 @@
 import clsx from 'clsx';
 import { useState } from 'react';
 
+import { getAutoColorClasses } from '#components/avatar/avatar_auto_color';
 import { type AvatarDefaults } from '#components/avatar/avatar_defaults';
 import { BUTTON_COLOR_TOKENS } from '#components/shared/button_styles';
+import { deriveInitial } from '#components/shared/derive_initial';
 import { getRadiusClass } from '#components/shared/radius';
 import { type ControlSize } from '#components/shared/sizes';
 import { slotAttribute } from '#components/shared/ui_slot';
 import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 
-export type { ButtonColor as AvatarColor } from '#components/shared/button_styles';
+export type { AvatarColor } from '#components/avatar/avatar_color';
 
 export type AvatarSize = ControlSize;
 
@@ -30,21 +32,6 @@ export interface AvatarProps extends AvatarDefaults {
 
 export type { AvatarDefaults } from '#components/avatar/avatar_defaults';
 
-// Segment by grapheme rather than slicing code units: `charAt(0)` cuts a
-// surrogate pair in half, and even iterating code points splits clusters
-// that read as one character (a flag, an emoji carrying a skin tone).
-const GRAPHEME_SEGMENTER = new Intl.Segmenter(undefined, {
-	granularity: 'grapheme',
-});
-
-function deriveInitial(name: string): string {
-	const trimmedName = name.trim();
-	if (trimmedName.length === 0) return '';
-
-	const [firstGrapheme] = GRAPHEME_SEGMENTER.segment(trimmedName);
-	return firstGrapheme.segment.toUpperCase();
-}
-
 /**
  * The picture of a person, or the initial of `name` when there is none.
  * Labelled with the full `name` so screen readers announce the person rather
@@ -54,6 +41,9 @@ function deriveInitial(name: string): string {
  * A `src` that fails to load falls back to the initial — remote avatars go
  * missing (deleted accounts, rate limits), and a broken-image glyph in a
  * circle looks like a bug. Pointing `src` at a different URL retries.
+ *
+ * `color="auto"` gives each name one of six categorical colours, always the
+ * same for the same name, so people stay recognisable in a list.
  *
  * Next to the visible name of the person, set `decorative`: the avatar then
  * leaves the accessibility tree and the name is read once.
@@ -109,7 +99,9 @@ export function Avatar(avatarProps: Readonly<AvatarProps>) {
 				!unstyled &&
 					!isShowingImage && [
 						'ms-border ms-font-semibold',
-						BUTTON_COLOR_TOKENS[color].solid,
+						color === 'auto'
+							? getAutoColorClasses(name)
+							: BUTTON_COLOR_TOKENS[color].solid,
 					],
 				className
 			)}

@@ -2,13 +2,14 @@ import type { ComponentPropsWithRef, ReactNode } from 'react';
 
 import { type NavRailButtonDefaults } from '#components/nav_rail/nav_rail_button_defaults';
 import { NAV_RAIL_BUTTON_VARIANT } from '#components/nav_rail/nav_rail_item_variants';
+import type { IconValue } from '#components/shared/icon_value';
 import { NavItemButton } from '#components/shared/nav_item_button';
 import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 
 type NavRailButtonGraphic =
 	| {
-			/** UnoCSS icon class, for example `i-mdi-dots-horizontal`. Decorative: the label names the button. */
-			icon: string;
+			/** An icon class (for example `i-mdi-dots-horizontal`) or an element such as an `<svg>`. Decorative: the label names the button. */
+			icon: IconValue;
 			avatar?: never;
 	  }
 	| {

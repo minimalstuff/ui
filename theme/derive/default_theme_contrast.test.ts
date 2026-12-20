@@ -8,6 +8,7 @@ import { colorTokenName, type ColorMode } from '#theme/token_names.ts';
 
 const MINIMUM_TEXT_CONTRAST = 4.5;
 const MINIMUM_STATE_CONTRAST = 3;
+const MINIMUM_NEIGHBOUR_LUMINOSITY_STEP = 0.1;
 const COLOR_MODES: readonly ColorMode[] = ['light', 'dark'];
 
 const TEXT_ON_FILL_PAIRS = [
@@ -16,6 +17,8 @@ const TEXT_ON_FILL_PAIRS = [
 	['on-primary', 'primary'],
 	['on-primary', 'primary-hover'],
 ] as const;
+
+const AVATAR_POSITIONS = [1, 2, 3, 4, 5, 6] as const;
 
 const STATE_PAIRS = [
 	['on-selected', 'selected'],
@@ -69,3 +72,35 @@ test('should keep the unchecked Switch thumb visible on its track in the default
 
 	expect(ratio).toBeGreaterThanOrEqual(MINIMUM_STATE_CONTRAST);
 });
+
+test.each(
+	COLOR_MODES.flatMap((mode) =>
+		AVATAR_POSITIONS.map((position) => [position, mode] as const)
+	)
+)(
+	'should keep the text of automatic avatar colour %i readable in the default %s theme',
+	(position, mode) => {
+		const ratio = getContrastRatio(
+			readThemeColor(`on-avatar-${position}`, mode),
+			readThemeColor(`avatar-${position}`, mode)
+		);
+
+		expect(ratio).toBeGreaterThanOrEqual(MINIMUM_TEXT_CONTRAST);
+	}
+);
+
+test.each(COLOR_MODES)(
+	'should alternate the luminosity of neighbouring automatic avatar colours in the default %s theme',
+	(mode) => {
+		const luminosities = AVATAR_POSITIONS.map(
+			(position) => readThemeColor(`avatar-${position}`, mode).lightness
+		);
+		const steps = luminosities
+			.slice(1)
+			.map((luminosity, index) => Math.abs(luminosity - luminosities[index]));
+
+		expect(Math.min(...steps)).toBeGreaterThanOrEqual(
+			MINIMUM_NEIGHBOUR_LUMINOSITY_STEP
+		);
+	}
+);

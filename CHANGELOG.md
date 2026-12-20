@@ -4,6 +4,15 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ## [Unreleased]
 
+### Added
+
+- Every `icon` prop (and `startIcon`, `endIcon`, `menuIcon` of `Button` and `SplitButton`) accepts an element, such as an inline `<svg>`, as well as an icon class. The library sizes it like an icon class and hides it from screen readers. This lets an app that has no UnoCSS or Tailwind icon generator use its own SVGs; the README says so.
+- `SidebarLink`, `SidebarButton` and `SidebarMenu` no longer need an `icon` or an `avatar`. An entry with neither reserves no space for a graphic in the open column, and shows the initial of its label in the narrowed `collapsed="icons"` and `"rail"` columns.
+- `AppBar` takes `stackBelow` (`'md'`, `'lg'`, `'xl'` or `'never'`, the default): below that width the `title` moves to its own full-width row under `start` and `end`. It needs a `start` or an `end`. Also settable through `UIProvider`.
+- `AppBar` takes `size`: `'sm'` (the default, unchanged) or `'md'`, a taller bar of about 48px in 14px text that holds 32px controls without overflow. Also settable through `UIProvider`.
+- `Input` takes `startIcon` (a class or an element) and `end` (any content, such as a `Kbd`), drawn inside the field frame. They are decoration: clicks go through to the field, and neither changes its accessible name or the label's target. New `data-ms-slot` names `input-frame`, `input-start-icon` and `input-end`.
+- `Avatar` takes `color="auto"`: the colour comes from the name, always the same for the same name, among six categorical colours (also settable through `UIProvider`). The 12 new base colours `avatar-1` to `avatar-6` and `on-avatar-1` to `on-avatar-6` make the contract 36 base colours; each pair keeps a 4.5:1 contrast in both modes and neighbouring colours alternate in luminosity. A theme that sets all its base colours by hand should add them, a stock or partial theme needs nothing.
+
 ## [6.1.0] - 2026-12-20
 
 ### Added

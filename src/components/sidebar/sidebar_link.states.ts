@@ -7,6 +7,7 @@ type SidebarLinkState = SidebarLinkDefaults & {
 	isActive?: boolean;
 	count?: number;
 	hasActions?: boolean;
+	hasIcon?: boolean;
 };
 
 const MODE_STATES = (['expanded', 'icons', 'rail'] as const).flatMap((mode) => [
@@ -20,6 +21,10 @@ export const SIDEBAR_LINK_STATES: StateManifest<SidebarLinkState> = {
 	pseudoStates: ['hover', 'active', 'focus-visible'],
 	states: [
 		...MODE_STATES,
+		...(['expanded', 'icons', 'rail'] as const).map((mode) => ({
+			name: `${mode} without icon`,
+			props: { mode, hasIcon: false },
+		})),
 		{ name: 'with actions', props: { hasActions: true } },
 		{ name: 'radius none', props: { radius: 'none' } },
 		{ name: 'current radius lg', props: { isActive: true, radius: 'lg' } },

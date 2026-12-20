@@ -7,6 +7,8 @@ import {
 	segmentedIndicatorClasses,
 	segmentedOptionClasses,
 } from '#components/segmented_control/segmented_control_styles';
+import { DecorativeIcon } from '#components/shared/decorative_icon';
+import type { IconValue } from '#components/shared/icon_value';
 import { type Radius } from '#components/shared/radius';
 import { type ControlSize } from '#components/shared/sizes';
 import { slotAttribute } from '#components/shared/ui_slot';
@@ -15,8 +17,8 @@ import { useWarnAccessibleLabel } from '#components/shared/use_warn_accessible_l
 export type SegmentedControlOption<TValue extends string = string> = {
 	value: TValue;
 	label: string;
-	/** Icon class of a decorative icon, before the label. */
-	icon?: string;
+	/** A decorative icon before the label: an icon class (for example `i-mdi-home`) or an element such as an `<svg>`. */
+	icon?: IconValue;
 	/** Replaces the label as the accessible name; it must start with the visible label. */
 	accessibleLabel?: string;
 	disabled?: boolean;
@@ -77,14 +79,10 @@ export function SegmentedControlOptionItem<TValue extends string>(
 				/>
 			)}
 			{option.icon && (
-				<span
-					aria-hidden="true"
-					className={clsx(
-						option.icon,
-						'ms-shrink-0',
-						SEGMENTED_ICON_SIZE_CLASSES[size]
-					)}
-					{...slotAttribute('segmented-control-icon')}
+				<DecorativeIcon
+					icon={option.icon}
+					className={clsx('ms-shrink-0', SEGMENTED_ICON_SIZE_CLASSES[size])}
+					slot="segmented-control-icon"
 				/>
 			)}
 			<span

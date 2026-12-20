@@ -1,13 +1,14 @@
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 
+import type { IconValue } from '#components/shared/icon_value';
 import { NavItemLink } from '#components/shared/nav_item_link';
 import { TAB_BAR_LINK_VARIANT } from '#components/tab_bar/tab_bar_item_variants';
 import { type TabBarLinkDefaults } from '#components/tab_bar/tab_bar_link_defaults';
 import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 
 export type TabBarLinkProps = Omit<ComponentPropsWithRef<'a'>, 'children'> & {
-	/** UnoCSS icon class, for example `i-mdi-home`. Decorative: the label names the link. */
-	icon: string;
+	/** An icon class (for example `i-mdi-home`) or an element such as an `<svg>`. Decorative: the label names the link. */
+	icon: IconValue;
 	/** The short label, on one line. It ends with an ellipsis when its column is too narrow, so keep it short. */
 	children: ReactNode;
 	/**

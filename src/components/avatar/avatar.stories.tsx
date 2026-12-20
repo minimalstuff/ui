@@ -28,7 +28,15 @@ const meta = {
 		},
 		color: {
 			control: 'select',
-			options: ['primary', 'neutral', 'danger', 'success', 'warning', 'info'],
+			options: [
+				'primary',
+				'neutral',
+				'danger',
+				'success',
+				'warning',
+				'info',
+				'auto',
+			],
 		},
 		radius: {
 			control: 'select',
@@ -75,6 +83,27 @@ export const Colors: Story = {
 			<Avatar name="Success" color="success" />
 			<Avatar name="Warning" color="warning" />
 			<Avatar name="Info" color="info" />
+		</div>
+	),
+};
+
+const AUTO_COLOR_NAMES = [
+	'Ada Lovelace',
+	'Grace Hopper',
+	'Alan Turing',
+	'Margaret Hamilton',
+	'Linus Torvalds',
+	'Katherine Johnson',
+	'Dennis Ritchie',
+	'Barbara Liskov',
+] as const;
+
+export const AutoColor: Story = {
+	render: () => (
+		<div className="flex items-center gap-3">
+			{AUTO_COLOR_NAMES.map((name) => (
+				<Avatar key={name} name={name} color="auto" />
+			))}
 		</div>
 	),
 };

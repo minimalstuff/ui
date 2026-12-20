@@ -1,11 +1,12 @@
-import { type ButtonColor } from '#components/shared/button_styles';
+import { type AvatarColor } from '#components/avatar/avatar_color';
 import { type Radius } from '#components/shared/radius';
 import { type ControlSize } from '#components/shared/sizes';
 
 /** The props of `Avatar` that `UIProvider` can set for every avatar below it. */
 export type AvatarDefaults = {
 	size?: ControlSize;
-	color?: ButtonColor;
+	/** A tone, or `auto` to pick one of six colours from the name. */
+	color?: AvatarColor;
 	/** Corner radius. Absent, it reads the `pill` family (`--ms-radius-pill`); a step reads `--ms-radius-<step>`. */
 	radius?: Radius;
 	unstyled?: boolean;

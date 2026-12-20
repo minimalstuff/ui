@@ -1,5 +1,6 @@
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 
+import type { IconValue } from '#components/shared/icon_value';
 import { NavItemButton } from '#components/shared/nav_item_button';
 import { type TabBarButtonDefaults } from '#components/tab_bar/tab_bar_button_defaults';
 import { TAB_BAR_BUTTON_VARIANT } from '#components/tab_bar/tab_bar_item_variants';
@@ -9,8 +10,8 @@ export type TabBarButtonProps = Omit<
 	ComponentPropsWithRef<'button'>,
 	'children' | 'type'
 > & {
-	/** UnoCSS icon class, for example `i-mdi-dots-horizontal`. Decorative: the label names the button. */
-	icon: string;
+	/** An icon class (for example `i-mdi-dots-horizontal`) or an element such as an `<svg>`. Decorative: the label names the button. */
+	icon: IconValue;
 	/** The short label, on one line. It ends with an ellipsis when its column is too narrow, so keep it short. */
 	children: ReactNode;
 	/**

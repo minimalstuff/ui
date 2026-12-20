@@ -172,4 +172,75 @@ describe('Input', () => {
 		);
 		expect(await axe(container)).toHaveNoViolations();
 	});
+
+	describe('startIcon and end', () => {
+		test('should keep the label as the accessible name of the field', () => {
+			render(
+				<Input
+					label="Search"
+					startIcon={<svg data-testid="icon" />}
+					end={<kbd>Ctrl K</kbd>}
+				/>
+			);
+
+			expect(screen.getByRole('textbox')).toHaveAccessibleName('Search');
+		});
+
+		test('should keep the label pointing at the field', () => {
+			render(<Input label="Search" startIcon="i-mdi-magnify" end="⌘K" />);
+
+			expect(screen.getByText('Search')).toHaveAttribute(
+				'for',
+				screen.getByRole('textbox').id
+			);
+		});
+
+		test('should draw the icon and the end content inside the frame, hidden from screen readers for the icon', () => {
+			const { container } = render(
+				<Input label="Search" startIcon="i-mdi-magnify" end={<kbd>⌘K</kbd>} />
+			);
+			const frame = container.querySelector('[data-ms-slot="input-frame"]');
+
+			expect(frame).toContainElement(screen.getByRole('textbox'));
+			expect(
+				frame?.querySelector('[data-ms-slot="input-start-icon"]')
+			).toHaveAttribute('aria-hidden', 'true');
+			expect(
+				frame?.querySelector('[data-ms-slot="input-end"]')
+			).toHaveTextContent('⌘K');
+		});
+
+		test('should leave the clicks to the field', () => {
+			const { container } = render(
+				<Input label="Search" startIcon="i-mdi-magnify" end="⌘K" />
+			);
+
+			expect(container.querySelector('[data-ms-slot="input-end"]')).toHaveClass(
+				'ms-pointer-events-none'
+			);
+		});
+
+		test('should make room for the icon on the left of the text', () => {
+			render(<Input label="Search" startIcon="i-mdi-magnify" />);
+
+			expect(screen.getByRole('textbox')).toHaveClass('ms-pl-9');
+		});
+
+		test('should add no wrapper without an icon or end content', () => {
+			const { container } = render(<Input label="Search" />);
+
+			expect(
+				container.querySelector('[data-ms-slot="input-frame"]')
+			).toBeNull();
+			expect(screen.getByRole('textbox')).toHaveClass('ms-px-3');
+		});
+
+		test('should have no accessibility violations', async () => {
+			const { container } = render(
+				<Input label="Search" startIcon={<svg />} end={<kbd>Ctrl K</kbd>} />
+			);
+
+			expect(await axe(container)).toHaveNoViolations();
+		});
+	});
 });

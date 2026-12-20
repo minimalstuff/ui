@@ -3,6 +3,7 @@ import type { ComponentPropsWithRef, ReactNode } from 'react';
 import { MenuBase } from '#components/menu/menu_base';
 import { NAV_RAIL_MENU_VARIANT } from '#components/nav_rail/nav_rail_item_variants';
 import { type NavRailMenuDefaults } from '#components/nav_rail/nav_rail_menu_defaults';
+import type { IconValue } from '#components/shared/icon_value';
 import { NavItemButtonElement } from '#components/shared/nav_item_button';
 import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 
@@ -10,8 +11,8 @@ const MENU_WRAPPER_CLASSES = 'ms-min-w-0 ms-flex-1';
 
 type NavRailMenuGraphic =
 	| {
-			/** UnoCSS icon class, for example `i-mdi-account`. Decorative: `label` names the button. */
-			icon: string;
+			/** An icon class (for example `i-mdi-account`) or an element such as an `<svg>`. Decorative: `label` names the button. */
+			icon: IconValue;
 			avatar?: never;
 	  }
 	| {

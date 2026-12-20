@@ -30,18 +30,24 @@ const HIGHLIGHTED_STYLE_CLASSES = clsx(
 	ACTIVE_ITEM_FOCUS_OUTLINE
 );
 
+/** In the row the initial has no place: an entry without an icon starts with its label. */
+const INITIAL_CLASSES =
+	'ms-flex ms-h-4.5 ms-w-4.5 ms-shrink-0 ms-items-center ms-justify-center ms-text-sm ms-font-semibold';
+
 const HIGHLIGHTED_DRAWING = {
 	buttonResetClasses:
 		'ms-cursor-pointer ms-border-0 ms-bg-transparent ms-font-base',
 	pillLayoutClasses: 'ms-contents',
 	pillStyleClasses: '',
 	iconClasses: 'ms-order-first ms-shrink-0 ms-icon-size-4.5',
+	initialClasses: INITIAL_CLASSES,
 };
 
 const LINE_DRAWING: NavItemDrawing = {
 	...HIGHLIGHTED_DRAWING,
 	layoutClasses:
 		'ms-group ms-relative ms-flex ms-min-w-0 ms-flex-1 ms-items-center ms-gap-2.5 ms-text-start',
+	initialClasses: 'ms-hidden',
 	styleClasses: clsx(HIGHLIGHTED_STYLE_CLASSES, 'ms-min-h-8 ms-px-2'),
 	badgeClasses: 'ms-flex ms-shrink-0',
 	labelClasses: 'ms-flex-1 ms-truncate',
@@ -69,6 +75,7 @@ const RAIL_DRAWING: NavItemDrawing = {
 	layoutClasses:
 		'ms-group ms-flex ms-min-w-0 ms-flex-1 ms-flex-col ms-items-center ms-justify-center ms-gap-0.5 ms-text-center',
 	iconClasses: 'ms-icon-size-4.5',
+	initialClasses: INITIAL_CLASSES,
 	badgeClasses: `ms-sidebar-compact-badge ${STACKED_NAV_ITEM_DRAWING.badgeClasses}`,
 	styleClasses: clsx(
 		'ms-min-h-13 ms-px-0.5 ms-text-xs ms-text-ink ms-no-underline',

@@ -96,7 +96,7 @@ function PairRow({
 	);
 }
 
-/** The 24 base colours of one mode: the tones with their text colours, the selection pairs and the surfaces and lines. */
+/** The 36 base colours of one mode: the tones with their text colours, the selection pairs and the surfaces and lines. */
 export function ColorsPanel(props: Readonly<ColorsPanelProps>) {
 	const { editedMode, editingRole, measures, onEdit, onEndBurst } = props;
 	const source: SourceProps = {
