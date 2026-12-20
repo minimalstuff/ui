@@ -23,7 +23,7 @@ type NavItemContentProps = {
 
 type NavItemGraphicProps = {
 	icon: IconValue | undefined;
-	initial: string;
+	label: ReactNode;
 	drawing: NavItemDrawing;
 	slot: UISlotName;
 };
@@ -31,7 +31,7 @@ type NavItemGraphicProps = {
 /** The icon of an item, or the initial of its label: the drawing hides the initial where an entry without an icon starts with its label. */
 function NavItemGraphic({
 	icon,
-	initial,
+	label,
 	drawing,
 	slot,
 }: Readonly<NavItemGraphicProps>) {
@@ -47,7 +47,7 @@ function NavItemGraphic({
 			aria-hidden="true"
 			{...slotAttribute(slot)}
 		>
-			{initial}
+			{deriveInitial(getLabelText(label))}
 		</span>
 	);
 }
@@ -87,7 +87,7 @@ export function NavItemContent({
 				{avatar ?? (
 					<NavItemGraphic
 						icon={icon}
-						initial={deriveInitial(getLabelText(children))}
+						label={children}
 						drawing={drawing}
 						slot={variant.iconSlot}
 					/>

@@ -150,9 +150,10 @@ export const EntriesWithoutIcon: Story = {
 		const graphics = opened
 			.getByRole('link', { name: 'Tunnels' })
 			.querySelectorAll('[data-ms-slot="sidebar-link-icon"]');
-		for (const graphic of graphics) {
-			await expect(graphic.getBoundingClientRect().width).toBe(0);
-		}
+		const widths = [...graphics].map(
+			(graphic) => graphic.getBoundingClientRect().width
+		);
+		await expect(widths.every((width) => width === 0)).toBe(true);
 	},
 };
 

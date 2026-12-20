@@ -32,8 +32,10 @@ export interface InputProps
 	 * Content at the end of the field, inside its frame, for example a
 	 * `<Kbd>` that tells the shortcut focusing it. It is inert: clicks go through
 	 * to the field, so put no button here. It is not part of the field's
-	 * accessible name; to have a shortcut announced, give the field an
-	 * `aria-keyshortcuts`.
+	 * accessible name or description, so screen reader users in forms mode do
+	 * not hear it: keep it redundant with the label or the description (a
+	 * unit that matters goes in the label), and to have a shortcut announced,
+	 * give the field an `aria-keyshortcuts`.
 	 */
 	end?: ReactNode;
 	showCharCount?: boolean;
