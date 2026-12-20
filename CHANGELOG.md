@@ -25,6 +25,7 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ### Fixed
 
+- Components that animate their opening or closing (`SidePanel`, `Drawer`, `BottomSheet`, `Modal`, `Sidebar`, menus, popovers, tooltips, toasts) no longer cut that animation short on a busy page, where it can start late: a `SidePanel` column could stop short of its width, and the closing content was removed (and `onExitComplete` called) while it was still moving.
 - Buttons, icon buttons, menu items, tabs and `Sidebar` entries no longer show an outline at rest in forced colours mode (Windows high contrast), so keyboard focus can be told apart. Borderless ones lose the frame they had by accident. Text fields and controls such as `Checkbox` keep theirs, and nothing changes outside forced colours.
 
 ## [6.0.0] - 2026-12-07

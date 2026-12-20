@@ -17,6 +17,28 @@ function hasRunningAnimation(element: HTMLElement): boolean {
 		.some(({ playState, pending }) => playState === 'running' || pending);
 }
 
+function readRemainingTimeMs(animation: Animation): number {
+	if (animation.playState !== 'running' && !animation.pending) return 0;
+	const { endTime, localTime } = animation.effect?.getComputedTiming() ?? {};
+	if (typeof endTime !== 'number' || !Number.isFinite(endTime)) return 0;
+	return endTime - (typeof localTime === 'number' ? localTime : 0);
+}
+
+/**
+ * The time the element's finite transitions and animations still have to
+ * run. One that started late, after frames the browser could not render on
+ * time, outlasts the run time read when the watch began.
+ */
+function readRemainingRunTimeMs(element: HTMLElement): number {
+	if (typeof element.getAnimations !== 'function') return 0;
+	return element
+		.getAnimations()
+		.reduce(
+			(longest, animation) => Math.max(longest, readRemainingTimeMs(animation)),
+			0
+		);
+}
+
 function watchElement(
 	element: HTMLElement,
 	runTimeMs: number,
@@ -40,7 +62,19 @@ function watchElement(
 		if (hasRunningAnimation(element)) return;
 		finish();
 	}
-	const timerId = setTimeout(finish, runTimeMs + EXIT_SAFETY_MARGIN_MS);
+	/** Gives a transition that started late its remaining time, once, so a stalled one still ends. */
+	function handleSafetyTimeout(): void {
+		const remainingMs = readRemainingRunTimeMs(element);
+		if (remainingMs <= 0) {
+			finish();
+			return;
+		}
+		timerId = setTimeout(finish, remainingMs + EXIT_SAFETY_MARGIN_MS);
+	}
+	let timerId = setTimeout(
+		handleSafetyTimeout,
+		runTimeMs + EXIT_SAFETY_MARGIN_MS
+	);
 	for (const type of END_EVENTS) element.addEventListener(type, handleEnd);
 	return () => {
 		isDone = true;
@@ -69,7 +103,8 @@ function callOnMicrotask(callback: () => void): () => void {
  * animation. An element ends on its end or cancel event (never one bubbling
  * from a child) once none of its transitions or animations is still running,
  * so properties with different durations are all waited for; a safety timer
- * built from the computed durations and delays ends it anyway. An element
+ * built from the computed durations and delays ends it anyway, once a
+ * transition that started late has had its remaining time. An element
  * with nothing to wait for (no duration, `display: none`, absent) counts as
  * done; when none has anything to wait for, `onExited` is called right after
  * the current task. Returns the function that cancels the watch.

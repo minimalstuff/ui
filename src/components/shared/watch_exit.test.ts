@@ -5,7 +5,19 @@ import {
 	watchExit,
 } from '#components/shared/watch_exit';
 
-type FakeAnimation = Pick<Animation, 'playState' | 'pending'>;
+type AnimationTiming = { readonly endTime: number; readonly localTime: number };
+
+type FakeAnimation = Pick<Animation, 'playState' | 'pending'> & {
+	readonly effect?: { readonly getComputedTiming: () => AnimationTiming };
+};
+
+function createLateAnimation(timing: Readonly<AnimationTiming>): FakeAnimation {
+	return {
+		playState: 'running',
+		pending: false,
+		effect: { getComputedTiming: () => timing },
+	};
+}
 
 function createTransitionedElement(durations = '200ms'): HTMLElement {
 	const element = document.createElement('div');
@@ -130,6 +142,47 @@ describe('watchExit', () => {
 		vi.advanceTimersByTime(300 + EXIT_SAFETY_MARGIN_MS - 1);
 		expect(onExited).not.toHaveBeenCalled();
 		vi.advanceTimersByTime(1);
+
+		expect(onExited).toHaveBeenCalledTimes(1);
+	});
+
+	test('should give a transition that started late its remaining time before the safety timer ends the watch', () => {
+		const onExited = vi.fn<() => void>();
+		const element = createTransitionedElement('300ms');
+		stubRunningAnimations(element, () => [
+			createLateAnimation({ endTime: 300, localTime: 100 }),
+		]);
+
+		watchExit([element], onExited);
+		vi.advanceTimersByTime(300 + EXIT_SAFETY_MARGIN_MS);
+		expect(onExited).not.toHaveBeenCalled();
+		vi.advanceTimersByTime(200 + EXIT_SAFETY_MARGIN_MS);
+
+		expect(onExited).toHaveBeenCalledTimes(1);
+	});
+
+	test('should end the watch on the second safety timer when a transition never progresses', () => {
+		const onExited = vi.fn<() => void>();
+		const element = createTransitionedElement('300ms');
+		stubRunningAnimations(element, () => [
+			createLateAnimation({ endTime: 300, localTime: 0 }),
+		]);
+
+		watchExit([element], onExited);
+		vi.advanceTimersByTime(2 * (300 + EXIT_SAFETY_MARGIN_MS));
+
+		expect(onExited).toHaveBeenCalledTimes(1);
+	});
+
+	test('should not wait past the safety timer for an endless animation', () => {
+		const onExited = vi.fn<() => void>();
+		const element = createTransitionedElement('300ms');
+		stubRunningAnimations(element, () => [
+			createLateAnimation({ endTime: Infinity, localTime: 0 }),
+		]);
+
+		watchExit([element], onExited);
+		vi.advanceTimersByTime(300 + EXIT_SAFETY_MARGIN_MS);
 
 		expect(onExited).toHaveBeenCalledTimes(1);
 	});
