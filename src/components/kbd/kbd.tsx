@@ -34,6 +34,7 @@ const TEXT_CLASSES: Record<KbdSize, string> = {
 
 export interface KbdProps
 	extends Omit<ComponentPropsWithRef<'kbd'>, 'children'>, KbdDefaults {
+	/** The key, as it is written on the keycap. */
 	children: ReactNode;
 }
 

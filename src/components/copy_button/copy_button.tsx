@@ -27,6 +27,7 @@ type FlatCopyButtonStyle = {
 };
 
 export type CopyButtonProps = {
+	/** The text copied to the clipboard. */
 	value: string;
 	/**
 	 * Render prop for a custom control. Omit it to get the default icon button,
@@ -38,6 +39,7 @@ export type CopyButtonProps = {
 	}) => ReactNode;
 	/** Accessible name of the default icon button. Defaults to `labels.copy`. */
 	label?: string;
+	/** Called with the error when the clipboard refuses the copy. */
 	onError?: (error: unknown) => void;
 } & CopyButtonDefaults;
 

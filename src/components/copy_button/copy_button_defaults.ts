@@ -7,6 +7,7 @@ import { type ControlSize } from '#components/shared/sizes';
  * them.
  */
 export type CopyButtonDefaults = {
+	/** Size of the default icon button. */
 	size?: ControlSize | undefined;
 	/** Class on the default icon button. */
 	className?: string | undefined;

@@ -8,7 +8,7 @@ import type { DocsSection } from '#site/docs_format.ts';
 export const PENDING_COMPONENTS: Readonly<
 	Record<DocsSection, readonly string[]>
 > = {
-	Actions: ['Chip', 'CopyButton', 'IconButton', 'SplitButton', 'ThemeToggle'],
+	Actions: [],
 	Forms: [
 		'CharacterCount',
 		'Checkbox',
@@ -22,22 +22,7 @@ export const PENDING_COMPONENTS: Readonly<
 		'Switch',
 		'Textarea',
 	],
-	Display: [
-		'Alert',
-		'AppBar',
-		'Avatar',
-		'Badge',
-		'Card',
-		'Highlight',
-		'Kbd',
-		'NavRail',
-		'Notice',
-		'Sidebar',
-		'Spinner',
-		'TabBar',
-		'Tabs',
-		'Toolbar',
-	],
+	Display: ['NavRail', 'Sidebar', 'TabBar', 'Tabs'],
 	Overlays: [
 		'BottomSheet',
 		'ConfirmModal',

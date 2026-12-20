@@ -224,7 +224,7 @@ const browserTestsProject = {
 		browser: {
 			enabled: true,
 			headless: true,
-			commands: { movePointerOutOfStory },
+			commands: { movePointerOutOfStory, emulateStoryMedia },
 			instances: BROWSER_TEST_INSTANCES.map((instance) => ({
 				browser: 'chromium' as const,
 				name: `browser (${instance.name})`,
@@ -257,7 +257,10 @@ const styleSnapshotTestsProject = {
 		browser: {
 			enabled: true,
 			headless: true,
-			commands: styleSnapshotProject.test.browser.commands,
+			commands: {
+				...styleSnapshotProject.test.browser.commands,
+				emulateStoryMedia,
+			},
 			instances: STYLE_SNAPSHOT_INSTANCES.map((instance) => ({
 				browser: 'chromium' as const,
 				name: `tests (${instance.name})`,

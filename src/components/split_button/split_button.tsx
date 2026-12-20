@@ -24,12 +24,15 @@ const DEFAULT_MENU_ICON = 'ms-icon-chevron-down';
 export type SplitButtonProps = {
 	/** Label of the main button. */
 	children: ReactNode;
+	/** Called when the main button is clicked. */
 	onClick?: MouseEventHandler<HTMLButtonElement>;
 	/** `MenuItem`s, `MenuGroup`s and `MenuSeparator`s offered by the chevron trigger. */
 	menu: ReactNode;
 	/** Accessible name of the chevron trigger, also shown as its tooltip. */
 	menuLabel: string;
+	/** UnoCSS icon class of the chevron trigger. Defaults to a chevron pointing down. */
 	menuIcon?: string;
+	/** UnoCSS icon class shown before the label of the main button. */
 	startIcon?: string;
 	/** Shows the main button's loading state and keeps the menu closed. */
 	loading?: boolean;

@@ -31,6 +31,7 @@ export interface AlertProps
 	 * by colour alone.
 	 */
 	icon?: string | false;
+	/** The message, under the title. */
 	children?: ReactNode;
 	/**
 	 * Buttons shown under the text. Recommended: a primary `Button`

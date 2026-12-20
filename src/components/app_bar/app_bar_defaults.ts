@@ -6,6 +6,7 @@ export type AppBarDefaults = {
 	titleClassName?: string;
 	/** Class on the right slot. */
 	endClassName?: string;
+	/** Strips the library's styling: the grid, the border, the surface and the text colour. */
 	unstyled?: boolean;
 	/** Class on the `<header>`. */
 	className?: string;

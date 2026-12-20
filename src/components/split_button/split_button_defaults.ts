@@ -8,6 +8,7 @@ import { type ControlSize } from '#components/shared/sizes';
  * `IconButton` ones.
  */
 export type SplitButtonDefaults = {
+	/** Size of both halves. */
 	size?: ControlSize | undefined;
 	/** Which edge of the chevron button the menu lines up with. Defaults to `end`. */
 	menuAlign?: MenuAlign | undefined;

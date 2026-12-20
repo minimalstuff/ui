@@ -29,10 +29,15 @@ const PADDING_CLASSES: Record<CardPadding, string> = {
 };
 
 export interface CardProps extends CardDefaults {
+	/** The content of the card. */
 	children: ReactNode;
+	/** Title of the card. It adds the header and makes the card a labelled region. */
 	title?: ReactNode;
+	/** Text under the title. Needs a `title`. */
 	description?: ReactNode;
+	/** Buttons opposite the title. Needs a `title`. */
 	actions?: ReactNode;
+	/** Level of the title heading, `2` by default: match the page hierarchy. */
 	headingLevel?: CardHeadingLevel;
 }
 

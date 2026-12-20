@@ -8,8 +8,11 @@ export type BadgeShape = 'label' | 'count';
 
 /** The props of `Badge` that `UIProvider` can set for every badge below it. */
 export type BadgeDefaults = {
+	/** Colour of the badge. */
 	color?: ButtonColor;
+	/** `solid` is filled, `outline` has a border only, `subtle` is a tinted background. */
 	variant?: BadgeVariant;
+	/** Text size and padding. */
 	size?: ControlSize;
 	/**
 	 * `'label'` (default) fits its text. `'count'` is a counter: a fixed height
@@ -25,5 +28,6 @@ export type BadgeDefaults = {
 	 * hooks then have no effect.
 	 */
 	unstyled?: boolean;
+	/** Class on the badge. */
 	className?: string;
 };

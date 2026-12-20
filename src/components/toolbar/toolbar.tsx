@@ -14,8 +14,16 @@ const LAYOUT_CLASSES: Record<ToolbarOrientation, string> = {
 };
 
 type ToolbarAccessibleName =
-	| { 'aria-label': string; 'aria-labelledby'?: undefined }
-	| { 'aria-labelledby': string; 'aria-label'?: undefined };
+	| {
+			/** Accessible name of the toolbar. Required unless `aria-labelledby` is set. */
+			'aria-label': string;
+			'aria-labelledby'?: undefined;
+	  }
+	| {
+			/** Id of the element that names the toolbar. Required unless `aria-label` is set. */
+			'aria-labelledby': string;
+			'aria-label'?: undefined;
+	  };
 
 export type ToolbarProps = Omit<
 	ComponentPropsWithRef<'div'>,

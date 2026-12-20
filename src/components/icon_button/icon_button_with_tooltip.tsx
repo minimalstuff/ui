@@ -12,6 +12,7 @@ import { TooltipBase } from '#components/tooltip/tooltip_base';
 export type { IconButtonTooltip } from '#components/icon_button/icon_button_tooltip';
 
 export type IconButtonProps = IconButtonBaseProps & {
+	/** Wraps the button in a `Tooltip`: `true` shows `aria-label`, a position moves it, `{ position, content }` sets both. */
 	tooltip?: IconButtonTooltip | undefined;
 };
 

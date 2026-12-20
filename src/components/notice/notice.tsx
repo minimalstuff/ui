@@ -31,6 +31,7 @@ export interface NoticeProps
 	 * you name it (`aria-label`).
 	 */
 	as?: NoticeRootProps['as'];
+	/** Ref to the root element. */
 	ref?: Ref<HTMLElement>;
 	/**
 	 * The text, on one line when it fits. Without it the notice renders as an

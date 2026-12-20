@@ -22,6 +22,7 @@ export type BadgeSize = ControlSize;
 
 export interface BadgeProps
 	extends Omit<ComponentPropsWithRef<'span'>, 'color'>, BadgeDefaults {
+	/** The label, or the count. */
 	children: ReactNode;
 }
 

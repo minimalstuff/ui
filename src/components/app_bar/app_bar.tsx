@@ -15,8 +15,11 @@ const BAR_CLASSES = clsx(
 );
 
 export type AppBarProps = Omit<ComponentPropsWithRef<'header'>, 'title'> & {
+	/** Content on the left: a link, a back button... */
 	start?: ReactNode;
+	/** Content in the centre, usually the name of the page. */
 	title?: ReactNode;
+	/** Content on the right: a menu, a theme toggle... */
 	end?: ReactNode;
 } & AppBarDefaults;
 

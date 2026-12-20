@@ -51,10 +51,13 @@ export interface ThemeToggleProps extends ThemeToggleDefaults {
 	 * `prefers-reduced-motion` is always respected.
 	 */
 	isTransitionEnabled?: boolean;
+	/** Duration of the view transition, in milliseconds. */
 	transitionDuration?: number;
+	/** Easing of the view transition, as a CSS timing function. */
 	transitionEasing?: string;
 	/** Accessible name and tooltip text. Receives the theme the button switches to. */
 	getAriaLabel?: (nextTheme: Theme) => string;
+	/** Shows the accessible name as a tooltip. `true` for the defaults, or an object to position it. */
 	tooltip?: IconButtonTooltip;
 }
 

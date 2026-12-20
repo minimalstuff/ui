@@ -10,7 +10,9 @@ import {
 } from '#lib/split_into_highlight_segments';
 
 export interface HighlightProps extends HighlightDefaults {
+	/** The full text to render. */
 	text: string;
+	/** Flat `[start0, end0, start1, end1, ...]` offsets, ascending and not overlapping, marking the matched parts of `text`. */
 	ranges: readonly number[];
 }
 

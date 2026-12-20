@@ -34,8 +34,11 @@ const ICON_SIZE_CLASSES: Record<ControlSize, string> = {
 };
 
 export type IconButtonBaseProps = ComponentPropsWithRef<'button'> & {
+	/** UnoCSS icon class drawn in the button (`i-mdi-close`), hidden from assistive technologies. */
 	icon: string;
+	/** The accessible name of the button: there is no visible text to give it one. */
 	'aria-label': string;
+	/** Text drawn next to the icon. Keep `aria-label` in step with it. */
 	children?: ReactNode;
 	/**
 	 * Turns the button into a toggle: sets `aria-pressed` and a pressed look (dark fill and inset ring).

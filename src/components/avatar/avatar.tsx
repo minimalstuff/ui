@@ -22,7 +22,9 @@ const SIZE_CLASSES: Record<AvatarSize, string> = {
 };
 
 export interface AvatarProps extends AvatarDefaults {
+	/** Full name: the initial is derived from it, and it is the accessible name unless the avatar is `decorative`. */
 	name: string;
+	/** Picture URL. The initial shows instead when it fails to load. */
 	src?: string;
 	/** Hides the avatar from assistive tech and gives it no accessible name. Use it when the name is written next to the avatar, so a screen reader does not read it twice. The initial still derives from `name`. */
 	decorative?: boolean;

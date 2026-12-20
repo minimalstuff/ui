@@ -8,6 +8,8 @@ import { type ControlSize } from '#components/shared/sizes';
  * defaults of that component.
  */
 export type IconButtonDefaults = {
+	/** Size of the button and of its icon. */
 	size?: ControlSize | undefined;
+	/** Class on the button. */
 	className?: string | undefined;
 } & ButtonStyle;
