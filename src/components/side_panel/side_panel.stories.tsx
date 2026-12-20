@@ -467,17 +467,24 @@ export const NeverOverlayColumnAnimates: Story = {
 		),
 };
 
-/** The long transition keeps the panel mounted while a loaded machine reads its styles. */
+/**
+ * The panel has entered before it closes: one still sliding in would reverse
+ * over the short distance it has covered. The long transition keeps it mounted
+ * while a loaded machine reads its styles.
+ */
 export const OverlayStillSlidesOut: Story = {
 	...OverlayBelowBreakpoint,
 	globals: { motion: 'full' },
 	tags: ['!dev', '!autodocs'],
 	play: ({ canvasElement }) =>
 		withViewport(LAPTOP_VIEWPORT, () =>
-			withTokens({ '--ms-duration-normal': '2s' }, () =>
-				withMotionEnabled(async () => {
-					const canvas = within(canvasElement);
-					const panel = canvas.getByRole('complementary', { name: 'Details' });
+			withMotionEnabled(async () => {
+				const canvas = within(canvasElement);
+				const panel = canvas.getByRole('complementary', { name: 'Details' });
+				await waitFor(() =>
+					expect(getComputedStyle(panel).transitionDuration).toBe('0s')
+				);
+				await withTokens({ '--ms-duration-normal': '2s' }, async () => {
 					await userEvent.click(
 						canvas.getByRole('button', { name: 'Collapse panel' })
 					);
@@ -487,8 +494,8 @@ export const OverlayStillSlidesOut: Story = {
 					);
 					await expect(panel.offsetWidth).toBe(PANEL_WIDTH_PX);
 					await waitFor(() => expect(panel).not.toBeInTheDocument());
-				})
-			)
+				});
+			})
 		),
 };
 
