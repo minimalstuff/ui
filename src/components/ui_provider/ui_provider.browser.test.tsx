@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 
@@ -28,9 +28,12 @@ describe('UIProvider', () => {
 			screen.getByRole('button', { name: 'Ouvrir la confirmation' })
 		);
 
-		expect(
-			await screen.findByRole('button', { name: 'Confirmer' })
-		).toBeVisible();
-		expect(screen.getByRole('button', { name: 'Annuler' })).toBeVisible();
+		const confirmButton = await screen.findByRole('button', {
+			name: 'Confirmer',
+		});
+		await waitFor(() => expect(confirmButton).toBeVisible());
+		await waitFor(() =>
+			expect(screen.getByRole('button', { name: 'Annuler' })).toBeVisible()
+		);
 	});
 });

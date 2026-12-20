@@ -1,4 +1,4 @@
-import { render, within } from '@testing-library/react';
+import { render, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -134,6 +134,7 @@ describe('SplitButton', () => {
 			within(menuOpenState).getByRole('button', { name: MENU_TRIGGER_NAME })
 		);
 
-		expect(await getPortalScope(container).findByRole('menu')).toBeVisible();
+		const menu = await getPortalScope(container).findByRole('menu');
+		await waitFor(() => expect(menu).toBeVisible());
 	});
 });

@@ -29,7 +29,7 @@ describe('Badge', () => {
 		expect(widthsOfRoundSizes).toEqual(ROUND_COUNT_WIDTHS_PX);
 	});
 
-	it('should let the --ms-badge-* hooks win over color and variant', () => {
+	it('should let the badge hooks win over color and variant', () => {
 		const { container } = render(<CustomToneExample />);
 
 		const looks = ['Suggested', '4'].map((text) => {
