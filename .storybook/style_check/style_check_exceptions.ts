@@ -61,9 +61,9 @@ const SLOT_EXCEPTIONS: readonly SlotException[] = [
  */
 const SLOT_STORY_EXCEPTIONS: readonly SlotStoryException[] = [
 	{
-		storyFileSuffix: 'button/button.stories.tsx',
-		storyName: 'Styled Link',
-		reason: 'a link the story styles with buttonClassName, a pure function',
+		storyFileSuffix: 'testing/examples.browser.test.tsx',
+		storyName: 'should render the Link drawn as a button example of Button',
+		reason: 'a link the example styles with buttonClassName, a pure function',
 	},
 	{
 		storyFileSuffix:

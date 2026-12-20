@@ -45,6 +45,9 @@ jobs:
       - name: Test stories
         run: pnpm run test:stories
 
+      - name: Test browser
+        run: pnpm run test:browser
+
       - name: Build
         run: pnpm run build
 

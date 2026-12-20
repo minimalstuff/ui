@@ -24,6 +24,12 @@
 		"noFallthroughCasesInSwitch": true,
 		"noUncheckedSideEffectImports": true
 	},
-	"include": ["src", "site", ".storybook/**/*.ts", ".storybook/**/*.tsx"],
+	"include": [
+		"src",
+		"site",
+		"testing",
+		".storybook/**/*.ts",
+		".storybook/**/*.tsx"
+	],
 	"exclude": ["site/plugins", "site/vite.config.ts", "site/uno.config.ts"]
 }

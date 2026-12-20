@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 
 import * as components from '#components/index';
+import { COMPONENT_DOCS } from '#site/registry/component_docs_registry.ts';
 import { findComponentsWithoutManifest } from '#storybook/states/find_components_without_manifest.ts';
 import type { StateManifest } from '#storybook/states/state_manifest.ts';
 
@@ -63,9 +64,13 @@ test('should give every manifest states with unique names', () => {
 	expect(faulty).toEqual([]);
 });
 
-test('should render each manifest in a state story that imports it', () => {
+test('should render each manifest in a state story that imports it, or in the docs page of the component', () => {
+	const documentedManifests = new Set(
+		COMPONENT_DOCS.map(({ states }) => states)
+	);
 	const faulty = listManifests()
 		.filter(([path, manifest]) => {
+			if (documentedManifests.has(manifest)) return false;
 			const source = storySources[path.replace(MANIFEST_SUFFIX, STORY_SUFFIX)];
 			const manifestName = Object.keys(manifestModules[path])[0];
 			return !(

@@ -190,6 +190,127 @@ const styleCheckProject = {
 	},
 };
 
+const BROWSER_TEST_INCLUDE = [
+	'src/**/*.browser.test.tsx',
+	'testing/**/*.browser.test.tsx',
+];
+
+/** Dependencies a browser test pulls in only through its setup, so that Vite bundles them before the first run instead of reloading the test page. */
+const BROWSER_TEST_OPTIMIZED_DEPENDENCIES = [
+	'axe-core',
+	'@testing-library/react',
+	'@testing-library/user-event',
+];
+
+const BROWSER_TEST_SETUP = path.join(dirname, 'testing/browser_setup.ts');
+const BROWSER_TEST_AXE_SETUP = path.join(dirname, 'testing/axe_setup.ts');
+
+const BROWSER_TEST_INSTANCES = [
+	{ name: 'light', colorScheme: 'light', reducedMotion: 'reduce' },
+	{ name: 'dark', colorScheme: 'dark', reducedMotion: 'reduce' },
+] as const;
+
+/** The `*.browser.test.tsx` corpus: tests that render with React Testing Library in a real browser, without Storybook. */
+const browserTestsProject = {
+	extends: true,
+	optimizeDeps: { include: BROWSER_TEST_OPTIMIZED_DEPENDENCIES },
+	test: {
+		name: 'browser',
+		retry: 0,
+		globals: true,
+		include: BROWSER_TEST_INCLUDE,
+		testTimeout: STORYBOOK_TEST_TIMEOUT_MS,
+		setupFiles: [BROWSER_TEST_SETUP, BROWSER_TEST_AXE_SETUP],
+		browser: {
+			enabled: true,
+			headless: true,
+			commands: { movePointerOutOfStory },
+			instances: BROWSER_TEST_INSTANCES.map((instance) => ({
+				browser: 'chromium' as const,
+				name: `browser (${instance.name})`,
+				provider: playwright({
+					launchOptions: chromiumLaunchOptions(`browser-${instance.name}`),
+					contextOptions: {
+						colorScheme: instance.colorScheme,
+						reducedMotion: instance.reducedMotion,
+					},
+				}),
+			})),
+		},
+	},
+};
+
+/** The browser tests looked at by the style snapshot, the way the stories are. */
+const styleSnapshotTestsProject = {
+	extends: true,
+	optimizeDeps: { include: BROWSER_TEST_OPTIMIZED_DEPENDENCIES },
+	test: {
+		name: 'style-snapshot-tests',
+		retry: 0,
+		globals: true,
+		include: BROWSER_TEST_INCLUDE,
+		testTimeout: STORYBOOK_TEST_TIMEOUT_MS,
+		setupFiles: [
+			BROWSER_TEST_SETUP,
+			path.join(dirname, '.storybook/style_snapshot/style_snapshot_setup.ts'),
+		],
+		browser: {
+			enabled: true,
+			headless: true,
+			commands: styleSnapshotProject.test.browser.commands,
+			instances: STYLE_SNAPSHOT_INSTANCES.map((instance) => ({
+				browser: 'chromium' as const,
+				name: `tests (${instance.name})`,
+				provider: playwright({
+					launchOptions: chromiumLaunchOptions(
+						`style-snapshot-tests-${instance.name}`
+					),
+					contextOptions: {
+						colorScheme: instance.colorScheme,
+						reducedMotion: instance.reducedMotion,
+					},
+				}),
+			})),
+		},
+	},
+};
+
+/** The browser tests looked at by the style check, the way the stories are. */
+const styleCheckTestsProject = {
+	extends: true,
+	optimizeDeps: { include: BROWSER_TEST_OPTIMIZED_DEPENDENCIES },
+	test: {
+		name: 'style-check-tests',
+		retry: 0,
+		globals: true,
+		include: BROWSER_TEST_INCLUDE,
+		testTimeout: STYLE_CHECK_TEST_TIMEOUT_MS,
+		hookTimeout: STYLE_CHECK_TEST_TIMEOUT_MS,
+		setupFiles: [
+			BROWSER_TEST_SETUP,
+			path.join(dirname, '.storybook/style_check/style_check_setup.ts'),
+		],
+		browser: {
+			enabled: true,
+			headless: true,
+			commands: styleCheckProject.test.browser.commands,
+			instances: STYLE_CHECK_INSTANCES.map((instance) => ({
+				browser: 'chromium' as const,
+				name: `tests (${instance.name})`,
+				provider: playwright({
+					launchOptions: chromiumLaunchOptions(
+						`style-check-tests-${instance.name}`
+					),
+					contextOptions: {
+						colorScheme: instance.colorScheme,
+						reducedMotion: 'reduce',
+					},
+				}),
+			})),
+		},
+	},
+};
+
 const isDeriveCheckRun = process.env.MS_DERIVE_CHECK === '1';
 
 /** The built `derive.css` is looked at in a real browser, in Chromium and in WebKit, which is the only other engine the guard of the relative colour syntax is tested on. */
@@ -315,8 +436,11 @@ export default defineConfig({
 					},
 				},
 			},
-			...(isStyleSnapshotRun ? [styleSnapshotProject] : []),
-			...(isStyleCheckRun ? [styleCheckProject] : []),
+			browserTestsProject,
+			...(isStyleSnapshotRun
+				? [styleSnapshotProject, styleSnapshotTestsProject]
+				: []),
+			...(isStyleCheckRun ? [styleCheckProject, styleCheckTestsProject] : []),
 			...(isDeriveCheckRun
 				? [
 						createDeriveCheckProject('chromium'),

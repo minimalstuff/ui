@@ -439,7 +439,7 @@ Before pushing, run what CI runs (see [`ci.yml`](.github/workflows/ci.yml)):
 pnpm verify
 ```
 
-`pnpm test:stories` runs the stories in a real browser and needs Playwright's Chromium once: `pnpm exec playwright install chromium`.
+`pnpm test:stories` runs the stories and `pnpm test:browser` runs the `*.browser.test.tsx` files (light and dark, reduced motion, axe as an error), both in a real browser. They need Playwright's Chromium once: `pnpm exec playwright install chromium`.
 
 ### Browser tests that fail to load
 

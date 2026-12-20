@@ -5,7 +5,6 @@ import * as AppBarStories from '#components/app_bar/app_bar.stories';
 import * as AvatarStories from '#components/avatar/avatar.stories';
 import * as BadgeStories from '#components/badge/badge.stories';
 import * as BottomSheetStories from '#components/bottom_sheet/bottom_sheet.stories';
-import * as ButtonStories from '#components/button/button.stories';
 import * as CardStories from '#components/card/card.stories';
 import * as CharacterCountStories from '#components/character_count/character_count.stories';
 import * as CheckboxStories from '#components/checkbox/checkbox.stories';
@@ -41,9 +40,9 @@ import * as ThemeToggleStories from '#components/theme_toggle/theme_toggle.stori
 import * as ToasterStories from '#components/toast/toaster.stories';
 import * as ToolbarStories from '#components/toolbar/toolbar.stories';
 import * as TooltipStories from '#components/tooltip/tooltip.stories';
+import { OVERVIEW_BUTTON } from '#overview/overview_button';
 import type { OverviewGroup } from '#overview/overview_entry';
 
-const Button = composeStory(ButtonStories.Default, ButtonStories.default);
 const IconButton = composeStory(
 	IconButtonStories.Default,
 	IconButtonStories.default
@@ -131,7 +130,7 @@ export const OVERVIEW_GROUPS: readonly OverviewGroup[] = [
 	{
 		label: 'Actions',
 		entries: [
-			{ name: 'Button', Story: Button },
+			{ name: 'Button', Story: OVERVIEW_BUTTON },
 			{ name: 'IconButton', Story: IconButton },
 			{ name: 'SplitButton', Story: SplitButton },
 			{ name: 'CopyButton', Story: CopyButton },

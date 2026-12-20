@@ -58,7 +58,16 @@ function runStoriesInBrowser(
 ): number {
 	const result = spawnSync(
 		'pnpm',
-		['exec', 'vitest', 'run', '--project', 'style-check', ...vitestArguments],
+		[
+			'exec',
+			'vitest',
+			'run',
+			'--project',
+			'style-check',
+			'--project',
+			'style-check-tests',
+			...vitestArguments,
+		],
 		{
 			stdio: 'inherit',
 			env: {

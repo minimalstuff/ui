@@ -58,7 +58,15 @@ function runBuild(): void {
 async function runSnapshotTests(outputDirectory: string): Promise<void> {
 	const status = runCommand(
 		'pnpm',
-		['exec', 'vitest', 'run', '--project', 'style-snapshot'],
+		[
+			'exec',
+			'vitest',
+			'run',
+			'--project',
+			'style-snapshot',
+			'--project',
+			'style-snapshot-tests',
+		],
 		{
 			MS_STYLE_SNAPSHOT: '1',
 			MS_STORY_CSS: 'dist',

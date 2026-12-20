@@ -19,6 +19,7 @@ export default defineConfig({
 			'.storybook/**/*.test.{ts,tsx}',
 			'site/**/*.test.{ts,tsx}',
 		],
+		exclude: ['**/node_modules/**', '**/*.browser.test.tsx'],
 		environment: 'happy-dom',
 		globals: true,
 		setupFiles: ['./vitest.setup.ci.ts'],

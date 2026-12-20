@@ -1,0 +1,22 @@
+[
+	{
+		"storyFile": "src/components/button/button.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 2/10: the Button stories are deleted; the pressed neutral behaviour moves to button.browser.test.tsx, the visual coverage to the Button docs page and its states manifest"
+	},
+	{
+		"storyFile": "src/components/button/button.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 2/10: the Button states story is replaced by the generic state manifests test (testing/states.browser.test.tsx), whose gallery has the same computed styles (checked by comparing every button and span of each state)"
+	},
+	{
+		"storyFile": "src/components/button/button.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 2/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "testing/*.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 2/10: the generic state manifests and doc examples tests are now part of the style check and snapshot corpus"
+	}
+]

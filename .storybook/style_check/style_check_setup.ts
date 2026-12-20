@@ -5,7 +5,10 @@ import { checkStory } from '#storybook/style_check/check_story.ts';
 import { isSlotCheckExempt } from '#storybook/style_check/style_check_exceptions.ts';
 import { DISABLE_MOTION_STYLE_ID } from '#storybook/style_snapshot/disable_motion_style_id.ts';
 
-const STATE_STORY_FILE_SUFFIX = '.states.stories.tsx';
+const STATE_STORY_FILE_SUFFIXES = [
+	'.states.stories.tsx',
+	'/states.browser.test.tsx',
+];
 
 class StyleCheckFailureError extends Error {
 	readonly code = 'E_STYLE_CHECK_FAILURE';
@@ -20,7 +23,9 @@ afterEach(async ({ task }) => {
 	motionOverride?.remove();
 	try {
 		const { failures, report } = await checkStory(
-			task.file.filepath.endsWith(STATE_STORY_FILE_SUFFIX),
+			STATE_STORY_FILE_SUFFIXES.some((suffix) =>
+				task.file.filepath.endsWith(suffix)
+			),
 			isSlotCheckExempt(task.file.filepath, task.name)
 		);
 		await commands.writeStyleCheckReport(task.name, report);

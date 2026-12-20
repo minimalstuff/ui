@@ -1,6 +1,9 @@
 const STATE_STORY_WEIGHT = 12;
 const STORY_WEIGHT = 1;
-const STATE_STORY_SUFFIX = '.states.stories.tsx';
+const STATE_STORY_SUFFIXES = [
+	'.states.stories.tsx',
+	'/states.browser.test.tsx',
+];
 
 class ShardSpecificationError extends Error {
 	readonly code = 'E_SHARD_SPECIFICATION';
@@ -31,7 +34,9 @@ export function partitionStoryFiles(
 ): string[] {
 	const { index, count } = parseShard(shard);
 	const weightOf = (file: string): number =>
-		file.endsWith(STATE_STORY_SUFFIX) ? STATE_STORY_WEIGHT : STORY_WEIGHT;
+		STATE_STORY_SUFFIXES.some((suffix) => file.endsWith(suffix))
+			? STATE_STORY_WEIGHT
+			: STORY_WEIGHT;
 	const ordered = files.toSorted(
 		(first, second) =>
 			weightOf(second) - weightOf(first) || first.localeCompare(second)

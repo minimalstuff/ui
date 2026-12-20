@@ -8,6 +8,8 @@ const FILES = [
 	'src/c/c.stories.tsx',
 	'src/a/a.states.stories.tsx',
 	'src/b/b.states.stories.tsx',
+	'src/a/a.browser.test.tsx',
+	'testing/states.browser.test.tsx',
 ];
 
 describe('partitionStoryFiles', () => {
@@ -34,6 +36,19 @@ describe('partitionStoryFiles', () => {
 		);
 
 		expect(counts).toEqual([1, 1]);
+	});
+
+	test('should spread the state test of the browser tests like a state story', () => {
+		const counts = [1, 2, 3].map(
+			(index) =>
+				partitionStoryFiles(FILES, `${index}/3`).filter(
+					(file) =>
+						file.endsWith('.states.stories.tsx') ||
+						file.endsWith('/states.browser.test.tsx')
+				).length
+		);
+
+		expect(counts).toEqual([1, 1, 1]);
 	});
 
 	test('should refuse a shard outside the count', () => {
