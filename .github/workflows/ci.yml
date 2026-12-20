@@ -47,3 +47,6 @@ jobs:
 
       - name: Build
         run: pnpm run build
+
+      - name: Build the docs site
+        run: pnpm run docs:build

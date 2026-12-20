@@ -30,6 +30,7 @@ const NON_LIBRARY_SOURCES = [
 	/\.(css|postcss|sass|scss|less|stylus|styl)($|\?)/,
 	/\.stories\.tsx?($|\?)/,
 	/\.test\.tsx?($|\?)/,
+	/\.(?:docs|example)\.tsx($|\?)/,
 	'src/overview/**',
 ];
 

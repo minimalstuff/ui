@@ -10,7 +10,10 @@ import { type Radius } from '#components/shared/radius';
  * mix of `variant`, `color` and `radius`.
  */
 export type ButtonStyle =
-	| { unstyled: true }
+	| {
+			/** Strips the library's styling, so your own classes draw the element. Excludes `variant`, `color` and `radius`. */
+			unstyled: true;
+	  }
 	| {
 			unstyled?: false | undefined;
 			/**
@@ -22,6 +25,7 @@ export type ButtonStyle =
 			 * - `ghost`: repeated or dense controls (toolbar, list row, header).
 			 */
 			variant?: ButtonVariant | undefined;
+			/** Colour intent. `primary` for `Button` when absent. */
 			color?: ButtonColor | undefined;
 			/** Corner radius. Absent, it reads the `control` family (`--ms-radius-control`); a step reads `--ms-radius-<step>`. */
 			radius?: Radius | undefined;

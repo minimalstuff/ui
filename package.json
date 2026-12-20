@@ -25,6 +25,7 @@
 		"#types/*": "./src/types/*.js",
 		"#stores/*": "./src/stores/*.js",
 		"#overview/*": "./src/overview/*.js",
+		"#site/*": "./site/*",
 		"#storybook/*.css": "./.storybook/*.css",
 		"#storybook/*.ts": "./.storybook/*.ts",
 		"#storybook/*": "./.storybook/*.js",
@@ -53,6 +54,8 @@
 		"test:stories": "vitest run",
 		"test:derive": "MS_DERIVE_CHECK=1 vitest run --project derive-chromium --project derive-webkit",
 		"test:derive:chromium": "MS_DERIVE_CHECK=1 vitest run --project derive-chromium",
+		"docs": "vite site",
+		"docs:build": "vite build site",
 		"dev:lib": "tsc -b && VITE_BUILD_LIB=1 vite build --watch",
 		"preview": "vite preview --outDir storybook-static --port ${STORYBOOK_PORT:-6006} --host 0.0.0.0",
 		"format": "oxfmt && oxlint --fix",
@@ -69,8 +72,8 @@
 		"style:check": "node scripts/verify_style_runtime.ts",
 		"style:slots": "node scripts/write_token_slots.ts",
 		"style:check:fast": "node scripts/verify_style_runtime.ts /button/button.stories /input/input.stories /tabs/tabs.stories /toast/toaster.stories /button/button.states",
-		"verify": "pnpm check && pnpm test && pnpm test:stories && pnpm build && pnpm test:derive:chromium && pnpm style:check:fast",
-		"check": "pnpm run lint && pnpm run format:check && pnpm run typecheck && pnpm run knip && node scripts/verify_media_variants.ts && node scripts/verify_class_names.ts"
+		"verify": "pnpm check && pnpm test && pnpm test:stories && pnpm build && pnpm run docs:build && pnpm test:derive:chromium && pnpm style:check:fast",
+		"check": "pnpm run lint && pnpm run format:check && pnpm run typecheck && pnpm run knip && node scripts/verify_media_variants.ts && node scripts/verify_class_names.ts && node scripts/verify_prop_docs.ts"
 	},
 	"dependencies": {
 		"@floating-ui/react-dom": "^2.1.9",
@@ -102,6 +105,7 @@
 		"@vitejs/plugin-react": "^6.3.1",
 		"@vitest/browser-playwright": "^5.1.2",
 		"@vitest/coverage-v8": "^5.1.2",
+		"axe-core": "^4.14.1",
 		"happy-dom": "^21.0.4",
 		"knip": "^6.51.1",
 		"oxfmt": "^0.81.0",

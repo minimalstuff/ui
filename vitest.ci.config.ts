@@ -17,6 +17,7 @@ export default defineConfig({
 			'scripts/**/*.test.ts',
 			'theme/**/*.test.ts',
 			'.storybook/**/*.test.{ts,tsx}',
+			'site/**/*.test.{ts,tsx}',
 		],
 		environment: 'happy-dom',
 		globals: true,

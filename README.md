@@ -431,6 +431,8 @@ pnpm dev
 
 `pnpm dev` starts Storybook on port 6006, or on `STORYBOOK_PORT` when set (devslot sets it per checkout).
 
+`pnpm run docs` serves the documentation site on port 6007, or on `DOCS_PORT` when set (`pnpm docs`, without `run`, is a command of pnpm itself). Its pages follow [these rules](docs/rules.md).
+
 Before pushing, run what CI runs (see [`ci.yml`](.github/workflows/ci.yml)):
 
 ```bash

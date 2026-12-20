@@ -241,7 +241,7 @@ export default defineConfig({
 					dts({
 						tsconfigPath: './tsconfig.app.json',
 						bundleTypes: true,
-						exclude: ['**/*.stories.tsx'],
+						exclude: ['**/*.stories.tsx', '**/*.docs.tsx', '**/*.example.tsx'],
 					}),
 				]
 			: []),

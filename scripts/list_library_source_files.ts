@@ -3,7 +3,8 @@ import { join } from 'node:path';
 
 const SOURCE_DIRECTORY = 'src';
 const SOURCE_FILE_PATTERN = /\.(?:ts|tsx)$/;
-const EXCLUDED_FILE_PATTERN = /\.(?:test|stories|states)\.|\.d\.ts$/;
+const EXCLUDED_FILE_PATTERN =
+	/\.(?:test|stories|states|docs|example)\.|\.d\.ts$/;
 const STORYBOOK_ONLY_DIRECTORIES = new Set([
 	join(SOURCE_DIRECTORY, 'overview'),
 ]);

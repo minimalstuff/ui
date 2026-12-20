@@ -9,7 +9,10 @@ import { type ControlSize } from '#components/shared/sizes';
  * `unstyled={false}` on an instance cancels a provider's `unstyled`.
  */
 export type ButtonDefaults = {
+	/** Height, padding, text and icon size. `md` when absent. */
 	size?: ControlSize | undefined;
+	/** Classes added after the library's own, on the `<button>`. */
 	className?: string | undefined;
+	/** Takes the full width of the container. */
 	fullWidth?: boolean | undefined;
 } & ButtonStyle;

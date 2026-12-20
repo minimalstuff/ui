@@ -22,5 +22,13 @@
 		"noFallthroughCasesInSwitch": true,
 		"noUncheckedSideEffectImports": true
 	},
-	"include": ["vite.config.ts", "uno.config.ts", "scripts", "theme"]
+	"include": [
+		"vite.config.ts",
+		"uno.config.ts",
+		"scripts",
+		"theme",
+		"site/plugins",
+		"site/vite.config.ts",
+		"site/uno.config.ts"
+	]
 }

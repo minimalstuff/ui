@@ -32,7 +32,10 @@ const ICON_SIZE_CLASSES: Record<ControlSize, string> = {
 };
 
 export type ButtonProps = Omit<ComponentPropsWithRef<'button'>, 'children'> & {
+	/** The label. */
 	children: ReactNode;
+	/** Disables the native button: it leaves the tab order. See `disabledReason` to keep it focusable. */
+	disabled?: boolean | undefined;
 	/**
 	 * Shows a spinner, marks the button busy and blocks activation (click, Enter,
 	 * Space, form submit). Unlike `disabled`, the button keeps focus and stays in
@@ -57,7 +60,9 @@ export type ButtonProps = Omit<ComponentPropsWithRef<'button'>, 'children'> & {
 	 * Leave it `undefined` for a regular button (no attribute).
 	 */
 	pressed?: boolean | undefined;
+	/** Icon class drawn before the label (`i-mdi-plus`), hidden from assistive technologies. Replaced by the spinner while `loading`. */
 	startIcon?: string | undefined;
+	/** Icon class drawn after the label (`i-mdi-arrow-right`), hidden from assistive technologies. Not drawn while `loading`. */
 	endIcon?: string | undefined;
 } & ButtonDefaults;
 
