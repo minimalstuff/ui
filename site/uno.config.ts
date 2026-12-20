@@ -8,11 +8,18 @@ const SITE_FILE_GLOBS = [
 	'src/components/**/*.example.tsx',
 ];
 
+/** The library's own sources: their `ms-` utilities belong to the library stylesheet, not to the consumer one. */
+const LIBRARY_SOURCES =
+	/\/src\/components\/(?!.*\.(?:docs|example)\.tsx).*\.tsx($|\?)/;
+
 /** The utilities of the docs site and of the examples, generated the way an app would. */
 export default defineConfig({
 	...consumerConfig,
 	content: {
 		filesystem: SITE_FILE_GLOBS,
-		pipeline: { include: [/\.tsx($|\?)/], exclude: [/\.stories\.tsx($|\?)/] },
+		pipeline: {
+			include: [/\.tsx($|\?)/],
+			exclude: [/\.stories\.tsx($|\?)/, LIBRARY_SOURCES],
+		},
 	},
 });
