@@ -24,12 +24,18 @@ const SIZE_STATES: readonly ComponentState<AvatarState>[] = SIZES.map(
 	(size) => ({ name: `size ${size}`, props: { size } })
 );
 
+const RADIUS_STATE: ComponentState<AvatarState> = {
+	name: 'radius md',
+	props: { radius: 'md' },
+};
+
 export const AVATAR_STATES: StateManifest<AvatarState> = {
 	component: 'Avatar',
 	pseudoStates: [],
 	states: [
 		...COLOR_STATES,
 		...SIZE_STATES,
+		RADIUS_STATE,
 		{ name: 'image', props: { hasImage: true } },
 		{ name: 'unstyled', props: { unstyled: true } },
 	],
