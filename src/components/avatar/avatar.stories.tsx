@@ -96,6 +96,8 @@ const AUTO_COLOR_NAMES = [
 	'Katherine Johnson',
 	'Dennis Ritchie',
 	'Barbara Liskov',
+	'Hedy Lamarr',
+	'Donald Knuth',
 ] as const;
 
 export const AutoColor: Story = {

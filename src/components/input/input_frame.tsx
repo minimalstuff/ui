@@ -41,18 +41,14 @@ export function InputFrame({
 		>
 			{children}
 			{startIcon !== undefined && (
-				<span
+				<DecorativeIcon
+					icon={startIcon}
 					className={clsx(
-						'ms-pointer-events-none ms-absolute ms-inset-y-0 ms-left-3 ms-flex ms-items-center peer-disabled:ms-opacity-disabled',
+						'ms-pointer-events-none ms-absolute ms-left-3 ms-top-1/2 -ms-translate-y-1/2 ms-icon-size-4 ms-shrink-0 peer-disabled:ms-opacity-disabled',
 						!unstyled && 'ms-text-ink-subtle'
 					)}
-				>
-					<DecorativeIcon
-						icon={startIcon}
-						className="ms-icon-size-4 ms-shrink-0"
-						slot="input-start-icon"
-					/>
-				</span>
+					slot="input-start-icon"
+				/>
 			)}
 			{end !== undefined && (
 				<span
