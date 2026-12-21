@@ -4,6 +4,8 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ## [Unreleased]
 
+## [6.3.0] - 2026-12-21
+
 ### Changed
 
 - `Switch`: the off track now uses the new `neutral-strong` base colour (medium grey, gray-500 in light mode), so the thumb and the track reach the 3:1 contrast of WCAG 1.4.11 (1.24:1 before in light mode). This adds a 37th base colour to the theme contract: a stock or partial theme needs nothing, a theme that sets all its base colours by hand should add `neutral-strong`, and one whose `on-selected` is dark should choose a track light enough to keep 3:1 with it.
@@ -866,7 +868,8 @@ No user-visible changes.
 - Hooks: `useClientOnly` and the `withClientOnly` HOC run logic or render only on the client, `useIsClient` tells whether the component is mounted on the client, and `useRunAfterAnimation` runs a callback once a CSS animation ends.
 - Utilities and types: `applyTheme` applies the light or dark theme to the document, and the `Theme` type.
 
-[Unreleased]: https://github.com/minimalstuff/ui/compare/6.2.2...HEAD
+[Unreleased]: https://github.com/minimalstuff/ui/compare/6.3.0...HEAD
+[6.3.0]: https://github.com/minimalstuff/ui/compare/6.2.2...6.3.0
 [6.2.2]: https://github.com/minimalstuff/ui/compare/6.2.1...6.2.2
 [6.2.1]: https://github.com/minimalstuff/ui/compare/6.2.0...6.2.1
 [6.2.0]: https://github.com/minimalstuff/ui/compare/6.1.0...6.2.0
