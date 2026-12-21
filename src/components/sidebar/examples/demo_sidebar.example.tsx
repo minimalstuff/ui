@@ -1,10 +1,10 @@
 import clsx from 'clsx';
 
+import type { SidebarDemoArgs } from '#components/sidebar/examples/demo_args.example';
+import { DemoEntries } from '#components/sidebar/examples/demo_entries.example';
+import { DemoFooter } from '#components/sidebar/examples/demo_footer.example';
 import { Sidebar } from '#components/sidebar/sidebar';
 import { useSidebar } from '#components/sidebar/use_sidebar';
-import type { SidebarDemoArgs } from '#storybook/demos/sidebar/demo_args';
-import { DemoEntries } from '#storybook/demos/sidebar/demo_entries';
-import { DemoFooter } from '#storybook/demos/sidebar/demo_footer';
 
 type DemoSidebarProps = SidebarDemoArgs & {
 	width: number | undefined;

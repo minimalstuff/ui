@@ -1,4 +1,4 @@
-import { FiveLinks } from '#components/tab_bar/examples/five_links';
+import { FiveLinks } from '#components/tab_bar/examples/five_links.example';
 
 const SIX_LONG_WORDS = [
 	'Home',

@@ -19,6 +19,7 @@ import {
 	OverviewKbd,
 	OverviewMenu,
 	OverviewNavRail,
+	OverviewSidebar,
 	OverviewTabBar,
 	OverviewTabs,
 	OverviewMultiCombobox,
@@ -150,4 +151,8 @@ export const OVERVIEW_NAV_RAIL = withId(
 export const OVERVIEW_TAB_BAR = withId(
 	OverviewTabBar,
 	'components-tabbar--default'
+);
+export const OVERVIEW_SIDEBAR = withId(
+	OverviewSidebar,
+	'components-sidebar--default'
 );

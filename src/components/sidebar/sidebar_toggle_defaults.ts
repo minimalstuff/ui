@@ -13,6 +13,7 @@ export type SidebarToggleDefaults = {
 	radius?: Radius;
 	/** Defaults to `ghost`, a button without a border. */
 	variant?: ButtonVariant;
+	/** The colour of the button, among the colours of `Button`. */
 	color?: ButtonColor;
 	/** Strips the library's styling; `variant`, `color` and `radius` are ignored when it is set. */
 	unstyled?: boolean;

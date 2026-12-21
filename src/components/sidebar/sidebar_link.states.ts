@@ -2,7 +2,7 @@ import type { SidebarLinkDefaults } from '#components/sidebar/sidebar_link';
 import type { SidebarEntryMode } from '#storybook/states/sidebar_entry_frame';
 import type { StateManifest } from '#storybook/states/state_manifest.ts';
 
-type SidebarLinkState = SidebarLinkDefaults & {
+export type SidebarLinkState = SidebarLinkDefaults & {
 	mode?: SidebarEntryMode;
 	isActive?: boolean;
 	count?: number;

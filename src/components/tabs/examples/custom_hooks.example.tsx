@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 
 import { Badge } from '#components/badge/badge';
-import { PanelText } from '#components/tabs/examples/panel_text';
+import { PanelText } from '#components/tabs/examples/panel_text.example';
 import { Tabs } from '#components/tabs/tabs';
 
 const CUSTOM_TAB_HOOKS = {

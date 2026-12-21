@@ -91,24 +91,6 @@ export async function expectDialogCreatesNoContainingBlock(
 	});
 }
 
-async function expectMenuItemHittable(item: HTMLElement): Promise<void> {
-	const { left, top, width, height } = item.getBoundingClientRect();
-	const hit = item.ownerDocument.elementFromPoint(
-		left + width / 2,
-		top + height / 2
-	);
-	await expect(item.contains(hit)).toBe(true);
-}
-
-/** Waits until every menu item is the topmost element at its centre, so no part of the menu is clipped by an ancestor or covered by another layer (the menu may still be moving into place when it first renders). */
-async function expectEveryMenuItemHittable(menu: HTMLElement): Promise<void> {
-	await waitFor(async () => {
-		await Promise.all(
-			within(menu).getAllByRole('menuitem').map(expectMenuItemHittable)
-		);
-	});
-}
-
 /** Waits until `query` finds nothing. Unlike `waitForElementToBeRemoved` it also passes when the element is already gone, which happens when the exit timer fires before the first poll. */
 export async function waitForRemoval(
 	query: () => HTMLElement | null
@@ -142,24 +124,6 @@ export async function openMenu(
 	const menu = await scope.findByRole('menu', { name });
 	await waitForMenuReady(menu);
 	return menu;
-}
-
-/** Asserts that `menu` sits inside `dialog` and is fully reachable (no item clipped or covered) once the dialog's open transition is over. */
-export async function expectMenuReachableInDialog(
-	menu: HTMLElement,
-	dialog: HTMLElement
-): Promise<void> {
-	await expect(dialog.contains(menu)).toBe(true);
-	await expectEveryMenuItemHittable(menu);
-}
-
-/** Presses `keys` (a user-event keyboard sequence such as `{Tab}`) and asserts focus is inside `dialog` afterwards. */
-export async function pressKeysAndExpectFocusInDialog(
-	dialog: HTMLElement,
-	keys: string
-): Promise<void> {
-	await userEvent.keyboard(keys);
-	await expect(dialog.contains(dialog.ownerDocument.activeElement)).toBe(true);
 }
 
 /** Asserts that `element` sits fully inside the viewport vertically. */

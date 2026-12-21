@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import type { SidebarDemoArgs } from '#storybook/demos/sidebar/demo_args';
+import type { SidebarDemoArgs } from '#components/sidebar/examples/demo_args.example';
 
 type DemoState = {
 	isOpen: boolean;

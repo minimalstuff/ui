@@ -73,7 +73,7 @@
 		"style:diff": "node scripts/style_snapshot_diff.ts",
 		"style:check": "node scripts/verify_style_runtime.ts",
 		"style:slots": "node scripts/write_token_slots.ts",
-		"style:check:fast": "node scripts/verify_style_runtime.ts /button/button.browser.test /input/input.stories /tabs/tabs.stories /toast/toaster.stories testing/states.browser.test testing/examples.browser.test",
+		"style:check:fast": "node scripts/verify_style_runtime.ts /button/button.browser.test /input/input.browser.test /tabs/tabs.browser.test /toast/toaster.stories testing/states.browser.test testing/examples.browser.test",
 		"verify": "pnpm check && pnpm test && pnpm test:stories && pnpm test:browser && pnpm build && pnpm run docs:build && pnpm test:derive:chromium && pnpm style:check:fast",
 		"check": "pnpm run lint && pnpm run format:check && pnpm run typecheck && pnpm run knip && node scripts/verify_media_variants.ts && node scripts/verify_class_names.ts && node scripts/verify_prop_docs.ts"
 	},

@@ -1,19 +1,20 @@
 import { type MouseEvent, useState } from 'react';
-import { fn } from 'storybook/test';
 
 import { Badge } from '#components/badge/badge';
 import { IconButton } from '#components/icon_button/icon_button';
 import { Menu } from '#components/menu/menu';
 import { MenuItem } from '#components/menu_item/menu_item';
+import type { SidebarDemoEntryArgs } from '#components/sidebar/examples/demo_args.example';
 import { SidebarButton } from '#components/sidebar/sidebar_button';
 import { SidebarLink } from '#components/sidebar/sidebar_link';
 import { SidebarSection } from '#components/sidebar/sidebar_section';
 import { useSidebar } from '#components/sidebar/use_sidebar';
-import type { SidebarDemoEntryArgs } from '#storybook/demos/sidebar/demo_args';
+
+const ignoreClick = (): void => undefined;
 
 const PROJECT_COUNT = 12;
 
-/** As a client-side router does: a real navigation would leave the story. */
+/** As a client-side router does: a real navigation would leave the page. */
 function stayOnPage(event: MouseEvent): void {
 	event.preventDefault();
 }
@@ -46,8 +47,8 @@ const ProjectActions = () => (
 			/>
 		}
 	>
-		<MenuItem onClick={fn()}>New project</MenuItem>
-		<MenuItem onClick={fn()}>Archive all</MenuItem>
+		<MenuItem onClick={ignoreClick}>New project</MenuItem>
+		<MenuItem onClick={ignoreClick}>Archive all</MenuItem>
 	</Menu>
 );
 
@@ -68,7 +69,7 @@ export function DemoEntries({
 
 	return (
 		<>
-			<SidebarButton {...look} icon="i-mdi-magnify" onClick={fn()}>
+			<SidebarButton {...look} icon="i-mdi-magnify" onClick={ignoreClick}>
 				Search
 			</SidebarButton>
 			<SidebarLink

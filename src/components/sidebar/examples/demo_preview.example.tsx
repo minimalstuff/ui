@@ -1,10 +1,10 @@
 import clsx from 'clsx';
 
+import type { SidebarDemoArgs } from '#components/sidebar/examples/demo_args.example';
+import { DemoSidebar } from '#components/sidebar/examples/demo_sidebar.example';
+import { DemoToggle } from '#components/sidebar/examples/demo_toggle.example';
+import { useDemoState } from '#components/sidebar/examples/use_demo_state.example';
 import { SidebarProvider } from '#components/sidebar/sidebar_provider';
-import type { SidebarDemoArgs } from '#storybook/demos/sidebar/demo_args';
-import { DemoSidebar } from '#storybook/demos/sidebar/demo_sidebar';
-import { DemoToggle } from '#storybook/demos/sidebar/demo_toggle';
-import { useDemoState } from '#storybook/demos/sidebar/use_demo_state';
 
 /** The column and its toggle in a fixed height, for the docs and the overview. */
 export function SidebarDemoPreview(demoArgs: Readonly<SidebarDemoArgs>) {

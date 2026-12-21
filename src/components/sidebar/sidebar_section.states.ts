@@ -2,7 +2,9 @@ import type { SidebarSectionDefaults } from '#components/sidebar/sidebar_section
 import type { SidebarEntryMode } from '#storybook/states/sidebar_entry_frame';
 import type { StateManifest } from '#storybook/states/state_manifest.ts';
 
-type SidebarSectionState = SidebarSectionDefaults & { mode?: SidebarEntryMode };
+export type SidebarSectionState = SidebarSectionDefaults & {
+	mode?: SidebarEntryMode;
+};
 
 export const SIDEBAR_SECTION_STATES: StateManifest<SidebarSectionState> = {
 	component: 'SidebarSection',

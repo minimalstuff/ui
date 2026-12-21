@@ -1,5 +1,5 @@
+import type { SidebarDemoArgs } from '#components/sidebar/examples/demo_args.example';
 import { SidebarToggle } from '#components/sidebar/sidebar_toggle';
-import type { SidebarDemoArgs } from '#storybook/demos/sidebar/demo_args';
 
 export const DemoToggle = ({
 	toggleVariant,

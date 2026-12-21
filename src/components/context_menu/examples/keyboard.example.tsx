@@ -1,5 +1,5 @@
 import { ContextMenu } from '#components/context_menu/context_menu';
-import { FileArea } from '#components/context_menu/examples/file_area';
+import { FileArea } from '#components/context_menu/examples/file_area.example';
 import { MenuItem } from '#components/menu_item/menu_item';
 
 const ignoreClick = (): void => undefined;

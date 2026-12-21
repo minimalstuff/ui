@@ -2,7 +2,7 @@ import type { SidebarMenuDefaults } from '#components/sidebar/sidebar_menu';
 import type { SidebarEntryMode } from '#storybook/states/sidebar_entry_frame';
 import type { StateManifest } from '#storybook/states/state_manifest.ts';
 
-type SidebarMenuState = SidebarMenuDefaults & {
+export type SidebarMenuState = SidebarMenuDefaults & {
 	mode?: SidebarEntryMode;
 	isMenuOpen?: boolean;
 	hasAvatar?: boolean;
@@ -21,6 +21,6 @@ export const SIDEBAR_MENU_STATES: StateManifest<SidebarMenuState> = {
 		{ name: 'with count', props: { count: 3 } },
 		{ name: 'radius none', props: { radius: 'none' } },
 		{ name: 'unstyled', props: { unstyled: true } },
-		{ name: 'menu open', props: { isMenuOpen: true } },
+		{ name: 'open menu', props: { isMenuOpen: true } },
 	],
 };

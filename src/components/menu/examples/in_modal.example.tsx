@@ -1,5 +1,5 @@
 import { Button } from '#components/button/button';
-import { OptionsMenu } from '#components/menu/examples/options_menu';
+import { OptionsMenu } from '#components/menu/examples/options_menu.example';
 import { Modal } from '#components/modal/modal';
 import { ModalProvider } from '#components/modal_provider/modal_provider';
 

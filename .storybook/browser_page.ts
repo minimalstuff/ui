@@ -25,16 +25,6 @@ export async function setViewport(
 	await browserApi?.page.viewport(width, height);
 }
 
-/** Moves a real pointer over `element`, so CSS `:hover` applies. Outside Vitest it falls back to Storybook's `userEvent.hover`, which only dispatches events. */
-export async function hoverElement(element: Element): Promise<void> {
-	const browserApi = await loadBrowserApi();
-	if (!browserApi) {
-		await userEvent.hover(element);
-		return;
-	}
-	await browserApi.userEvent.hover(element);
-}
-
 /** Clicks with the real mouse, so pointer capture and click retargeting apply. Outside Vitest it falls back to Storybook's `userEvent.click`. */
 export async function clickElement(
 	element: Element,

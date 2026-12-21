@@ -8,10 +8,12 @@ export type SidebarMenuDefaults = {
 	radius?: Radius;
 	/** Strips colours, highlight and typography of the button and of its menu. */
 	unstyled?: boolean;
+	/** Class on the button of the entry. */
 	className?: string;
 	/** Where the menu opens. Away from the edge of the sidebar when omitted, above the button over the page. */
 	side?: MenuSide;
 	/** `end` when omitted. */
 	align?: MenuAlign;
+	/** Styles the floating menu panel (`role="menu"`). Its position comes from inline floating styles: don't set `position`, `top` or `left` on it. */
 	panelClassName?: string;
 };

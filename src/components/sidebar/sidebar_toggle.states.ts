@@ -4,7 +4,7 @@ import type {
 	StateManifest,
 } from '#storybook/states/state_manifest.ts';
 
-type SidebarToggleState = SidebarToggleDefaults & {
+export type SidebarToggleState = SidebarToggleDefaults & {
 	label: string;
 	isOpen?: boolean;
 };

@@ -21,11 +21,12 @@ import { Menu } from '#components/menu/menu';
 import { MenuItem } from '#components/menu_item/menu_item';
 import { MenuSeparator } from '#components/menu_separator/menu_separator';
 import { MultiCombobox } from '#components/multi_combobox/multi_combobox';
-import { DemoRail } from '#components/nav_rail/examples/demo_rail';
+import { DemoRail } from '#components/nav_rail/examples/demo_rail.example';
 import { Notice } from '#components/notice/notice';
 import { RadioOptions } from '#components/radio_options/radio_options';
 import { SegmentedControl } from '#components/segmented_control/segmented_control';
 import { Select } from '#components/select/select';
+import { IconsExample } from '#components/sidebar/examples/icons.example';
 import { Spinner } from '#components/spinner/spinner';
 import { SplitButton } from '#components/split_button/split_button';
 import { Switch } from '#components/switch/switch';
@@ -374,4 +375,8 @@ export function OverviewNavRail() {
 
 export function OverviewTabBar() {
 	return <ShortLabelsExample />;
+}
+
+export function OverviewSidebar() {
+	return <IconsExample />;
 }

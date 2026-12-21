@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 
-import { DemoRail } from '#components/nav_rail/examples/demo_rail';
+import { DemoRail } from '#components/nav_rail/examples/demo_rail.example';
 
 const GLASS_HOOKS = {
 	'--ms-nav-rail-bg':

@@ -1,11 +1,11 @@
 import clsx from 'clsx';
 
 import { AppBar } from '#components/app_bar/app_bar';
+import type { SidebarDemoArgs } from '#components/sidebar/examples/demo_args.example';
+import { DemoSidebar } from '#components/sidebar/examples/demo_sidebar.example';
+import { DemoToggle } from '#components/sidebar/examples/demo_toggle.example';
+import { useDemoState } from '#components/sidebar/examples/use_demo_state.example';
 import { SidebarProvider } from '#components/sidebar/sidebar_provider';
-import type { SidebarDemoArgs } from '#storybook/demos/sidebar/demo_args';
-import { DemoSidebar } from '#storybook/demos/sidebar/demo_sidebar';
-import { DemoToggle } from '#storybook/demos/sidebar/demo_toggle';
-import { useDemoState } from '#storybook/demos/sidebar/use_demo_state';
 
 /** A whole page: an `AppBar` holds the toggle, the column sits next to the content. */
 export function SidebarDemoPage(demoArgs: Readonly<SidebarDemoArgs>) {
@@ -18,7 +18,7 @@ export function SidebarDemoPage(demoArgs: Readonly<SidebarDemoArgs>) {
 			onOpenChange={setIsOpen}
 			overlayBelow={demoArgs.overlayBelow}
 		>
-			<div className="flex min-h-dvh flex-col">
+			<div className="flex min-h-[34rem] flex-col">
 				<AppBar start={<DemoToggle {...demoArgs} />} title="Tunneler" />
 				<div
 					className={clsx(

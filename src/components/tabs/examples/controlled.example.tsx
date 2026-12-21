@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { PanelText } from '#components/tabs/examples/panel_text';
+import { PanelText } from '#components/tabs/examples/panel_text.example';
 import { Tabs } from '#components/tabs/tabs';
 
 const ITEMS = [

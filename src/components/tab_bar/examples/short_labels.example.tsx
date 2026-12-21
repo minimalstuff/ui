@@ -1,4 +1,4 @@
-import { FiveLinks } from '#components/tab_bar/examples/five_links';
+import { FiveLinks } from '#components/tab_bar/examples/five_links.example';
 
 const SHORT_LABELS = ['Home', 'Search', 'Inbox', 'Library', 'Profile'];
 

@@ -4,11 +4,12 @@ import type {
 	StateManifest,
 } from '#storybook/states/state_manifest.ts';
 
-type SidebarState = SidebarDefaults & {
+export type SidebarState = SidebarDefaults & {
 	label: string;
 	isOpen?: boolean;
 	hasHeaderAndFooter?: boolean;
 	isResizable?: boolean;
+	as?: 'nav' | 'aside';
 };
 
 const SIDES = ['left', 'right'] as const;

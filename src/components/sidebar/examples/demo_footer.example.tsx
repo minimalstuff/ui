@@ -1,13 +1,14 @@
 import { type MouseEvent } from 'react';
-import { fn } from 'storybook/test';
 
 import { Avatar } from '#components/avatar/avatar';
 import { MenuItem } from '#components/menu_item/menu_item';
+import type { SidebarDemoEntryArgs } from '#components/sidebar/examples/demo_args.example';
 import { SidebarButton } from '#components/sidebar/sidebar_button';
 import { SidebarLink } from '#components/sidebar/sidebar_link';
 import { SidebarMenu } from '#components/sidebar/sidebar_menu';
 import { useSidebar } from '#components/sidebar/use_sidebar';
-import type { SidebarDemoEntryArgs } from '#storybook/demos/sidebar/demo_args';
+
+const ignoreClick = (): void => undefined;
 
 function stayOnPage(event: MouseEvent): void {
 	event.preventDefault();
@@ -56,8 +57,8 @@ function AccountMenu({
 			side={menuSide}
 			align={menuAlign}
 		>
-			<MenuItem onClick={fn()}>Profile</MenuItem>
-			<MenuItem onClick={fn()}>Sign out</MenuItem>
+			<MenuItem onClick={ignoreClick}>Profile</MenuItem>
+			<MenuItem onClick={ignoreClick}>Sign out</MenuItem>
 		</SidebarMenu>
 	);
 }

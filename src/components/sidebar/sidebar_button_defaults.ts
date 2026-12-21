@@ -6,5 +6,6 @@ export type SidebarButtonDefaults = {
 	radius?: Radius;
 	/** Strips colours, highlight and typography, keeping the layout and the icon size. */
 	unstyled?: boolean;
+	/** Class on the button. */
 	className?: string;
 };

@@ -52,3 +52,36 @@ export type SidebarDemoArgs = SidebarDemoColumnArgs &
 		toggleRadius?: Radius | undefined;
 		toggleUnstyled: boolean;
 	};
+
+/** What the examples start from; each one overrides what it shows. */
+export const DEFAULT_DEMO_ARGS = {
+	label: 'Main',
+	side: 'left',
+	collapsed: 'hidden',
+	collapsedTooltips: true,
+	isResizable: false,
+	minWidth: 200,
+	maxWidth: 500,
+	as: 'nav',
+	unstyled: false,
+	overlayBelow: 'md',
+	initiallyOpen: true,
+	showCounters: true,
+	showActions: true,
+	sectionTitle: 'Shortcuts',
+	sectionUnstyled: false,
+	entryUnstyled: false,
+	showFoldButton: true,
+	hasAvatar: true,
+	menuAlign: 'end',
+	toggleUnstyled: false,
+} satisfies SidebarDemoArgs;
+
+/** A column folded to `icons`, in a preview tall enough for its entries. */
+export const FOLDED_DEMO_ARGS = {
+	...DEFAULT_DEMO_ARGS,
+	label: 'Workspace',
+	collapsed: 'icons',
+	overlayBelow: 'never',
+	initiallyOpen: false,
+} satisfies SidebarDemoArgs;

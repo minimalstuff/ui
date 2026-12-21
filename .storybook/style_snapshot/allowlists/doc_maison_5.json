@@ -1,0 +1,187 @@
+[
+	{
+		"storyFile": "src/components/context_menu/context_menu.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 5/10: the states story is replaced by the generic state manifests test (testing/states.browser.test.tsx)"
+	},
+	{
+		"storyFile": "src/components/context_menu/context_menu.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 5/10: the stories are deleted; the plays move to the browser test of the component and the visual coverage to its docs page"
+	},
+	{
+		"storyFile": "src/components/menu/menu.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 5/10: the states story is replaced by the generic state manifests test (testing/states.browser.test.tsx)"
+	},
+	{
+		"storyFile": "src/components/menu/menu.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 5/10: the stories are deleted; the plays move to the browser test of the component and the visual coverage to its docs page"
+	},
+	{
+		"storyFile": "src/components/menu_group/menu_group.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 5/10: the states story is replaced by the generic state manifests test (testing/states.browser.test.tsx)"
+	},
+	{
+		"storyFile": "src/components/menu_group/menu_group.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 5/10: the stories are deleted; the plays move to the browser test of the component and the visual coverage to its docs page"
+	},
+	{
+		"storyFile": "src/components/menu_item/menu_item.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 5/10: the states story is replaced by the generic state manifests test (testing/states.browser.test.tsx)"
+	},
+	{
+		"storyFile": "src/components/menu_item/menu_item.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 5/10: the stories are deleted; the plays move to the browser test of the component and the visual coverage to its docs page"
+	},
+	{
+		"storyFile": "src/components/menu_separator/menu_separator.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 5/10: the states story is replaced by the generic state manifests test (testing/states.browser.test.tsx)"
+	},
+	{
+		"storyFile": "src/components/menu_separator/menu_separator.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 5/10: the stories are deleted; the plays move to the browser test of the component and the visual coverage to its docs page"
+	},
+	{
+		"storyFile": "src/components/nav_rail/nav_rail.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 5/10: the states story is replaced by the generic state manifests test (testing/states.browser.test.tsx)"
+	},
+	{
+		"storyFile": "src/components/nav_rail/nav_rail.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 5/10: the stories are deleted; the plays move to the browser test of the component and the visual coverage to its docs page"
+	},
+	{
+		"storyFile": "src/components/nav_rail/nav_rail_button.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 5/10: the states story is replaced by the generic state manifests test (testing/states.browser.test.tsx)"
+	},
+	{
+		"storyFile": "src/components/nav_rail/nav_rail_link.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 5/10: the states story is replaced by the generic state manifests test (testing/states.browser.test.tsx)"
+	},
+	{
+		"storyFile": "src/components/nav_rail/nav_rail_menu.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 5/10: the states story is replaced by the generic state manifests test (testing/states.browser.test.tsx)"
+	},
+	{
+		"storyFile": "src/components/sidebar/sidebar.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 5/10: the states story is replaced by the generic state manifests test (testing/states.browser.test.tsx)"
+	},
+	{
+		"storyFile": "src/components/sidebar/sidebar.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 5/10: the stories are deleted; the plays move to the browser test of the component and the visual coverage to its docs page"
+	},
+	{
+		"storyFile": "src/components/sidebar/sidebar_button.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 5/10: the states story is replaced by the generic state manifests test (testing/states.browser.test.tsx)"
+	},
+	{
+		"storyFile": "src/components/sidebar/sidebar_link.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 5/10: the states story is replaced by the generic state manifests test (testing/states.browser.test.tsx)"
+	},
+	{
+		"storyFile": "src/components/sidebar/sidebar_menu.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 5/10: the states story is replaced by the generic state manifests test (testing/states.browser.test.tsx)"
+	},
+	{
+		"storyFile": "src/components/sidebar/sidebar_modes.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 5/10: the stories are deleted; the plays move to the browser test of the component and the visual coverage to its docs page"
+	},
+	{
+		"storyFile": "src/components/sidebar/sidebar_section.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 5/10: the states story is replaced by the generic state manifests test (testing/states.browser.test.tsx)"
+	},
+	{
+		"storyFile": "src/components/sidebar/sidebar_toggle.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 5/10: the states story is replaced by the generic state manifests test (testing/states.browser.test.tsx)"
+	},
+	{
+		"storyFile": "src/components/tab_bar/tab_bar.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 5/10: the states story is replaced by the generic state manifests test (testing/states.browser.test.tsx)"
+	},
+	{
+		"storyFile": "src/components/tab_bar/tab_bar.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 5/10: the stories are deleted; the plays move to the browser test of the component and the visual coverage to its docs page"
+	},
+	{
+		"storyFile": "src/components/tab_bar/tab_bar_button.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 5/10: the states story is replaced by the generic state manifests test (testing/states.browser.test.tsx)"
+	},
+	{
+		"storyFile": "src/components/tab_bar/tab_bar_link.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 5/10: the states story is replaced by the generic state manifests test (testing/states.browser.test.tsx)"
+	},
+	{
+		"storyFile": "src/components/tabs/tabs.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 5/10: the states story is replaced by the generic state manifests test (testing/states.browser.test.tsx)"
+	},
+	{
+		"storyFile": "src/components/tabs/tabs.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 5/10: the stories are deleted; the plays move to the browser test of the component and the visual coverage to its docs page"
+	},
+	{
+		"storyFile": "src/components/context_menu/context_menu.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 5/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/menu/menu.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 5/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/menu_item/menu_item.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 5/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/nav_rail/nav_rail.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 5/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/sidebar/sidebar.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 5/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/sidebar/sidebar_modes.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 5/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/tab_bar/tab_bar.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 5/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/tabs/tabs.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 5/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	}
+]

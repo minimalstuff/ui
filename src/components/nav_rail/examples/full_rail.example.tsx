@@ -1,4 +1,4 @@
-import { DemoRail } from '#components/nav_rail/examples/demo_rail';
+import { DemoRail } from '#components/nav_rail/examples/demo_rail.example';
 
 export function FullRailExample() {
 	return <DemoRail />;

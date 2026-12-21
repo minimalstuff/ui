@@ -6,7 +6,6 @@ import * as ConfirmModalStories from '#components/modal/confirm_modal.stories';
 import * as ModalStories from '#components/modal/modal.stories';
 import * as PopoverStories from '#components/popover/popover.stories';
 import * as SidePanelStories from '#components/side_panel/side_panel.stories';
-import * as SidebarStories from '#components/sidebar/sidebar.stories';
 import * as ToasterStories from '#components/toast/toaster.stories';
 import * as TooltipStories from '#components/tooltip/tooltip.stories';
 import { OVERVIEW_BUTTON } from '#overview/overview_button';
@@ -30,6 +29,7 @@ import {
 	OVERVIEW_KBD,
 	OVERVIEW_MENU,
 	OVERVIEW_NAV_RAIL,
+	OVERVIEW_SIDEBAR,
 	OVERVIEW_TAB_BAR,
 	OVERVIEW_TABS,
 	OVERVIEW_MULTI_COMBOBOX,
@@ -58,7 +58,6 @@ const BottomSheet = composeStory(
 	BottomSheetStories.Default,
 	BottomSheetStories.default
 );
-const Sidebar = composeStory(SidebarStories.Default, SidebarStories.default);
 const SidePanel = composeStory(
 	SidePanelStories.OverviewCard,
 	SidePanelStories.default
@@ -106,7 +105,7 @@ export const OVERVIEW_GROUPS: readonly OverviewGroup[] = [
 			{ name: 'Highlight', Story: OVERVIEW_HIGHLIGHT },
 			{ name: 'Tabs', Story: OVERVIEW_TABS },
 			{ name: 'NavRail', Story: OVERVIEW_NAV_RAIL },
-			{ name: 'Sidebar', Story: Sidebar, isWide: true },
+			{ name: 'Sidebar', Story: OVERVIEW_SIDEBAR, isWide: true },
 			{ name: 'TabBar', Story: OVERVIEW_TAB_BAR, isWide: true },
 			{ name: 'Toolbar', Story: OVERVIEW_TOOLBAR },
 		],
