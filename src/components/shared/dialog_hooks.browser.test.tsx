@@ -1,5 +1,5 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 
 import { BottomSheet } from '#components/bottom_sheet/bottom_sheet';
 import { Button } from '#components/button/button';
@@ -9,6 +9,7 @@ import { SidePanel } from '#components/side_panel/side_panel';
 import { toast } from '#components/toast/toast';
 import { Toaster } from '#components/toast/toaster';
 import { readStyle, withTokens } from '#storybook/play_tokens';
+import { publishDeclaredConditions } from '#storybook/style_check/publish_declared_conditions.ts';
 import {
 	withoutReducedMotion,
 	withViewport,
@@ -156,6 +157,14 @@ async function findOpenDialog(): Promise<HTMLElement> {
 	await waitForDialogOpen(dialog);
 	return dialog;
 }
+
+const STYLE_CHECK_VIEWPORT_WIDTH = 1300;
+
+beforeEach(() => {
+	publishDeclaredConditions({
+		conditions: [{ viewportWidth: STYLE_CHECK_VIEWPORT_WIDTH }],
+	});
+});
 
 describe('Dialog component hooks', () => {
 	it('should read the dialog hooks on a modal', async () => {

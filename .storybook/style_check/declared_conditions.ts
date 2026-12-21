@@ -1,3 +1,4 @@
+import type { ForcedState } from '#node-scripts/style_snapshot_types.ts';
 import type { CheckCondition } from '#storybook/style_check/check_conditions.ts';
 import { STYLE_CHECK_GLOBAL } from '#storybook/style_check/style_check_global.ts';
 
@@ -10,6 +11,7 @@ import { STYLE_CHECK_GLOBAL } from '#storybook/style_check/style_check_global.ts
 type DeclaredCondition = {
 	readonly viewportWidth?: number;
 	readonly motion?: 'reduce' | 'no-preference';
+	readonly forcedState?: ForcedState;
 };
 
 type DeclaredParameters = {
@@ -27,7 +29,8 @@ function isDeclaredParameters(value: unknown): value is DeclaredParameters {
 
 function describe(condition: Readonly<DeclaredCondition>): string {
 	const width = condition.viewportWidth ? `${condition.viewportWidth}px ` : '';
-	return `declared ${width}${condition.motion ?? 'reduce'}`.trim();
+	const state = condition.forcedState ? ` ${condition.forcedState}` : '';
+	return `declared ${width}${condition.motion ?? 'reduce'}${state}`.trim();
 }
 
 /** The conditions the story that just ran declared, or `undefined` for the default ones of its kind. */
@@ -39,6 +42,7 @@ export function readDeclaredConditions():
 	return parameters.conditions.map((condition) => ({
 		label: describe(condition),
 		viewportWidth: condition.viewportWidth,
+		forcedState: condition.forcedState,
 		media: {
 			reducedMotion: condition.motion ?? 'reduce',
 			forcedColors: 'none',

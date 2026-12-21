@@ -7,6 +7,7 @@ import { page, userEvent as browserUserEvent } from 'vitest/browser';
 import { Drawer } from '#components/drawer/drawer';
 import type { PanelSide } from '#components/shared/panel_resize/panel_side';
 import { SidePanel } from '#components/side_panel/side_panel';
+import { publishDeclaredConditions } from '#storybook/style_check/publish_declared_conditions.ts';
 import { withViewport } from '#testing/browser_environment.ts';
 import { waitForDialogOpen } from '#testing/play_helpers.ts';
 
@@ -164,6 +165,14 @@ async function openDrawerHandle(): Promise<HTMLElement> {
 	return getHandle();
 }
 
+const STYLE_CHECK_VIEWPORT_WIDTH = 1300;
+
+beforeEach(() => {
+	publishDeclaredConditions({
+		conditions: [{ viewportWidth: STYLE_CHECK_VIEWPORT_WIDTH }],
+	});
+});
+
 describe('Resizable panels', () => {
 	const initialViewport = { width: 0, height: 0 };
 
@@ -291,6 +300,16 @@ describe('Resizable panels', () => {
 	});
 
 	it('should ignore a click on the line of the handle', async () => {
+		publishDeclaredConditions({
+			conditions: [
+				{ viewportWidth: STYLE_CHECK_VIEWPORT_WIDTH },
+				{ viewportWidth: STYLE_CHECK_VIEWPORT_WIDTH, forcedState: 'hover' },
+				{
+					viewportWidth: STYLE_CHECK_VIEWPORT_WIDTH,
+					forcedState: 'focus-visible',
+				},
+			],
+		});
 		const onWidthChange = renderSidePanel({ initialWidth: 500 });
 		const handle = await getHandle();
 
