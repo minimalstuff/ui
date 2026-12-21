@@ -34,11 +34,19 @@ const SIDE_STATES = SIDES.flatMap((side) => [
 	createState(`${side} resizable`, { side, isResizable: true }),
 ]);
 
+const NARROWED_STATES = SIDES.flatMap((side) =>
+	(['icons', 'rail'] as const).map((collapsed) =>
+		createState(`${side} ${collapsed}`, { side, collapsed, isOpen: false })
+	)
+);
+
 export const SIDEBAR_STATES: StateManifest<SidebarState> = {
 	component: 'Sidebar',
 	pseudoStates: ['hover', 'active', 'focus-visible'],
 	states: [
 		...SIDE_STATES,
+		...NARROWED_STATES,
+		createState('column from md', { overlayBelow: 'md' }),
 		createState('column from lg', { overlayBelow: 'lg' }),
 		createState('column from xl', { overlayBelow: 'xl' }),
 		...RADIUS_STATES,

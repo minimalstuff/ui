@@ -2,6 +2,7 @@ import { afterEach, beforeEach } from 'vitest';
 import { commands } from 'vitest/browser';
 
 import { checkStory } from '#storybook/style_check/check_story.ts';
+import { resetHeldExitSelectors } from '#storybook/style_check/held_exit_selectors.ts';
 import { isSlotCheckExempt } from '#storybook/style_check/style_check_exceptions.ts';
 import { DISABLE_MOTION_STYLE_ID } from '#storybook/style_snapshot/disable_motion_style_id.ts';
 
@@ -15,6 +16,7 @@ class StyleCheckFailureError extends Error {
 }
 
 beforeEach(async () => {
+	resetHeldExitSelectors();
 	await commands.startRuleUsageTracking();
 });
 
