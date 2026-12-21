@@ -1,18 +1,31 @@
+import { useState } from 'react';
+
 import { Alert } from '#components/alert/alert';
 import { AppBar } from '#components/app_bar/app_bar';
 import { Avatar } from '#components/avatar/avatar';
 import { Badge } from '#components/badge/badge';
 import { Button } from '#components/button/button';
 import { Card } from '#components/card/card';
+import { CharacterCount } from '#components/character_count/character_count';
+import { Checkbox } from '#components/checkbox/checkbox';
+import { CheckboxOptions } from '#components/checkbox_options/checkbox_options';
 import { Chip } from '#components/chip/chip';
+import { Combobox } from '#components/combobox/combobox';
 import { CopyButton } from '#components/copy_button/copy_button';
 import { Highlight } from '#components/highlight/highlight';
 import { IconButton } from '#components/icon_button/icon_button';
+import { Input } from '#components/input/input';
 import { Kbd } from '#components/kbd/kbd';
 import { MenuItem } from '#components/menu_item/menu_item';
+import { MultiCombobox } from '#components/multi_combobox/multi_combobox';
 import { Notice } from '#components/notice/notice';
+import { RadioOptions } from '#components/radio_options/radio_options';
+import { SegmentedControl } from '#components/segmented_control/segmented_control';
+import { Select } from '#components/select/select';
 import { Spinner } from '#components/spinner/spinner';
 import { SplitButton } from '#components/split_button/split_button';
+import { Switch } from '#components/switch/switch';
+import { Textarea } from '#components/textarea/textarea';
 import { ThemeToggle } from '#components/theme_toggle/theme_toggle';
 import { Toolbar } from '#components/toolbar/toolbar';
 
@@ -143,6 +156,135 @@ export function OverviewNotice() {
 	return (
 		<div className="w-[36rem] max-w-full">
 			<Notice>3 suggestions are waiting for your review.</Notice>
+		</div>
+	);
+}
+
+const FRUIT_OPTIONS = [
+	{ value: 'apple', label: 'Apple' },
+	{ value: 'banana', label: 'Banana' },
+	{ value: 'orange', label: 'Orange' },
+];
+
+const MULTI_FRUIT_OPTIONS = [
+	...FRUIT_OPTIONS,
+	{ value: 'grape', label: 'Grape' },
+	{ value: 'mango', label: 'Mango' },
+];
+
+const VIEW_OPTIONS = [
+	{ value: 'cover', label: 'Cover', icon: 'ms-icon-info' },
+	{ value: 'list', label: 'List', icon: 'ms-icon-search' },
+	{ value: 'ticket', label: 'Ticket', icon: 'ms-icon-check' },
+];
+
+export function OverviewInput() {
+	return (
+		<div className="w-80">
+			<Input aria-label="Name" placeholder="Placeholder" />
+		</div>
+	);
+}
+
+export function OverviewTextarea() {
+	return (
+		<div className="w-80">
+			<Textarea aria-label="Message" placeholder="Enter your message..." />
+		</div>
+	);
+}
+
+export function OverviewCharacterCount() {
+	return (
+		<div className="w-50 text-right">
+			<CharacterCount current={5} max={20} />
+		</div>
+	);
+}
+
+export function OverviewSelect() {
+	return (
+		<div className="w-80">
+			<Select
+				aria-label="Fruit"
+				placeholder="Choose a fruit..."
+				options={FRUIT_OPTIONS}
+			/>
+		</div>
+	);
+}
+
+export function OverviewCombobox() {
+	return (
+		<div className="w-80">
+			<Combobox
+				aria-label="Fruit"
+				options={FRUIT_OPTIONS}
+				placeholder="Search a fruit..."
+			/>
+		</div>
+	);
+}
+
+export function OverviewMultiCombobox() {
+	return (
+		<div className="w-80">
+			<MultiCombobox
+				aria-label="Fruits"
+				options={MULTI_FRUIT_OPTIONS}
+				placeholder="Select fruits..."
+			/>
+		</div>
+	);
+}
+
+export function OverviewCheckbox() {
+	return (
+		<div className="w-80">
+			<Checkbox aria-label="Accept terms and conditions" />
+		</div>
+	);
+}
+
+export function OverviewCheckboxOptions() {
+	return (
+		<div className="w-90">
+			<CheckboxOptions
+				label="Pick fruits"
+				options={['Apple', 'Banana', 'Cherry']}
+			/>
+		</div>
+	);
+}
+
+export function OverviewRadioOptions() {
+	return (
+		<div className="w-90">
+			<RadioOptions
+				label="Pick a fruit"
+				options={['Apple', 'Banana', 'Cherry']}
+			/>
+		</div>
+	);
+}
+
+export function OverviewSegmentedControl() {
+	const [value, setValue] = useState('cover');
+
+	return (
+		<SegmentedControl
+			legend="View"
+			options={VIEW_OPTIONS}
+			value={value}
+			onChange={setValue}
+		/>
+	);
+}
+
+export function OverviewSwitch() {
+	return (
+		<div className="w-80">
+			<Switch aria-label="Enable notifications" />
 		</div>
 	);
 }

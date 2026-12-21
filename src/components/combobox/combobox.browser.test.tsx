@@ -1,0 +1,451 @@
+import { render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import type { ReactNode } from 'react';
+import { describe, expect, it } from 'vitest';
+import { page } from 'vitest/browser';
+
+import { Combobox } from '#components/combobox/combobox';
+import { AccentInsensitiveExample } from '#components/combobox/examples/accent_insensitive.example';
+import {
+	FRUIT_OPTIONS,
+	LONG_LIST_OPTION_COUNT,
+	THOUSANDS_OPTIONS,
+	THOUSANDS_OPTION_COUNT,
+} from '#components/combobox/examples/combobox_fixtures';
+import { InFormExample } from '#components/combobox/examples/in_form.example';
+import { LongListExample } from '#components/combobox/examples/long_list.example';
+import { OptionLabelOverflowExample } from '#components/combobox/examples/option_label_overflow.example';
+import { ThousandsOfOptionsExample } from '#components/combobox/examples/thousands_of_options.example';
+import { WideDropdownExample } from '#components/combobox/examples/wide_dropdown.example';
+import {
+	expectActiveOptionInView,
+	expectBoundedOptionCount,
+	expectFocusOn,
+	expectWindowedActiveOptionInView,
+	findOptionAtPosition,
+	getActiveOptionPosition,
+	pressKeyUntilActivePosition,
+} from '#testing/play_helpers.ts';
+
+const LONG_LIST_ARROW_DOWN_PRESSES = 20;
+const THOUSANDS_PAGE_DOWN_PRESSES = 10;
+const THOUSANDS_MAX_PAGE_UP_PRESSES = 15;
+const THOUSANDS_DEEP_INDEX = 1500;
+const LONG_LABEL_POSITION = 25;
+const PAGE_NAVIGATION_MAX_PRESSES = 10;
+const NARROW_VIEWPORT_WIDTH = 320;
+const NARROW_VIEWPORT_HEIGHT = 640;
+const VIEWPORT_GUTTER = 8;
+const FIXED_FIELD_WIDTH_PX = 200;
+const FIXED_FIELD_OFFSET_PX = 16;
+const MIN_WIDTH_UTILITY_CSS = '.min-w-80{min-width:20rem}';
+
+async function openCityListbox(): Promise<{
+	combobox: HTMLElement;
+	listbox: HTMLElement;
+}> {
+	const combobox = screen.getByRole('combobox', { name: 'City' });
+	await userEvent.click(combobox);
+	const listbox = await screen.findByRole('listbox');
+	return { combobox, listbox };
+}
+
+function expectOptionHit(option: HTMLElement): void {
+	const { left, top, width, height } = option.getBoundingClientRect();
+	const hit = document.elementFromPoint(left + width / 2, top + height / 2);
+	expect(option.contains(hit)).toBe(true);
+}
+
+function renderAtTopRightOfViewport(content: ReactNode) {
+	return render(
+		<div
+			style={{
+				position: 'fixed',
+				top: FIXED_FIELD_OFFSET_PX,
+				right: FIXED_FIELD_OFFSET_PX,
+				width: FIXED_FIELD_WIDTH_PX,
+			}}
+		>
+			{content}
+		</div>
+	);
+}
+
+describe('Combobox', () => {
+	it('should select with the keyboard and clear the value from the clear button when the combobox is tabbed to', async () => {
+		render(<Combobox label="Fruit" options={FRUIT_OPTIONS} />);
+		const combobox = screen.getByRole('combobox', { name: 'Fruit' });
+
+		await userEvent.tab();
+		await expectFocusOn(combobox);
+		expect(combobox).toHaveAttribute('aria-expanded', 'false');
+
+		await userEvent.keyboard('{ArrowDown}');
+		expect(combobox).toHaveAttribute('aria-expanded', 'true');
+		expect(combobox).toHaveAttribute('aria-activedescendant');
+
+		await userEvent.keyboard('{Enter}');
+		expect(combobox).toHaveValue('Apple');
+		expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+
+		await userEvent.tab();
+		await expectFocusOn(
+			screen.getByRole('button', { name: 'Clear selection' })
+		);
+
+		await userEvent.keyboard('{Enter}');
+		await expectFocusOn(combobox);
+		expect(combobox).toHaveValue('');
+	});
+
+	it('should mark the combobox as required for assistive tech when it is required', () => {
+		render(<Combobox label="Fruit" options={FRUIT_OPTIONS} required />);
+
+		expect(screen.getByRole('combobox')).toHaveAttribute(
+			'aria-required',
+			'true'
+		);
+	});
+
+	it('should scroll the active option into view when the user moves past the visible options', async () => {
+		render(<LongListExample />);
+		const combobox = screen.getByRole('combobox', { name: 'Option' });
+
+		await userEvent.click(combobox);
+		await userEvent.keyboard(`{ArrowDown>${LONG_LIST_ARROW_DOWN_PRESSES}/}`);
+
+		const activeOptionId = combobox.getAttribute('aria-activedescendant');
+		if (!activeOptionId) throw new Error('expected an active option');
+		const activeOptionElement = document.getElementById(activeOptionId);
+		if (!activeOptionElement) {
+			throw new Error('expected the active option element to exist');
+		}
+		const scrollContainer = screen.getByRole('listbox');
+		await waitFor(() => {
+			const optionRect = activeOptionElement.getBoundingClientRect();
+			const containerRect = scrollContainer.getBoundingClientRect();
+			expect(optionRect.top).toBeGreaterThanOrEqual(containerRect.top);
+			expect(optionRect.bottom).toBeLessThanOrEqual(containerRect.bottom);
+		});
+	});
+
+	it('should mount a bounded number of options and keep the active one in view when paging through thousands of options', async () => {
+		render(<ThousandsOfOptionsExample />);
+		const { combobox, listbox } = await openCityListbox();
+
+		await expectBoundedOptionCount(listbox, 2);
+		expect(findOptionAtPosition(listbox, 1)).toHaveAttribute(
+			'aria-setsize',
+			String(THOUSANDS_OPTION_COUNT)
+		);
+
+		await userEvent.keyboard('{ArrowDown}');
+		for (let press = 0; press < THOUSANDS_PAGE_DOWN_PRESSES; press += 1) {
+			// oxlint-disable-next-line no-await-in-loop -- each press builds on the previous position
+			await userEvent.keyboard('{PageDown}');
+			// oxlint-disable-next-line no-await-in-loop -- the position is checked after every press
+			await expectWindowedActiveOptionInView(combobox, listbox);
+		}
+		expect(getActiveOptionPosition(combobox)).toBeGreaterThan(
+			THOUSANDS_PAGE_DOWN_PRESSES
+		);
+
+		await pressKeyUntilActivePosition(
+			combobox,
+			'PageUp',
+			1,
+			THOUSANDS_MAX_PAGE_UP_PRESSES
+		);
+		await expectWindowedActiveOptionInView(combobox, listbox);
+	});
+
+	it('should wrap to the last option and keep the far active option mounted when the user presses ArrowUp on the first of thousands', async () => {
+		render(<ThousandsOfOptionsExample />);
+		const { combobox, listbox } = await openCityListbox();
+
+		await userEvent.keyboard('{ArrowDown}{ArrowUp}');
+		await waitFor(() => {
+			expect(getActiveOptionPosition(combobox)).toBe(THOUSANDS_OPTION_COUNT);
+		});
+		await expectWindowedActiveOptionInView(combobox, listbox);
+
+		for (const key of ['PageUp', 'PageUp', 'PageUp', 'ArrowDown', 'ArrowUp']) {
+			// oxlint-disable-next-line no-await-in-loop -- each key builds on the previous position
+			await userEvent.keyboard(`{${key}}`);
+			// oxlint-disable-next-line no-await-in-loop -- the position is checked after every key
+			await expectWindowedActiveOptionInView(combobox, listbox);
+		}
+
+		const farPosition = getActiveOptionPosition(combobox);
+		listbox.scrollTop = 0;
+		await waitFor(() => {
+			const activeId = combobox.getAttribute('aria-activedescendant');
+			const activeOption = activeId ? document.getElementById(activeId) : null;
+			expect(activeOption).not.toBeNull();
+			expect(activeOption).toHaveAttribute(
+				'aria-posinset',
+				String(farPosition)
+			);
+			expect(getComputedStyle(activeOption as Element).position).toBe(
+				'absolute'
+			);
+		});
+		await userEvent.keyboard('{ArrowDown}');
+		await waitFor(() => {
+			expect(getActiveOptionPosition(combobox)).toBe(farPosition + 1);
+		});
+		await expectWindowedActiveOptionInView(combobox, listbox);
+
+		listbox.scrollTop = listbox.scrollHeight;
+		await waitFor(() => {
+			expect(
+				findOptionAtPosition(listbox, THOUSANDS_OPTION_COUNT)
+			).not.toBeNull();
+		});
+		await expectBoundedOptionCount(listbox);
+	});
+
+	it('should select the last of thousands of options and show it in view when the list is reopened', async () => {
+		render(<ThousandsOfOptionsExample />);
+		const { combobox, listbox } = await openCityListbox();
+
+		await userEvent.keyboard('{ArrowUp}');
+		await expectWindowedActiveOptionInView(combobox, listbox);
+		await userEvent.keyboard('{Enter}');
+		await waitFor(() => {
+			expect(combobox).toHaveValue(`City ${THOUSANDS_OPTION_COUNT}`);
+		});
+
+		await userEvent.click(combobox);
+		const reopenedListbox = await screen.findByRole('listbox');
+		await waitFor(() => {
+			const selectedOption = findOptionAtPosition(
+				reopenedListbox,
+				THOUSANDS_OPTION_COUNT
+			);
+			expect(selectedOption).toHaveAttribute('aria-selected', 'true');
+			const optionRect = selectedOption?.getBoundingClientRect();
+			const listboxRect = reopenedListbox.getBoundingClientRect();
+			expect(optionRect?.top).toBeGreaterThanOrEqual(listboxRect.top);
+			expect(optionRect?.bottom).toBeLessThanOrEqual(listboxRect.bottom);
+		});
+	});
+
+	it('should mount a bounded number of options for a broad query and exactly the matches for a narrow one when filtering thousands', async () => {
+		render(<ThousandsOfOptionsExample />);
+		const { combobox, listbox } = await openCityListbox();
+
+		await userEvent.type(combobox, '9');
+		await expectBoundedOptionCount(listbox, 2);
+		const firstOption = listbox.querySelector('[role="option"]');
+		expect(Number(firstOption?.getAttribute('aria-setsize'))).toBeGreaterThan(
+			100
+		);
+
+		await userEvent.clear(combobox);
+		await userEvent.type(combobox, 'City 299');
+		await waitFor(() => {
+			expect(listbox.querySelectorAll('[role="option"]')).toHaveLength(11);
+		});
+	});
+
+	it('should wrap the active long label and show it fully in view when the list has thousands of options', async () => {
+		render(
+			<div style={{ width: FIXED_FIELD_WIDTH_PX }}>
+				<Combobox
+					label="City"
+					options={THOUSANDS_OPTIONS}
+					optionLabelOverflow="wrap-active"
+				/>
+			</div>
+		);
+		const { combobox, listbox } = await openCityListbox();
+
+		await userEvent.keyboard(`{ArrowDown>${LONG_LABEL_POSITION}/}`);
+		await waitFor(() => {
+			expect(getActiveOptionPosition(combobox)).toBe(LONG_LABEL_POSITION);
+		});
+		await expectWindowedActiveOptionInView(combobox, listbox);
+		const activeOption = findOptionAtPosition(listbox, LONG_LABEL_POSITION);
+		const regularOption = findOptionAtPosition(
+			listbox,
+			LONG_LABEL_POSITION - 1
+		);
+		expect(activeOption?.getBoundingClientRect().height).toBeGreaterThan(
+			regularOption?.getBoundingClientRect().height ?? 0
+		);
+	});
+
+	it('should wrap only the active label and give the long inactive one a title when the labels overflow', async () => {
+		render(<OptionLabelOverflowExample />);
+		const { combobox, listbox } = await openCityListbox();
+		await userEvent.keyboard('{ArrowDown}{ArrowDown}');
+
+		await waitFor(() => {
+			const [inactiveRow, activeRow] = within(listbox).getAllByRole('option');
+			expect(activeRow.getBoundingClientRect().height).toBeGreaterThan(
+				inactiveRow.getBoundingClientRect().height
+			);
+			expect(getActiveOptionPosition(combobox)).toBe(2);
+		});
+
+		const [longInactiveRow, , shortRow] =
+			within(listbox).getAllByRole('option');
+		await userEvent.hover(longInactiveRow);
+		await waitFor(() => {
+			expect(longInactiveRow).toHaveAttribute('title');
+		});
+		await userEvent.hover(shortRow);
+		expect(shortRow).not.toHaveAttribute('title');
+
+		for (const row of within(listbox).getAllByRole('option')) {
+			expectOptionHit(row);
+		}
+	});
+
+	it('should show the selected option in view when the list opens on a value deep in thousands of options', async () => {
+		render(
+			<div style={{ width: FIXED_FIELD_WIDTH_PX }}>
+				<Combobox
+					label="City"
+					options={THOUSANDS_OPTIONS}
+					optionLabelOverflow="wrap-active"
+					defaultValue={THOUSANDS_OPTIONS[THOUSANDS_DEEP_INDEX].value}
+				/>
+			</div>
+		);
+		const { listbox } = await openCityListbox();
+
+		await waitFor(() => {
+			const selectedOption = listbox.querySelector('[aria-selected="true"]');
+			expect(selectedOption).not.toBeNull();
+			const optionRect = selectedOption?.getBoundingClientRect();
+			const listboxRect = listbox.getBoundingClientRect();
+			expect(optionRect?.top).toBeGreaterThanOrEqual(listboxRect.top);
+			expect(optionRect?.bottom).toBeLessThanOrEqual(listboxRect.bottom);
+		});
+	});
+
+	it('should reach the last and the first option when the user pages down and up a long list', async () => {
+		render(<LongListExample />);
+		const combobox = screen.getByRole('combobox', { name: 'Option' });
+		await userEvent.click(combobox);
+
+		await pressKeyUntilActivePosition(
+			combobox,
+			'PageDown',
+			LONG_LIST_OPTION_COUNT,
+			PAGE_NAVIGATION_MAX_PRESSES
+		);
+		await expectActiveOptionInView(combobox, screen.getByRole('listbox'));
+		expect(getActiveOptionPosition(combobox)).toBe(LONG_LIST_OPTION_COUNT);
+
+		await pressKeyUntilActivePosition(
+			combobox,
+			'PageUp',
+			1,
+			PAGE_NAVIGATION_MAX_PRESSES
+		);
+		await expectActiveOptionInView(combobox, screen.getByRole('listbox'));
+		expect(getActiveOptionPosition(combobox)).toBe(1);
+	});
+
+	it('should announce "No results found" when the query matches nothing', async () => {
+		render(<Combobox label="Fruit" options={FRUIT_OPTIONS} />);
+		const combobox = screen.getByRole('combobox', { name: 'Fruit' });
+
+		await userEvent.click(combobox);
+		await userEvent.type(combobox, 'zzz');
+
+		await waitFor(() => {
+			expect(screen.getByRole('status')).toHaveTextContent('No results found');
+		});
+	});
+
+	it('should submit the form when Enter is pressed with no active option', async () => {
+		render(<InFormExample />);
+		const combobox = screen.getByRole('combobox', { name: 'Fruit' });
+
+		await userEvent.click(combobox);
+		await userEvent.keyboard('{Enter}');
+
+		expect(screen.getByRole('status')).toHaveTextContent('Submitted');
+	});
+
+	it('should submit the form when Enter is pressed and the query matches nothing', async () => {
+		render(<InFormExample />);
+		const combobox = screen.getByRole('combobox', { name: 'Fruit' });
+
+		await userEvent.click(combobox);
+		await userEvent.type(combobox, 'zzz');
+		expect(combobox).not.toHaveAttribute('aria-activedescendant');
+		await userEvent.keyboard('{Enter}');
+
+		expect(screen.getByRole('status')).toHaveTextContent('Submitted');
+	});
+
+	it('should ignore accents when the filter ignores them', async () => {
+		render(<AccentInsensitiveExample />);
+
+		await userEvent.type(screen.getByRole('combobox'), 'cafe');
+
+		expect(screen.getByRole('option', { name: 'Café' })).toBeVisible();
+		expect(screen.getAllByRole('option')).toHaveLength(1);
+	});
+
+	it('should keep the dropdown in view and wider than the field when the dropdown class is wider', async () => {
+		renderAtTopRightOfViewport(<WideDropdownExample />);
+		const field = screen.getByRole('combobox', { name: 'Fruit' });
+
+		await userEvent.click(field);
+		const listbox = await screen.findByRole('listbox');
+		const panel = listbox.parentElement;
+		if (!panel) throw new Error('expected the listbox to sit in a panel');
+
+		await waitFor(() => {
+			const panelRect = panel.getBoundingClientRect();
+			expect(panelRect.left).toBeGreaterThanOrEqual(0);
+			expect(panelRect.right).toBeLessThanOrEqual(window.innerWidth);
+			expect(panelRect.width).toBeGreaterThan(
+				field.getBoundingClientRect().width
+			);
+		});
+		expectOptionHit(screen.getAllByRole('option')[0]);
+	});
+
+	it('should keep the dropdown inside a narrow viewport when its minimum width is larger than the viewport', async () => {
+		const previousWidth = window.innerWidth;
+		const previousHeight = window.innerHeight;
+		const consumerStyle = document.createElement('style');
+		consumerStyle.textContent = MIN_WIDTH_UTILITY_CSS;
+		document.head.append(consumerStyle);
+		await page.viewport(NARROW_VIEWPORT_WIDTH, NARROW_VIEWPORT_HEIGHT);
+		try {
+			renderAtTopRightOfViewport(
+				<Combobox
+					label="Fruit"
+					options={FRUIT_OPTIONS}
+					dropdownClassName="min-w-80"
+				/>
+			);
+
+			await userEvent.click(screen.getByRole('combobox', { name: 'Fruit' }));
+			const listbox = await screen.findByRole('listbox');
+			const panel = listbox.parentElement;
+			if (!panel) throw new Error('expected the listbox to sit in a panel');
+			const root = document.documentElement;
+
+			await waitFor(() => {
+				const panelRect = panel.getBoundingClientRect();
+				expect(panelRect.left).toBeGreaterThanOrEqual(VIEWPORT_GUTTER);
+				expect(panelRect.right).toBeLessThanOrEqual(
+					root.clientWidth - VIEWPORT_GUTTER
+				);
+				expect(root.scrollWidth).toBeLessThanOrEqual(root.clientWidth);
+			});
+		} finally {
+			consumerStyle.remove();
+			await page.viewport(previousWidth, previousHeight);
+		}
+	});
+});

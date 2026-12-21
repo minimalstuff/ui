@@ -4,6 +4,7 @@ import { type Radius } from '#components/shared/radius';
 export type SelectDefaults = {
 	/** Corner radius. Absent, it reads the `control` family (`--ms-radius-control`); a step reads `--ms-radius-<step>`. */
 	radius?: Radius;
+	/** Strips the library's styling: only the classes you give draw the field. */
 	unstyled?: boolean;
 	/** Class on the `<select>` element. */
 	className?: string;

@@ -17,16 +17,23 @@ import { useFieldIds } from '#components/shared/use_field_ids';
 import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 
 export interface SelectOption {
+	/** The value the select reports when this option is chosen. */
 	value: string;
+	/** The text of the option. */
 	label: string;
 }
 
 export interface SelectProps
 	extends Omit<ComponentPropsWithRef<'select'>, 'children'>, SelectDefaults {
+	/** The choices of the select. */
 	options: readonly SelectOption[];
+	/** Label above the select. */
 	label?: string | ReactNode;
+	/** Help text below the field, linked to it with `aria-describedby`. */
 	description?: string | ReactNode;
+	/** Error message below the select. It marks the field invalid. */
 	error?: string;
+	/** Text of an empty first option that stands for no choice. */
 	placeholder?: string;
 }
 

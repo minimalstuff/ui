@@ -20,14 +20,23 @@ export interface CheckboxOptionsProps
 	extends
 		Omit<ComponentPropsWithRef<'fieldset'>, 'onChange'>,
 		CheckboxOptionsDefaults {
+	/** The choices: plain strings, or objects with a label, a description, an icon... */
 	options: readonly string[] | readonly CheckboxOption[];
+	/** The selected values, in option order. Set it with `onChange` to control the group. */
 	values?: readonly string[];
+	/** The values selected at first, when the group is not controlled. */
 	defaultValues?: readonly string[];
+	/** Called with the selected values, in option order, when one is toggled. */
 	onChange?: (values: readonly string[]) => void;
+	/** Name shared by the checkboxes; generated when absent. */
 	name?: string;
+	/** Group label, rendered in the `legend`. Without one, give the group an `aria-label`. */
 	label?: string | React.ReactNode;
+	/** Error message below the group. */
 	error?: string;
+	/** Marks the group as required. */
 	required?: boolean;
+	/** Text announced after the legend when `required` is set. Absent, the one of `UIProvider` labels. */
 	requiredLabel?: string;
 	/**
 	 * Set on the `<fieldset>`; option inputs get `${id}-0`, `${id}-1`… An error summary linking to `#id` scrolls to the group; pass `tabIndex={-1}` too if the link must move focus onto it (the group's `aria-describedby` already includes the error).

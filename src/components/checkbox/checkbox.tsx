@@ -123,10 +123,13 @@ export interface CheckboxProps
 	extends
 		Omit<ComponentPropsWithRef<'input'>, 'type' | 'className'>,
 		CheckboxDefaults {
+	/** Label next to the box. Without one, give the input an `aria-label`. */
 	label?: string | React.ReactNode;
 	/** Shows a dash instead of the checkmark and exposes the mixed state to assistive technology. */
 	indeterminate?: boolean;
+	/** Helper text below the label. */
 	description?: string | React.ReactNode;
+	/** Error message below the checkbox. It marks the input invalid. */
 	error?: string;
 }
 

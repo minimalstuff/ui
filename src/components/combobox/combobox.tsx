@@ -58,18 +58,31 @@ export interface ComboboxProps extends ComboboxDefaults {
 	 * example to ignore accents.
 	 */
 	filterOption?: (option: ComboboxOption, query: string) => boolean;
+	/** Label above the field. Without it, give an `aria-label`. */
 	label?: string | ReactNode;
+	/** Help text below the field. */
 	description?: string | ReactNode;
+	/** Accessible name when there is no visible `label`. */
 	'aria-label'?: string;
+	/** Error message below the field; it also marks the field as invalid. */
 	error?: string;
+	/** Text shown in the field while nothing is selected. */
 	placeholder?: string;
+	/** Text announced and shown when the typed query matches no option. */
 	noResultsText?: string;
+	/** Accessible name of the button that clears the selection. */
 	clearLabel?: string;
+	/** Disables the field. */
 	disabled?: boolean;
+	/** Marks the field as required, with a mark after the label. */
 	required?: boolean;
+	/** The selected option's value, for a controlled combobox. An empty string selects nothing. */
 	value?: string;
+	/** The option selected at first, for an uncontrolled combobox. */
 	defaultValue?: string;
+	/** Called with the value of the option the user picks, or an empty string when the selection is cleared. */
 	onChange?: (value: string) => void;
+	/** Id of the field, which the label points to. Generated when absent. */
 	id?: string;
 }
 

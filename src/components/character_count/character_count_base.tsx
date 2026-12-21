@@ -38,11 +38,17 @@ export type CharacterCountSlotName = Extract<
 >;
 
 export interface CharacterCountProps extends CharacterCountDefaults {
+	/** The current length of the text. */
 	current: number;
+	/** Minimum length. */
 	min?: number;
+	/** Maximum length. */
 	max?: number;
+	/** Shows the minimum as a labelled count (`x/y min`). */
 	showMin?: boolean;
+	/** Shows the maximum as a labelled count (`x/y max`). */
 	showMax?: boolean;
+	/** Id of the counter, so a field can point to it with `aria-describedby`. */
 	id?: string;
 }
 

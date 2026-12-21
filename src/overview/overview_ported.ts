@@ -6,14 +6,25 @@ import {
 	OverviewAvatar,
 	OverviewBadge,
 	OverviewCard,
+	OverviewCharacterCount,
+	OverviewCheckbox,
+	OverviewCheckboxOptions,
 	OverviewChip,
+	OverviewCombobox,
 	OverviewCopyButton,
 	OverviewHighlight,
 	OverviewIconButton,
+	OverviewInput,
 	OverviewKbd,
+	OverviewMultiCombobox,
 	OverviewNotice,
+	OverviewRadioOptions,
+	OverviewSegmentedControl,
+	OverviewSelect,
 	OverviewSpinner,
 	OverviewSplitButton,
+	OverviewSwitch,
+	OverviewTextarea,
 	OverviewThemeToggle,
 	OverviewToolbar,
 } from '#overview/overview_cards';
@@ -76,4 +87,48 @@ export const OVERVIEW_ALERT = withId(
 export const OVERVIEW_NOTICE = withId(
 	OverviewNotice,
 	'components-notice--default'
+);
+export const OVERVIEW_INPUT = withId(
+	OverviewInput,
+	'components-input--default'
+);
+export const OVERVIEW_TEXTAREA = withId(
+	OverviewTextarea,
+	'components-textarea--default'
+);
+export const OVERVIEW_CHARACTER_COUNT = withId(
+	OverviewCharacterCount,
+	'components-charactercount--default'
+);
+export const OVERVIEW_SELECT = withId(
+	OverviewSelect,
+	'components-select--default'
+);
+export const OVERVIEW_COMBOBOX = withId(
+	OverviewCombobox,
+	'components-combobox--default'
+);
+export const OVERVIEW_MULTI_COMBOBOX = withId(
+	OverviewMultiCombobox,
+	'components-multicombobox--default'
+);
+export const OVERVIEW_CHECKBOX = withId(
+	OverviewCheckbox,
+	'components-checkbox--default'
+);
+export const OVERVIEW_CHECKBOX_OPTIONS = withId(
+	OverviewCheckboxOptions,
+	'components-checkboxoptions--string-options'
+);
+export const OVERVIEW_RADIO_OPTIONS = withId(
+	OverviewRadioOptions,
+	'components-radiooptions--string-options'
+);
+export const OVERVIEW_SEGMENTED_CONTROL = withId(
+	OverviewSegmentedControl,
+	'components-segmentedcontrol--default'
+);
+export const OVERVIEW_SWITCH = withId(
+	OverviewSwitch,
+	'components-switch--default'
 );

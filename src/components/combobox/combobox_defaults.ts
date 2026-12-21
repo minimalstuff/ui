@@ -5,6 +5,7 @@ import { type Radius } from '#components/shared/radius';
 export type ComboboxDefaults = {
 	/** Corner radius. Absent, it reads the `control` family (`--ms-radius-control`); a step reads `--ms-radius-<step>`. */
 	radius?: Radius;
+	/** Strips the library's styling, the search icon and the clear button: your classes draw the rest. */
 	unstyled?: boolean;
 	/** Class on the text field. */
 	className?: string;

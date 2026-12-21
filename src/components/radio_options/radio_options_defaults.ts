@@ -2,9 +2,11 @@ import { type Radius } from '#components/shared/radius';
 
 /** The props of `RadioOptions` that `UIProvider` can set for every radio group below it. */
 export type RadioOptionsDefaults = {
+	/** Layout direction of the options. */
 	orientation?: 'vertical' | 'horizontal';
 	/** Corner radius. Absent, it reads the `panel` family (`--ms-radius-panel`); a step reads `--ms-radius-<step>`. */
 	radius?: Radius;
+	/** Strips the built-in border and background of the option cards: your classes draw them. */
 	unstyled?: boolean;
 	/** Class on every option row. */
 	className?: string;

@@ -1,0 +1,152 @@
+[
+	{
+		"storyFile": "src/components/input/input.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 4/10: the states story is replaced by the generic state manifests test (testing/states.browser.test.tsx)"
+	},
+	{
+		"storyFile": "src/components/input/input.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 4/10: the stories are deleted; the plays move to the browser test of the component and the visual coverage to its docs page"
+	},
+	{
+		"storyFile": "src/components/textarea/textarea.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 4/10: the states story is replaced by the generic state manifests test (testing/states.browser.test.tsx)"
+	},
+	{
+		"storyFile": "src/components/textarea/textarea.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 4/10: the stories are deleted; the plays move to the browser test of the component and the visual coverage to its docs page"
+	},
+	{
+		"storyFile": "src/components/character_count/character_count.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 4/10: the states story is replaced by the generic state manifests test (testing/states.browser.test.tsx)"
+	},
+	{
+		"storyFile": "src/components/character_count/character_count.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 4/10: the stories are deleted; the plays move to the browser test of the component and the visual coverage to its docs page"
+	},
+	{
+		"storyFile": "src/components/select/select.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 4/10: the states story is replaced by the generic state manifests test (testing/states.browser.test.tsx)"
+	},
+	{
+		"storyFile": "src/components/select/select.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 4/10: the stories are deleted; the plays move to the browser test of the component and the visual coverage to its docs page"
+	},
+	{
+		"storyFile": "src/components/combobox/combobox.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 4/10: the states story is replaced by the generic state manifests test (testing/states.browser.test.tsx)"
+	},
+	{
+		"storyFile": "src/components/combobox/combobox.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 4/10: the stories are deleted; the plays move to the browser test of the component and the visual coverage to its docs page"
+	},
+	{
+		"storyFile": "src/components/multi_combobox/multi_combobox.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 4/10: the states story is replaced by the generic state manifests test (testing/states.browser.test.tsx)"
+	},
+	{
+		"storyFile": "src/components/multi_combobox/multi_combobox.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 4/10: the stories are deleted; the plays move to the browser test of the component and the visual coverage to its docs page"
+	},
+	{
+		"storyFile": "src/components/checkbox/checkbox.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 4/10: the states story is replaced by the generic state manifests test (testing/states.browser.test.tsx)"
+	},
+	{
+		"storyFile": "src/components/checkbox/checkbox.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 4/10: the stories are deleted; the plays move to the browser test of the component and the visual coverage to its docs page"
+	},
+	{
+		"storyFile": "src/components/checkbox_options/checkbox_options.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 4/10: the states story is replaced by the generic state manifests test (testing/states.browser.test.tsx)"
+	},
+	{
+		"storyFile": "src/components/checkbox_options/checkbox_options.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 4/10: the stories are deleted; the plays move to the browser test of the component and the visual coverage to its docs page"
+	},
+	{
+		"storyFile": "src/components/radio_options/radio_options.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 4/10: the states story is replaced by the generic state manifests test (testing/states.browser.test.tsx)"
+	},
+	{
+		"storyFile": "src/components/radio_options/radio_options.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 4/10: the stories are deleted; the plays move to the browser test of the component and the visual coverage to its docs page"
+	},
+	{
+		"storyFile": "src/components/segmented_control/segmented_control.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 4/10: the states story is replaced by the generic state manifests test (testing/states.browser.test.tsx)"
+	},
+	{
+		"storyFile": "src/components/segmented_control/segmented_control.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 4/10: the stories are deleted; the plays move to the browser test of the component and the visual coverage to its docs page"
+	},
+	{
+		"storyFile": "src/components/switch/switch.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 4/10: the states story is replaced by the generic state manifests test (testing/states.browser.test.tsx)"
+	},
+	{
+		"storyFile": "src/components/switch/switch.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 4/10: the stories are deleted; the plays move to the browser test of the component and the visual coverage to its docs page"
+	},
+	{
+		"storyFile": "src/components/input/input.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 4/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/combobox/combobox.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 4/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/multi_combobox/multi_combobox.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 4/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/checkbox/checkbox.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 4/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/checkbox_options/checkbox_options.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 4/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/radio_options/radio_options.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 4/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/segmented_control/segmented_control.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 4/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/switch/switch.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 4/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	}
+]

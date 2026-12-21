@@ -19,13 +19,21 @@ export interface RadioOptionsProps
 	extends
 		Omit<ComponentPropsWithRef<'fieldset'>, 'onChange'>,
 		RadioOptionsDefaults {
+	/** The choices: plain strings, or objects with a label, a description, an icon... */
 	options: readonly string[] | readonly RadioOption[];
+	/** The selected value. Set it with `onChange` to control the group. */
 	value?: string;
+	/** The value selected at first, when the group is not controlled. */
 	defaultValue?: string;
+	/** Called with the value of the option the user picks. */
 	onChange?: (value: string) => void;
+	/** Name shared by the radios; generated when absent. */
 	name?: string;
+	/** Group label, rendered in the `legend`. Without one, give the group an `aria-label`. */
 	label?: string | React.ReactNode;
+	/** Error message below the group. */
 	error?: string;
+	/** Marks the group as required. */
 	required?: boolean;
 	/**
 	 * Set on the `<fieldset>`; option inputs get `${id}-0`, `${id}-1`… An error summary linking to `#id` scrolls to the group; pass `tabIndex={-1}` too if the link must move focus onto it (the group's `aria-describedby` already includes the error).

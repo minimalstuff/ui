@@ -9,19 +9,7 @@ export const PENDING_COMPONENTS: Readonly<
 	Record<DocsSection, readonly string[]>
 > = {
 	Actions: [],
-	Forms: [
-		'CharacterCount',
-		'Checkbox',
-		'CheckboxOptions',
-		'Combobox',
-		'Input',
-		'MultiCombobox',
-		'RadioOptions',
-		'SegmentedControl',
-		'Select',
-		'Switch',
-		'Textarea',
-	],
+	Forms: [],
 	Display: ['NavRail', 'Sidebar', 'TabBar', 'Tabs'],
 	Overlays: [
 		'BottomSheet',

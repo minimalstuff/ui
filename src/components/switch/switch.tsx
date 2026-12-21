@@ -70,8 +70,11 @@ export interface SwitchProps
 	extends
 		Omit<ComponentPropsWithRef<'input'>, 'type' | 'className'>,
 		SwitchDefaults {
+	/** Label next to the switch. Without one, give the input an `aria-label`. */
 	label?: string | ReactNode;
+	/** Helper text below the label. */
 	description?: string | ReactNode;
+	/** Error message below the switch. It marks the input invalid. */
 	error?: string;
 }
 

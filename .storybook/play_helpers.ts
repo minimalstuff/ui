@@ -162,85 +162,6 @@ export async function pressKeysAndExpectFocusInDialog(
 	await expect(dialog.contains(dialog.ownerDocument.activeElement)).toBe(true);
 }
 
-/** The option a combobox points to through `aria-activedescendant`. */
-function getActiveOption(combobox: HTMLElement): HTMLElement {
-	const activeOptionId = combobox.getAttribute('aria-activedescendant');
-	if (!activeOptionId) throw new Error('expected an active option');
-	const activeOption = combobox.ownerDocument.getElementById(activeOptionId);
-	if (!activeOption) throw new Error('expected the active option to exist');
-	return activeOption;
-}
-
-/** The 1-based `aria-posinset` of the active option, or 0 when none is active. */
-export function getActiveOptionPosition(combobox: HTMLElement): number {
-	if (!combobox.hasAttribute('aria-activedescendant')) return 0;
-	return Number(getActiveOption(combobox).getAttribute('aria-posinset'));
-}
-
-/** Waits until the active option lies entirely within the listbox rect. */
-export async function expectActiveOptionInView(
-	combobox: HTMLElement,
-	listbox: HTMLElement
-): Promise<void> {
-	await waitFor(async () => {
-		const optionRect = getActiveOption(combobox).getBoundingClientRect();
-		const listboxRect = listbox.getBoundingClientRect();
-		await expect(optionRect.top).toBeGreaterThanOrEqual(listboxRect.top);
-		await expect(optionRect.bottom).toBeLessThanOrEqual(listboxRect.bottom);
-	});
-}
-
-/** Presses `key` until the active option reaches `targetPosition` (1-based), failing after `maxPresses`. */
-export async function pressKeyUntilActivePosition(
-	combobox: HTMLElement,
-	key: 'PageDown' | 'PageUp',
-	targetPosition: number,
-	maxPresses: number
-): Promise<void> {
-	for (let press = 0; press < maxPresses; press += 1) {
-		if (getActiveOptionPosition(combobox) === targetPosition) return;
-		// oxlint-disable-next-line no-await-in-loop -- each press depends on where the previous one landed
-		await userEvent.keyboard(`{${key}}`);
-	}
-	await waitFor(async () => {
-		await expect(getActiveOptionPosition(combobox)).toBe(targetPosition);
-	});
-}
-
-/** The most `option` elements a windowed listbox may keep mounted in a story. */
-const MAX_WINDOWED_OPTION_COUNT = 60;
-
-/** Waits until the listbox holds between `expectedMinimum` and `MAX_WINDOWED_OPTION_COUNT` options, so a windowed list is proven not to render everything. */
-export async function expectBoundedOptionCount(
-	listbox: HTMLElement,
-	expectedMinimum = 1
-): Promise<void> {
-	await waitFor(async () => {
-		const optionCount = listbox.querySelectorAll('[role="option"]').length;
-		await expect(optionCount).toBeGreaterThanOrEqual(expectedMinimum);
-		await expect(optionCount).toBeLessThan(MAX_WINDOWED_OPTION_COUNT);
-	});
-}
-
-/** Waits until the active option is mounted, inside the listbox rect, and the listbox still mounts a bounded number of options. */
-export async function expectWindowedActiveOptionInView(
-	combobox: HTMLElement,
-	listbox: HTMLElement
-): Promise<void> {
-	await expectActiveOptionInView(combobox, listbox);
-	await expectBoundedOptionCount(listbox);
-}
-
-/** Finds the option at the 1-based `position` inside `listbox`, or null when it is not mounted. */
-export function findOptionAtPosition(
-	listbox: HTMLElement,
-	position: number
-): HTMLElement | null {
-	return listbox.querySelector<HTMLElement>(
-		`[role="option"][aria-posinset="${position}"]`
-	);
-}
-
 /** Asserts that `element` sits fully inside the viewport vertically. */
 export async function expectWithinViewport(
 	element: HTMLElement
@@ -248,17 +169,4 @@ export async function expectWithinViewport(
 	const { top, bottom } = element.getBoundingClientRect();
 	await expect(top).toBeGreaterThanOrEqual(0);
 	await expect(bottom).toBeLessThanOrEqual(window.innerHeight);
-}
-
-/** Computed value of a colour token, as the browser serialises a `color` (the form a computed `box-shadow` or `background-color` uses too). */
-export function resolveColorToken(
-	token: string,
-	scope: HTMLElement = document.body
-): string {
-	const probe = scope.ownerDocument.createElement('span');
-	probe.style.color = `var(--ms-color-${token})`;
-	scope.append(probe);
-	const resolved = getComputedStyle(probe).color;
-	probe.remove();
-	return resolved;
 }

@@ -26,8 +26,11 @@ export interface SegmentedControlProps<TValue extends string = string>
 	legend: string;
 	/** Keeps the legend for screen readers only. */
 	hideLegend?: boolean;
+	/** The choices, shown side by side. */
 	options: readonly SegmentedControlOption<TValue>[];
+	/** The selected value: the group is always controlled. */
 	value: TValue;
+	/** Called with the value of the option the user picks. */
 	onChange: (value: TValue) => void;
 	/** Name shared by the radios; generated when absent. */
 	name?: string;

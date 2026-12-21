@@ -19,11 +19,17 @@ import { useComponentDefaults } from '#components/ui_provider/use_component_defa
 
 export interface InputProps
 	extends ComponentPropsWithRef<'input'>, InputDefaults {
+	/** Label above the input. */
 	label?: string | ReactNode;
+	/** Help text below the field, linked to it with `aria-describedby`. */
 	description?: string | ReactNode;
+	/** Error message below the input. It marks the field invalid. */
 	error?: string;
+	/** Shows the character count when `minLength` or `maxLength` is set. */
 	showCharCount?: boolean;
+	/** Minimum length of the value. */
 	minLength?: number;
+	/** Maximum length of the value. */
 	maxLength?: number;
 }
 

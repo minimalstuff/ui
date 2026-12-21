@@ -70,28 +70,48 @@ export interface MultiComboboxProps extends MultiComboboxDefaults {
 	 * for example to ignore accents.
 	 */
 	filterOption?: (option: MultiComboboxOption, query: string) => boolean;
+	/** Label above the trigger. Without it, give an `aria-label`. */
 	label?: string | ReactNode;
+	/** Help text below the trigger. */
 	description?: string | ReactNode;
+	/** Accessible name when there is no visible `label`. */
 	'aria-label'?: string;
+	/** Error message below the trigger; it also marks the field as invalid. */
 	error?: string;
+	/** Text shown on the trigger while nothing is selected. */
 	placeholder?: string;
+	/** Placeholder of the search field in the dropdown. */
 	searchPlaceholder?: string;
+	/** Text announced and shown when the search matches no option. */
 	noResultsText?: string;
+	/** Accessible name of the button on the trigger that clears the selection. */
 	clearLabel?: string;
+	/** Label of the Clear button in the dropdown footer. */
 	clearText?: string;
+	/** Caps how many options can be selected at once; the others turn disabled once it is reached. */
 	maxSelectedValues?: number;
+	/** Disables an option, given its value and the current selection, for example to forbid two opposite choices. */
 	isOptionDisabled?: (
 		optionValue: string,
 		selectedValues: readonly string[]
 	) => boolean;
+	/** How many pills the trigger shows before the rest collapses into a "+N more" chip. Defaults to 2. */
 	maxDisplayedValues?: number;
+	/** Text of the chip that stands for the hidden pills, given how many are hidden. */
 	formatOverflowCount?: (hiddenCount: number) => string;
+	/** Summary of the selection read to screen readers, given how many options are selected. */
 	formatSelectedCount?: (selectedCount: number) => string;
+	/** Hint about the cap read to screen readers, given `maxSelectedValues`. */
 	formatMaxSelectedHint?: (maxSelectedValues: number) => string;
+	/** Disables the trigger. */
 	disabled?: boolean;
+	/** Marks the field as required, with a mark after the label. */
 	required?: boolean;
+	/** The selected values, for a controlled combobox. */
 	values?: readonly string[];
+	/** The values selected at first, for an uncontrolled combobox. */
 	defaultValues?: readonly string[];
+	/** Called with the whole selection each time an option is toggled or the selection is cleared. */
 	onChange?: (values: readonly string[]) => void;
 	/**
 	 * Fires with the final selection whenever the user is done editing:
@@ -100,6 +120,7 @@ export interface MultiComboboxProps extends MultiComboboxDefaults {
 	 * button while the dropdown is closed.
 	 */
 	onDropdownClose?: (values: readonly string[]) => void;
+	/** Id of the trigger, which the label points to. Generated when absent. */
 	id?: string;
 }
 
