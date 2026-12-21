@@ -4,6 +4,8 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ## [Unreleased]
 
+## [6.2.2] - 2026-12-21
+
 ### Fixed
 
 - `Combobox` and `MultiCombobox`: the list is no longer clipped by a scrolling container such as the body of a `Modal`. It is drawn above it (fixed position) and follows the field, and the scroll position of a capped list no longer jumps back when the page scrolls or resizes. A list taller than its container no longer makes the container scroll. Nothing to change in your code.
@@ -860,7 +862,8 @@ No user-visible changes.
 - Hooks: `useClientOnly` and the `withClientOnly` HOC run logic or render only on the client, `useIsClient` tells whether the component is mounted on the client, and `useRunAfterAnimation` runs a callback once a CSS animation ends.
 - Utilities and types: `applyTheme` applies the light or dark theme to the document, and the `Theme` type.
 
-[Unreleased]: https://github.com/minimalstuff/ui/compare/6.2.1...HEAD
+[Unreleased]: https://github.com/minimalstuff/ui/compare/6.2.2...HEAD
+[6.2.2]: https://github.com/minimalstuff/ui/compare/6.2.1...6.2.2
 [6.2.1]: https://github.com/minimalstuff/ui/compare/6.2.0...6.2.1
 [6.2.0]: https://github.com/minimalstuff/ui/compare/6.1.0...6.2.0
 [6.1.0]: https://github.com/minimalstuff/ui/compare/6.0.0...6.1.0
