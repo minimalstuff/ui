@@ -14,14 +14,16 @@ type ExcludedStory = {
 /** Stories whose computed styles are not reproducible between two runs, one line each with the reason. */
 const EXCLUDED_STORIES: readonly ExcludedStory[] = [
 	{
-		storyFileSuffix: 'shared/invalid_field_focus_ring.stories.tsx',
-		storyName: 'Invalid Fields Keep A Red Ring',
+		storyFileSuffix: 'shared/invalid_field_focus_ring.browser.test.tsx',
+		storyName:
+			'should keep the focus-invalid ring on every text-entry control with an error when it is focused',
 		reason:
 			'Behaviour test added after the phase 1 baseline, no baseline to compare with',
 	},
 	{
-		storyFileSuffix: 'shared/icon_color_slot.stories.tsx',
-		storyName: 'Library Colour Holds On App Icons',
+		storyFileSuffix: 'shared/icon_color_slot.browser.test.tsx',
+		storyName:
+			'should keep the library colour on icons of the app icon preset and let a colour utility win',
 		reason:
 			'Behaviour test added after the phase 1 baseline, no baseline to compare with',
 	},

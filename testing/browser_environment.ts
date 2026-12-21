@@ -19,18 +19,25 @@ export async function withViewport(
 	}
 }
 
-/** Runs with the user's motion preference off and the transitions on, as a visitor who wants animations sees them. */
-export async function withFullMotion(run: () => Promise<void>): Promise<void> {
+/** Runs with the reduced motion preference lifted, as a visitor who wants animations has it: the transitions stay disabled until `withMotionEnabled` lifts the rule. */
+export async function withoutReducedMotion(
+	run: () => Promise<void>
+): Promise<void> {
 	await commands.emulateStoryMedia({
 		reducedMotion: 'no-preference',
 		forcedColors: 'none',
 	});
 	try {
-		await withMotionEnabled(run);
+		await run();
 	} finally {
 		await commands.emulateStoryMedia({
 			reducedMotion: 'reduce',
 			forcedColors: 'none',
 		});
 	}
+}
+
+/** Runs with the user's motion preference off and the transitions on, as a visitor who wants animations sees them. */
+export function withFullMotion(run: () => Promise<void>): Promise<void> {
+	return withoutReducedMotion(() => withMotionEnabled(run));
 }

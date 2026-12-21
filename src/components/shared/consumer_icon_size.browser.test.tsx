@@ -1,6 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import type { ReactNode } from 'react';
-import { expect, userEvent, within } from 'storybook/test';
+import { describe, expect, it } from 'vitest';
 
 import { Alert } from '#components/alert/alert';
 import { Button } from '#components/button/button';
@@ -17,16 +18,8 @@ import { TabBar } from '#components/tab_bar/tab_bar';
 import { TabBarLink } from '#components/tab_bar/tab_bar_link';
 import { Tabs } from '#components/tabs/tabs';
 
-const meta = {
-	title: 'Foundations/Consumer icon size',
-	tags: ['!dev', '!autodocs'],
-} satisfies Meta;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
 const ICON = 'i-mdi-star';
+const MINIMUM_ICON_COUNT = 15;
 
 function noop() {}
 
@@ -151,23 +144,23 @@ function toExpectedSize(rendered: string): string {
 	return `${expected}: ${expected}px x ${expected}px`;
 }
 
-export const SizedByTheLibrary: Story = {
-	render: () => (
-		<div className="flex flex-col gap-3">
-			<NavigationSamples />
-			<ControlSamples />
-			<FeedbackSamples />
-		</div>
-	),
-	play: async ({ canvas, canvasElement }) => {
-		await userEvent.click(canvas.getByRole('button', { name: 'Open menu' }));
-		await within(document.body).findByRole('menuitem', { name: 'Rename' });
-		const icons = new Set([
-			...canvasElement.querySelectorAll(`.${ICON}`),
-			...document.body.querySelectorAll(`.${ICON}`),
-		]);
-		const rendered = getRenderedSizes(icons);
-		await expect(rendered.length).toBeGreaterThanOrEqual(15);
-		await expect(rendered).toEqual(rendered.map(toExpectedSize));
-	},
-};
+describe('Consumer icon size', () => {
+	it('should size every library icon by the library, whatever the app icon preset sets', async () => {
+		render(
+			<div className="flex flex-col gap-3">
+				<NavigationSamples />
+				<ControlSamples />
+				<FeedbackSamples />
+			</div>
+		);
+
+		await userEvent.click(screen.getByRole('button', { name: 'Open menu' }));
+		await screen.findByRole('menuitem', { name: 'Rename' });
+		const rendered = getRenderedSizes(
+			document.body.querySelectorAll(`.${ICON}`)
+		);
+
+		expect(rendered.length).toBeGreaterThanOrEqual(MINIMUM_ICON_COUNT);
+		expect(rendered).toEqual(rendered.map(toExpectedSize));
+	});
+});

@@ -6,6 +6,8 @@ import { CONSUMER_UNO_MODULE_PREFIX } from '#node-scripts/consumer_stylesheet_pl
 const CONSUMER_FILE_GLOBS = [
 	'src/**/*.stories.tsx',
 	'src/**/*.example.tsx',
+	'src/**/*.browser.test.tsx',
+	'testing/**/*.browser.test.tsx',
 	'src/**/*.mdx',
 	'src/overview/**/*.{ts,tsx}',
 	'.storybook/**/*.{ts,tsx,mdx}',
@@ -13,6 +15,7 @@ const CONSUMER_FILE_GLOBS = [
 const CONSUMER_PIPELINE_INCLUDE = [
 	/\.stories\.tsx($|\?)/,
 	/\.example\.tsx($|\?)/,
+	/\.browser\.test\.tsx($|\?)/,
 	/\.mdx($|\?)/,
 	'src/overview/**/*.{ts,tsx}',
 	'.storybook/**/*.{ts,tsx}',

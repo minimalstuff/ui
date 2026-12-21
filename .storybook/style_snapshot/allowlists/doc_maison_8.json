@@ -1,0 +1,142 @@
+[
+	{
+		"storyFile": "src/components/shared/library_keyframes.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 8/10: the stories are deleted; the plays move 1:1 to the browser test next to them"
+	},
+	{
+		"storyFile": "src/components/shared/invalid_field_focus_ring.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 8/10: the stories are deleted; the plays move 1:1 to the browser test next to them"
+	},
+	{
+		"storyFile": "src/components/shared/control_hooks.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 8/10: the stories are deleted; the plays move 1:1 to the browser test next to them"
+	},
+	{
+		"storyFile": "src/components/shared/control_min_size.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 8/10: the stories are deleted; the plays move 1:1 to the browser test next to them"
+	},
+	{
+		"storyFile": "src/components/shared/icon_color_slot.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 8/10: the stories are deleted; the plays move 1:1 to the browser test next to them"
+	},
+	{
+		"storyFile": "src/components/shared/floating_hooks.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 8/10: the stories are deleted; the plays move 1:1 to the browser test next to them"
+	},
+	{
+		"storyFile": "src/components/shared/forced_colors_focus.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 8/10: the stories are deleted; the plays move 1:1 to the browser test next to them"
+	},
+	{
+		"storyFile": "src/components/shared/kbd_hooks.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 8/10: the stories are deleted; the plays move 1:1 to the browser test next to them"
+	},
+	{
+		"storyFile": "src/components/shared/card_hooks.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 8/10: the stories are deleted; the plays move 1:1 to the browser test next to them"
+	},
+	{
+		"storyFile": "src/components/shared/radius_tokens.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 8/10: the stories are deleted; the plays move 1:1 to the browser test next to them"
+	},
+	{
+		"storyFile": "src/components/shared/consumer_icon_size.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 8/10: the stories are deleted; the plays move 1:1 to the browser test next to them"
+	},
+	{
+		"storyFile": "src/components/shared/style_tokens.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 8/10: the stories are deleted; the plays move 1:1 to the browser test next to them"
+	},
+	{
+		"storyFile": "src/components/shared/dialog_hooks.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 8/10: the stories are deleted; the plays move 1:1 to the browser test next to them"
+	},
+	{
+		"storyFile": "src/components/shared/panel_resize/panel_resize.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 8/10: the stories are deleted; the plays move 1:1 to the browser test next to them"
+	},
+	{
+		"storyFile": "src/components/shared/library_keyframes.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 8/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/shared/invalid_field_focus_ring.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 8/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/shared/control_hooks.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 8/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/shared/control_min_size.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 8/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/shared/icon_color_slot.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 8/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/shared/floating_hooks.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 8/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/shared/forced_colors_focus.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 8/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/shared/kbd_hooks.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 8/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/shared/card_hooks.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 8/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/shared/radius_tokens.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 8/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/shared/consumer_icon_size.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 8/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/shared/style_tokens.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 8/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/shared/dialog_hooks.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 8/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/shared/panel_resize/panel_resize.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 8/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	}
+]

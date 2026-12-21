@@ -225,7 +225,12 @@ const browserTestsProject = {
 		browser: {
 			enabled: true,
 			headless: true,
-			commands: { movePointerOutOfStory, emulateStoryMedia },
+			commands: {
+				movePointerOutOfStory,
+				forceStoryPseudoState,
+				clearStoryPseudoStates,
+				emulateStoryMedia,
+			},
 			instances: BROWSER_TEST_INSTANCES.map((instance) => ({
 				browser: 'chromium' as const,
 				name: `browser (${instance.name})`,
