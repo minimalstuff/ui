@@ -64,14 +64,17 @@ test.each(
 	}
 );
 
-test('should keep the unchecked Switch thumb visible on its track in the default dark theme', () => {
-	const ratio = getContrastRatio(
-		readThemeColor('on-selected', 'dark'),
-		readThemeColor('neutral', 'dark')
-	);
+test.each(COLOR_MODES)(
+	'should keep the unchecked Switch thumb visible on its track in the default %s theme',
+	(mode) => {
+		const ratio = getContrastRatio(
+			readThemeColor('on-selected', mode),
+			readThemeColor('neutral-strong', mode)
+		);
 
-	expect(ratio).toBeGreaterThanOrEqual(MINIMUM_STATE_CONTRAST);
-});
+		expect(ratio).toBeGreaterThanOrEqual(MINIMUM_STATE_CONTRAST);
+	}
+);
 
 test.each(
 	COLOR_MODES.flatMap((mode) =>

@@ -10,3 +10,4 @@ The rules of the component documentation. A change to one of them is made here, 
 - A public prop has a JSDoc: it is the description the docs show.
 - The pages that are not component pages (Overview, Changelog, Theme tokens, Theme generator, Principles) are drawn from the sources: the Overview from the components themselves, the Changelog from `CHANGELOG.md`, the tokens from the token manifest, the Principles from the "Why" section of the README. Change the source, not the page.
 - The search (Ctrl K) finds pages, components, props, tokens and changelog entries; a new kind of page adds its entries to the search index.
+- A pair of colours that a component draws one on the other is measured in the contrast tests of the default theme and of the example themes (`default_theme_contrast.test.ts`, `measure_theme_contrast.ts`).

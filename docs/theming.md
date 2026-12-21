@@ -57,13 +57,14 @@ Tailwind v4 (and UnoCSS with `outputToCssLayers`) emit utilities in a native CSS
 
 ## The base colours
 
-A theme provides 36 base colours, each in a light and a dark source. A base you leave out keeps its stock value. The colours derived from the bases (states, tints, text colours) are computed by [`derive.css`](#derivecss) or set by hand.
+A theme provides 37 base colours, each in a light and a dark source. A base you leave out keeps its stock value. The colours derived from the bases (states, tints, text colours) are computed by [`derive.css`](#derivecss) or set by hand.
 
 | Base | Stock light | Stock dark | Used for |
 | --- | --- | --- | --- |
 | `primary` | blue-600 | blue-600 | Solid primary fill. |
 | `on-primary` | white | white | Text, icons and pressed ring placed on the solid primary fill. |
 | `neutral` | gray-200 | gray-600 | Solid neutral fill. |
+| `neutral-strong` | gray-500 | gray-600 | Medium neutral fill, the off Switch track: keeps 3:1 against the thumb. |
 | `on-neutral` | gray-900 | gray-100 | Text, icons and pressed ring placed on the solid neutral fill. |
 | `info` | blue-600 | blue-600 | Solid info fill. |
 | `on-info` | white | white | Text, icons and pressed ring placed on the solid info fill. |

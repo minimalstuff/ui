@@ -247,7 +247,7 @@ A minimal theme sets the base colours, light and dark, in `app.css`. A base left
 }
 ```
 
-The 36 base colours are listed in [docs/theming.md](docs/theming.md#the-base-colours). Radius, borders, shadows, fonts, density, motion, effects and icons have tokens too, set the same way.
+The 37 base colours are listed in [docs/theming.md](docs/theming.md#the-base-colours). Radius, borders, shadows, fonts, density, motion, effects and icons have tokens too, set the same way.
 
 `derive.css` recomputes the colours derived from a base (hover and pressed states, tinted fills, text and border colours, muted text, the scrollbar) from your base colours, in both modes. Without it, a theme that changes a base keeps the stock hover, pressed and tint colours, so set those by hand. It needs relative colour syntax (Chrome 119, Safari 18, Firefox 128): older browsers keep the stock derived colours.
 

@@ -150,7 +150,7 @@ export function Switch(switchProps: Readonly<SwitchProps>) {
 						CONTROL_FOCUS_RING_COLOR,
 						!unstyled && [
 							'ms-rounded-pill ms-border-thick ms-border-transparent',
-							isChecked ? SELECTED_FILL : 'ms-bg-neutral',
+							isChecked ? SELECTED_FILL : 'ms-bg-neutral-strong',
 							error &&
 								'ms-ring-focus-width not-[:has(:focus-visible)]:ms-ring-focus-invalid',
 						],

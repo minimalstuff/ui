@@ -11,6 +11,7 @@
 	--ms-light-color-primary: oklch(47% 0.2 285);
 	--ms-light-color-on-primary: oklch(100% 0 0);
 	--ms-light-color-neutral: oklch(92% 0.006 260);
+	--ms-light-color-neutral-strong: oklch(55% 0.012 260);
 	--ms-light-color-on-neutral: oklch(22% 0.02 260);
 	--ms-light-color-info: oklch(46% 0.12 235);
 	--ms-light-color-on-info: oklch(100% 0 0);
@@ -49,6 +50,7 @@
 	--ms-dark-color-primary: oklch(52% 0.2 285);
 	--ms-dark-color-on-primary: oklch(100% 0 0);
 	--ms-dark-color-neutral: oklch(36% 0.012 260);
+	--ms-dark-color-neutral-strong: oklch(58% 0.012 260);
 	--ms-dark-color-on-neutral: oklch(96% 0.006 260);
 	--ms-dark-color-info: oklch(48% 0.12 235);
 	--ms-dark-color-on-info: oklch(100% 0 0);

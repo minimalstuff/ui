@@ -159,6 +159,13 @@ const NEUTRAL_TONE: ToneDefinition = {
 			defaults: [shade('gray', 400), shade('gray', 400)],
 		},
 		{
+			suffix: 'strong',
+			origin: 'base',
+			description:
+				'Medium neutral fill that keeps 3:1 against the thumb or mark drawn on it: the off Switch track.',
+			defaults: [shade('gray', 500), shade('gray', 600)],
+		},
+		{
 			suffix: 'ink',
 			origin: 'derived',
 			derivation: aliasDerivation('ink-muted'),

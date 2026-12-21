@@ -165,6 +165,12 @@ export function measureThemeContrast(
 			'selected',
 			getContrastRatio(read('on-selected'), read('selected'))
 		),
+		pair(
+			'on-selected',
+			'on-selected',
+			'neutral-strong',
+			getContrastRatio(read('on-selected'), read('neutral-strong'))
+		),
 		...INKS.flatMap((ink) => measureOnSurfaces(read, 'ink', ink, SURFACES)),
 		...TONES.flatMap((tone) => [
 			...measureOnSurfaces(read, 'tone-ink', `${tone}-ink`, SURFACES),

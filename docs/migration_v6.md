@@ -262,7 +262,7 @@ becomes, with `derive.css` loaded:
 }
 ```
 
-Do not write resolved tokens (`--ms-color-primary`) on `:root`: they apply to both modes and cancel the dark switch. The 36 bases are in [theming.md](theming.md#the-base-colours). An app that is only dark sets `class="dark"` on `<html>` and writes only `--ms-dark-*` sources, see [theming.md](theming.md#a-dark-only-app).
+Do not write resolved tokens (`--ms-color-primary`) on `:root`: they apply to both modes and cancel the dark switch. The 37 bases are in [theming.md](theming.md#the-base-colours). An app that is only dark sets `class="dark"` on `<html>` and writes only `--ms-dark-*` sources, see [theming.md](theming.md#a-dark-only-app).
 
 ## 5. Derived colours
 

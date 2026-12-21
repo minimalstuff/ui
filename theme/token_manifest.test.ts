@@ -10,8 +10,8 @@ import type {
 	ValueToken,
 } from '#theme/token_types.ts';
 
-const EXPECTED_COLOR_TOKEN_COUNT = 90;
-const EXPECTED_BASE_COLOR_TOKEN_COUNT = 36;
+const EXPECTED_COLOR_TOKEN_COUNT = 91;
+const EXPECTED_BASE_COLOR_TOKEN_COUNT = 37;
 
 function listColorTokens(): readonly ColorToken[] {
 	return TOKEN_MANIFEST.filter((token) => token.type === 'color');
@@ -37,7 +37,7 @@ function isNamespaced(token: Token): boolean {
 	return token.name.startsWith('--ms-');
 }
 
-test('should declare the 90 colour tokens of the contract, 36 of them base', () => {
+test('should declare the 91 colour tokens of the contract, 37 of them base', () => {
 	const colorTokens = listColorTokens();
 
 	expect(colorTokens).toHaveLength(EXPECTED_COLOR_TOKEN_COUNT);
