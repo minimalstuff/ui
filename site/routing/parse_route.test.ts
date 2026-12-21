@@ -4,8 +4,12 @@ import { buildComponentPath, parseRoute } from '#site/routing/parse_route.ts';
 
 describe('parseRoute', () => {
 	it.each([
-		['/ui/', { kind: 'home' }],
-		['/ui/index.html', { kind: 'home' }],
+		['/ui/', { kind: 'page', id: 'overview' }],
+		['/ui/index.html', { kind: 'page', id: 'overview' }],
+		['/ui/changelog', { kind: 'page', id: 'changelog' }],
+		['/ui/tokens/', { kind: 'page', id: 'tokens' }],
+		['/ui/theme-generator', { kind: 'page', id: 'theme-generator' }],
+		['/ui/principles', { kind: 'page', id: 'principles' }],
 		['/ui/components/button', { kind: 'component', slug: 'button' }],
 		['/ui/components/button/', { kind: 'component', slug: 'button' }],
 		['/ui/components/button/more', { kind: 'unknown' }],

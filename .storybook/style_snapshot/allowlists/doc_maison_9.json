@@ -1,0 +1,7 @@
+[
+	{
+		"storyFile": "src/overview/overview.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 9/10: the Overview story is deleted; the Overview is the first page of the docs site, drawn from the same cards in site/overview"
+	}
+]

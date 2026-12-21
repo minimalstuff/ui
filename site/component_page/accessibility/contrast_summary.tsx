@@ -1,5 +1,5 @@
 import { ContrastTable } from '#site/component_page/accessibility/contrast_table.tsx';
-import type { ContrastMeasure } from '#storybook/theme_generator/measure_contrast.ts';
+import type { ContrastMeasure } from '#site/theme_generator/measure_contrast.ts';
 
 export const ContrastSummary = ({
 	measures,

@@ -24,7 +24,6 @@
 		"#lib/*": "./src/lib/*.js",
 		"#types/*": "./src/types/*.js",
 		"#stores/*": "./src/stores/*.js",
-		"#overview/*": "./src/overview/*.js",
 		"#site/*": "./site/*",
 		"#testing/*": "./testing/*",
 		"#storybook/*.css": "./.storybook/*.css",

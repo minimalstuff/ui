@@ -9,7 +9,7 @@ const CONSUMER_FILE_GLOBS = [
 	'src/**/*.browser.test.tsx',
 	'testing/**/*.browser.test.tsx',
 	'src/**/*.mdx',
-	'src/overview/**/*.{ts,tsx}',
+	'site/overview/**/*.{ts,tsx}',
 	'.storybook/**/*.{ts,tsx,mdx}',
 ];
 const CONSUMER_PIPELINE_INCLUDE = [
@@ -17,7 +17,7 @@ const CONSUMER_PIPELINE_INCLUDE = [
 	/\.example\.tsx($|\?)/,
 	/\.browser\.test\.tsx($|\?)/,
 	/\.mdx($|\?)/,
-	'src/overview/**/*.{ts,tsx}',
+	'site/overview/**/*.{ts,tsx}',
 	'.storybook/**/*.{ts,tsx}',
 ];
 const CONSUMER_PIPELINE_EXCLUDE = [

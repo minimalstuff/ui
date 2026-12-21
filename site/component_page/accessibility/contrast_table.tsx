@@ -1,5 +1,5 @@
 import { DataTable } from '#site/component_page/data_table.tsx';
-import type { ContrastMeasure } from '#storybook/theme_generator/measure_contrast.ts';
+import type { ContrastMeasure } from '#site/theme_generator/measure_contrast.ts';
 
 const COLUMNS = ['Text or mark', 'Background', 'Ratio', 'Minimum', 'Result'];
 

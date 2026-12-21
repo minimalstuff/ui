@@ -3,6 +3,7 @@ import { Badge } from '#components/badge/badge';
 import { SidebarToggle } from '#components/sidebar/sidebar_toggle';
 import { ThemeToggle } from '#components/theme_toggle/theme_toggle';
 import { ChannelSwitch } from '#site/shell/channel_switch.tsx';
+import { SearchButton } from '#site/shell/search_button.tsx';
 import { StyleThemeSwitch } from '#site/shell/style_theme_switch.tsx';
 
 const REPOSITORY_URL = 'https://github.com/minimalstuff/ui';
@@ -32,6 +33,7 @@ export const TopBar = () => (
 		}
 		end={
 			<>
+				<SearchButton />
 				<StyleThemeSwitch />
 				<ThemeToggle />
 				<a className="underline" href={REPOSITORY_URL}>

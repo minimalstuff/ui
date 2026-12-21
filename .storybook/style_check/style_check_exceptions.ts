@@ -70,11 +70,6 @@ const SLOT_STORY_EXCEPTIONS: readonly SlotStoryException[] = [
 			'use_keyboard_scrollable/use_keyboard_scrollable.stories.tsx',
 		reason: 'a scroll region the story styles with the exported focus classes',
 	},
-	{
-		storyFileSuffix: 'overview/overview.stories.tsx',
-		reason:
-			'the documentation page writes its cards with classes of the library',
-	},
 ];
 
 export function isDeclarationException(

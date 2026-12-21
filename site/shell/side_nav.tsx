@@ -4,7 +4,15 @@ import { SidebarSection } from '#components/sidebar/sidebar_section';
 import type { DocsSection } from '#site/docs_format.ts';
 import type { NavigationSection } from '#site/registry/build_navigation.ts';
 import { handleInternalLinkClick } from '#site/routing/navigate_to.ts';
-import { buildComponentPath } from '#site/routing/parse_route.ts';
+import {
+	buildComponentPath,
+	buildPagePath,
+} from '#site/routing/parse_route.ts';
+import {
+	SITE_PAGE_GROUPS,
+	SITE_PAGES,
+	type SitePageId,
+} from '#site/routing/site_pages.ts';
 import { useCloseDrawerOnHistory } from '#site/shell/use_close_drawer_on_history.ts';
 
 const SECTION_ICONS: Readonly<Record<DocsSection, string>> = {
@@ -16,14 +24,34 @@ const SECTION_ICONS: Readonly<Record<DocsSection, string>> = {
 
 type SideNavProps = {
 	sections: readonly NavigationSection[];
+	currentPageId: SitePageId | undefined;
 	currentSlug: string | undefined;
 };
 
-export function SideNav({ sections, currentSlug }: Readonly<SideNavProps>) {
+export function SideNav({
+	sections,
+	currentPageId,
+	currentSlug,
+}: Readonly<SideNavProps>) {
 	useCloseDrawerOnHistory();
 
 	return (
-		<Sidebar label="Components" collapsed="rail">
+		<Sidebar label="Documentation" collapsed="rail">
+			{SITE_PAGE_GROUPS.map((group) => (
+				<SidebarSection key={group} title={group}>
+					{SITE_PAGES.filter((page) => page.group === group).map((page) => (
+						<SidebarLink
+							key={page.id}
+							icon={page.icon}
+							href={buildPagePath(page.path, import.meta.env.BASE_URL)}
+							aria-current={page.id === currentPageId ? 'page' : undefined}
+							onClick={handleInternalLinkClick}
+						>
+							{page.title}
+						</SidebarLink>
+					))}
+				</SidebarSection>
+			))}
 			{sections.map((section) => (
 				<SidebarSection key={section.title} title={section.title}>
 					{section.entries.map((entry) => (

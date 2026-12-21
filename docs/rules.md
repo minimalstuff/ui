@@ -10,3 +10,5 @@ While components are being moved from Storybook to the docs site, the first and 
 - Behaviour tests live in `*.browser.test.tsx`; there are no story files.
 - The style check and the style snapshot cover the `*.browser.test.tsx` files exactly as they cover stories: moving a component never shrinks their coverage.
 - A public prop has a JSDoc: it is the description the docs show.
+- The pages that are not component pages (Overview, Changelog, Theme tokens, Theme generator, Principles) are drawn from the sources: the Overview from the components themselves, the Changelog from `CHANGELOG.md`, the tokens from the token manifest, the Principles from the "Why" section of the README. Change the source, not the page.
+- The search (Ctrl K) finds pages, components, props, tokens and changelog entries; a new kind of page adds its entries to the search index.

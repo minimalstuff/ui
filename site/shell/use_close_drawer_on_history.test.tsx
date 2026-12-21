@@ -16,7 +16,7 @@ function mockNarrowScreen(): void {
 const Navigation = () => (
 	<SidebarProvider isOpen={false} onOpenChange={() => undefined}>
 		<SidebarToggle />
-		<SideNav sections={[]} currentSlug={undefined} />
+		<SideNav sections={[]} currentPageId={undefined} currentSlug={undefined} />
 	</SidebarProvider>
 );
 

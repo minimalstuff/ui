@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { NarrowWidthExample } from '#components/side_panel/examples/narrow_width.example';
 import { ReturnFocusExample } from '#components/side_panel/examples/return_focus.example';
 import { SidePanelDemo } from '#components/side_panel/side_panel_trigger';
-import { OverviewSidePanel } from '#overview/overview_cards';
+import { OverviewSidePanel } from '#site/overview/overview_cards.tsx';
 import { ConsumerUtilities } from '#storybook/consumer_utilities';
 import { withMotionEnabled, withTokens } from '#storybook/play_tokens.ts';
 import { publishDeclaredConditions } from '#storybook/style_check/publish_declared_conditions.ts';

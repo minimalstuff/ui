@@ -17,5 +17,5 @@ export function handleInternalLinkClick(
 		!event.altKey;
 	if (!isPlainClick) return;
 	event.preventDefault();
-	navigateTo(event.currentTarget.pathname);
+	navigateTo(event.currentTarget.pathname + event.currentTarget.hash);
 }

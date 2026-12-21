@@ -1,8 +1,8 @@
 import {
 	type ContrastMeasure,
 	measureContrast,
-} from '#storybook/theme_generator/measure_contrast.ts';
-import { parseThemeDeclarations } from '#storybook/theme_generator/theme_declarations.ts';
+} from '#site/theme_generator/measure_contrast.ts';
+import { parseThemeDeclarations } from '#site/theme_generator/theme_declarations.ts';
 import type { ContrastPairType } from '#storybook/themes/measure_theme_contrast.ts';
 import type { ColorMode } from '#theme/token_names.ts';
 
