@@ -30,7 +30,7 @@ describe('ContextMenu', () => {
 	it('should open on the first item when the context menu key is pressed on the focused area', async () => {
 		const { container } = render(<KeyboardExample />);
 		const body = getPortalScope(container);
-		const region = screen.getByRole('region', { name: 'File' });
+		const region = screen.getByRole('region', { name: 'File, keyboard' });
 
 		await userEvent.tab();
 		await expectFocusOn(region);
@@ -78,7 +78,7 @@ describe('ContextMenu', () => {
 	it('should apply its own classes to the panel when it is unstyled', async () => {
 		const { container } = render(<UnstyledExample />);
 		const body = getPortalScope(container);
-		const region = screen.getByRole('region', { name: 'File' });
+		const region = screen.getByRole('region', { name: 'File, unstyled' });
 
 		fireEvent.contextMenu(region, {
 			clientX: UNSTYLED_CURSOR_POSITION,

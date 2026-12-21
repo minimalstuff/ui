@@ -5,6 +5,7 @@ import {
 	type TabBarLinkState,
 } from '#components/tab_bar/tab_bar_link.states';
 import { defineComponentDocs } from '#site/docs_format.ts';
+import { stayOnPage } from '#site/stay_on_page.ts';
 
 export const tabBarLinkDocs = defineComponentDocs<TabBarLinkState>({
 	name: 'TabBarLink',
@@ -20,6 +21,7 @@ export const tabBarLinkDocs = defineComponentDocs<TabBarLinkState>({
 			<TabBarLink
 				{...props}
 				href="#"
+				onClick={stayOnPage}
 				icon="ms-icon-info"
 				aria-current={isCurrent ? 'page' : undefined}
 			>

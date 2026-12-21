@@ -22,7 +22,7 @@ export function KeyboardExample() {
 				</>
 			}
 		>
-			<FileArea />
+			<FileArea label="File, keyboard" />
 		</ContextMenu>
 	);
 }

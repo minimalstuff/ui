@@ -55,7 +55,7 @@ export const contextMenuDocs = defineComponentDocs<ContextMenuDefaults>({
 				</>
 			}
 		>
-			Right-click this area
+			<button type="button">Right-click this area</button>
 		</ContextMenu>
 	),
 	controls: [

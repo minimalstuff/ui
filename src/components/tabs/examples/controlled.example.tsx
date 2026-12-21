@@ -31,6 +31,7 @@ export function ControlledExample() {
 	return (
 		<div className="w-96">
 			<Tabs
+				aria-label="Controlled tabs"
 				items={ITEMS}
 				value={value}
 				onChange={(index) => setCurrentSlug(ITEMS[index].slug)}

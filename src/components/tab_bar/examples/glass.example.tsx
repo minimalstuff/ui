@@ -11,7 +11,7 @@ const GLASS_HOOKS = {
 export function GlassExample() {
 	return (
 		<div style={GLASS_HOOKS}>
-			<MixedBar />
+			<MixedBar label="Main, glass" />
 		</div>
 	);
 }

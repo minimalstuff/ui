@@ -5,6 +5,7 @@ export function CustomClassesExample() {
 	return (
 		<SidebarDemoPage
 			{...DEFAULT_DEMO_ARGS}
+			label="Main, custom classes"
 			isResizable
 			className="bg-blue-50 dark:bg-blue-950"
 			headerClassName="bg-blue-100 dark:bg-blue-900"

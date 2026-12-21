@@ -11,6 +11,7 @@ import {
 } from '#components/tab_bar/tab_bar.states';
 import { TabBarLink } from '#components/tab_bar/tab_bar_link';
 import { defineComponentDocs } from '#site/docs_format.ts';
+import { stayOnPage } from '#site/stay_on_page.ts';
 
 const EXAMPLE_SOURCES = import.meta.glob<string>('./examples/*.example.tsx', {
 	eager: true,
@@ -39,6 +40,7 @@ export const tabBarDocs = defineComponentDocs<TabBarState>({
 				<TabBarLink
 					key={label}
 					href="#"
+					onClick={stayOnPage}
 					icon={icon}
 					aria-current={index === currentIndex ? 'page' : undefined}
 				>

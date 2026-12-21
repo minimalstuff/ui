@@ -13,7 +13,7 @@ const GLASS_HOOKS = {
 export function GlassExample() {
 	return (
 		<div style={GLASS_HOOKS}>
-			<DemoRail />
+			<DemoRail label="Primary, glass" />
 		</div>
 	);
 }

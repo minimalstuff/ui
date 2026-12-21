@@ -9,7 +9,7 @@ const ITEMS = [
 export function KeepMountedExample() {
 	return (
 		<div className="w-96">
-			<Tabs keepMounted items={ITEMS} />
+			<Tabs aria-label="Kept mounted tabs" keepMounted items={ITEMS} />
 		</div>
 	);
 }

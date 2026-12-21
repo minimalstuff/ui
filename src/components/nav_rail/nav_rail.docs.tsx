@@ -9,6 +9,7 @@ import {
 } from '#components/nav_rail/nav_rail.states';
 import { NavRailLink } from '#components/nav_rail/nav_rail_link';
 import { defineComponentDocs } from '#site/docs_format.ts';
+import { stayOnPage } from '#site/stay_on_page.ts';
 
 const EXAMPLE_SOURCES = import.meta.glob<string>('./examples/*.example.tsx', {
 	eager: true,
@@ -35,7 +36,7 @@ export const navRailDocs = defineComponentDocs<NavRailState>({
 			header={hasHeaderAndFooter ? <span>Logo</span> : undefined}
 			footer={
 				hasHeaderAndFooter ? (
-					<NavRailLink href="#" icon="ms-icon-info">
+					<NavRailLink href="#" onClick={stayOnPage} icon="ms-icon-info">
 						Settings
 					</NavRailLink>
 				) : undefined
@@ -45,6 +46,7 @@ export const navRailDocs = defineComponentDocs<NavRailState>({
 				<NavRailLink
 					key={label}
 					href="#"
+					onClick={stayOnPage}
 					icon={icon}
 					aria-current={index === currentIndex ? 'page' : undefined}
 				>

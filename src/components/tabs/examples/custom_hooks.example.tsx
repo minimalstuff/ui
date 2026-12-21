@@ -32,7 +32,7 @@ const ITEMS = [
 export function CustomHooksExample() {
 	return (
 		<div className="w-96" style={CUSTOM_TAB_HOOKS}>
-			<Tabs items={ITEMS} />
+			<Tabs aria-label="Custom hooks tabs" items={ITEMS} />
 		</div>
 	);
 }

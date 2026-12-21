@@ -10,5 +10,5 @@ const SIX_LONG_WORDS = [
 ];
 
 export function LongWordsExample() {
-	return <FiveLinks labels={SIX_LONG_WORDS} />;
+	return <FiveLinks labels={SIX_LONG_WORDS} label="Main, long words" />;
 }

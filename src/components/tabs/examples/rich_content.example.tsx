@@ -29,7 +29,7 @@ const ITEMS = [
 export function RichContentExample() {
 	return (
 		<div className="w-96">
-			<Tabs items={ITEMS} />
+			<Tabs aria-label="Rich content tabs" items={ITEMS} />
 		</div>
 	);
 }

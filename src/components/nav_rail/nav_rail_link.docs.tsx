@@ -5,6 +5,7 @@ import {
 	type NavRailLinkState,
 } from '#components/nav_rail/nav_rail_link.states';
 import { defineComponentDocs } from '#site/docs_format.ts';
+import { stayOnPage } from '#site/stay_on_page.ts';
 
 export const navRailLinkDocs = defineComponentDocs<NavRailLinkState>({
 	name: 'NavRailLink',
@@ -20,6 +21,7 @@ export const navRailLinkDocs = defineComponentDocs<NavRailLinkState>({
 			<NavRailLink
 				{...props}
 				href="#"
+				onClick={stayOnPage}
 				icon="ms-icon-info"
 				aria-current={isCurrent ? 'page' : undefined}
 			>

@@ -63,7 +63,7 @@ describe('NavRail', () => {
 	it('should pin the footer to the bottom of a rail as wide as the default width', () => {
 		render(<FullRailExample />);
 
-		const rail = screen.getByRole('navigation', { name: 'Primary' });
+		const rail = screen.getByRole('navigation', { name: 'Primary, full' });
 		const footer = screen.getAllByRole('list')[1];
 		const railBox = rail.getBoundingClientRect();
 
@@ -87,7 +87,7 @@ describe('NavRail', () => {
 	it('should scroll to the footer when the rail is shorter than its content', () => {
 		render(<ScrollsWhenTooShortExample />);
 
-		const rail = screen.getByRole('navigation', { name: 'Primary' });
+		const rail = screen.getByRole('navigation', { name: 'Primary, short' });
 		const account = screen.getByRole('button', { name: 'Account' });
 		account.focus();
 
@@ -147,7 +147,9 @@ describe('NavRail', () => {
 	it('should narrow the rail and keep the avatar account button visible with the width hook', () => {
 		render(<AvatarButtonOnGlassRailExample />);
 
-		const rail = screen.getByRole('navigation', { name: 'Primary' });
+		const rail = screen.getByRole('navigation', {
+			name: 'Primary, glass avatar',
+		});
 
 		expect(rail.getBoundingClientRect().width).toBe(NARROW_RAIL_WIDTH_PX);
 		expect(screen.getByRole('button', { name: 'Account' })).toBeVisible();

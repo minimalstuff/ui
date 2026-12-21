@@ -12,11 +12,15 @@ const HREFS = ['/', '/search', '/inbox', '/library', '/profile'];
 
 type FiveLinksProps = {
 	labels: readonly string[];
+	label?: string;
 };
 
-export function FiveLinks({ labels }: Readonly<FiveLinksProps>) {
+export function FiveLinks({
+	labels,
+	label: barLabel = 'Main',
+}: Readonly<FiveLinksProps>) {
 	return (
-		<TabBar aria-label="Main">
+		<TabBar aria-label={barLabel}>
 			{labels.map((label, index) => (
 				<TabBarLink
 					key={label}

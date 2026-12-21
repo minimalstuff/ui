@@ -13,13 +13,17 @@ const ignoreClick = (): void => undefined;
 
 type DemoRailProps = {
 	height?: string;
+	label?: string;
 };
 
-export function DemoRail({ height = TALL_HEIGHT }: Readonly<DemoRailProps>) {
+export function DemoRail({
+	height = TALL_HEIGHT,
+	label = 'Primary',
+}: Readonly<DemoRailProps>) {
 	return (
 		<div className="flex" style={{ height }}>
 			<NavRail
-				aria-label="Primary"
+				aria-label={label}
 				header={
 					<a href="#home" aria-label="My app">
 						<span

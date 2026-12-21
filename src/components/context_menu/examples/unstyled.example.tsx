@@ -24,7 +24,7 @@ export function UnstyledExample() {
 				</>
 			}
 		>
-			<FileArea />
+			<FileArea label="File, unstyled" />
 		</ContextMenu>
 	);
 }

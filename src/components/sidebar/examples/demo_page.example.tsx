@@ -27,13 +27,13 @@ export function SidebarDemoPage(demoArgs: Readonly<SidebarDemoArgs>) {
 					)}
 				>
 					<DemoSidebar {...demoArgs} width={width} onWidthChange={setWidth} />
-					<main className="min-w-0 flex-1 p-6 text-sm">
-						<h1 className="mb-4 text-lg font-medium">Dashboard</h1>
+					<div className="min-w-0 flex-1 p-6 text-sm">
+						<h2 className="mb-4 text-lg font-medium">Dashboard</h2>
 						<p>The page stays next to the navigation.</p>
 						{demoArgs.isResizable && (
 							<p className="mt-2">Width of the sidebar: {shownWidth}</p>
 						)}
-					</main>
+					</div>
 				</div>
 			</div>
 		</SidebarProvider>

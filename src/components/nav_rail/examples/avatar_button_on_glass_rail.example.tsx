@@ -26,7 +26,7 @@ export function AvatarButtonOnGlassRailExample() {
 		<div style={NARROW_GLASS_HOOKS}>
 			<div className="flex" style={{ height: TALL_HEIGHT }}>
 				<NavRail
-					aria-label="Primary"
+					aria-label="Primary, glass avatar"
 					footer={
 						<NavRailMenu
 							avatar={<Avatar name="Sonny Dev" decorative size="xs" />}

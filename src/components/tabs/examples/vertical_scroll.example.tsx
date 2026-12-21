@@ -22,7 +22,12 @@ const ITEMS = Array.from({ length: ITEM_COUNT }, (_, index) => ({
 export function VerticalScrollExample() {
 	return (
 		<div className="flex w-120 flex-col" style={{ height: VIEWPORT_HEIGHT_PX }}>
-			<Tabs orientation="vertical" items={ITEMS} className="min-h-0 flex-1" />
+			<Tabs
+				aria-label="Vertical tabs"
+				orientation="vertical"
+				items={ITEMS}
+				className="min-h-0 flex-1"
+			/>
 		</div>
 	);
 }

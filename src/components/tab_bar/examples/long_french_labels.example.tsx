@@ -9,5 +9,7 @@ const LONG_FRENCH_LABELS = [
 ];
 
 export function LongFrenchLabelsExample() {
-	return <FiveLinks labels={LONG_FRENCH_LABELS} />;
+	return (
+		<FiveLinks labels={LONG_FRENCH_LABELS} label="Main, long French labels" />
+	);
 }

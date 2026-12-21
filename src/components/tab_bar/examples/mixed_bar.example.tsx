@@ -5,11 +5,15 @@ import { TabBarLink } from '#components/tab_bar/tab_bar_link';
 
 type MixedBarProps = {
 	isMoreOpen?: boolean;
+	label?: string;
 };
 
-export function MixedBar({ isMoreOpen = false }: Readonly<MixedBarProps>) {
+export function MixedBar({
+	isMoreOpen = false,
+	label = 'Main',
+}: Readonly<MixedBarProps>) {
 	return (
-		<TabBar aria-label="Main">
+		<TabBar aria-label={label}>
 			<TabBarLink
 				href="/"
 				icon="i-mdi-home"
