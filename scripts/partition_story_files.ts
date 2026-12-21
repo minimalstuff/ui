@@ -3,6 +3,7 @@ const STORY_WEIGHT = 1;
 const STATE_STORY_SUFFIXES = [
 	'.states.stories.tsx',
 	'/states.browser.test.tsx',
+	'.states.browser.test.tsx',
 ];
 
 class ShardSpecificationError extends Error {

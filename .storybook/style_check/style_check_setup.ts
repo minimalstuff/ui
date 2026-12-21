@@ -9,6 +9,7 @@ import { DISABLE_MOTION_STYLE_ID } from '#storybook/style_snapshot/disable_motio
 const STATE_STORY_FILE_SUFFIXES = [
 	'.states.stories.tsx',
 	'/states.browser.test.tsx',
+	'.states.browser.test.tsx',
 ];
 
 class StyleCheckFailureError extends Error {

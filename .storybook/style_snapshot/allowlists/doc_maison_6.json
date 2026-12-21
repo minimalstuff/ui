@@ -63,5 +63,15 @@
 		"storyFile": "src/components/tooltip/tooltip.browser.test.tsx",
 		"kind": "story-only-in-head",
 		"reason": "Doc maison 6/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/modal/modal.states.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 6/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/tooltip/tooltip.states.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 6/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
 	}
 ]

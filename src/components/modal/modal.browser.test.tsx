@@ -12,10 +12,8 @@ import { RadioOptionsExample } from '#components/modal/examples/radio_options.ex
 import { SettingsWithVerticalTabsExample } from '#components/modal/examples/settings_with_vertical_tabs.example';
 import { StackedModalsExample } from '#components/modal/examples/stacked_modals.example';
 import { Modal, type ModalProps } from '#components/modal/modal';
-import { MODAL_SHEET_STATES } from '#components/modal/modal.states.sheet';
 import { ModalProvider } from '#components/modal_provider/modal_provider';
 import { ConsumerUtilities } from '#storybook/consumer_utilities';
-import { HoldExitStyle } from '#storybook/states/hold_exit_style';
 import { withViewport } from '#testing/browser_environment.ts';
 import {
 	expectDialogCreatesNoContainingBlock,
@@ -30,9 +28,6 @@ const TABLET_VIEWPORT = { width: 768, height: 1024 };
 const PHONE_VIEWPORT = { width: 320, height: 568 };
 const DESKTOP_BACKDROP_PADDING_TOP = '80px';
 const TABLET_BACKDROP_PADDING_TOP = '48px';
-const OPEN_DIALOGS_SELECTOR = '[aria-modal="true"][data-state="open"]';
-const CLOSED_SHEET_SELECTOR = '[data-phone-layout=sheet][data-state=closed]';
-const DIALOGS_OPEN_TIMEOUT_MS = 10_000;
 
 function ModalTrigger(props: Readonly<ModalProps>) {
 	const handleOpen = () => {
@@ -126,57 +121,6 @@ describe('Modal', () => {
 			});
 		}
 	);
-
-	it('should show every sheet variant at once when the viewport is a phone', async () => {
-		await withViewport(PHONE_VIEWPORT, async () => {
-			renderWithProvider(
-				<>
-					{MODAL_SHEET_STATES.states.map(({ name, props }) => {
-						const { label, ...modalProps } = props;
-						return (
-							<ModalTrigger key={name} {...modalProps} title={label}>
-								Content of the dialog.
-							</ModalTrigger>
-						);
-					})}
-				</>
-			);
-
-			for (const trigger of screen.getAllByRole('button')) {
-				trigger.click();
-			}
-
-			await waitFor(
-				() =>
-					expect(document.querySelectorAll(OPEN_DIALOGS_SELECTOR)).toHaveLength(
-						MODAL_SHEET_STATES.states.length
-					),
-				{ timeout: DIALOGS_OPEN_TIMEOUT_MS }
-			);
-		});
-	});
-
-	it('should keep the sheet on screen while it closes when the exit is held', async () => {
-		renderWithProvider(
-			<>
-				<HoldExitStyle selector={CLOSED_SHEET_SELECTOR} />
-				<ModalTrigger title="Closing sheet" phoneLayout="sheet">
-					Content of the dialog.
-				</ModalTrigger>
-			</>
-		);
-
-		await withViewport(PHONE_VIEWPORT, async () => {
-			await openModalFromTrigger();
-			await userEvent.click(
-				within(document.body).getByRole('button', { name: 'Close' })
-			);
-
-			await waitFor(() =>
-				expect(document.querySelector(CLOSED_SHEET_SELECTOR)).not.toBeNull()
-			);
-		});
-	});
 
 	it('should be named by aria-label when it has no title', async () => {
 		renderWithProvider(
