@@ -7,6 +7,7 @@ import { type Radius } from '#components/shared/radius';
 
 /** The props of `Drawer` that `UIProvider` can set for every drawer. */
 export type DrawerDefaults = PanelResizeDefaults & {
+	/** Width of the panel from the `sm` breakpoint up: 360, 420 or 520px for `sm`, `md` and `lg`. `md` when absent. */
 	size?: DrawerSize;
 	/** The edge of the viewport the panel is attached to. */
 	side?: DrawerSide;

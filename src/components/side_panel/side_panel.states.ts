@@ -4,11 +4,14 @@ import type {
 	StateManifest,
 } from '#storybook/states/state_manifest.ts';
 
-type SidePanelState = SidePanelDefaults & {
+export type SidePanelState = SidePanelDefaults & {
 	label: string;
 	isOpen?: boolean;
 	hasFooter?: boolean;
+	hasActions?: boolean;
 	isResizable?: boolean;
+	focusOnOpen?: boolean;
+	collapseLabel?: string;
 };
 
 const SIDES = ['right', 'left'] as const;

@@ -1,9 +1,3 @@
-import { composeStory } from '@storybook/react-vite';
-
-import * as BottomSheetStories from '#components/bottom_sheet/bottom_sheet.stories';
-import * as DrawerStories from '#components/drawer/drawer.stories';
-import * as SidePanelStories from '#components/side_panel/side_panel.stories';
-import * as ToasterStories from '#components/toast/toaster.stories';
 import { OVERVIEW_BUTTON } from '#overview/overview_button';
 import type { OverviewGroup } from '#overview/overview_entry';
 import {
@@ -11,6 +5,7 @@ import {
 	OVERVIEW_APP_BAR,
 	OVERVIEW_AVATAR,
 	OVERVIEW_BADGE,
+	OVERVIEW_BOTTOM_SHEET,
 	OVERVIEW_CARD,
 	OVERVIEW_CHARACTER_COUNT,
 	OVERVIEW_CHECKBOX,
@@ -20,6 +15,7 @@ import {
 	OVERVIEW_CONFIRM_MODAL,
 	OVERVIEW_CONTEXT_MENU,
 	OVERVIEW_COPY_BUTTON,
+	OVERVIEW_DRAWER,
 	OVERVIEW_HIGHLIGHT,
 	OVERVIEW_ICON_BUTTON,
 	OVERVIEW_INPUT,
@@ -27,6 +23,7 @@ import {
 	OVERVIEW_MENU,
 	OVERVIEW_MODAL,
 	OVERVIEW_NAV_RAIL,
+	OVERVIEW_SIDE_PANEL,
 	OVERVIEW_SIDEBAR,
 	OVERVIEW_TAB_BAR,
 	OVERVIEW_TABS,
@@ -41,20 +38,10 @@ import {
 	OVERVIEW_SWITCH,
 	OVERVIEW_TEXTAREA,
 	OVERVIEW_THEME_TOGGLE,
+	OVERVIEW_TOASTER,
 	OVERVIEW_TOOLBAR,
 	OVERVIEW_TOOLTIP,
 } from '#overview/overview_ported';
-
-const Drawer = composeStory(DrawerStories.Default, DrawerStories.default);
-const Toaster = composeStory(ToasterStories.Default, ToasterStories.default);
-const BottomSheet = composeStory(
-	BottomSheetStories.Default,
-	BottomSheetStories.default
-);
-const SidePanel = composeStory(
-	SidePanelStories.OverviewCard,
-	SidePanelStories.default
-);
 
 export const OVERVIEW_GROUPS: readonly OverviewGroup[] = [
 	{
@@ -108,11 +95,11 @@ export const OVERVIEW_GROUPS: readonly OverviewGroup[] = [
 		entries: [
 			{ name: 'Modal', Story: OVERVIEW_MODAL },
 			{ name: 'ConfirmModal', Story: OVERVIEW_CONFIRM_MODAL },
-			{ name: 'Drawer', Story: Drawer },
-			{ name: 'BottomSheet', Story: BottomSheet },
-			{ name: 'SidePanel', Story: SidePanel },
+			{ name: 'Drawer', Story: OVERVIEW_DRAWER },
+			{ name: 'BottomSheet', Story: OVERVIEW_BOTTOM_SHEET },
+			{ name: 'SidePanel', Story: OVERVIEW_SIDE_PANEL },
 			{ name: 'Popover', Story: OVERVIEW_POPOVER },
-			{ name: 'Toaster', Story: Toaster },
+			{ name: 'Toaster', Story: OVERVIEW_TOASTER },
 			{ name: 'Menu', Story: OVERVIEW_MENU },
 			{ name: 'ContextMenu', Story: OVERVIEW_CONTEXT_MENU },
 			{ name: 'Tooltip', Story: OVERVIEW_TOOLTIP },

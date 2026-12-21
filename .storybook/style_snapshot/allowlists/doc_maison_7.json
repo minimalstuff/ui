@@ -1,0 +1,87 @@
+[
+	{
+		"storyFile": "src/components/bottom_sheet/bottom_sheet.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 7/10: the stories are deleted; the plays move to the browser test of the component and the visual coverage to its docs page"
+	},
+	{
+		"storyFile": "src/components/bottom_sheet/bottom_sheet.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 7/10: the states story is replaced by the generic state manifests test (testing/states.browser.test.tsx) and its extra cases by the states browser test of the component"
+	},
+	{
+		"storyFile": "src/components/drawer/drawer.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 7/10: the stories are deleted; the plays move to the browser test of the component and the visual coverage to its docs page"
+	},
+	{
+		"storyFile": "src/components/drawer/drawer.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 7/10: the states story is replaced by the generic state manifests test (testing/states.browser.test.tsx) and its extra cases by the states browser test of the component"
+	},
+	{
+		"storyFile": "src/components/side_panel/side_panel.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 7/10: the stories are deleted; the plays move to the browser test of the component and the visual coverage to its docs page"
+	},
+	{
+		"storyFile": "src/components/side_panel/side_panel.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 7/10: the states story is replaced by the generic state manifests test (testing/states.browser.test.tsx) and its extra cases by the states browser test of the component"
+	},
+	{
+		"storyFile": "src/components/toast/toaster.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 7/10: the stories are deleted; the plays move to the browser test of the component and the visual coverage to its docs page"
+	},
+	{
+		"storyFile": "src/components/toast/toaster.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 7/10: the states story is replaced by the generic state manifests test (testing/states.browser.test.tsx) and its extra cases by the states browser test of the component"
+	},
+	{
+		"storyFile": "src/components/toast/toast_provider.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 7/10: the story of the deprecated ToastProvider is deleted: it has no docs page and no play"
+	},
+	{
+		"storyFile": "src/components/bottom_sheet/bottom_sheet.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 7/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/bottom_sheet/bottom_sheet.states.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 7/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/drawer/drawer.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 7/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/drawer/drawer.states.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 7/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/side_panel/side_panel.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 7/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/side_panel/side_panel.states.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 7/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/toast/toaster.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 7/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/toast/toaster.states.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 7/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	}
+]

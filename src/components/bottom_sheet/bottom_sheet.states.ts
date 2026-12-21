@@ -4,7 +4,7 @@ import type {
 	StateManifest,
 } from '#storybook/states/state_manifest.ts';
 
-type BottomSheetState = BottomSheetDefaults & {
+export type BottomSheetState = BottomSheetDefaults & {
 	label: string;
 	expandable?: boolean;
 	hasFooter?: boolean;
@@ -23,18 +23,21 @@ export const BOTTOM_SHEET_STATES: StateManifest<BottomSheetState> = {
 	component: 'BottomSheet',
 	pseudoStates: ['hover', 'active', 'focus-visible'],
 	states: [
-		createState('height auto', { height: 'auto' }),
-		createState('height fixed radius xl', { height: 'fixed', radius: 'xl' }),
-		createState('expandable with footer', {
+		createState('open height auto', { height: 'auto' }),
+		createState('open height fixed radius xl', {
+			height: 'fixed',
+			radius: 'xl',
+		}),
+		createState('open expandable with footer', {
 			expandable: true,
 			hasFooter: true,
 		}),
-		createState('expanded', { expandable: true }),
-		createState('not dismissible radius none', {
+		createState('open expanded', { expandable: true }),
+		createState('open not dismissible radius none', {
 			isDismissible: false,
 			radius: 'none',
 		}),
-		createState('unstyled expandable with footer', {
+		createState('open unstyled expandable with footer', {
 			unstyled: true,
 			expandable: true,
 			hasFooter: true,

@@ -5,6 +5,7 @@ import type { SidePanelDefaults } from '#components/side_panel/side_panel_defaul
 
 export type SidePanelProps = SidePanelDefaults &
 	PanelResizeControl & {
+		/** Whether the panel is shown. The owner keeps it: the panel unmounts after its exit. */
 		isOpen: boolean;
 		/** Called by the collapse button and by Escape pressed inside the panel. */
 		onClose: () => void;

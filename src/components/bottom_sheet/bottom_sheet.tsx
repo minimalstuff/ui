@@ -12,9 +12,11 @@ export type { BottomSheetHeight } from '#components/bottom_sheet/bottom_sheet_st
 export type { BottomSheetDefaults } from '#components/bottom_sheet/bottom_sheet_defaults';
 
 interface BottomSheetBaseProps extends BottomSheetDefaults {
+	/** Whether the sheet is open. Closing keeps it mounted until the exit has finished. */
 	isOpen: boolean;
 	/** Called when the user closes the sheet, with how they did it; never when `isOpen` turns `false`. A drag that only collapses an expanded sheet is not a close. A dismiss guard (`useDismissGuard`) that refuses keeps it from being called. */
 	onClose: (reason: BottomSheetCloseReason) => void;
+	/** Body of the sheet, which scrolls under the header and above the footer. */
 	children: ReactNode;
 	/** Pinned below the body; a `ModalFooter` inside `children` renders in the same place. */
 	footer?: ReactNode;

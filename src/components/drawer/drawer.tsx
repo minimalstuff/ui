@@ -11,15 +11,19 @@ export type { DrawerSide, DrawerSize } from '#components/drawer/drawer_styles';
 export type { DrawerDefaults } from '#components/drawer/drawer_defaults';
 
 export interface DrawerProps extends DrawerDefaults, PanelResizeControl {
+	/** Whether the drawer is open. Closing keeps it mounted until the exit has finished. */
 	isOpen: boolean;
+	/** Called when Escape, a click on the backdrop or the close button asks to close. The owner sets `isOpen` to `false`. */
 	onClose: () => void;
 	/** Names the dialog. */
 	title: ReactNode;
+	/** Body of the drawer, which scrolls under the header and above the footer. */
 	children: ReactNode;
 	/** Pinned below the body; a `ModalFooter` inside `children` renders in the same place. */
 	footer?: ReactNode;
 	/** `false` hides the close button and blocks Escape and backdrop dismissal. */
 	dismissible?: boolean;
+	/** Accessible name of the close button. Absent, it reads the `close` label of `UIProvider`. */
 	closeLabel?: string;
 	/** Called once per close, when the exit has finished and the panel is unmounted. Not called when the drawer reopens during the exit, nor on an initial render with `isOpen={false}`. */
 	onExited?: () => void;

@@ -10,9 +10,11 @@ import {
 	OverviewCheckbox,
 	OverviewCheckboxOptions,
 	OverviewChip,
+	OverviewBottomSheet,
 	OverviewCombobox,
 	OverviewConfirmModal,
 	OverviewContextMenu,
+	OverviewDrawer,
 	OverviewCopyButton,
 	OverviewHighlight,
 	OverviewIconButton,
@@ -22,6 +24,7 @@ import {
 	OverviewModal,
 	OverviewNavRail,
 	OverviewSidebar,
+	OverviewSidePanel,
 	OverviewTabBar,
 	OverviewTabs,
 	OverviewMultiCombobox,
@@ -35,6 +38,7 @@ import {
 	OverviewSwitch,
 	OverviewTextarea,
 	OverviewThemeToggle,
+	OverviewToaster,
 	OverviewToolbar,
 	OverviewTooltip,
 } from '#overview/overview_cards';
@@ -175,4 +179,20 @@ export const OVERVIEW_POPOVER = withId(
 export const OVERVIEW_TOOLTIP = withId(
 	OverviewTooltip,
 	'components-tooltip--default'
+);
+export const OVERVIEW_DRAWER = withId(
+	OverviewDrawer,
+	'components-drawer--default'
+);
+export const OVERVIEW_BOTTOM_SHEET = withId(
+	OverviewBottomSheet,
+	'components-bottomsheet--default'
+);
+export const OVERVIEW_SIDE_PANEL = withId(
+	OverviewSidePanel,
+	'components-sidepanel--default'
+);
+export const OVERVIEW_TOASTER = withId(
+	OverviewToaster,
+	'components-toaster--default'
 );

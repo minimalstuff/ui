@@ -3,14 +3,8 @@ import { expect, userEvent, waitFor, within } from 'storybook/test';
 /** The enter transition starts from a requestAnimationFrame, which a starved CPU delays well past the default `asyncUtilTimeout`. */
 const DIALOG_OPEN_TIMEOUT_MS = 10_000;
 
-/** The default `--ms-duration-normal`, the exit duration of a modal. */
-const MODAL_EXIT_DURATION_MS = 200;
-
-/** Margin on top of the modal exit animation, so a "still open" check can't pass merely because it ran before react-call finished unmounting a closing modal. */
-const EXIT_ANIMATION_SETTLE_MARGIN_MS = 100;
-
 /** Asserts that `element` currently holds document focus. */
-export async function expectFocusOn(element: Element): Promise<void> {
+async function expectFocusOn(element: Element): Promise<void> {
 	await expect(element.ownerDocument.activeElement).toBe(element);
 }
 
@@ -19,16 +13,6 @@ export function getPortalScope(
 	canvasElement: Element
 ): ReturnType<typeof within> {
 	return within(canvasElement.ownerDocument.body);
-}
-
-/** Waits past the modal exit animation, so a dialog that's actually closing has time to finish unmounting before a "still open" assertion checks it. */
-export function waitPastModalExitAnimation(): Promise<void> {
-	return new Promise((resolve) => {
-		setTimeout(
-			resolve,
-			MODAL_EXIT_DURATION_MS + EXIT_ANIMATION_SETTLE_MARGIN_MS
-		);
-	});
 }
 
 function isFullyOpaque(element: HTMLElement): boolean {
@@ -47,48 +31,6 @@ export async function waitForDialogOpen(dialog: HTMLElement): Promise<void> {
 		},
 		{ timeout: DIALOG_OPEN_TIMEOUT_MS }
 	);
-}
-
-const CONTAINING_BLOCK_PROPERTIES = [
-	'transform',
-	'translate',
-	'scale',
-	'rotate',
-	'filter',
-	'backdrop-filter',
-] as const;
-
-async function expectPropertyIsNone(
-	dialog: HTMLElement,
-	property: string
-): Promise<void> {
-	const value = getComputedStyle(dialog).getPropertyValue(property);
-	await expect(
-		value,
-		`dialog computed \`${property}\` is "${value}", expected "none": it would become the containing block of fixed descendants and clip menus`
-	).toBe('none');
-}
-
-/**
- * Asserts that the open `dialog` has no `transform`, `translate`, `scale`,
- * `rotate`, `filter` or `backdrop-filter` left, any of which would make it the
- * containing block of a fixed descendant and clip a menu portalled into it.
- * Reads the computed style because `ms-*` shortcuts hide the utilities behind
- * them. Used where the geometry cannot expose the clipping on its own: a
- * drawer spans the full viewport height and floating-ui keeps the menu inside
- * the clipping ancestor, so the menu never leaves the panel.
- */
-export async function expectDialogCreatesNoContainingBlock(
-	dialog: HTMLElement
-): Promise<void> {
-	await waitForDialogOpen(dialog);
-	await waitFor(async () => {
-		await Promise.all(
-			CONTAINING_BLOCK_PROPERTIES.map((property) =>
-				expectPropertyIsNone(dialog, property)
-			)
-		);
-	});
 }
 
 /** Waits until `query` finds nothing. Unlike `waitForElementToBeRemoved` it also passes when the element is already gone, which happens when the exit timer fires before the first poll. */
@@ -124,13 +66,4 @@ export async function openMenu(
 	const menu = await scope.findByRole('menu', { name });
 	await waitForMenuReady(menu);
 	return menu;
-}
-
-/** Asserts that `element` sits fully inside the viewport vertically. */
-export async function expectWithinViewport(
-	element: HTMLElement
-): Promise<void> {
-	const { top, bottom } = element.getBoundingClientRect();
-	await expect(top).toBeGreaterThanOrEqual(0);
-	await expect(bottom).toBeLessThanOrEqual(window.innerHeight);
 }

@@ -3,8 +3,9 @@ import type { StateManifest } from '#storybook/states/state_manifest.ts';
 
 type ToasterTone = 'info' | 'success' | 'warning' | 'error';
 
-type ToasterState = ToasterDefaults & {
-	tone: ToasterTone;
+export type ToasterState = ToasterDefaults & {
+	/** Absent in the playground, which has a button per tone. */
+	tone?: ToasterTone;
 	hasDescription?: boolean;
 	hasAction?: boolean;
 	isPersistent?: boolean;

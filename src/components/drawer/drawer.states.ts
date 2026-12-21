@@ -4,7 +4,7 @@ import type {
 	StateManifest,
 } from '#storybook/states/state_manifest.ts';
 
-type DrawerState = DrawerDefaults & {
+export type DrawerState = DrawerDefaults & {
 	label: string;
 	hasFooter?: boolean;
 	isDismissible?: boolean;
@@ -25,40 +25,40 @@ export const DRAWER_STATES: StateManifest<DrawerState> = {
 	component: 'Drawer',
 	pseudoStates: ['hover', 'active', 'focus-visible'],
 	states: [
-		createState('right sm with footer', {
+		createState('open right sm with footer', {
 			side: 'right',
 			size: 'sm',
 			hasFooter: true,
 		}),
-		createState('right md radius xl', {
+		createState('open right md radius xl', {
 			side: 'right',
 			size: 'md',
 			radius: 'xl',
 		}),
-		createState('right lg not dismissible', {
+		createState('open right lg not dismissible', {
 			side: 'right',
 			size: 'lg',
 			isDismissible: false,
 		}),
-		createState('left sm radius xl', {
+		createState('open left sm radius xl', {
 			side: 'left',
 			size: 'sm',
 			radius: 'xl',
 		}),
-		createState('left md', { side: 'left', size: 'md' }),
-		createState('left lg radius none', {
+		createState('open left md', { side: 'left', size: 'md' }),
+		createState('open left lg radius none', {
 			side: 'left',
 			size: 'lg',
 			radius: 'none',
 		}),
-		createState('right resizable', { side: 'right', isResizable: true }),
-		createState('left resizable', { side: 'left', isResizable: true }),
-		createState('right unstyled with footer', {
+		createState('open right resizable', { side: 'right', isResizable: true }),
+		createState('open left resizable', { side: 'left', isResizable: true }),
+		createState('open right unstyled with footer', {
 			unstyled: true,
 			hasFooter: true,
 			panelClassName: UNSTYLED_PANEL_CLASS,
 		}),
-		createState('left unstyled', {
+		createState('open left unstyled', {
 			side: 'left',
 			unstyled: true,
 			panelClassName: UNSTYLED_PANEL_CLASS,

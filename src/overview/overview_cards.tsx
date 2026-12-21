@@ -4,6 +4,7 @@ import { Alert } from '#components/alert/alert';
 import { AppBar } from '#components/app_bar/app_bar';
 import { Avatar } from '#components/avatar/avatar';
 import { Badge } from '#components/badge/badge';
+import { BottomSheetTrigger } from '#components/bottom_sheet/bottom_sheet_trigger';
 import { Button } from '#components/button/button';
 import { Card } from '#components/card/card';
 import { CharacterCount } from '#components/character_count/character_count';
@@ -13,6 +14,7 @@ import { Chip } from '#components/chip/chip';
 import { Combobox } from '#components/combobox/combobox';
 import { ContextMenu } from '#components/context_menu/context_menu';
 import { CopyButton } from '#components/copy_button/copy_button';
+import { DrawerTrigger } from '#components/drawer/drawer_trigger';
 import { Highlight } from '#components/highlight/highlight';
 import { IconButton } from '#components/icon_button/icon_button';
 import { Input } from '#components/input/input';
@@ -29,6 +31,7 @@ import { FiltersExample } from '#components/popover/examples/filters.example';
 import { RadioOptions } from '#components/radio_options/radio_options';
 import { SegmentedControl } from '#components/segmented_control/segmented_control';
 import { Select } from '#components/select/select';
+import { SidePanel } from '#components/side_panel/side_panel';
 import { IconsExample } from '#components/sidebar/examples/icons.example';
 import { Spinner } from '#components/spinner/spinner';
 import { SplitButton } from '#components/split_button/split_button';
@@ -37,6 +40,7 @@ import { ShortLabelsExample } from '#components/tab_bar/examples/short_labels.ex
 import { Tabs } from '#components/tabs/tabs';
 import { Textarea } from '#components/textarea/textarea';
 import { ThemeToggle } from '#components/theme_toggle/theme_toggle';
+import { ToasterDemo } from '#components/toast/examples/toaster_demo.example';
 import { Toolbar } from '#components/toolbar/toolbar';
 import { Tooltip } from '#components/tooltip/tooltip';
 
@@ -419,4 +423,39 @@ export function OverviewTooltip() {
 			</Button>
 		</Tooltip>
 	);
+}
+
+export function OverviewDrawer() {
+	return <DrawerTrigger />;
+}
+
+export function OverviewBottomSheet() {
+	return <BottomSheetTrigger />;
+}
+
+const OVERLAY_PANEL_CLASS_NAME =
+	'!fixed !inset-y-0 !right-0 !z-40 !h-auto !shadow-2xl';
+
+/** The panel is forced over the page: the card has no layout row to dock it in. */
+export function OverviewSidePanel() {
+	const [isOpen, setIsOpen] = useState(false);
+
+	return (
+		<>
+			<Button onClick={() => setIsOpen(true)}>Show details</Button>
+			<SidePanel
+				isOpen={isOpen}
+				onClose={() => setIsOpen(false)}
+				title="Details"
+				focusOnOpen
+				panelClassName={OVERLAY_PANEL_CLASS_NAME}
+			>
+				Status: Active
+			</SidePanel>
+		</>
+	);
+}
+
+export function OverviewToaster() {
+	return <ToasterDemo />;
 }
