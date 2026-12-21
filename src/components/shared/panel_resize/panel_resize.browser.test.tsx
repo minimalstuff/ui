@@ -203,6 +203,16 @@ describe('Resizable panels', () => {
 	});
 
 	it('should widen a left drawer when its handle is dragged to the right', async () => {
+		publishDeclaredConditions({
+			conditions: [
+				{ viewportWidth: STYLE_CHECK_VIEWPORT_WIDTH },
+				{ viewportWidth: STYLE_CHECK_VIEWPORT_WIDTH, forcedState: 'hover' },
+				{
+					viewportWidth: STYLE_CHECK_VIEWPORT_WIDTH,
+					forcedState: 'focus-visible',
+				},
+			],
+		});
 		const onWidthChange = renderDrawer({ side: 'left' });
 		const handle = await openDrawerHandle();
 		await expectWidth(handle, DEFAULT_WIDTH_PX);
