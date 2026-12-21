@@ -12,13 +12,17 @@ const SITE_FILE_GLOBS = [
 const LIBRARY_SOURCES =
 	/\/src\/components\/(?!.*\.(?:docs|example)\.tsx).*\.tsx($|\?)/;
 
+/** The site's own `.ts` modules: the icon classes of its pages live in plain data, not in JSX. */
+const SITE_DATA_SOURCES =
+	/\/site\/(?!.*(?:node_modules|\.test\.ts)).*\.ts($|\?)/;
+
 /** The utilities of the docs site and of the examples, generated the way an app would. */
 export default defineConfig({
 	...consumerConfig,
 	content: {
 		filesystem: SITE_FILE_GLOBS,
 		pipeline: {
-			include: [/\.tsx($|\?)/],
+			include: [/\.tsx($|\?)/, SITE_DATA_SOURCES],
 			exclude: [LIBRARY_SOURCES],
 		},
 	},
