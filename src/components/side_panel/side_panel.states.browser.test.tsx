@@ -7,6 +7,7 @@ import type { SidePanelState } from '#components/side_panel/side_panel.states';
 import { SIDE_PANEL_RADIUS_STATES } from '#components/side_panel/side_panel.states.radius';
 import { SidePanelAside } from '#components/side_panel/side_panel_aside';
 import { StatesGallery } from '#storybook/states/states_gallery';
+import { publishDeclaredConditions } from '#storybook/style_check/publish_declared_conditions.ts';
 import { readRenderedStateNames } from '#testing/read_rendered_states.ts';
 
 function ignoreClose(): void {}
@@ -64,6 +65,7 @@ function PanelState({ state }: Readonly<{ state: Partial<SidePanelState> }>) {
 
 describe('SidePanel states', () => {
 	it('should show every radius step on both sides at once', () => {
+		publishDeclaredConditions({ conditions: [{ viewportWidth: 700 }] });
 		const { container } = render(
 			<StatesGallery
 				manifest={SIDE_PANEL_RADIUS_STATES}
@@ -80,6 +82,9 @@ describe('SidePanel states', () => {
 	});
 
 	it('should keep a closing column mounted and inert while its exit is held', () => {
+		publishDeclaredConditions({
+			conditions: [{ viewportWidth: 1300, motion: 'no-preference' }],
+		});
 		const { container } = render(
 			<PanelState state={{ label: 'closing', isOpen: false }} />
 		);
@@ -91,6 +96,7 @@ describe('SidePanel states', () => {
 	});
 
 	it('should show a resizable left column below each overlay breakpoint', () => {
+		publishDeclaredConditions({ conditions: [{ viewportWidth: 1300 }] });
 		render(
 			<>
 				{(['lg', 'xl'] as const).map((overlayBelow) => (

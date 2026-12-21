@@ -1,6 +1,6 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 
 import { NarrowWidthExample } from '#components/side_panel/examples/narrow_width.example';
 import { ReturnFocusExample } from '#components/side_panel/examples/return_focus.example';
@@ -8,6 +8,7 @@ import { SidePanelDemo } from '#components/side_panel/side_panel_trigger';
 import { OverviewSidePanel } from '#overview/overview_cards';
 import { ConsumerUtilities } from '#storybook/consumer_utilities';
 import { withMotionEnabled, withTokens } from '#storybook/play_tokens.ts';
+import { publishDeclaredConditions } from '#storybook/style_check/publish_declared_conditions.ts';
 import { withFullMotion, withViewport } from '#testing/browser_environment.ts';
 import { expectFocusOn } from '#testing/play_helpers.ts';
 
@@ -79,6 +80,14 @@ async function closeAndReopenColumn(): Promise<void> {
 	await expectColumnSettled(reopened);
 	expect(getHeaderWidth(reopened)).toBe(settledHeaderWidth);
 }
+
+const STYLE_CHECK_VIEWPORT_WIDTH = 1300;
+
+beforeEach(() => {
+	publishDeclaredConditions({
+		conditions: [{ viewportWidth: STYLE_CHECK_VIEWPORT_WIDTH }],
+	});
+});
 
 describe('SidePanel', () => {
 	it('should take its width from the size hook and show the custom collapse icon', () => {
