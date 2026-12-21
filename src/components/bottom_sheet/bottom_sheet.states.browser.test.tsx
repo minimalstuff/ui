@@ -15,6 +15,7 @@ import { Button } from '#components/button/button';
 import { HoldExitStyle } from '#storybook/states/hold_exit_style';
 import type { StateManifest } from '#storybook/states/state_manifest.ts';
 import { StatesGallery } from '#storybook/states/states_gallery';
+import { publishDeclaredConditions } from '#storybook/style_check/publish_declared_conditions.ts';
 import { readRenderedStateNames } from '#testing/read_rendered_states.ts';
 
 const OPEN_DIALOGS_SELECTOR = '[aria-modal="true"][data-state="open"]';
@@ -151,6 +152,7 @@ describe('BottomSheet states', () => {
 	});
 
 	it('should show every top corner radius step at once', async () => {
+		publishDeclaredConditions({ conditions: [{ viewportWidth: 700 }] });
 		const { container } = render(
 			<StatesGallery
 				manifest={BOTTOM_SHEET_RADIUS_STATES}
@@ -179,6 +181,9 @@ describe('BottomSheet states', () => {
 	});
 
 	it('should show every centered sheet at once', async () => {
+		publishDeclaredConditions({
+			conditions: [{ viewportWidth: 360 }, { viewportWidth: 700 }],
+		});
 		const { container } = render(
 			<StatesGallery
 				manifest={BOTTOM_SHEET_CENTERED_STATES}
@@ -193,6 +198,9 @@ describe('BottomSheet states', () => {
 	});
 
 	it('should keep the sheet on screen while it closes when the exit is held', async () => {
+		publishDeclaredConditions({
+			conditions: [{ motion: 'reduce' }, { motion: 'no-preference' }],
+		});
 		render(
 			<>
 				<HoldExitStyle selector={CLOSED_SHEET_SELECTOR} />
@@ -213,6 +221,7 @@ describe('BottomSheet states', () => {
 	});
 
 	it('should mark the sheet as growing while its handle is held after a drag up', async () => {
+		publishDeclaredConditions({ conditions: [{}] });
 		render(<DismissibleBottomSheet isExpandable />);
 
 		await dragHandleAndHold(-DRAG_UP_DISTANCE_PX);
@@ -225,6 +234,7 @@ describe('BottomSheet states', () => {
 	});
 
 	it('should mark the sheet as dragging while its handle is held after a drag down', async () => {
+		publishDeclaredConditions({ conditions: [{}] });
 		render(<DismissibleBottomSheet />);
 
 		await dragHandleAndHold(DRAG_DOWN_DISTANCE_PX);

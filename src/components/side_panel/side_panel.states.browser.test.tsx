@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { Button } from '#components/button/button';
 import { SidePanel } from '#components/side_panel/side_panel';
 import type { SidePanelState } from '#components/side_panel/side_panel.states';
+import { SIDE_PANEL_STATES } from '#components/side_panel/side_panel.states';
 import { SIDE_PANEL_RADIUS_STATES } from '#components/side_panel/side_panel.states.radius';
 import { SidePanelAside } from '#components/side_panel/side_panel_aside';
 import { StatesGallery } from '#storybook/states/states_gallery';
@@ -64,6 +65,32 @@ function PanelState({ state }: Readonly<{ state: Partial<SidePanelState> }>) {
 }
 
 describe('SidePanel states', () => {
+	it('should show every state of the manifest as a column, closed ones included', () => {
+		publishDeclaredConditions({
+			conditions: [
+				{ viewportWidth: 1100 },
+				{ viewportWidth: 1300 },
+				{ viewportWidth: 1300, motion: 'no-preference' },
+			],
+		});
+		const { container } = render(
+			<StatesGallery
+				manifest={SIDE_PANEL_STATES}
+				render={(state) => <PanelState state={state} />}
+			/>
+		);
+
+		expect(readRenderedStateNames(container)).toEqual(
+			SIDE_PANEL_STATES.states.map(({ name }) => name)
+		);
+		expect(
+			container.querySelectorAll('aside[data-state="closed"]')
+		).toHaveLength(
+			SIDE_PANEL_STATES.states.filter(({ props }) => props.isOpen === false)
+				.length
+		);
+	});
+
 	it('should show every radius step on both sides at once', () => {
 		publishDeclaredConditions({ conditions: [{ viewportWidth: 700 }] });
 		const { container } = render(

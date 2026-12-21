@@ -11,6 +11,7 @@ import { Toaster, type ToasterPosition } from '#components/toast/toaster';
 import { TOASTER_STATES } from '#components/toast/toaster.states';
 import { HoldExitStyle } from '#storybook/states/hold_exit_style';
 import { StatesGallery } from '#storybook/states/states_gallery';
+import { publishDeclaredConditions } from '#storybook/style_check/publish_declared_conditions.ts';
 import { withViewport } from '#testing/browser_environment.ts';
 import { readRenderedStateNames } from '#testing/read_rendered_states.ts';
 
@@ -111,6 +112,12 @@ describe('Toaster states', () => {
 	it.each(CLOSING_POSITIONS)(
 		'should keep a closing toast on screen at %s while its exit is held',
 		async (position) => {
+			publishDeclaredConditions({
+				conditions: [
+					{ viewportWidth: 500, motion: 'no-preference' },
+					{ viewportWidth: 700, motion: 'no-preference' },
+				],
+			});
 			render(
 				<>
 					<HoldExitStyle selector={HELD_TOAST_SELECTOR} />
@@ -133,6 +140,7 @@ describe('Toaster states', () => {
 	);
 
 	it('should show the toaster over an open bottom sheet', async () => {
+		publishDeclaredConditions({ conditions: [{}] });
 		render(
 			<>
 				<BottomSheet isOpen onClose={ignoreClose} title="Sheet">
@@ -152,6 +160,7 @@ describe('Toaster states', () => {
 	});
 
 	it('should show the toaster over a modal laid out as a phone sheet', async () => {
+		publishDeclaredConditions({ conditions: [{ viewportWidth: 500 }] });
 		render(
 			<>
 				<ModalProvider />
@@ -172,6 +181,7 @@ describe('Toaster states', () => {
 	});
 
 	it('should keep a toast at the bottom over a centered bottom sheet on a tablet', async () => {
+		publishDeclaredConditions({ conditions: [{ viewportWidth: 700 }] });
 		render(<CenteredSheetWithToast />);
 
 		await withViewport(TABLET_VIEWPORT, () =>
@@ -181,6 +191,7 @@ describe('Toaster states', () => {
 	});
 
 	it('should move a toast to the top over a centered bottom sheet that is a sheet on a phone', async () => {
+		publishDeclaredConditions({ conditions: [{ viewportWidth: 500 }] });
 		render(<CenteredSheetWithToast />);
 
 		await withViewport(PHONE_VIEWPORT, () => expectToastInViewportHalf('top'));

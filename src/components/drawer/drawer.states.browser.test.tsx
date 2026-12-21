@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 
 import { Drawer, type DrawerSide } from '#components/drawer/drawer';
 import { HoldExitStyle } from '#storybook/states/hold_exit_style';
+import { publishDeclaredConditions } from '#storybook/style_check/publish_declared_conditions.ts';
 
 const OPEN_DIALOG_SELECTOR = '[aria-modal="true"][data-state="open"]';
 const CLOSED_DIALOG_SELECTOR = '[aria-modal=true][data-state=closed]';
@@ -29,6 +30,9 @@ describe('Drawer states', () => {
 	it.each(['left', 'right'] as const)(
 		'should keep the drawer on screen while it closes on the %s when the exit is held',
 		async (side) => {
+			publishDeclaredConditions({
+				conditions: [{ motion: 'reduce' }, { motion: 'no-preference' }],
+			});
 			render(
 				<>
 					<HoldExitStyle selector={CLOSED_DIALOG_SELECTOR} />
