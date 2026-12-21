@@ -9,6 +9,12 @@ import { HoldExitStyle } from '#storybook/states/hold_exit_style';
 const OPEN_TOOLTIP_SELECTOR = '[role="tooltip"][data-state="open"]';
 const CLOSED_TOOLTIP_SELECTOR = '[role=tooltip][data-state=closed]';
 const TOOLTIP_OPEN_TIMEOUT_MS = 10_000;
+const CLOSING_AREA_STYLE = {
+	display: 'flex',
+	flexWrap: 'wrap',
+	gap: 128,
+	padding: 128,
+} as const;
 const CLOSING_POSITIONS = ['top', 'bottom', 'left', 'right'] as const;
 
 async function hoverThenLeave(trigger: HTMLElement): Promise<void> {
@@ -30,7 +36,7 @@ async function hoverThenLeave(trigger: HTMLElement): Promise<void> {
 
 function ClosingTooltips() {
 	return (
-		<div className="flex flex-wrap gap-32 px-32 pt-48 pb-32">
+		<div style={CLOSING_AREA_STYLE}>
 			<HoldExitStyle selector={CLOSED_TOOLTIP_SELECTOR} />
 			{CLOSING_POSITIONS.map((position) => (
 				<Tooltip key={position} position={position} content="Tooltip text">
