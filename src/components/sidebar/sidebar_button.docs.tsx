@@ -6,7 +6,7 @@ import {
 	type SidebarButtonState,
 } from '#components/sidebar/sidebar_button.states';
 import { defineComponentDocs } from '#site/docs_format.ts';
-import { SidebarEntryFrame } from '#storybook/states/sidebar_entry_frame';
+import { SidebarEntryFrame } from '#testing/states/sidebar_entry_frame.tsx';
 
 export const sidebarButtonDocs = defineComponentDocs<SidebarButtonState>({
 	name: 'SidebarButton',

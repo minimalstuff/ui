@@ -1,5 +1,5 @@
 import type { KbdDefaults } from '#components/kbd/kbd';
-import type { StateManifest } from '#storybook/states/state_manifest.ts';
+import type { StateManifest } from '#testing/states/state_manifest.ts';
 
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
 

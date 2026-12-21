@@ -2,7 +2,7 @@ import type { AvatarDefaults } from '#components/avatar/avatar';
 import type {
 	ComponentState,
 	StateManifest,
-} from '#storybook/states/state_manifest.ts';
+} from '#testing/states/state_manifest.ts';
 
 type AvatarState = AvatarDefaults & { hasImage?: boolean };
 

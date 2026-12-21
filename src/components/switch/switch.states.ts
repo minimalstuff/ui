@@ -1,5 +1,5 @@
 import type { SwitchDefaults } from '#components/switch/switch';
-import type { StateManifest } from '#storybook/states/state_manifest.ts';
+import type { StateManifest } from '#testing/states/state_manifest.ts';
 
 type SwitchState = SwitchDefaults & {
 	defaultChecked?: boolean;

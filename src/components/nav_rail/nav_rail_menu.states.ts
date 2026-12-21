@@ -1,5 +1,5 @@
 import type { NavRailMenuDefaults } from '#components/nav_rail/nav_rail_menu';
-import type { StateManifest } from '#storybook/states/state_manifest.ts';
+import type { StateManifest } from '#testing/states/state_manifest.ts';
 
 export type NavRailMenuState = NavRailMenuDefaults & {
 	isMenuOpen?: boolean;

@@ -5,7 +5,7 @@ const MEDIA_VARIANT_PATTERN =
 	/(?<![\w-])(?:(?:sm|md|lg|xl|2xl|motion-reduce|motion-safe|print|forced-colors)|(?:max|min|lt|at|contrast)-[\w[\]./%-]+):[^\s'"`]+/g;
 const SOURCE_DIRECTORY = 'src';
 const SOURCE_FILE_PATTERN = /\.(?:ts|tsx)$/;
-const EXCLUDED_FILE_PATTERN = /\.(?:test|stories|docs|example)\./;
+const EXCLUDED_FILE_PATTERN = /\.(?:test|docs|example)\./;
 
 interface MediaVariantHit {
 	filePath: string;

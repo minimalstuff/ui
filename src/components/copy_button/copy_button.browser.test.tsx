@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { copyButtonDocs } from '#components/copy_button/copy_button.docs';
-import { StatesGallery } from '#storybook/states/states_gallery';
+import { StatesGallery } from '#testing/states/states_gallery.tsx';
 
 const COPIED_INDICATOR_TIMEOUT_MS = 2_000;
 const IMMEDIATELY = 0;

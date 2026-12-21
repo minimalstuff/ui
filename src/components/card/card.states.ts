@@ -2,7 +2,7 @@ import type { CardDefaults } from '#components/card/card';
 import type {
 	ComponentState,
 	StateManifest,
-} from '#storybook/states/state_manifest.ts';
+} from '#testing/states/state_manifest.ts';
 
 type CardState = CardDefaults & {
 	title?: string;

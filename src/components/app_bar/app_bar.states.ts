@@ -1,5 +1,5 @@
 import type { AppBarDefaults } from '#components/app_bar/app_bar';
-import type { StateManifest } from '#storybook/states/state_manifest.ts';
+import type { StateManifest } from '#testing/states/state_manifest.ts';
 
 type AppBarState = AppBarDefaults & {
 	hasStart?: boolean;

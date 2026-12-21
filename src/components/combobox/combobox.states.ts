@@ -5,7 +5,7 @@ import type {
 import type {
 	ComponentState,
 	StateManifest,
-} from '#storybook/states/state_manifest.ts';
+} from '#testing/states/state_manifest.ts';
 
 type ComboboxState = ComboboxDefaults &
 	Pick<

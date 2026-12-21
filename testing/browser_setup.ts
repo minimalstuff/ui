@@ -1,7 +1,7 @@
 import 'virtual:ms-library-stylesheet';
 import 'virtual:ms-consumer-stylesheet';
-import '#storybook/dark_canvas.css';
-import '#storybook/browser_commands.ts';
+import '#testing/dark_canvas.css';
+import '#testing/browser_commands.ts';
 import '@testing-library/jest-dom/vitest';
 
 import { configure } from '@testing-library/react';
@@ -12,7 +12,7 @@ import { clearModalStack } from '#components/modal/modal_stack';
 import { useGlobalHotkeysStore } from '#stores/global_hotkeys_store/global_hotkeys_store';
 import { useThemeStore } from '#stores/theme_store/theme_store';
 import { useToastStore } from '#stores/toast_store/toast_store';
-import { DISABLE_MOTION_STYLE_ID } from '#storybook/style_snapshot/disable_motion_style_id.ts';
+import { DISABLE_MOTION_STYLE_ID } from '#testing/style_snapshot/disable_motion_style_id.ts';
 
 /** Default 1000 ms is too short for floating-ui positioning and focus hand-offs when several browsers share a loaded CPU. */
 const ASYNC_UTIL_TIMEOUT_MS = 3000;

@@ -1,7 +1,7 @@
-run = "pnpm storybook"
+run = "pnpm run docs"
 
 [ports]
-extra = ["STORYBOOK_PORT", "DOCS_PORT"]
+extra = ["DOCS_PORT"]
 
 [web]
-port = "STORYBOOK_PORT"
+port = "DOCS_PORT"

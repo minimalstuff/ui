@@ -12,11 +12,11 @@ import { BOTTOM_SHEET_CENTERED_STATES } from '#components/bottom_sheet/bottom_sh
 import { BOTTOM_SHEET_HEADERLESS_STATES } from '#components/bottom_sheet/bottom_sheet.states.headerless';
 import { BOTTOM_SHEET_RADIUS_STATES } from '#components/bottom_sheet/bottom_sheet.states.radius';
 import { Button } from '#components/button/button';
-import { HoldExitStyle } from '#storybook/states/hold_exit_style';
-import type { StateManifest } from '#storybook/states/state_manifest.ts';
-import { StatesGallery } from '#storybook/states/states_gallery';
-import { publishDeclaredConditions } from '#storybook/style_check/publish_declared_conditions.ts';
 import { readRenderedStateNames } from '#testing/read_rendered_states.ts';
+import { HoldExitStyle } from '#testing/states/hold_exit_style.tsx';
+import type { StateManifest } from '#testing/states/state_manifest.ts';
+import { StatesGallery } from '#testing/states/states_gallery.tsx';
+import { publishDeclaredConditions } from '#testing/style_check/publish_declared_conditions.ts';
 
 const OPEN_DIALOGS_SELECTOR = '[aria-modal="true"][data-state="open"]';
 const CLOSED_SHEET_SELECTOR = '[data-bottom-sheet][data-state=closed]';

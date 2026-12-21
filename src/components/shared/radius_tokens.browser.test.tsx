@@ -11,8 +11,8 @@ import { Drawer } from '#components/drawer/drawer';
 import { Highlight } from '#components/highlight/highlight';
 import { MenuItem } from '#components/menu_item/menu_item';
 import { Popover } from '#components/popover/popover';
-import { getParent, readStyle, withTokens } from '#storybook/play_tokens';
 import { waitForDialogOpen } from '#testing/play_helpers.ts';
+import { getParent, readStyle, withTokens } from '#testing/play_tokens.ts';
 
 const RADIUS = 'border-top-left-radius';
 const noop = () => undefined;

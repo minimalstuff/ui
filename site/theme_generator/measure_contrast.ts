@@ -3,7 +3,7 @@ import {
 	MINIMUM_RATIOS,
 	measureThemeContrast,
 	type ContrastPair,
-} from '#storybook/themes/measure_theme_contrast.ts';
+} from '#site/themes/measure_theme_contrast.ts';
 import { UnparsableColorError } from '#theme/derive/unparsable_color_error.ts';
 import type { ColorMode } from '#theme/token_names.ts';
 

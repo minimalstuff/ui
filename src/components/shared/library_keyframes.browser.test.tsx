@@ -2,8 +2,8 @@ import '#components/tabs/tabs.css';
 
 import { describe, expect, it } from 'vitest';
 
-import { findKeyframeProblems } from '#storybook/style_check/find_keyframe_problems.ts';
-import { readLibraryKeyframes } from '#storybook/style_check/read_library_keyframes.ts';
+import { findKeyframeProblems } from '#testing/style_check/find_keyframe_problems.ts';
+import { readLibraryKeyframes } from '#testing/style_check/read_library_keyframes.ts';
 
 const EXPECTED_KEYFRAMES = [
 	'ms-pulse',

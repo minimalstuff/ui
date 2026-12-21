@@ -7,7 +7,7 @@ import {
 	type SidebarMenuState,
 } from '#components/sidebar/sidebar_menu.states';
 import { defineComponentDocs } from '#site/docs_format.ts';
-import { SidebarEntryFrame } from '#storybook/states/sidebar_entry_frame';
+import { SidebarEntryFrame } from '#testing/states/sidebar_entry_frame.tsx';
 
 const ignoreClick = (): void => undefined;
 

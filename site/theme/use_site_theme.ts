@@ -5,8 +5,8 @@ import {
 } from 'virtual:ms-theme-sheets';
 import { create } from 'zustand';
 
+import { buildStyleThemeSheet } from '#site/style_theme/build_style_theme_sheet.ts';
 import { isSiteTheme, type SiteTheme } from '#site/theme/site_theme.ts';
-import { buildStyleThemeSheet } from '#storybook/style_theme/build_style_theme_sheet.ts';
 
 const STORAGE_KEY = 'ms-site-style-theme';
 const STYLE_ELEMENT_ID = 'ms-style-theme';

@@ -13,8 +13,6 @@ import { Sidebar } from '#components/sidebar/sidebar';
 import { SidebarProvider } from '#components/sidebar/sidebar_provider';
 import type { SidebarSide } from '#components/sidebar/sidebar_side';
 import { SidebarToggle } from '#components/sidebar/sidebar_toggle';
-import { withMotionEnabled } from '#storybook/play_tokens.ts';
-import { HoldExitStyle } from '#storybook/states/hold_exit_style';
 import { withFullMotion, withViewport } from '#testing/browser_environment.ts';
 import {
 	expectFocusOn,
@@ -22,6 +20,8 @@ import {
 	waitForDialogOpen,
 	waitForRemoval,
 } from '#testing/play_helpers.ts';
+import { withMotionEnabled } from '#testing/play_tokens.ts';
+import { HoldExitStyle } from '#testing/states/hold_exit_style.tsx';
 
 const DESKTOP_VIEWPORT = { width: 1440, height: 900 };
 const NARROW_VIEWPORT = { width: 600, height: 800 };

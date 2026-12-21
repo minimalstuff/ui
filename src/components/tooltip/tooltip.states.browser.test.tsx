@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 import { Button } from '#components/button/button';
 import { Tooltip } from '#components/tooltip/tooltip';
-import { HoldExitStyle } from '#storybook/states/hold_exit_style';
+import { HoldExitStyle } from '#testing/states/hold_exit_style.tsx';
 
 const OPEN_TOOLTIP_SELECTOR = '[role="tooltip"][data-state="open"]';
 const CLOSED_TOOLTIP_SELECTOR = '[role=tooltip][data-state=closed]';

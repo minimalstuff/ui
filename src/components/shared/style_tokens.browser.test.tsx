@@ -21,18 +21,18 @@ import { Switch } from '#components/switch/switch';
 import { Tabs } from '#components/tabs/tabs';
 import { Tooltip } from '#components/tooltip/tooltip';
 import {
+	withFullMotion,
+	withoutReducedMotion,
+} from '#testing/browser_environment.ts';
+import { waitForDialogOpen, waitForRemoval } from '#testing/play_helpers.ts';
+import {
 	getNextSibling,
 	getPreviousSibling,
 	queryRequired,
 	readStyle,
 	withMotionEnabled,
 	withTokens,
-} from '#storybook/play_tokens';
-import {
-	withFullMotion,
-	withoutReducedMotion,
-} from '#testing/browser_environment.ts';
-import { waitForDialogOpen, waitForRemoval } from '#testing/play_helpers.ts';
+} from '#testing/play_tokens.ts';
 
 const noop = () => undefined;
 const COURIER = 'Courier New';

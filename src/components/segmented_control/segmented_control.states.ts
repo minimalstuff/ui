@@ -2,7 +2,7 @@ import type { SegmentedControlDefaults } from '#components/segmented_control/seg
 import type {
 	ComponentState,
 	StateManifest,
-} from '#storybook/states/state_manifest.ts';
+} from '#testing/states/state_manifest.ts';
 
 type SegmentedControlState = SegmentedControlDefaults & {
 	hasIcons?: boolean;

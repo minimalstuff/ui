@@ -91,8 +91,8 @@ export default defineConfig<Theme>({
 		),
 	],
 	/**
-	 * Only the library's own sources feed this generator: stories and
-	 * Storybook scaffolding use the consumer config (`.storybook/`), and in
+	 * Only the library's own sources feed this generator: the docs site and
+	 * the browser tests use the consumer config (`testing/`), and in
 	 * `MS_STORY_CSS=dist` mode the stylesheet comes from `dist` instead.
 	 */
 	content: {

@@ -6,8 +6,8 @@ import { DrawerTrigger } from '#components/drawer/drawer_trigger';
 import { NestedDrawersExample } from '#components/drawer/examples/nested_drawers.example';
 import { WithConfirmModalExample } from '#components/drawer/examples/with_confirm_modal.example';
 import { ModalProvider } from '#components/modal_provider/modal_provider';
-import { ConsumerUtilities } from '#storybook/consumer_utilities';
 import { withFullMotion, withViewport } from '#testing/browser_environment.ts';
+import { ConsumerUtilities } from '#testing/consumer_utilities.tsx';
 import {
 	expectDialogCreatesNoContainingBlock,
 	expectFocusOn,

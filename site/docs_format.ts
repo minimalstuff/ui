@@ -1,7 +1,7 @@
 import type { ComponentType, ReactNode } from 'react';
 
-import type { StateManifest } from '#storybook/states/state_manifest.ts';
-import type { ContrastPairType } from '#storybook/themes/measure_theme_contrast.ts';
+import type { ContrastPairType } from '#site/themes/measure_theme_contrast.ts';
+import type { StateManifest } from '#testing/states/state_manifest.ts';
 
 export const DOCS_SECTIONS = [
 	'Actions',

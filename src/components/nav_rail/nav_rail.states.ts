@@ -1,5 +1,5 @@
 import type { NavRailDefaults } from '#components/nav_rail/nav_rail';
-import type { StateManifest } from '#storybook/states/state_manifest.ts';
+import type { StateManifest } from '#testing/states/state_manifest.ts';
 
 export type NavRailState = NavRailDefaults & {
 	currentIndex?: number;

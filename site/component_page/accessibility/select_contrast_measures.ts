@@ -3,7 +3,7 @@ import {
 	measureContrast,
 } from '#site/theme_generator/measure_contrast.ts';
 import { parseThemeDeclarations } from '#site/theme_generator/theme_declarations.ts';
-import type { ContrastPairType } from '#storybook/themes/measure_theme_contrast.ts';
+import type { ContrastPairType } from '#site/themes/measure_theme_contrast.ts';
 import type { ColorMode } from '#theme/token_names.ts';
 
 /** The contrasts of the pairs a component draws with, for a theme sheet in one mode. */

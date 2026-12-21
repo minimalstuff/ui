@@ -2,7 +2,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const STORY_DIRECTORIES = ['src', 'testing'];
-const STORY_FILE_PATTERN = /\.(?:stories|browser\.test)\.tsx$/;
+const STORY_FILE_PATTERN = /\.browser\.test\.tsx$/;
 
 function listFiles(directory: string): string[] {
 	if (!existsSync(directory)) return [];

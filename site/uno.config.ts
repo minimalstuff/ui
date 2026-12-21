@@ -1,6 +1,6 @@
 import { defineConfig } from 'unocss';
 
-import consumerConfig from '../.storybook/consumer_uno.config.ts';
+import consumerConfig from '../testing/consumer_uno.config.ts';
 
 const SITE_FILE_GLOBS = [
 	'site/**/*.tsx',
@@ -19,7 +19,7 @@ export default defineConfig({
 		filesystem: SITE_FILE_GLOBS,
 		pipeline: {
 			include: [/\.tsx($|\?)/],
-			exclude: [/\.stories\.tsx($|\?)/, LIBRARY_SOURCES],
+			exclude: [LIBRARY_SOURCES],
 		},
 	},
 });

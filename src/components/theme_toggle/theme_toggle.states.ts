@@ -2,7 +2,7 @@ import type { ThemeToggleDefaults } from '#components/theme_toggle/theme_toggle'
 import type {
 	ComponentState,
 	StateManifest,
-} from '#storybook/states/state_manifest.ts';
+} from '#testing/states/state_manifest.ts';
 
 const VARIANTS = ['solid', 'outline', 'ghost', 'subtle'] as const;
 const SIZES = ['sm', 'md', 'lg'] as const;

@@ -9,6 +9,7 @@ import { IconsExample } from '#components/button/examples/icons.example';
 import { LinkExample } from '#components/button/examples/link.example';
 import { ProviderExample } from '#components/button/examples/provider.example';
 import { ToggleGroupExample } from '#components/button/examples/toggle_group.example';
+import { TouchTargetsExample } from '#components/button/examples/touch_targets.example';
 import { UnstyledExample } from '#components/button/examples/unstyled.example';
 import { defineComponentDocs } from '#site/docs_format.ts';
 
@@ -119,6 +120,13 @@ export const buttonDocs = defineComponentDocs<ButtonDocsProps>({
 				'`UIProvider` sets the look of every button below it; an instance prop wins.',
 			component: ProviderExample,
 			source: EXAMPLE_SOURCES['./examples/provider.example.tsx'],
+		},
+		{
+			name: 'Touch targets',
+			description:
+				'Set `--ms-control-min-height` on `:root` (under `pointer: coarse`) or on a container, and every styled control inside grows to at least that height. 2.75rem reaches the 44 px of WCAG 2.5.5.',
+			component: TouchTargetsExample,
+			source: EXAMPLE_SOURCES['./examples/touch_targets.example.tsx'],
 		},
 		{
 			name: 'Unstyled',

@@ -1,5 +1,5 @@
 import type { NavRailButtonDefaults } from '#components/nav_rail/nav_rail_button';
-import type { StateManifest } from '#storybook/states/state_manifest.ts';
+import type { StateManifest } from '#testing/states/state_manifest.ts';
 
 export type NavRailButtonState = NavRailButtonDefaults & {
 	isExpanded?: boolean;

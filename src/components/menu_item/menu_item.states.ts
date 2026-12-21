@@ -1,5 +1,5 @@
 import type { MenuItemDefaults } from '#components/menu_item/menu_item';
-import type { StateManifest } from '#storybook/states/state_manifest.ts';
+import type { StateManifest } from '#testing/states/state_manifest.ts';
 
 export type MenuItemState = MenuItemDefaults & {
 	icon?: string;

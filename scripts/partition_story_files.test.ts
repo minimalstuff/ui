@@ -3,12 +3,11 @@ import { describe, expect, test } from 'vitest';
 import { partitionStoryFiles } from '#node-scripts/partition_story_files.ts';
 
 const FILES = [
-	'src/a/a.stories.tsx',
-	'src/b/b.stories.tsx',
-	'src/c/c.stories.tsx',
-	'src/a/a.states.stories.tsx',
-	'src/b/b.states.stories.tsx',
 	'src/a/a.browser.test.tsx',
+	'src/b/b.browser.test.tsx',
+	'src/c/c.browser.test.tsx',
+	'src/a/a.states.browser.test.tsx',
+	'src/b/b.states.browser.test.tsx',
 	'testing/states.browser.test.tsx',
 ];
 
@@ -27,23 +26,23 @@ describe('partitionStoryFiles', () => {
 		);
 	});
 
-	test('should spread the state stories over the shards', () => {
+	test('should spread the state tests over the shards', () => {
 		const counts = [1, 2].map(
 			(index) =>
 				partitionStoryFiles(FILES, `${index}/2`).filter((file) =>
-					file.endsWith('.states.stories.tsx')
+					file.endsWith('.states.browser.test.tsx')
 				).length
 		);
 
 		expect(counts).toEqual([1, 1]);
 	});
 
-	test('should spread the state test of the browser tests like a state story', () => {
+	test('should spread the generic state test like the other state tests', () => {
 		const counts = [1, 2, 3].map(
 			(index) =>
 				partitionStoryFiles(FILES, `${index}/3`).filter(
 					(file) =>
-						file.endsWith('.states.stories.tsx') ||
+						file.endsWith('.states.browser.test.tsx') ||
 						file.endsWith('/states.browser.test.tsx')
 				).length
 		);

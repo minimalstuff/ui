@@ -5,12 +5,12 @@ import { describe, expect, it } from 'vitest';
 import { TooltipExample } from '#components/icon_button/examples/tooltip.example';
 import { IconButton } from '#components/icon_button/icon_button';
 import { iconButtonDocs } from '#components/icon_button/icon_button.docs';
-import { StatesGallery } from '#storybook/states/states_gallery';
 import {
 	expectFocusOn,
 	getPortalScope,
 	waitForOverlayOpen,
 } from '#testing/play_helpers.ts';
+import { StatesGallery } from '#testing/states/states_gallery.tsx';
 
 const FOCUS_OUTLINE_WIDTH = '2px';
 

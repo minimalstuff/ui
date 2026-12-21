@@ -2,7 +2,7 @@ import type { SelectDefaults, SelectProps } from '#components/select/select';
 import type {
 	ComponentState,
 	StateManifest,
-} from '#storybook/states/state_manifest.ts';
+} from '#testing/states/state_manifest.ts';
 
 type SelectState = SelectDefaults &
 	Pick<

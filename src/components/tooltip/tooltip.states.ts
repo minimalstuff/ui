@@ -2,7 +2,7 @@ import type { TooltipDefaults } from '#components/tooltip/tooltip';
 import type {
 	ComponentState,
 	StateManifest,
-} from '#storybook/states/state_manifest.ts';
+} from '#testing/states/state_manifest.ts';
 
 export type TooltipState = TooltipDefaults & {
 	hoverable?: boolean;

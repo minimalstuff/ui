@@ -13,8 +13,8 @@ import { SettingsWithVerticalTabsExample } from '#components/modal/examples/sett
 import { StackedModalsExample } from '#components/modal/examples/stacked_modals.example';
 import { Modal, type ModalProps } from '#components/modal/modal';
 import { ModalProvider } from '#components/modal_provider/modal_provider';
-import { ConsumerUtilities } from '#storybook/consumer_utilities';
 import { withViewport } from '#testing/browser_environment.ts';
+import { ConsumerUtilities } from '#testing/consumer_utilities.tsx';
 import {
 	expectDialogCreatesNoContainingBlock,
 	expectFocusOn,

@@ -2,7 +2,7 @@ import type {
 	CharacterCountDefaults,
 	CharacterCountProps,
 } from '#components/character_count/character_count';
-import type { StateManifest } from '#storybook/states/state_manifest.ts';
+import type { StateManifest } from '#testing/states/state_manifest.ts';
 
 type CharacterCountState = CharacterCountDefaults &
 	Pick<CharacterCountProps, 'current' | 'min' | 'max' | 'showMin' | 'showMax'>;

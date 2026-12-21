@@ -1,6 +1,6 @@
 import type { SidebarLinkDefaults } from '#components/sidebar/sidebar_link';
-import type { SidebarEntryMode } from '#storybook/states/sidebar_entry_frame';
-import type { StateManifest } from '#storybook/states/state_manifest.ts';
+import type { SidebarEntryMode } from '#testing/states/sidebar_entry_frame.tsx';
+import type { StateManifest } from '#testing/states/state_manifest.ts';
 
 export type SidebarLinkState = SidebarLinkDefaults & {
 	mode?: SidebarEntryMode;

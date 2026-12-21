@@ -2,7 +2,7 @@ import type { TabsDefaults } from '#components/tabs/tabs';
 import type {
 	ComponentState,
 	StateManifest,
-} from '#storybook/states/state_manifest.ts';
+} from '#testing/states/state_manifest.ts';
 
 export type TabsState = TabsDefaults & {
 	selectedIndex?: number;

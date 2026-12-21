@@ -2,7 +2,7 @@ import type { SplitButtonDefaults } from '#components/split_button/split_button'
 import type {
 	ComponentState,
 	StateManifest,
-} from '#storybook/states/state_manifest.ts';
+} from '#testing/states/state_manifest.ts';
 
 type SplitButtonState = SplitButtonDefaults & {
 	disabled?: boolean;

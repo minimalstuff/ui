@@ -5,13 +5,13 @@ import { describe, expect, it, vi } from 'vitest';
 import { MenuItem } from '#components/menu_item/menu_item';
 import { SplitButton } from '#components/split_button/split_button';
 import { splitButtonDocs } from '#components/split_button/split_button.docs';
-import { ConsumerUtilities } from '#storybook/consumer_utilities';
-import { StatesGallery } from '#storybook/states/states_gallery';
+import { ConsumerUtilities } from '#testing/consumer_utilities.tsx';
 import {
 	expectFocusOn,
 	getPortalScope,
 	waitForRemoval,
 } from '#testing/play_helpers.ts';
+import { StatesGallery } from '#testing/states/states_gallery.tsx';
 
 const MENU_TRIGGER_NAME = 'More save options';
 

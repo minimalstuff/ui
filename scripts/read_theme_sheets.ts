@@ -5,7 +5,7 @@ import { buildProbeTheme } from '#theme/build_probe_theme.ts';
 import { buildDeriveStylesheet } from '#theme/derive/build_derive_stylesheet.ts';
 import { TOKEN_MANIFEST } from '#theme/token_manifest.ts';
 
-export const EXAMPLE_THEMES_DIRECTORY = '.storybook/themes';
+export const EXAMPLE_THEMES_DIRECTORY = 'site/themes';
 
 const STYLESHEET_EXTENSION = '.css';
 
@@ -26,7 +26,7 @@ export function listExampleThemeFiles(directory: string): string[] {
 }
 
 /**
- * Every stylesheet Storybook can put on the docs besides the library's own:
+ * Every stylesheet the docs site can put on a page besides the library's own:
  * generated from the manifest or read from the example theme files, so that
  * nothing of it is in the published bundle and no build of `dist/` is needed.
  */

@@ -1,5 +1,5 @@
 import type { PopoverDefaults } from '#components/popover/popover';
-import type { StateManifest } from '#storybook/states/state_manifest.ts';
+import type { StateManifest } from '#testing/states/state_manifest.ts';
 
 export const POPOVER_STATES: StateManifest<PopoverDefaults> = {
 	component: 'Popover',

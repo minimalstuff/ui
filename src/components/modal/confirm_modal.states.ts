@@ -2,7 +2,7 @@ import type { ConfirmModalDefaults } from '#components/modal/confirm_modal';
 import type {
 	ComponentState,
 	StateManifest,
-} from '#storybook/states/state_manifest.ts';
+} from '#testing/states/state_manifest.ts';
 
 export type ConfirmModalState = ConfirmModalDefaults & {
 	label: string;

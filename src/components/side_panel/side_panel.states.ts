@@ -2,7 +2,7 @@ import type { SidePanelDefaults } from '#components/side_panel/side_panel';
 import type {
 	ComponentState,
 	StateManifest,
-} from '#storybook/states/state_manifest.ts';
+} from '#testing/states/state_manifest.ts';
 
 export type SidePanelState = SidePanelDefaults & {
 	label: string;

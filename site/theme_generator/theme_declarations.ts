@@ -1,5 +1,5 @@
 import type { StockValues } from '#site/theme_generator/build_stock_values.ts';
-import { parseThemeSheet } from '#storybook/themes/parse_theme_sheet.ts';
+import { parseThemeSheet } from '#site/themes/parse_theme_sheet.ts';
 
 /** What a theme sets: every `--ms-*` name with the value that differs from the stock one. */
 export type ThemeDeclarations = ReadonlyMap<string, string>;

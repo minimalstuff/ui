@@ -8,7 +8,7 @@ import { IconButton } from '#components/icon_button/icon_button';
 import { Menu } from '#components/menu/menu';
 import { MenuItem } from '#components/menu_item/menu_item';
 import { Tabs } from '#components/tabs/tabs';
-import { readStyle } from '#storybook/play_tokens';
+import { readStyle } from '#testing/play_tokens.ts';
 
 const noop = () => undefined;
 

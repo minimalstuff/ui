@@ -1,5 +1,5 @@
 import type { MenuDefaults } from '#components/menu/menu';
-import type { StateManifest } from '#storybook/states/state_manifest.ts';
+import type { StateManifest } from '#testing/states/state_manifest.ts';
 
 export const MENU_STATES: StateManifest<MenuDefaults> = {
 	component: 'Menu',

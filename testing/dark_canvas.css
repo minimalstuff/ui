@@ -1,0 +1,24 @@
+/**
+ * The library's controls sit on `dark:bg-gray-800` (see `CONTROL_BG` in
+ * `src/components/shared/surface_tokens.ts`), so the page behind them needs
+ * to be one step darker. Nothing in the app shell provides that background
+ * for us here, so the test page has to paint it itself whenever the
+ * `dark` class is on the root element (toggled by `theme/toolbar.tsx`).
+ *
+ * `--ms-dark-color-surface-overlay` is the dark source of the overlay
+ * surface (gray-900), declared on `:root` by the library's token preflight,
+ * so this stays in sync with the same gray-900 the dark overlays resolve to.
+ */
+
+:root {
+	color-scheme: light;
+}
+
+:root.dark {
+	color-scheme: dark;
+	background-color: var(--ms-dark-color-surface-overlay);
+}
+
+:root.dark body {
+	background-color: var(--ms-dark-color-surface-overlay);
+}

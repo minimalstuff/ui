@@ -2,7 +2,7 @@ import type { ChipDefaults } from '#components/chip/chip';
 import type {
 	ComponentState,
 	StateManifest,
-} from '#storybook/states/state_manifest.ts';
+} from '#testing/states/state_manifest.ts';
 
 type ChipState = ChipDefaults & {
 	pressed?: boolean;

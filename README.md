@@ -2,7 +2,7 @@
 
 A small, unambitious React component library, styled with UnoCSS and focused on accessibility.
 
-Browse every component in the [Storybook](https://minimalstuff.github.io/ui/) (latest release), or the [`next` Storybook](https://minimalstuff.github.io/ui/next/) built from `main`.
+Browse every component in the [documentation site](https://minimalstuff.github.io/ui/) (latest release), or the [`next` site](https://minimalstuff.github.io/ui/next/) built from `main`.
 
 ### Sidebar
 
@@ -40,7 +40,7 @@ Fill it with `SidebarLink`, `SidebarButton`, `SidebarMenu` (an account menu, say
 
 - **Purpose:** one set of components shared by its author's apps, so each app does not rebuild its own dialogs, menus, comboboxes, toasts and form fields, nor their keyboard and screen-reader behaviour.
 - **Users:** those apps first, React 19 projects styled with UnoCSS or Tailwind. It is public and follows semantic versioning; every user-visible change is described in the [CHANGELOG](CHANGELOG.md).
-- **Stakes:** a regression reaches every app on its next upgrade, so behaviour is covered by unit tests and by tests that run every Storybook story in a real browser, in light and dark mode.
+- **Stakes:** a regression reaches every app on its next upgrade, so behaviour is covered by unit tests and by browser tests that run every component in a real browser, in light and dark mode.
 - **Priorities:** accessibility (WCAG 2.2 AA: keyboard use, focus, names, screen readers) comes before features. A component that cannot be made accessible is not added.
 - **Hard constraints:**
   - Colours, borders and spacing are shared by every component: they change for all of them at once or not at all, so the components stay visually consistent with each other.
@@ -426,12 +426,10 @@ html {
 
 ```bash
 pnpm install
-pnpm dev
+pnpm run docs
 ```
 
-`pnpm dev` starts Storybook on port 6006, or on `STORYBOOK_PORT` when set (devslot sets it per checkout).
-
-`pnpm run docs` serves the documentation site on port 6007, or on `DOCS_PORT` when set (`pnpm docs`, without `run`, is a command of pnpm itself). Its pages follow [these rules](docs/rules.md).
+`pnpm run docs` serves the documentation site on port 6007, or on `DOCS_PORT` when set (devslot sets it per checkout; `pnpm docs`, without `run`, is a command of pnpm itself). Its pages follow [these rules](docs/rules.md).
 
 Before pushing, run what CI runs (see [`ci.yml`](.github/workflows/ci.yml)):
 
@@ -439,20 +437,20 @@ Before pushing, run what CI runs (see [`ci.yml`](.github/workflows/ci.yml)):
 pnpm verify
 ```
 
-`pnpm test:stories` runs the stories and `pnpm test:browser` runs the `*.browser.test.tsx` files (light and dark, reduced motion, axe as an error), both in a real browser. They need Playwright's Chromium once: `pnpm exec playwright install chromium`.
+`pnpm test:browser` runs the `*.browser.test.tsx` files (light and dark, reduced motion, axe as an error) in a real browser. It needs Playwright's Chromium once: `pnpm exec playwright install chromium`.
 
 ### Browser tests that fail to load
 
 A browser run sometimes fails on a file that passes alone (`Failed to fetch dynamically imported module`, `The iframe "..." did not become ready`, `Failed to connect to the browser session`). Run in diagnostic mode until it happens again:
 
 ```bash
-MS_BROWSER_DIAG=$PWD/.diag pnpm test:stories
+MS_BROWSER_DIAG=$PWD/.diag pnpm test:browser
 ```
 
 The variable works with every browser run (`pnpm test:derive:chromium`, `pnpm style:check:fast`, `pnpm verify`) and writes into that folder:
 
 - `vite-server.log`: one line per test server started, then what it saw go wrong (error responses, requests closed before their end or longer than 10 s) and its reload and update messages. Lines add up from one run to the next.
-- one Chrome network log per Chromium browser (`storybook-light.json`, `derive-chromium.json`…), tens of megabytes each for a full story run. WebKit writes none.
+- one Chrome network log per Chromium browser (`browser-light.json`, `derive-chromium.json`…), tens of megabytes each for a full run. WebKit writes none.
 
 A run overwrites the network logs of the browsers it starts: after a failure, move the folder aside before running anything again. List the requests to the test server that ended on a network error with:
 

@@ -4,8 +4,8 @@ import { useState } from 'react';
 import { describe, expect, it } from 'vitest';
 
 import { Drawer, type DrawerSide } from '#components/drawer/drawer';
-import { HoldExitStyle } from '#storybook/states/hold_exit_style';
-import { publishDeclaredConditions } from '#storybook/style_check/publish_declared_conditions.ts';
+import { HoldExitStyle } from '#testing/states/hold_exit_style.tsx';
+import { publishDeclaredConditions } from '#testing/style_check/publish_declared_conditions.ts';
 
 const OPEN_DIALOG_SELECTOR = '[aria-modal="true"][data-state="open"]';
 const CLOSED_DIALOG_SELECTOR = '[aria-modal=true][data-state=closed]';

@@ -6,7 +6,7 @@ import {
 	type SidebarLinkState,
 } from '#components/sidebar/sidebar_link.states';
 import { defineComponentDocs } from '#site/docs_format.ts';
-import { SidebarEntryFrame } from '#storybook/states/sidebar_entry_frame';
+import { SidebarEntryFrame } from '#testing/states/sidebar_entry_frame.tsx';
 
 export const sidebarLinkDocs = defineComponentDocs<SidebarLinkState>({
 	name: 'SidebarLink',

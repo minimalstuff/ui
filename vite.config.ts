@@ -1,5 +1,4 @@
 /// <reference types="vitest/config" />
-import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 import react from '@vitejs/plugin-react';
 import { playwright } from '@vitest/browser-playwright';
 import { readFileSync } from 'node:fs';
@@ -31,7 +30,7 @@ const dirname = import.meta.dirname;
 
 const CONSUMER_UNO_CONFIG_PATH = path.resolve(
 	dirname,
-	'.storybook/consumer_uno.config.ts'
+	'testing/consumer_uno.config.ts'
 );
 
 const isLibBuild = process.env.VITE_BUILD_LIB === '1';
@@ -55,13 +54,13 @@ function isExternalModule(moduleId: string) {
 	);
 }
 
-/** Stories share a few cores with other browsers; the first story of a file also pays the module loading cost. */
-const STORYBOOK_TEST_TIMEOUT_MS = 30_000;
+/** Tests share a few cores with other browsers; the first test of a file also pays the module loading cost. */
+const BROWSER_TEST_TIMEOUT_MS = 30_000;
 
-/** A state story looks at the page in many conditions, one after the other. */
+/** A state test looks at the page in many conditions, one after the other. */
 const STYLE_CHECK_TEST_TIMEOUT_MS = 300_000;
 
-const STORYBOOK_BROWSER_LAUNCH_OPTIONS = {
+const BROWSER_LAUNCH_OPTIONS = {
 	args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
 };
 
@@ -72,7 +71,7 @@ const browserDiagDirectory = process.env.MS_BROWSER_DIAG
 
 function chromiumLaunchOptions(logName: string) {
 	return buildBrowserLaunchOptions(
-		STORYBOOK_BROWSER_LAUNCH_OPTIONS,
+		BROWSER_LAUNCH_OPTIONS,
 		browserDiagDirectory,
 		logName
 	);
@@ -96,100 +95,12 @@ const STYLE_SNAPSHOT_INSTANCES: readonly StyleSnapshotInstance[] = [
 	},
 ];
 
-const styleSnapshotProject = {
-	extends: true,
-	plugins: [
-		storybookTest({
-			configDir: path.join(dirname, '.storybook'),
-		}),
-	],
-	test: {
-		name: 'style-snapshot',
-		retry: 0,
-		testTimeout: STORYBOOK_TEST_TIMEOUT_MS,
-		setupFiles: [
-			path.join(dirname, '.storybook/vitest.setup.ts'),
-			path.join(dirname, '.storybook/style_snapshot/style_snapshot_setup.ts'),
-		],
-		browser: {
-			enabled: true,
-			headless: true,
-			commands: {
-				movePointerOutOfStory,
-				forceStoryPseudoState,
-				clearStoryPseudoStates,
-				emulateStoryMedia,
-				writeStyleSnapshot,
-			},
-			instances: STYLE_SNAPSHOT_INSTANCES.map((instance) => ({
-				browser: 'chromium' as const,
-				name: instance.name,
-				provider: playwright({
-					launchOptions: chromiumLaunchOptions(
-						`style-snapshot-${instance.name}`
-					),
-					contextOptions: {
-						colorScheme: instance.colorScheme,
-						reducedMotion: instance.reducedMotion,
-					},
-				}),
-			})),
-		},
-	},
-};
-
 const isStyleCheckRun = process.env.MS_STYLE_CHECK === '1';
 
 const STYLE_CHECK_INSTANCES = [
 	{ name: 'light', colorScheme: 'light' },
 	{ name: 'dark', colorScheme: 'dark' },
 ] as const;
-
-const styleCheckProject = {
-	extends: true,
-	plugins: [
-		storybookTest({
-			configDir: path.join(dirname, '.storybook'),
-		}),
-	],
-	test: {
-		name: 'style-check',
-		retry: 0,
-		testTimeout: STYLE_CHECK_TEST_TIMEOUT_MS,
-		hookTimeout: STYLE_CHECK_TEST_TIMEOUT_MS,
-		setupFiles: [
-			path.join(dirname, '.storybook/vitest.setup.ts'),
-			path.join(dirname, '.storybook/style_check/style_check_setup.ts'),
-		],
-		browser: {
-			enabled: true,
-			headless: true,
-			commands: {
-				movePointerOutOfStory,
-				forceStoryPseudoState,
-				clearStoryPseudoStates,
-				readProbeTheme,
-				readLibraryDeclarations,
-				startRuleUsageTracking,
-				restartRuleUsageTracking,
-				takeRuleUsage,
-				emulateStoryMedia,
-				writeStyleCheckReport,
-			},
-			instances: STYLE_CHECK_INSTANCES.map((instance) => ({
-				browser: 'chromium' as const,
-				name: instance.name,
-				provider: playwright({
-					launchOptions: chromiumLaunchOptions(`style-check-${instance.name}`),
-					contextOptions: {
-						colorScheme: instance.colorScheme,
-						reducedMotion: 'reduce',
-					},
-				}),
-			})),
-		},
-	},
-};
 
 const BROWSER_TEST_INCLUDE = [
 	'src/**/*.browser.test.tsx',
@@ -211,7 +122,7 @@ const BROWSER_TEST_INSTANCES = [
 	{ name: 'dark', colorScheme: 'dark', reducedMotion: 'reduce' },
 ] as const;
 
-/** The `*.browser.test.tsx` corpus: tests that render with React Testing Library in a real browser, without Storybook. */
+/** The `*.browser.test.tsx` corpus: tests that render with React Testing Library in a real browser. */
 const browserTestsProject = {
 	extends: true,
 	optimizeDeps: { include: BROWSER_TEST_OPTIMIZED_DEPENDENCIES },
@@ -220,7 +131,7 @@ const browserTestsProject = {
 		retry: 0,
 		globals: true,
 		include: BROWSER_TEST_INCLUDE,
-		testTimeout: STORYBOOK_TEST_TIMEOUT_MS,
+		testTimeout: BROWSER_TEST_TIMEOUT_MS,
 		setupFiles: [BROWSER_TEST_SETUP, BROWSER_TEST_AXE_SETUP],
 		browser: {
 			enabled: true,
@@ -255,16 +166,19 @@ const styleSnapshotTestsProject = {
 		retry: 0,
 		globals: true,
 		include: BROWSER_TEST_INCLUDE,
-		testTimeout: STORYBOOK_TEST_TIMEOUT_MS,
+		testTimeout: BROWSER_TEST_TIMEOUT_MS,
 		setupFiles: [
 			BROWSER_TEST_SETUP,
-			path.join(dirname, '.storybook/style_snapshot/style_snapshot_setup.ts'),
+			path.join(dirname, 'testing/style_snapshot/style_snapshot_setup.ts'),
 		],
 		browser: {
 			enabled: true,
 			headless: true,
 			commands: {
-				...styleSnapshotProject.test.browser.commands,
+				movePointerOutOfStory,
+				forceStoryPseudoState,
+				clearStoryPseudoStates,
+				writeStyleSnapshot,
 				emulateStoryMedia,
 			},
 			instances: STYLE_SNAPSHOT_INSTANCES.map((instance) => ({
@@ -297,12 +211,23 @@ const styleCheckTestsProject = {
 		hookTimeout: STYLE_CHECK_TEST_TIMEOUT_MS,
 		setupFiles: [
 			BROWSER_TEST_SETUP,
-			path.join(dirname, '.storybook/style_check/style_check_setup.ts'),
+			path.join(dirname, 'testing/style_check/style_check_setup.ts'),
 		],
 		browser: {
 			enabled: true,
 			headless: true,
-			commands: styleCheckProject.test.browser.commands,
+			commands: {
+				movePointerOutOfStory,
+				forceStoryPseudoState,
+				clearStoryPseudoStates,
+				readProbeTheme,
+				readLibraryDeclarations,
+				startRuleUsageTracking,
+				restartRuleUsageTracking,
+				takeRuleUsage,
+				emulateStoryMedia,
+				writeStyleCheckReport,
+			},
 			instances: STYLE_CHECK_INSTANCES.map((instance) => ({
 				browser: 'chromium' as const,
 				name: `tests (${instance.name})`,
@@ -329,8 +254,8 @@ function createDeriveCheckProject(browser: 'chromium' | 'webkit') {
 		test: {
 			name: `derive-${browser}`,
 			retry: 0,
-			testTimeout: STORYBOOK_TEST_TIMEOUT_MS,
-			include: ['.storybook/derive/**/*.check.{ts,tsx}'],
+			testTimeout: BROWSER_TEST_TIMEOUT_MS,
+			include: ['testing/derive/**/*.check.{ts,tsx}'],
 			browser: {
 				enabled: true,
 				headless: true,
@@ -397,59 +322,9 @@ export default defineConfig({
 	},
 	test: {
 		projects: [
-			{
-				extends: true,
-				plugins: [
-					storybookTest({
-						configDir: path.join(dirname, '.storybook'),
-					}),
-				],
-				test: {
-					name: 'storybook',
-					retry: 0,
-					testTimeout: STORYBOOK_TEST_TIMEOUT_MS,
-					setupFiles: [path.join(dirname, '.storybook/vitest.setup.ts')],
-					browser: {
-						enabled: true,
-						headless: true,
-						commands: {
-							movePointerOutOfStory,
-							forceStoryPseudoState,
-							clearStoryPseudoStates,
-							emulateStoryMedia,
-						},
-						instances: [
-							{
-								browser: 'chromium',
-								name: 'light',
-								provider: playwright({
-									launchOptions: chromiumLaunchOptions('storybook-light'),
-									contextOptions: {
-										colorScheme: 'light',
-										reducedMotion: 'reduce',
-									},
-								}),
-							},
-							{
-								browser: 'chromium',
-								name: 'dark',
-								provider: playwright({
-									launchOptions: chromiumLaunchOptions('storybook-dark'),
-									contextOptions: {
-										colorScheme: 'dark',
-										reducedMotion: 'reduce',
-									},
-								}),
-							},
-						],
-					},
-				},
-			},
 			browserTestsProject,
-			...(isStyleSnapshotRun
-				? [styleSnapshotProject, styleSnapshotTestsProject]
-				: []),
-			...(isStyleCheckRun ? [styleCheckProject, styleCheckTestsProject] : []),
+			...(isStyleSnapshotRun ? [styleSnapshotTestsProject] : []),
+			...(isStyleCheckRun ? [styleCheckTestsProject] : []),
 			...(isDeriveCheckRun
 				? [
 						createDeriveCheckProject('chromium'),

@@ -1,5 +1,5 @@
 import type { ToolbarDefaults } from '#components/toolbar/toolbar';
-import type { StateManifest } from '#storybook/states/state_manifest.ts';
+import type { StateManifest } from '#testing/states/state_manifest.ts';
 
 export const TOOLBAR_STATES: StateManifest<ToolbarDefaults> = {
 	component: 'Toolbar',

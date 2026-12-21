@@ -4,12 +4,12 @@ import { describe, expect, it } from 'vitest';
 
 import { ModalProvider } from '#components/modal_provider/modal_provider';
 import { COMPONENT_DOCS } from '#site/registry/component_docs_registry.ts';
-import { StatesGallery } from '#storybook/states/states_gallery';
 import { waitForOverlayOpen } from '#testing/play_helpers.ts';
 import {
 	readEmptyStateNames,
 	readRenderedStateNames,
 } from '#testing/read_rendered_states.ts';
+import { StatesGallery } from '#testing/states/states_gallery.tsx';
 
 const OPEN_STATE_NAME_PREFIX = 'open';
 const OVERLAY_TRIGGER_SELECTOR =

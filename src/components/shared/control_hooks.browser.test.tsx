@@ -5,7 +5,7 @@ import { Button } from '#components/button/button';
 import { SplitButton } from '#components/split_button/split_button';
 import { ThemeToggle } from '#components/theme_toggle/theme_toggle';
 import { startThemeSync } from '#stores/theme_store/theme_store';
-import { readStyle, withTokens } from '#storybook/play_tokens';
+import { readStyle, withTokens } from '#testing/play_tokens.ts';
 
 const THEME_TOGGLE_COLOURS = {
 	light: 'rgb(1, 2, 3)',

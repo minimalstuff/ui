@@ -2,7 +2,7 @@ import type { IconButtonDefaults } from '#components/icon_button/icon_button';
 import type {
 	ComponentState,
 	StateManifest,
-} from '#storybook/states/state_manifest.ts';
+} from '#testing/states/state_manifest.ts';
 
 type IconButtonState = IconButtonDefaults & {
 	disabled?: boolean;

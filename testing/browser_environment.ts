@@ -1,6 +1,6 @@
 import { commands, page } from 'vitest/browser';
 
-import { withMotionEnabled } from '#storybook/play_tokens.ts';
+import { withMotionEnabled } from '#testing/play_tokens.ts';
 
 type Viewport = { readonly width: number; readonly height: number };
 

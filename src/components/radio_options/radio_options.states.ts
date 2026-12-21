@@ -1,5 +1,5 @@
 import type { RadioOptionsDefaults } from '#components/radio_options/radio_options';
-import type { StateManifest } from '#storybook/states/state_manifest.ts';
+import type { StateManifest } from '#testing/states/state_manifest.ts';
 
 type RadioOptionsState = RadioOptionsDefaults & {
 	content?: 'plain' | 'rich' | 'one-disabled';

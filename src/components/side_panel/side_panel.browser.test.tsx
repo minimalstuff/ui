@@ -6,11 +6,11 @@ import { NarrowWidthExample } from '#components/side_panel/examples/narrow_width
 import { ReturnFocusExample } from '#components/side_panel/examples/return_focus.example';
 import { SidePanelDemo } from '#components/side_panel/side_panel_trigger';
 import { OverviewSidePanel } from '#site/overview/overview_cards.tsx';
-import { ConsumerUtilities } from '#storybook/consumer_utilities';
-import { withMotionEnabled, withTokens } from '#storybook/play_tokens.ts';
-import { publishDeclaredConditions } from '#storybook/style_check/publish_declared_conditions.ts';
 import { withFullMotion, withViewport } from '#testing/browser_environment.ts';
+import { ConsumerUtilities } from '#testing/consumer_utilities.tsx';
 import { expectFocusOn } from '#testing/play_helpers.ts';
+import { withMotionEnabled, withTokens } from '#testing/play_tokens.ts';
+import { publishDeclaredConditions } from '#testing/style_check/publish_declared_conditions.ts';
 
 const DESKTOP_VIEWPORT = { width: 1440, height: 900 };
 const LAPTOP_VIEWPORT = { width: 1024, height: 768 };

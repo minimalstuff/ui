@@ -9,11 +9,11 @@ import { ToasterStateDemo } from '#components/toast/examples/toaster_demo.exampl
 import { toast } from '#components/toast/toast';
 import { Toaster, type ToasterPosition } from '#components/toast/toaster';
 import { TOASTER_STATES } from '#components/toast/toaster.states';
-import { HoldExitStyle } from '#storybook/states/hold_exit_style';
-import { StatesGallery } from '#storybook/states/states_gallery';
-import { publishDeclaredConditions } from '#storybook/style_check/publish_declared_conditions.ts';
 import { withViewport } from '#testing/browser_environment.ts';
 import { readRenderedStateNames } from '#testing/read_rendered_states.ts';
+import { HoldExitStyle } from '#testing/states/hold_exit_style.tsx';
+import { StatesGallery } from '#testing/states/states_gallery.tsx';
+import { publishDeclaredConditions } from '#testing/style_check/publish_declared_conditions.ts';
 
 const TOASTS_OPEN_TIMEOUT_MS = 10_000;
 const PERSISTENT_DURATION = 0;

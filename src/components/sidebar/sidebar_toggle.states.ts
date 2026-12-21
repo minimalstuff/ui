@@ -2,7 +2,7 @@ import type { SidebarToggleDefaults } from '#components/sidebar/sidebar_toggle_d
 import type {
 	ComponentState,
 	StateManifest,
-} from '#storybook/states/state_manifest.ts';
+} from '#testing/states/state_manifest.ts';
 
 export type SidebarToggleState = SidebarToggleDefaults & {
 	label: string;

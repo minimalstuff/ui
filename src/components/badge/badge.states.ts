@@ -2,7 +2,7 @@ import type { BadgeDefaults } from '#components/badge/badge';
 import type {
 	ComponentState,
 	StateManifest,
-} from '#storybook/states/state_manifest.ts';
+} from '#testing/states/state_manifest.ts';
 
 const VARIANTS = ['solid', 'outline', 'subtle'] as const;
 const COLORS = [

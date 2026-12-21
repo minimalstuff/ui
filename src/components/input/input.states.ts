@@ -2,7 +2,7 @@ import type { InputDefaults, InputProps } from '#components/input/input';
 import type {
 	ComponentState,
 	StateManifest,
-} from '#storybook/states/state_manifest.ts';
+} from '#testing/states/state_manifest.ts';
 
 type InputState = InputDefaults &
 	Pick<

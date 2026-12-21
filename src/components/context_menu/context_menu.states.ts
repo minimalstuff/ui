@@ -1,5 +1,5 @@
 import type { ContextMenuDefaults } from '#components/context_menu/context_menu';
-import type { StateManifest } from '#storybook/states/state_manifest.ts';
+import type { StateManifest } from '#testing/states/state_manifest.ts';
 
 export const CONTEXT_MENU_STATES: StateManifest<ContextMenuDefaults> = {
 	component: 'ContextMenu',

@@ -17,7 +17,7 @@ const COMPONENTS_DIRECTORY = 'src/components';
 const SHARED_DIRECTORY = 'src/components/shared';
 const TEST_FILE_PATTERN = /\.test\.tsx?$/;
 const SOURCE_FILE_PATTERN = /\.tsx?$/;
-const NON_SOURCE_FILE_PATTERN = /\.(?:test|stories)\.tsx?$/;
+const NON_SOURCE_FILE_PATTERN = /\.test\.tsx?$/;
 
 function listDocsFiles(rootDirectory: string): string[] {
 	const componentsDirectory = path.join(rootDirectory, COMPONENTS_DIRECTORY);

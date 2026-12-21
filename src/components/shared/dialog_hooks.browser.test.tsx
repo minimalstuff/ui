@@ -8,13 +8,13 @@ import { ModalShell } from '#components/modal/modal_shell';
 import { SidePanel } from '#components/side_panel/side_panel';
 import { toast } from '#components/toast/toast';
 import { Toaster } from '#components/toast/toaster';
-import { readStyle, withTokens } from '#storybook/play_tokens';
-import { publishDeclaredConditions } from '#storybook/style_check/publish_declared_conditions.ts';
 import {
 	withoutReducedMotion,
 	withViewport,
 } from '#testing/browser_environment.ts';
 import { waitForDialogOpen } from '#testing/play_helpers.ts';
+import { readStyle, withTokens } from '#testing/play_tokens.ts';
+import { publishDeclaredConditions } from '#testing/style_check/publish_declared_conditions.ts';
 
 const noop = () => undefined;
 const PHONE_VIEWPORT = { width: 375, height: 700 };

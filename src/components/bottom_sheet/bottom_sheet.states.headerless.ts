@@ -2,7 +2,7 @@ import type { BottomSheetDefaults } from '#components/bottom_sheet/bottom_sheet'
 import type {
 	ComponentState,
 	StateManifest,
-} from '#storybook/states/state_manifest.ts';
+} from '#testing/states/state_manifest.ts';
 
 type BottomSheetHeaderlessState = BottomSheetDefaults & {
 	label: string;

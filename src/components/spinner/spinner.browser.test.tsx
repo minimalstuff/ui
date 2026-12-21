@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { commands } from 'vitest/browser';
 
 import { Spinner } from '#components/spinner/spinner';
-import { DISABLE_MOTION_STYLE_ID } from '#storybook/style_snapshot/disable_motion_style_id.ts';
+import { DISABLE_MOTION_STYLE_ID } from '#testing/style_snapshot/disable_motion_style_id.ts';
 
 type MotionPreference = 'reduce' | 'no-preference';
 

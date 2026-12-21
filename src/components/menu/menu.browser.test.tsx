@@ -17,8 +17,6 @@ import { Menu } from '#components/menu/menu';
 import { MenuItem } from '#components/menu_item/menu_item';
 import { MenuSeparator } from '#components/menu_separator/menu_separator';
 import { ModalProvider } from '#components/modal_provider/modal_provider';
-import { withMotionEnabled, withTokens } from '#storybook/play_tokens.ts';
-import { HoldExitStyle } from '#storybook/states/hold_exit_style';
 import {
 	expectDialogCreatesNoContainingBlock,
 	expectFocusOn,
@@ -31,6 +29,8 @@ import {
 	waitForMenuReady,
 	waitForRemoval,
 } from '#testing/play_helpers.ts';
+import { withMotionEnabled, withTokens } from '#testing/play_tokens.ts';
+import { HoldExitStyle } from '#testing/states/hold_exit_style.tsx';
 
 const TAB = '{Tab}';
 const SHIFT_TAB = '{Shift>}{Tab}{/Shift}';

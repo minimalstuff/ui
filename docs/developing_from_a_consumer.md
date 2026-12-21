@@ -13,15 +13,15 @@ When a project that depends on `@minimalstuff/ui` needs a new component, a fix o
    git worktree add .worktrees/<name> -b <branch> origin/main
    ```
 
-2. In the worktree, install and start Storybook:
+2. In the worktree, install and start the docs site:
 
    ```bash
    cd .worktrees/<name>
    pnpm install
-   pnpm dev
+   pnpm run docs
    ```
 
-3. Make the change with its tests and stories, and add a line under `## [Unreleased]` in `CHANGELOG.md` (with `**Breaking:**` when it is one).
+3. Make the change with its tests and docs page, and add a line under `## [Unreleased]` in `CHANGELOG.md` (with `**Breaking:**` when it is one).
 4. If the work stops before it is finished, rebase the branch on `origin/main` when it resumes. `main` only holds finished work, because a release ships everything on it.
 
 ## Release it

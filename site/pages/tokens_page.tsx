@@ -18,7 +18,7 @@ const OVERRIDE_RULES = [
 	'**Resolved token at the root.** A resolved token on `:root` beats the `.dark` mapping and so applies in both modes. Write only sources on `:root`, as the example themes do.',
 ] as const;
 
-const EXAMPLE_THEME_PATH = '.storybook/themes/warm.css';
+const EXAMPLE_THEME_PATH = 'site/themes/warm.css';
 
 export function TokensPage() {
 	const generator = findSitePage('theme-generator');
@@ -55,7 +55,7 @@ export function TokensPage() {
 					Warm and round, complete: it sets the 24 base colours in both modes
 					and a token or two of every other family. Load <code>derive.css</code>{' '}
 					with it. A second example, compact and angular, is in{' '}
-					<code>.storybook/themes/compact.css</code>.
+					<code>site/themes/compact.css</code>.
 				</p>
 				<ExampleThemeSource
 					source={exampleThemes.warm}

@@ -2,7 +2,7 @@ import type { SpinnerProps } from '#components/spinner/spinner';
 import type {
 	ComponentState,
 	StateManifest,
-} from '#storybook/states/state_manifest.ts';
+} from '#testing/states/state_manifest.ts';
 
 type SpinnerState = SpinnerProps;
 

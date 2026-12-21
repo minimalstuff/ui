@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import { Kbd } from '#components/kbd/kbd';
-import { readStyle, withTokens } from '#storybook/play_tokens';
+import { readStyle, withTokens } from '#testing/play_tokens.ts';
 
 const COURIER = 'Courier New';
 

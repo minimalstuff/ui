@@ -63,8 +63,6 @@ function runStoriesInBrowser(
 			'vitest',
 			'run',
 			'--project',
-			'style-check',
-			'--project',
 			'style-check-tests',
 			...vitestArguments,
 		],

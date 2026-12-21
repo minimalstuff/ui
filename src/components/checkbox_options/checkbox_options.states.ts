@@ -1,5 +1,5 @@
 import type { CheckboxOptionsDefaults } from '#components/checkbox_options/checkbox_options';
-import type { StateManifest } from '#storybook/states/state_manifest.ts';
+import type { StateManifest } from '#testing/states/state_manifest.ts';
 
 type CheckboxOptionsState = CheckboxOptionsDefaults & {
 	content?: 'plain' | 'rich' | 'one-disabled';

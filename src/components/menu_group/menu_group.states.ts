@@ -1,5 +1,5 @@
 import type { MenuGroupDefaults } from '#components/menu_group/menu_group';
-import type { StateManifest } from '#storybook/states/state_manifest.ts';
+import type { StateManifest } from '#testing/states/state_manifest.ts';
 
 export const MENU_GROUP_STATES: StateManifest<MenuGroupDefaults> = {
 	component: 'MenuGroup',

@@ -23,7 +23,7 @@ function exportConstants(constants: Readonly<Record<string, unknown>>): string {
 }
 
 /**
- * Serves the modules Storybook's theme tooling reads, built on demand from
+ * Serves the modules the theme tooling of the docs site and of the tests reads, built on demand from
  * the token manifest and the example theme files:
  *
  * - `virtual:ms-theme-sheets`: `deriveSheet`, `probeSheet`, `exampleThemes`.

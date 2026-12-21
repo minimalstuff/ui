@@ -11,8 +11,8 @@ import { MultiCombobox } from '#components/multi_combobox/multi_combobox';
 import { Popover } from '#components/popover/popover';
 import { toast } from '#components/toast/toast';
 import { Toaster } from '#components/toast/toaster';
-import { readStyle, withTokens } from '#storybook/play_tokens';
 import { openMenu } from '#testing/play_helpers.ts';
+import { readStyle, withTokens } from '#testing/play_tokens.ts';
 
 const noop = () => undefined;
 const FLOATING_HOOKS = {

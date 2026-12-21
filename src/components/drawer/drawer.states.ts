@@ -2,7 +2,7 @@ import type { DrawerDefaults } from '#components/drawer/drawer';
 import type {
 	ComponentState,
 	StateManifest,
-} from '#storybook/states/state_manifest.ts';
+} from '#testing/states/state_manifest.ts';
 
 export type DrawerState = DrawerDefaults & {
 	label: string;

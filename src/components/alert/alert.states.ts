@@ -2,7 +2,7 @@ import type { AlertDefaults } from '#components/alert/alert';
 import type {
 	ComponentState,
 	StateManifest,
-} from '#storybook/states/state_manifest.ts';
+} from '#testing/states/state_manifest.ts';
 
 type AlertState = AlertDefaults & {
 	hasTitle?: boolean;

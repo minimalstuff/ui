@@ -7,9 +7,9 @@ import { page, userEvent as browserUserEvent } from 'vitest/browser';
 import { Drawer } from '#components/drawer/drawer';
 import type { PanelSide } from '#components/shared/panel_resize/panel_side';
 import { SidePanel } from '#components/side_panel/side_panel';
-import { publishDeclaredConditions } from '#storybook/style_check/publish_declared_conditions.ts';
 import { withViewport } from '#testing/browser_environment.ts';
 import { waitForDialogOpen } from '#testing/play_helpers.ts';
+import { publishDeclaredConditions } from '#testing/style_check/publish_declared_conditions.ts';
 
 const DEFAULT_WIDTH_PX = 420;
 const MIN_WIDTH_PX = 280;

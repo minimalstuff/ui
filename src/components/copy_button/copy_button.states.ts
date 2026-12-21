@@ -2,7 +2,7 @@ import type { CopyButtonDefaults } from '#components/copy_button/copy_button';
 import type {
 	ComponentState,
 	StateManifest,
-} from '#storybook/states/state_manifest.ts';
+} from '#testing/states/state_manifest.ts';
 
 type CopyButtonState = CopyButtonDefaults & { isCopied?: boolean };
 

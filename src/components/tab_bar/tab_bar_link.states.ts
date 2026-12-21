@@ -1,5 +1,5 @@
 import type { TabBarLinkDefaults } from '#components/tab_bar/tab_bar_link';
-import type { StateManifest } from '#storybook/states/state_manifest.ts';
+import type { StateManifest } from '#testing/states/state_manifest.ts';
 
 export type TabBarLinkState = TabBarLinkDefaults & { isCurrent?: boolean };
 

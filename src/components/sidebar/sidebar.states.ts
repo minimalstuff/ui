@@ -2,7 +2,7 @@ import type { SidebarDefaults } from '#components/sidebar/sidebar_defaults';
 import type {
 	ComponentState,
 	StateManifest,
-} from '#storybook/states/state_manifest.ts';
+} from '#testing/states/state_manifest.ts';
 
 export type SidebarState = SidebarDefaults & {
 	label: string;

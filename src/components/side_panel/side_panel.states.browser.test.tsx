@@ -7,9 +7,9 @@ import type { SidePanelState } from '#components/side_panel/side_panel.states';
 import { SIDE_PANEL_STATES } from '#components/side_panel/side_panel.states';
 import { SIDE_PANEL_RADIUS_STATES } from '#components/side_panel/side_panel.states.radius';
 import { SidePanelAside } from '#components/side_panel/side_panel_aside';
-import { StatesGallery } from '#storybook/states/states_gallery';
-import { publishDeclaredConditions } from '#storybook/style_check/publish_declared_conditions.ts';
 import { readRenderedStateNames } from '#testing/read_rendered_states.ts';
+import { StatesGallery } from '#testing/states/states_gallery.tsx';
+import { publishDeclaredConditions } from '#testing/style_check/publish_declared_conditions.ts';
 
 function ignoreClose(): void {}
 

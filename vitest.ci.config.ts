@@ -16,7 +16,7 @@ export default defineConfig({
 			'src/**/*.test.{ts,tsx}',
 			'scripts/**/*.test.ts',
 			'theme/**/*.test.ts',
-			'.storybook/**/*.test.{ts,tsx}',
+			'testing/**/*.test.{ts,tsx}',
 			'site/**/*.test.{ts,tsx}',
 		],
 		exclude: ['**/node_modules/**', '**/*.browser.test.tsx'],

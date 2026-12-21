@@ -1,5 +1,5 @@
 import type { TabBarDefaults } from '#components/tab_bar/tab_bar';
-import type { StateManifest } from '#storybook/states/state_manifest.ts';
+import type { StateManifest } from '#testing/states/state_manifest.ts';
 
 export type TabBarState = TabBarDefaults & { currentIndex?: number };
 

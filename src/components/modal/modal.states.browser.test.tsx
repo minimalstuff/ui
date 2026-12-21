@@ -6,8 +6,8 @@ import { Button } from '#components/button/button';
 import { Modal, type ModalProps } from '#components/modal/modal';
 import { MODAL_SHEET_STATES } from '#components/modal/modal.states.sheet';
 import { ModalProvider } from '#components/modal_provider/modal_provider';
-import { HoldExitStyle } from '#storybook/states/hold_exit_style';
 import { withViewport } from '#testing/browser_environment.ts';
+import { HoldExitStyle } from '#testing/states/hold_exit_style.tsx';
 
 const PHONE_VIEWPORT = { width: 320, height: 568 };
 const OPEN_DIALOGS_SELECTOR = '[aria-modal="true"][data-state="open"]';
