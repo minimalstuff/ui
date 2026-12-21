@@ -124,9 +124,9 @@ describe('Tooltip', () => {
 		await expectFocusOn(screen.getByRole('button', { name: 'Delete' }));
 
 		const tooltip = await body.findByRole('tooltip');
-		expect(screen.getByRole('region', { name: 'Content' })).toContainElement(
-			tooltip
-		);
+		expect(
+			screen.getByRole('region', { name: 'Item actions' })
+		).toContainElement(tooltip);
 	});
 
 	it('should announce the temporary content when Enter is pressed on the trigger', async () => {

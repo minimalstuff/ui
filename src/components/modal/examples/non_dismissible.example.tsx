@@ -6,12 +6,14 @@ function openModal(): void {
 	void Modal.call({
 		title: 'Complete your setup',
 		dismissible: false,
-		children: (
+		children: (close) => (
 			<>
 				This modal cannot be closed via Escape, backdrop click, or the close
 				button. Finish the action below to continue.
 				<ModalFooter>
-					<Button size="sm">Finish setup</Button>
+					<Button size="sm" onClick={close}>
+						Finish setup
+					</Button>
 				</ModalFooter>
 			</>
 		),

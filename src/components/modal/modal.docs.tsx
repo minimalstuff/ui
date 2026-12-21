@@ -41,12 +41,12 @@ function renderModalTrigger({
 			...accessibleName,
 			dismissible: isDismissible,
 			role: isAlert ? 'alertdialog' : 'dialog',
-			children: (
+			children: (close) => (
 				<>
 					<p>Content of the dialog.</p>
-					{hasFooter && (
+					{(hasFooter || !isDismissible) && (
 						<ModalFooter>
-							<Button>Save</Button>
+							<Button onClick={close}>Done</Button>
 						</ModalFooter>
 					)}
 				</>

@@ -101,6 +101,7 @@ function SettingsForm({ onCancel }: Readonly<SettingsFormProps>) {
 	return (
 		<form
 			id={SETTINGS_FORM_ID}
+			lang="fr"
 			noValidate
 			className="flex-1 min-h-0 flex flex-col"
 			onSubmit={handleSubmit}
@@ -125,7 +126,7 @@ function SettingsForm({ onCancel }: Readonly<SettingsFormProps>) {
 
 function openModal(): void {
 	void Modal.call({
-		title: 'Paramètres',
+		title: <span lang="fr">Paramètres</span>,
 		size: 'xl',
 		height: 'fixed',
 		children: (close) => <SettingsForm onCancel={close} />,

@@ -3,7 +3,7 @@ import { Tooltip } from '#components/tooltip/tooltip';
 
 export function InsideLandmarkExample() {
 	return (
-		<section aria-label="Content" className="p-4">
+		<section aria-label="Item actions" className="p-4">
 			<Tooltip content="Removes the item permanently">
 				<IconButton icon="i-mdi-delete" aria-label="Delete" color="danger" />
 			</Tooltip>
