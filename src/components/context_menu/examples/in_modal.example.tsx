@@ -2,7 +2,6 @@ import { Button } from '#components/button/button';
 import { ContextMenu } from '#components/context_menu/context_menu';
 import { MenuItem } from '#components/menu_item/menu_item';
 import { Modal } from '#components/modal/modal';
-import { ModalProvider } from '#components/modal_provider/modal_provider';
 
 const MENU_ITEM_COUNT = 8;
 
@@ -33,10 +32,5 @@ function openModal(): void {
 }
 
 export function InModalExample() {
-	return (
-		<>
-			<ModalProvider />
-			<Button onClick={openModal}>Open modal</Button>
-		</>
-	);
+	return <Button onClick={openModal}>Open modal</Button>;
 }

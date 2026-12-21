@@ -20,7 +20,11 @@ export type { ModalDefaults } from '#components/modal/modal_defaults';
 type ModalRenderProp = ReactNode | ((close: () => void) => ReactNode);
 
 type ModalAccessibleName =
-	| { title: NonNullable<ReactNode>; 'aria-label'?: undefined }
+	| {
+			/** Header title, which also names the dialog. */
+			title: NonNullable<ReactNode>;
+			'aria-label'?: undefined;
+	  }
 	| {
 			title?: undefined;
 			/** Names the dialog when there is no `title`; ignored when `title` is set since the title labels it. */
@@ -28,8 +32,11 @@ type ModalAccessibleName =
 	  };
 
 export type ModalProps = {
+	/** Body of the dialog; a function receives `close`, which closes it. A `ModalFooter` anywhere in the content is pinned under it. */
 	children: ModalRenderProp;
+	/** Whether Escape, a click on the backdrop and the close button close the dialog. Defaults to `true`; `false` leaves the content to close it. */
 	dismissible?: boolean;
+	/** Accessible name of the close button. Absent, it reads the `close` label of `UIProvider`. */
 	closeLabel?: string;
 	/** `alertdialog` for urgent messages that need a response (describes the dialog by its content); pair with `dismissible={false}` when it must not be dismissed. */
 	role?: ModalRole;

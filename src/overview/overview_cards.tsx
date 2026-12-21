@@ -20,9 +20,12 @@ import { Kbd } from '#components/kbd/kbd';
 import { Menu } from '#components/menu/menu';
 import { MenuItem } from '#components/menu_item/menu_item';
 import { MenuSeparator } from '#components/menu_separator/menu_separator';
+import { ConfirmModal } from '#components/modal/confirm_modal';
+import { Modal } from '#components/modal/modal';
 import { MultiCombobox } from '#components/multi_combobox/multi_combobox';
 import { DemoRail } from '#components/nav_rail/examples/demo_rail.example';
 import { Notice } from '#components/notice/notice';
+import { FiltersExample } from '#components/popover/examples/filters.example';
 import { RadioOptions } from '#components/radio_options/radio_options';
 import { SegmentedControl } from '#components/segmented_control/segmented_control';
 import { Select } from '#components/select/select';
@@ -35,6 +38,7 @@ import { Tabs } from '#components/tabs/tabs';
 import { Textarea } from '#components/textarea/textarea';
 import { ThemeToggle } from '#components/theme_toggle/theme_toggle';
 import { Toolbar } from '#components/toolbar/toolbar';
+import { Tooltip } from '#components/tooltip/tooltip';
 
 const doNothing = () => undefined;
 
@@ -379,4 +383,40 @@ export function OverviewTabBar() {
 
 export function OverviewSidebar() {
 	return <IconsExample />;
+}
+
+function openModal(): void {
+	void Modal.call({
+		title: 'Modal title',
+		children: 'Modal content goes here.',
+	});
+}
+
+export function OverviewModal() {
+	return <Button onClick={openModal}>Open modal</Button>;
+}
+
+function openConfirmation(): void {
+	void ConfirmModal.call({
+		title: 'Confirm action',
+		children: 'Modal content goes here.',
+	});
+}
+
+export function OverviewConfirmModal() {
+	return <Button onClick={openConfirmation}>Open confirm</Button>;
+}
+
+export function OverviewPopover() {
+	return <FiltersExample />;
+}
+
+export function OverviewTooltip() {
+	return (
+		<Tooltip content="Helpful text">
+			<Button variant="outline" color="neutral">
+				Hover me
+			</Button>
+		</Tooltip>
+	);
 }

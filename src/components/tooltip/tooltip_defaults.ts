@@ -3,6 +3,7 @@ import { type TooltipPosition } from '#components/tooltip/tooltip_position';
 
 /** The props of `Tooltip` that `UIProvider` can set for every tooltip below it. */
 export type TooltipDefaults = {
+	/** Side of the trigger the tooltip opens on. */
 	position?: TooltipPosition;
 	/** Corner radius. Absent, it reads the `floating` family (`--ms-radius-floating`); a step reads `--ms-radius-<step>`. */
 	radius?: Radius;

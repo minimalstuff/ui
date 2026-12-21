@@ -16,6 +16,7 @@ import { UnstyledExample } from '#components/menu/examples/unstyled.example';
 import { Menu } from '#components/menu/menu';
 import { MenuItem } from '#components/menu_item/menu_item';
 import { MenuSeparator } from '#components/menu_separator/menu_separator';
+import { ModalProvider } from '#components/modal_provider/modal_provider';
 import { withMotionEnabled, withTokens } from '#storybook/play_tokens.ts';
 import { HoldExitStyle } from '#storybook/states/hold_exit_style';
 import {
@@ -194,7 +195,12 @@ describe('Menu', () => {
 	});
 
 	it('should close the menu inside a modal on Tab and keep focus in the dialog', async () => {
-		const { container } = render(<InModalExample />);
+		const { container } = render(
+			<>
+				<ModalProvider />
+				<InModalExample />
+			</>
+		);
 		const body = getPortalScope(container);
 
 		await userEvent.click(screen.getByRole('button', { name: 'Open modal' }));

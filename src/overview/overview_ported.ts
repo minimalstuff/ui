@@ -11,6 +11,7 @@ import {
 	OverviewCheckboxOptions,
 	OverviewChip,
 	OverviewCombobox,
+	OverviewConfirmModal,
 	OverviewContextMenu,
 	OverviewCopyButton,
 	OverviewHighlight,
@@ -18,12 +19,14 @@ import {
 	OverviewInput,
 	OverviewKbd,
 	OverviewMenu,
+	OverviewModal,
 	OverviewNavRail,
 	OverviewSidebar,
 	OverviewTabBar,
 	OverviewTabs,
 	OverviewMultiCombobox,
 	OverviewNotice,
+	OverviewPopover,
 	OverviewRadioOptions,
 	OverviewSegmentedControl,
 	OverviewSelect,
@@ -33,6 +36,7 @@ import {
 	OverviewTextarea,
 	OverviewThemeToggle,
 	OverviewToolbar,
+	OverviewTooltip,
 } from '#overview/overview_cards';
 
 function withId<TProps extends object>(
@@ -155,4 +159,20 @@ export const OVERVIEW_TAB_BAR = withId(
 export const OVERVIEW_SIDEBAR = withId(
 	OverviewSidebar,
 	'components-sidebar--default'
+);
+export const OVERVIEW_MODAL = withId(
+	OverviewModal,
+	'components-modal--default'
+);
+export const OVERVIEW_CONFIRM_MODAL = withId(
+	OverviewConfirmModal,
+	'components-confirmmodal--default'
+);
+export const OVERVIEW_POPOVER = withId(
+	OverviewPopover,
+	'components-popover--default'
+);
+export const OVERVIEW_TOOLTIP = withId(
+	OverviewTooltip,
+	'components-tooltip--default'
 );

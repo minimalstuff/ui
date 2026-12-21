@@ -11,6 +11,7 @@ import { describe, expect, it } from 'vitest';
 import { InModalExample } from '#components/context_menu/examples/in_modal.example';
 import { KeyboardExample } from '#components/context_menu/examples/keyboard.example';
 import { UnstyledExample } from '#components/context_menu/examples/unstyled.example';
+import { ModalProvider } from '#components/modal_provider/modal_provider';
 import {
 	expectFocusOn,
 	expectMenuReachableInDialog,
@@ -43,7 +44,12 @@ describe('ContextMenu', () => {
 	});
 
 	it('should close the menu inside a modal on Tab and keep focus in the dialog', async () => {
-		const { container } = render(<InModalExample />);
+		const { container } = render(
+			<>
+				<ModalProvider />
+				<InModalExample />
+			</>
+		);
 		const body = getPortalScope(container);
 
 		await userEvent.click(screen.getByRole('button', { name: 'Open modal' }));

@@ -4,7 +4,7 @@ import type {
 	StateManifest,
 } from '#storybook/states/state_manifest.ts';
 
-type ConfirmModalState = ConfirmModalDefaults & {
+export type ConfirmModalState = ConfirmModalDefaults & {
 	label: string;
 	hasDescription?: boolean;
 	isLoading?: boolean;
@@ -21,17 +21,17 @@ export const CONFIRM_MODAL_STATES: StateManifest<ConfirmModalState> = {
 	component: 'ConfirmModal',
 	pseudoStates: ['hover', 'active', 'focus-visible'],
 	states: [
-		createState('color primary without description', {
+		createState('open color primary without description', {
 			confirmColor: 'primary',
 			hasDescription: false,
 			radius: 'none',
 		}),
-		createState('color danger', { confirmColor: 'danger' }),
-		createState('color success radius xl', {
+		createState('open color danger', { confirmColor: 'danger' }),
+		createState('open color success radius xl', {
 			confirmColor: 'success',
 			radius: 'xl',
 		}),
-		createState('color info', { confirmColor: 'info' }),
-		createState('confirming', { isLoading: true }),
+		createState('open color info', { confirmColor: 'info' }),
+		createState('open confirming', { isLoading: true }),
 	],
 };

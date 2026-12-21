@@ -69,12 +69,19 @@ interface TriggerProps {
 }
 
 export interface TooltipProps extends TooltipDefaults {
+	/** Content shown inside the tooltip bubble. */
 	content: ReactNode;
+	/** The trigger, which must be focusable. */
 	children: ReactNode;
+	/** Shows `temporaryContent` when the trigger is clicked. */
 	showOnClick?: boolean;
+	/** Content shown for `temporaryDuration` after a click, announced to screen readers. */
 	temporaryContent?: ReactNode;
+	/** How long `temporaryContent` stays, in milliseconds. */
 	temporaryDuration?: number;
+	/** Never shows the tooltip. */
 	disabled?: boolean;
+	/** Called when `temporaryContent` shows. */
 	onTemporaryShow?: () => void;
 	/**
 	 * Whether the trigger is described by the tooltip (`aria-describedby`).

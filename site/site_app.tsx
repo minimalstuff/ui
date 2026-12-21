@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 
+import { ModalProvider } from '#components/modal_provider/modal_provider';
 import { ComponentPage } from '#site/component_page/component_page.tsx';
 import { MessagePage } from '#site/pages/message_page.tsx';
 import {
@@ -50,8 +51,11 @@ export function SiteApp() {
 	}, [entry]);
 
 	return (
-		<SiteShell sections={NAVIGATION} currentSlug={entry?.slug}>
-			<PageContent entry={entry} />
-		</SiteShell>
+		<>
+			<ModalProvider />
+			<SiteShell sections={NAVIGATION} currentSlug={entry?.slug}>
+				<PageContent entry={entry} />
+			</SiteShell>
+		</>
 	);
 }

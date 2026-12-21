@@ -2,12 +2,8 @@ import { composeStory } from '@storybook/react-vite';
 
 import * as BottomSheetStories from '#components/bottom_sheet/bottom_sheet.stories';
 import * as DrawerStories from '#components/drawer/drawer.stories';
-import * as ConfirmModalStories from '#components/modal/confirm_modal.stories';
-import * as ModalStories from '#components/modal/modal.stories';
-import * as PopoverStories from '#components/popover/popover.stories';
 import * as SidePanelStories from '#components/side_panel/side_panel.stories';
 import * as ToasterStories from '#components/toast/toaster.stories';
-import * as TooltipStories from '#components/tooltip/tooltip.stories';
 import { OVERVIEW_BUTTON } from '#overview/overview_button';
 import type { OverviewGroup } from '#overview/overview_entry';
 import {
@@ -21,6 +17,7 @@ import {
 	OVERVIEW_CHECKBOX_OPTIONS,
 	OVERVIEW_CHIP,
 	OVERVIEW_COMBOBOX,
+	OVERVIEW_CONFIRM_MODAL,
 	OVERVIEW_CONTEXT_MENU,
 	OVERVIEW_COPY_BUTTON,
 	OVERVIEW_HIGHLIGHT,
@@ -28,12 +25,14 @@ import {
 	OVERVIEW_INPUT,
 	OVERVIEW_KBD,
 	OVERVIEW_MENU,
+	OVERVIEW_MODAL,
 	OVERVIEW_NAV_RAIL,
 	OVERVIEW_SIDEBAR,
 	OVERVIEW_TAB_BAR,
 	OVERVIEW_TABS,
 	OVERVIEW_MULTI_COMBOBOX,
 	OVERVIEW_NOTICE,
+	OVERVIEW_POPOVER,
 	OVERVIEW_RADIO_OPTIONS,
 	OVERVIEW_SEGMENTED_CONTROL,
 	OVERVIEW_SELECT,
@@ -43,16 +42,10 @@ import {
 	OVERVIEW_TEXTAREA,
 	OVERVIEW_THEME_TOGGLE,
 	OVERVIEW_TOOLBAR,
+	OVERVIEW_TOOLTIP,
 } from '#overview/overview_ported';
 
-const Modal = composeStory(ModalStories.Default, ModalStories.default);
-const ConfirmModal = composeStory(
-	ConfirmModalStories.Default,
-	ConfirmModalStories.default
-);
 const Drawer = composeStory(DrawerStories.Default, DrawerStories.default);
-const Tooltip = composeStory(TooltipStories.Default, TooltipStories.default);
-const Popover = composeStory(PopoverStories.Default, PopoverStories.default);
 const Toaster = composeStory(ToasterStories.Default, ToasterStories.default);
 const BottomSheet = composeStory(
 	BottomSheetStories.Default,
@@ -113,16 +106,16 @@ export const OVERVIEW_GROUPS: readonly OverviewGroup[] = [
 	{
 		label: 'Overlays',
 		entries: [
-			{ name: 'Modal', Story: Modal },
-			{ name: 'ConfirmModal', Story: ConfirmModal },
+			{ name: 'Modal', Story: OVERVIEW_MODAL },
+			{ name: 'ConfirmModal', Story: OVERVIEW_CONFIRM_MODAL },
 			{ name: 'Drawer', Story: Drawer },
 			{ name: 'BottomSheet', Story: BottomSheet },
 			{ name: 'SidePanel', Story: SidePanel },
-			{ name: 'Popover', Story: Popover },
+			{ name: 'Popover', Story: OVERVIEW_POPOVER },
 			{ name: 'Toaster', Story: Toaster },
 			{ name: 'Menu', Story: OVERVIEW_MENU },
 			{ name: 'ContextMenu', Story: OVERVIEW_CONTEXT_MENU },
-			{ name: 'Tooltip', Story: Tooltip },
+			{ name: 'Tooltip', Story: OVERVIEW_TOOLTIP },
 		],
 	},
 ];

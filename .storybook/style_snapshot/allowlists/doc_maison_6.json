@@ -1,0 +1,67 @@
+[
+	{
+		"storyFile": "src/components/modal/modal.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 6/10: the stories are deleted; the plays move to the browser test of the component and the visual coverage to its docs page"
+	},
+	{
+		"storyFile": "src/components/modal/modal.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 6/10: the states story is replaced by the generic state manifests test (testing/states.browser.test.tsx) and the sheet cases by modal.browser.test.tsx"
+	},
+	{
+		"storyFile": "src/components/modal/confirm_modal.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 6/10: the stories are deleted; the play moves to the browser test of the component and the visual coverage to its docs page"
+	},
+	{
+		"storyFile": "src/components/modal/confirm_modal.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 6/10: the states story is replaced by the generic state manifests test (testing/states.browser.test.tsx)"
+	},
+	{
+		"storyFile": "src/components/modal_provider/modal_provider.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 6/10: the story is deleted: ModalProvider has no props and no visuals, the docs site mounts it once for every page"
+	},
+	{
+		"storyFile": "src/components/popover/popover.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 6/10: the stories are deleted; the plays move to the browser test of the component and the visual coverage to its docs page"
+	},
+	{
+		"storyFile": "src/components/popover/popover.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 6/10: the states story is replaced by the generic state manifests test (testing/states.browser.test.tsx)"
+	},
+	{
+		"storyFile": "src/components/tooltip/tooltip.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 6/10: the stories are deleted; the plays move to the browser test of the component and the visual coverage to its docs page"
+	},
+	{
+		"storyFile": "src/components/tooltip/tooltip.states.stories.tsx",
+		"kind": "story-only-in-base",
+		"reason": "Doc maison 6/10: the states and closing stories are replaced by the generic state manifests test (testing/states.browser.test.tsx) and tooltip.browser.test.tsx"
+	},
+	{
+		"storyFile": "src/components/modal/modal.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 6/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/modal/confirm_modal.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 6/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/popover/popover.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 6/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	},
+	{
+		"storyFile": "src/components/tooltip/tooltip.browser.test.tsx",
+		"kind": "story-only-in-head",
+		"reason": "Doc maison 6/10: the browser tests are now part of the style check and snapshot corpus, next to the stories"
+	}
+]

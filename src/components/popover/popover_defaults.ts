@@ -6,7 +6,9 @@ import { type Radius } from '#components/shared/radius';
 
 /** The props of `Popover` that `UIProvider` can set for every popover below it. */
 export type PopoverDefaults = {
+	/** Side of the trigger the panel opens on. */
 	side?: PopoverSide;
+	/** Alignment of the panel along the trigger. */
 	align?: PopoverAlign;
 	/** Corner radius. Absent, it reads the `floating` family (`--ms-radius-floating`); a step reads `--ms-radius-<step>`. */
 	radius?: Radius;

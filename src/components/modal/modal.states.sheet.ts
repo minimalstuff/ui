@@ -4,7 +4,7 @@ import type {
 	StateManifest,
 } from '#storybook/states/state_manifest.ts';
 
-type ModalSheetState = ModalDefaults & { label: string };
+export type ModalSheetState = ModalDefaults & { label: string };
 
 function createState(
 	name: string,

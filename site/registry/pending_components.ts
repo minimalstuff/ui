@@ -11,14 +11,5 @@ export const PENDING_COMPONENTS: Readonly<
 	Actions: [],
 	Forms: [],
 	Display: [],
-	Overlays: [
-		'BottomSheet',
-		'ConfirmModal',
-		'Drawer',
-		'Modal',
-		'Popover',
-		'SidePanel',
-		'Toaster',
-		'Tooltip',
-	],
+	Overlays: ['BottomSheet', 'Drawer', 'SidePanel', 'Toaster'],
 };

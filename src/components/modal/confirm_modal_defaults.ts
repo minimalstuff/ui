@@ -13,6 +13,7 @@ export type ConfirmModalColor = Extract<
  * styled by `confirmButtonClassName` and `cancelButtonClassName`.
  */
 export type ConfirmModalDefaults = {
+	/** Colour of the confirm button and of the title mark. */
 	confirmColor?: ConfirmModalColor;
 	/** Corner radius. Absent, it reads the `dialog` family (`--ms-radius-dialog`); a step reads `--ms-radius-<step>`. */
 	radius?: Radius;

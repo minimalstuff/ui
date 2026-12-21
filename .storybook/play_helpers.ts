@@ -108,7 +108,7 @@ export async function waitForOverlayOpen(overlay: HTMLElement): Promise<void> {
 }
 
 /** Waits until `menu` is open and holds focus on its first item, so the keys a play sends next reach it. */
-export async function waitForMenuReady(menu: HTMLElement): Promise<void> {
+async function waitForMenuReady(menu: HTMLElement): Promise<void> {
 	await waitForOverlayOpen(menu);
 	const [firstItem] = within(menu).getAllByRole('menuitem');
 	await waitFor(() => expectFocusOn(firstItem));

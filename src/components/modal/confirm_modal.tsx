@@ -17,12 +17,19 @@ export type {
 } from '#components/modal/confirm_modal_defaults';
 
 export interface ConfirmModalProps extends ConfirmModalDefaults {
+	/** Question the dialog asks, tinted by `confirmColor`. */
 	title: ReactNode;
+	/** Body of the dialog, which describes it to screen readers. */
 	children?: ReactNode;
+	/** Label of the confirm button. Absent, it reads the `confirm` label of `UIProvider`. */
 	confirmLabel?: ReactNode;
+	/** Label of the cancel button. Absent, it reads the `cancel` label of `UIProvider`. */
 	cancelLabel?: ReactNode;
+	/** Accessible name of the close button. Absent, it reads the `close` label of `UIProvider`. */
 	closeLabel?: string;
+	/** Runs when the user confirms. While the returned promise is pending the dialog stays open with the confirm button loading; it closes once the promise resolves. */
 	onConfirm?: () => void | Promise<void>;
+	/** Called when `onConfirm` rejects or throws; the dialog stays open so the user can retry or cancel. Absent, the error is rethrown asynchronously. */
 	onError?: (error: unknown) => void;
 	/** Where focus goes when the dialog closes, when it holds a connected element; wins over the element focused when the dialog opened. Use it when the opener may be gone by then (a deleted row, an emptied list). Must be focusable: give a heading or container `tabIndex={-1}`. Read when the dialog closes, so it may point at an element rendered after it opened. Focus already moved elsewhere in the page by then stays there. */
 	returnFocusRef?: RefObject<HTMLElement | null>;

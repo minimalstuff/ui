@@ -74,8 +74,18 @@ interface TriggerProps {
 }
 
 type PopoverNameProps =
-	| { 'aria-label': string; 'aria-labelledby'?: string }
-	| { 'aria-labelledby': string; 'aria-label'?: string };
+	| {
+			/** Accessible name of the panel. Required unless `aria-labelledby` is set. */
+			'aria-label': string;
+			/** Id of the element that names the panel. */
+			'aria-labelledby'?: string;
+	  }
+	| {
+			/** Id of the element that names the panel. Required unless `aria-label` is set. */
+			'aria-labelledby': string;
+			/** Accessible name of the panel. */
+			'aria-label'?: string;
+	  };
 
 interface PopoverBaseProps extends PopoverDefaults {
 	/** Cloned with a toggling `onClick`, `aria-haspopup="dialog"`, `aria-expanded` and `aria-controls`. */
@@ -84,6 +94,7 @@ interface PopoverBaseProps extends PopoverDefaults {
 	children: ReactNode;
 	/** Controlled open state. While provided, the owner drives every change through `onOpenChange`. */
 	isOpen?: boolean;
+	/** Whether the popover starts open when it is not controlled. */
 	defaultOpen?: boolean;
 	/**
 	 * Fires once per open or close, whatever the cause. `details.reason` says
