@@ -53,6 +53,7 @@ export const sidePanelDocs = defineComponentDocs<SidePanelState>({
 		{ kind: 'text', prop: 'resizeHandleClassName' },
 	],
 	states: SIDE_PANEL_STATES,
+	stateMinWidth: '32rem',
 	contrastPairs: ['ink', 'focus'],
 	examples: [
 		{

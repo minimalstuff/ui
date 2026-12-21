@@ -7,7 +7,7 @@ import type { SidePanelState } from '#components/side_panel/side_panel.states';
 const DEFAULT_LABEL = 'Details';
 const FRAME_ATTRIBUTE = 'data-side-panel-demo-frame';
 const FRAME_RULES = [
-	`[${FRAME_ATTRIBUTE}] { display: flex; height: 24rem; overflow: hidden; contain: layout; border: 1px solid var(--ms-color-border); border-radius: 0.5rem; }`,
+	`[${FRAME_ATTRIBUTE}] { display: flex; width: 100%; height: 24rem; overflow: hidden; contain: layout; border: 1px solid var(--ms-color-border); border-radius: 0.5rem; }`,
 	`[${FRAME_ATTRIBUTE}] > div:first-of-type { flex: 1; min-width: 0; padding: 1rem; }`,
 	`[${FRAME_ATTRIBUTE}] [data-ms-slot="side-panel"] { height: 100%; }`,
 ].join('\n');
@@ -48,9 +48,7 @@ export function SidePanelDemo({
 		<div {...{ [FRAME_ATTRIBUTE]: '' }} style={{ flexDirection: direction }}>
 			<style>{FRAME_RULES}</style>
 			<div>
-				<Button onClick={() => setIsOpen(true)} disabled={isOpen}>
-					Show details
-				</Button>
+				<Button onClick={() => setIsOpen(true)}>Show details</Button>
 				{isResizable && <p>Width: {shownWidth}</p>}
 			</div>
 			<SidePanel

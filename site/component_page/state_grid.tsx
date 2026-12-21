@@ -8,6 +8,8 @@ type StateGridProps = {
 	listRef: Ref<HTMLUListElement>;
 };
 
+const DEFAULT_STATE_MIN_WIDTH = '10rem';
+
 export function StateGrid({ docs, listRef }: Readonly<StateGridProps>) {
 	const idPrefix = useId();
 
@@ -17,7 +19,10 @@ export function StateGrid({ docs, listRef }: Readonly<StateGridProps>) {
 			// Safari with VoiceOver drops list semantics from a list styled with `list-style: none` unless the role is explicit.
 			// oxlint-disable-next-line jsx-a11y/no-redundant-roles
 			role="list"
-			className="site-measured m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(10rem,1fr))] gap-3 p-0"
+			className="site-measured m-0 grid list-none gap-3 p-0"
+			style={{
+				gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, ${docs.stateMinWidth ?? DEFAULT_STATE_MIN_WIDTH}), 1fr))`,
+			}}
 		>
 			{docs.states.states.map((state, position) => (
 				<li

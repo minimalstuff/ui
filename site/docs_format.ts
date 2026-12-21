@@ -81,6 +81,8 @@ export type ComponentDocs<TProps extends Record<string, unknown>> = {
 	readonly controls: readonly PlaygroundControl<TProps>[];
 	readonly matrix?: VariantMatrix<AllKeys<TProps>>;
 	readonly states: StateManifest<TProps>;
+	/** The minimum width of a cell of the States tab, as a CSS length. A specimen wider than the default 10rem sets it. */
+	readonly stateMinWidth?: string;
 	/** The colour pairs of a theme the component draws with. */
 	readonly contrastPairs: readonly ContrastPairType[];
 	readonly examples: readonly ComponentExample[];
