@@ -132,6 +132,7 @@ describe('data-ms-slot', () => {
 					showCharCount
 					maxLength={20}
 				/>
+				<Input label="Search" startIcon="ms-icon-search" end="Ctrl K" />
 				<Card title="Title" description="About">
 					Body
 				</Card>

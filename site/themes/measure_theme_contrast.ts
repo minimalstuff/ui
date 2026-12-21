@@ -49,9 +49,13 @@ const TONES = [
 ] as const;
 const SURFACES = ['surface', 'surface-overlay'] as const;
 const INKS = ['ink', 'ink-muted', 'ink-subtle'] as const;
+const AVATAR_PAIRS = [1, 2, 3, 4, 5, 6].map(
+	(position) => [`on-avatar-${position}`, `avatar-${position}`] as const
+);
 const FIXED_PAIRS = [
 	['on-surface-inverse', 'surface-inverse'],
 	['on-highlight', 'highlight'],
+	...AVATAR_PAIRS,
 ] as const;
 
 type Reader = (role: string) => OklabColor;

@@ -18,6 +18,7 @@ import { OptionLabelOverflowExample } from '#components/multi_combobox/examples/
 import { ThousandsOfOptionsExample } from '#components/multi_combobox/examples/thousands_of_options.example';
 import { WideDropdownExample } from '#components/multi_combobox/examples/wide_dropdown.example';
 import { MultiCombobox } from '#components/multi_combobox/multi_combobox';
+import { withViewport } from '#testing/browser_environment.ts';
 import {
 	expectActiveOptionInView,
 	expectBoundedOptionCount,
@@ -37,6 +38,9 @@ const NARROW_VIEWPORT_HEIGHT = 640;
 const VIEWPORT_GUTTER = 8;
 const FIXED_FIELD_WIDTH_PX = 200;
 const FIXED_FIELD_OFFSET_PX = 16;
+const SHORT_VIEWPORT_HEIGHT = 480;
+const FIELD_BOTTOM_OFFSET_PX = 56;
+const FIELD_WIDTH_PX = 240;
 const MIN_WIDTH_UTILITY_CSS = '.min-w-80{min-width:20rem}';
 
 async function openCityListbox(): Promise<{
@@ -53,6 +57,18 @@ function expectOptionHit(option: HTMLElement): void {
 	const { left, top, width, height } = option.getBoundingClientRect();
 	const hit = document.elementFromPoint(left + width / 2, top + height / 2);
 	expect(option.contains(hit)).toBe(true);
+}
+
+async function openFruitPanel(): Promise<{
+	panel: HTMLElement;
+	field: HTMLElement;
+}> {
+	const field = screen.getByRole('combobox', { name: 'Fruit' });
+	await userEvent.click(field);
+	const listbox = await screen.findByRole('listbox');
+	const panel = listbox.parentElement;
+	if (!panel) throw new Error('expected the listbox to sit in a panel');
+	return { panel, field };
 }
 
 function renderAtTopRightOfViewport(content: ReactNode) {
@@ -468,5 +484,64 @@ describe('MultiCombobox', () => {
 			consumerStyle.remove();
 			await page.viewport(previousWidth, previousHeight);
 		}
+	});
+
+	it('should open the dropdown upward when the field sits near the bottom of the viewport', async () => {
+		await withViewport(
+			{ width: NARROW_VIEWPORT_WIDTH, height: SHORT_VIEWPORT_HEIGHT },
+			async () => {
+				render(
+					<div
+						style={{
+							position: 'fixed',
+							bottom: FIELD_BOTTOM_OFFSET_PX,
+							left: FIXED_FIELD_OFFSET_PX,
+							width: FIELD_WIDTH_PX,
+						}}
+					>
+						<MultiCombobox label="Fruit" options={FRUIT_OPTIONS} />
+					</div>
+				);
+
+				const { panel, field } = await openFruitPanel();
+
+				await waitFor(() => {
+					const panelRect = panel.getBoundingClientRect();
+					expect(panelRect.bottom).toBeLessThanOrEqual(
+						field.getBoundingClientRect().top
+					);
+					expect(panelRect.top).toBeGreaterThanOrEqual(VIEWPORT_GUTTER);
+				});
+			}
+		);
+	});
+
+	it('should keep the dropdown below the field when there is room under it', async () => {
+		await withViewport(
+			{ width: NARROW_VIEWPORT_WIDTH, height: NARROW_VIEWPORT_HEIGHT },
+			async () => {
+				render(
+					<div
+						style={{
+							position: 'fixed',
+							top: FIXED_FIELD_OFFSET_PX,
+							left: FIXED_FIELD_OFFSET_PX,
+							width: FIELD_WIDTH_PX,
+						}}
+					>
+						<MultiCombobox label="Fruit" options={FRUIT_OPTIONS} />
+					</div>
+				);
+
+				const { panel, field } = await openFruitPanel();
+
+				await waitFor(() => {
+					expect(panel.getBoundingClientRect().top).toBeGreaterThanOrEqual(
+						field.getBoundingClientRect().bottom
+					);
+					expect(panel).not.toHaveStyle({ bottom: '100%' });
+				});
+			}
+		);
 	});
 });

@@ -16,6 +16,8 @@ type InputState = InputDefaults &
 		| 'minLength'
 		| 'maxLength'
 		| 'showCharCount'
+		| 'startIcon'
+		| 'end'
 	>;
 
 const RADII = ['none', 'sm', 'md', 'lg', 'xl', 'full'] as const;
@@ -36,6 +38,32 @@ export const INPUT_STATES: StateManifest<InputState> = {
 		{ name: 'required', props: { required: true } },
 		{ name: 'error', props: { error: 'This field is required' } },
 		{ name: 'disabled', props: { disabled: true, defaultValue: 'Locked' } },
+		{
+			name: 'start icon',
+			props: { startIcon: 'ms-icon-search', placeholder: 'Search' },
+		},
+		{ name: 'end', props: { end: 'Ctrl K', placeholder: 'Search' } },
+		{
+			name: 'start icon and end',
+			props: {
+				startIcon: 'ms-icon-search',
+				end: 'Ctrl K',
+				defaultValue: 'Hello',
+			},
+		},
+		{
+			name: 'start icon disabled',
+			props: {
+				startIcon: 'ms-icon-search',
+				end: 'Ctrl K',
+				disabled: true,
+				defaultValue: 'Locked',
+			},
+		},
+		{
+			name: 'start icon error',
+			props: { startIcon: 'ms-icon-search', error: 'This field is required' },
+		},
 		...RADIUS_STATES,
 		{ name: 'unstyled', props: { unstyled: true } },
 		{

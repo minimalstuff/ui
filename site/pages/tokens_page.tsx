@@ -52,7 +52,7 @@ export function TokensPage() {
 			<section className="flex flex-col gap-3">
 				<h2 className="m-0 text-xl font-semibold">Example theme</h2>
 				<p className="m-0 max-w-3xl text-[var(--ms-color-ink-muted)]">
-					Warm and round, complete: it sets the 24 base colours in both modes
+					Warm and round, complete: it sets the 36 base colours in both modes
 					and a token or two of every other family. Load <code>derive.css</code>{' '}
 					with it. A second example, compact and angular, is in{' '}
 					<code>site/themes/compact.css</code>.

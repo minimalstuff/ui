@@ -17,7 +17,9 @@ import {
 	NOTICE_BORDER_CLASSES,
 	NOTICE_DEFAULT_ICONS,
 } from '#components/notice/notice_styles';
+import { DecorativeIcon } from '#components/shared/decorative_icon';
 import { IconColorSlot } from '#components/shared/icon_color_slot';
+import type { IconValue } from '#components/shared/icon_value';
 import { getPanelRadiusClass } from '#components/shared/radius';
 import { slotAttribute } from '#components/shared/ui_slot';
 import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
@@ -40,11 +42,12 @@ export interface NoticeProps
 	 */
 	children?: ReactNode;
 	/**
-	 * UnoCSS icon class replacing the tone's default icon, or `false` for none.
+	 * An icon class (for example `i-mdi-information`) or an element such as an
+	 * `<svg>`, replacing the tone's default icon, or `false` for none.
 	 * The icon is decorative (`aria-hidden`): state the tone in the text, never
 	 * by colour alone.
 	 */
-	icon?: string | false;
+	icon?: IconValue | false;
 	/**
 	 * Buttons after the text, wrapping below it when there is no room.
 	 * Recommended: one `Button` `size="sm"` `variant="outline"`
@@ -72,15 +75,15 @@ export interface NoticeProps
 
 export type { NoticeDefaults } from '#components/notice/notice_defaults';
 
-function resolveIconClass({
+function resolveIcon({
 	icon,
 	defaultIcon,
 	unstyled,
 }: Readonly<{
-	icon: string | false | undefined;
+	icon: IconValue | false | undefined;
 	defaultIcon: string;
 	unstyled: boolean;
-}>): string | undefined {
+}>): IconValue | undefined {
 	if (icon === false) return undefined;
 	if (icon !== undefined) return icon;
 	return unstyled ? undefined : defaultIcon;
@@ -118,7 +121,7 @@ export function Notice(noticeProps: Readonly<NoticeProps>) {
 		return <NoticeRoot as={as} {...props} {...slotAttribute('notice')} />;
 	}
 
-	const iconClass = resolveIconClass({
+	const resolvedIcon = resolveIcon({
 		icon,
 		defaultIcon: NOTICE_DEFAULT_ICONS[tone],
 		unstyled,
@@ -140,15 +143,15 @@ export function Notice(noticeProps: Readonly<NoticeProps>) {
 			{...props}
 			{...slotAttribute('notice')}
 		>
-			{iconClass && (
+			{resolvedIcon && (
 				<IconColorSlot
 					colorClassName={!unstyled ? NOTICE_ACCENT_CLASSES[tone] : undefined}
 					slot="notice-icon-color"
 				>
-					<span
-						aria-hidden="true"
-						className={clsx('ms-icon-size-5 ms-shrink-0', iconClass)}
-						{...slotAttribute('notice-icon')}
+					<DecorativeIcon
+						icon={resolvedIcon}
+						className="ms-icon-size-5 ms-shrink-0"
+						slot="notice-icon"
 					/>
 				</IconColorSlot>
 			)}

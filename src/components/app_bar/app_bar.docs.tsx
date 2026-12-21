@@ -1,6 +1,8 @@
 import { AppBar } from '#components/app_bar/app_bar';
 import type { AppBarDefaults, AppBarProps } from '#components/app_bar/app_bar';
 import { APP_BAR_STATES } from '#components/app_bar/app_bar.states';
+import { MediumExample } from '#components/app_bar/examples/medium.example';
+import { StackedBelowMdExample } from '#components/app_bar/examples/stacked_below_md.example';
 import { UnstyledExample } from '#components/app_bar/examples/unstyled.example';
 import { WithHomeLinkExample } from '#components/app_bar/examples/with_home_link.example';
 import { defineComponentDocs } from '#site/docs_format.ts';
@@ -42,6 +44,12 @@ export const appBarDocs = defineComponentDocs<AppBarDocsProps>({
 		{ kind: 'text', prop: 'startClassName' },
 		{ kind: 'text', prop: 'titleClassName' },
 		{ kind: 'text', prop: 'endClassName' },
+		{ kind: 'choice', prop: 'size', options: ['sm', 'md'] },
+		{
+			kind: 'choice',
+			prop: 'stackBelow',
+			options: ['md', 'lg', 'xl', 'never'],
+		},
 		{ kind: 'toggle', prop: 'unstyled' },
 	],
 	states: APP_BAR_STATES,
@@ -53,6 +61,20 @@ export const appBarDocs = defineComponentDocs<AppBarDocsProps>({
 				'A link at the start and a theme toggle at the end: the bar is a `banner` landmark.',
 			component: WithHomeLinkExample,
 			source: EXAMPLE_SOURCES['./examples/with_home_link.example.tsx'],
+		},
+		{
+			name: 'Medium',
+			description:
+				'`md` is a taller bar, for 32px controls such as a default-size `IconButton`.',
+			component: MediumExample,
+			source: EXAMPLE_SOURCES['./examples/medium.example.tsx'],
+		},
+		{
+			name: 'Stacked below md',
+			description:
+				'Below `md` (768px) the title sits on its own row under start and end; from `md` up it is centred between them. `stackBelow` picks the breakpoint.',
+			component: StackedBelowMdExample,
+			source: EXAMPLE_SOURCES['./examples/stacked_below_md.example.tsx'],
 		},
 		{
 			name: 'Unstyled',

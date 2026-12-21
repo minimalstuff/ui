@@ -1,5 +1,6 @@
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 
+import type { IconValue } from '#components/shared/icon_value';
 import { NavItemLinkElement } from '#components/shared/nav_item_link';
 import { SidebarItemRow } from '#components/sidebar/sidebar_item_row';
 import { SidebarItemTooltip } from '#components/sidebar/sidebar_item_tooltip';
@@ -8,8 +9,8 @@ import { useSidebarItemVariant } from '#components/sidebar/use_sidebar_item_vari
 import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 
 export type SidebarLinkProps = Omit<ComponentPropsWithRef<'a'>, 'children'> & {
-	/** UnoCSS icon class, for example `i-mdi-home`. Decorative: the label names the link. */
-	icon: string;
+	/** An icon class (for example `i-mdi-home`) or an element such as an `<svg>`. Decorative: the label names the link. Without it, no room is reserved for an icon in the expanded column, and the initial of the label stands in for it in the icons and rail columns. */
+	icon?: IconValue;
 	/** The label. It names the link in every state of the sidebar. */
 	children: ReactNode;
 	/**

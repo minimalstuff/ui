@@ -1,4 +1,5 @@
 import { CustomClassesExample } from '#components/sidebar/examples/custom_classes.example';
+import { EntriesWithoutIconExample } from '#components/sidebar/examples/entries_without_icon.example';
 import { FullAppExample } from '#components/sidebar/examples/full_app.example';
 import { HiddenExample } from '#components/sidebar/examples/hidden.example';
 import { IconsExample } from '#components/sidebar/examples/icons.example';
@@ -106,6 +107,13 @@ export const sidebarDocs = defineComponentDocs<SidebarState>({
 				'Folded with `collapsed="hidden"`, the default: the column leaves the view.',
 			component: HiddenExample,
 			source: EXAMPLE_SOURCES['./examples/hidden.example.tsx'],
+		},
+		{
+			name: 'Entries without an icon',
+			description:
+				'Entries need no `icon`: none takes room in the open column, and the narrowed column shows the initial of the label.',
+			component: EntriesWithoutIconExample,
+			source: EXAMPLE_SOURCES['./examples/entries_without_icon.example.tsx'],
 		},
 		{
 			name: 'A whole page',

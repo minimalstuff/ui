@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 
+import type { IconValue } from '#components/shared/icon_value';
 import { NavItemContent } from '#components/shared/nav_item_content';
 import { STACKED_NAV_ITEM_DRAWING } from '#components/shared/nav_item_styles';
 import type { NavItemVariant } from '#components/shared/nav_item_variant';
@@ -12,7 +13,7 @@ type NavItemButtonProps = Omit<
 	'children' | 'type'
 > & {
 	variant: NavItemVariant;
-	icon?: string;
+	icon?: IconValue;
 	avatar?: ReactNode;
 	children: ReactNode;
 	badge?: ReactNode;

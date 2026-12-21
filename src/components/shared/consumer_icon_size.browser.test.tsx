@@ -164,3 +164,58 @@ describe('Consumer icon size', () => {
 		expect(rendered).toEqual(rendered.map(toExpectedSize));
 	});
 });
+
+const SVG_SAMPLE_COUNT = 5;
+
+const SVG_ICON = (
+	<svg viewBox="0 0 24 24" fill="currentColor" data-svg-icon="">
+		<path d="M12 2 15 9l7 .6-5.3 4.6L18.2 22 12 18.3 5.8 22l1.5-7.8L2 9.6 9 9z" />
+	</svg>
+);
+
+function SvgSamples() {
+	return (
+		<>
+			<Sample name="Button md" size={16}>
+				<Button startIcon={SVG_ICON}>Save</Button>
+			</Sample>
+			<Sample name="IconButton md" size={20}>
+				<IconButton icon={SVG_ICON} aria-label="Star md" />
+			</Sample>
+			<Sample name="Chip md" size={16}>
+				<Chip icon={SVG_ICON} pressed={false} onClick={noop}>
+					Action
+				</Chip>
+			</Sample>
+			<Sample name="Alert" size={20}>
+				<Alert icon={SVG_ICON}>Saved</Alert>
+			</Sample>
+			<Sample name="NavRailLink" size={24}>
+				<NavRail aria-label="Side svg">
+					<NavRailLink href="#home" icon={SVG_ICON}>
+						Home
+					</NavRailLink>
+				</NavRail>
+			</Sample>
+		</>
+	);
+}
+
+describe('Consumer icon size with an element icon', () => {
+	it('should size an element passed as icon like an icon class and hide it from screen readers', () => {
+		const { container } = render(
+			<div className="flex flex-col gap-3">
+				<SvgSamples />
+			</div>
+		);
+
+		const svgs = [...container.querySelectorAll('svg[data-svg-icon]')];
+		const rendered = getRenderedSizes(svgs);
+
+		expect(svgs).toHaveLength(SVG_SAMPLE_COUNT);
+		expect(rendered).toEqual(rendered.map(toExpectedSize));
+		expect(
+			svgs.every((svg) => svg.closest('[aria-hidden="true"]') !== null)
+		).toBe(true);
+	});
+});

@@ -10,7 +10,9 @@ import {
 	ALERT_TONE_CLASSES,
 } from '#components/alert/alert_styles';
 import { type AlertTone } from '#components/alert/alert_tone';
+import { DecorativeIcon } from '#components/shared/decorative_icon';
 import { IconColorSlot } from '#components/shared/icon_color_slot';
+import type { IconValue } from '#components/shared/icon_value';
 import { getPanelRadiusClass } from '#components/shared/radius';
 import { slotAttribute } from '#components/shared/ui_slot';
 import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
@@ -26,11 +28,12 @@ export interface AlertProps
 	 */
 	title?: ReactNode;
 	/**
-	 * UnoCSS icon class replacing the tone's default icon, or `false` for none.
+	 * An icon class (for example `i-mdi-alert`) or an element such as an
+	 * `<svg>`, replacing the tone's default icon, or `false` for none.
 	 * The icon is decorative (`aria-hidden`): state the tone in the text, never
 	 * by colour alone.
 	 */
-	icon?: string | false;
+	icon?: IconValue | false;
 	/** The message, under the title. */
 	children?: ReactNode;
 	/**
@@ -60,15 +63,15 @@ export interface AlertProps
 
 export type { AlertDefaults } from '#components/alert/alert_defaults';
 
-function resolveIconClass({
+function resolveIcon({
 	icon,
 	tone,
 	unstyled,
 }: Readonly<{
-	icon: string | false | undefined;
+	icon: IconValue | false | undefined;
 	tone: AlertTone;
 	unstyled: boolean;
-}>): string | undefined {
+}>): IconValue | undefined {
 	if (icon === false) return undefined;
 	if (icon !== undefined) return icon;
 	return unstyled ? undefined : ALERT_DEFAULT_ICONS[tone];
@@ -92,7 +95,7 @@ export function Alert(alertProps: Readonly<AlertProps>) {
 		...props
 	} = useComponentDefaults('Alert', alertProps);
 	const labels = useLabels();
-	const iconClass = resolveIconClass({ icon, tone, unstyled });
+	const resolvedIcon = resolveIcon({ icon, tone, unstyled });
 
 	return (
 		<div
@@ -108,17 +111,17 @@ export function Alert(alertProps: Readonly<AlertProps>) {
 			{...props}
 			{...slotAttribute('alert')}
 		>
-			{iconClass && (
+			{resolvedIcon && (
 				<IconColorSlot
 					colorClassName={
 						!unstyled ? ALERT_ICON_COLOR_CLASSES[tone] : undefined
 					}
 					slot="alert-icon-color"
 				>
-					<span
-						aria-hidden="true"
-						className={clsx('ms-icon-size-5 ms-shrink-0', iconClass)}
-						{...slotAttribute('alert-icon')}
+					<DecorativeIcon
+						icon={resolvedIcon}
+						className="ms-icon-size-5 ms-shrink-0"
+						slot="alert-icon"
 					/>
 				</IconColorSlot>
 			)}

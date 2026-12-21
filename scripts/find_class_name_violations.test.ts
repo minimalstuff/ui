@@ -90,7 +90,7 @@ test('should ignore the words a template expression completes', async () => {
 
 test('should ignore a listed literal that only looks like a class string', async () => {
 	const detector = buildDetector([], ['resize']);
-	const filePath = 'src/components/shared/use_dropdown_viewport_fit.ts';
+	const filePath = 'src/components/bottom_sheet/use_keyboard_inset.ts';
 
 	expect(
 		await findClassNameViolations(

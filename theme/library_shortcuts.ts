@@ -45,12 +45,27 @@ function buildSidebarShortcuts(breakpoint: string): Record<string, string> {
 }
 
 /**
+ * `AppBar` shortcuts for one breakpoint: below it the bar has two columns,
+ * `start` and `end` on the first row and the title on its own row under them;
+ * from it up the title is back in the middle.
+ */
+function buildAppBarStackShortcuts(breakpoint: string): Record<string, string> {
+	return {
+		[`ms-app-bar-stack-${breakpoint}`]: `ms-grid-cols-[minmax(0,1fr)_minmax(0,1fr)] ${breakpoint}:ms-grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]`,
+		[`ms-app-bar-stack-title-${breakpoint}`]: `ms-order-last ms-col-span-2 ${breakpoint}:ms-order-none ${breakpoint}:ms-col-span-1`,
+	};
+}
+
+/**
  * Library-namespaced `ms-*` shortcuts hold every base + media-variant
  * combination. A consumer stylesheet loaded after `style.css` never generates
  * `ms-*` classes, so it cannot override the media rule at equal specificity.
  */
 export const LIBRARY_SHORTCUTS: Readonly<Record<string, string>> = {
 	'ms-scheme': 'ms-[color-scheme:var(--ms-color-scheme)]',
+	// The box of an icon given as an element: it takes the size class of its owner, its `<svg>` fills it.
+	'ms-icon-element':
+		'ms-inline-flex ms-items-center ms-justify-center [&>svg]:ms-size-full',
 	// The two lines are the pill's `::after`; its outline is the focus indicator of the handle.
 	'ms-resize-pill':
 		"ms-block ms-relative ms-w-2 ms-h-9 ms-rounded-pill ms-border ms-border-border ms-bg-surface after:ms-content-[''] after:ms-absolute after:ms-inset-x-0.5 after:ms-inset-y-2 after:ms-border-l after:ms-border-r after:ms-border-ink-subtle group-[:focus-visible]:ms-outline-solid group-[:focus-visible]:ms-outline-focus-width group-[:focus-visible]:ms-outline-offset-focus-width group-[:focus-visible]:ms-outline-focus ms-opacity-100 [@media(hover:hover)]:ms-opacity-0 ms-transition-opacity ms-duration-fast group-[:hover]:ms-opacity-100 group-[:focus-visible]:ms-opacity-100 group-[[data-dragging]]:ms-opacity-100 motion-reduce:ms-transition-none",
@@ -182,6 +197,9 @@ export const LIBRARY_SHORTCUTS: Readonly<Record<string, string>> = {
 	...buildSidebarShortcuts('md'),
 	...buildSidebarShortcuts('lg'),
 	...buildSidebarShortcuts('xl'),
+	...buildAppBarStackShortcuts('md'),
+	...buildAppBarStackShortcuts('lg'),
+	...buildAppBarStackShortcuts('xl'),
 	...buildSidePanelShortcuts('lg'),
 	...buildSidePanelShortcuts('xl'),
 };

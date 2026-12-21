@@ -11,6 +11,8 @@ import {
 	type ButtonVariant,
 } from '#components/shared/button_styles';
 import { CONTROL_MIN_SIZE } from '#components/shared/control_min_size';
+import { DecorativeIcon } from '#components/shared/decorative_icon';
+import type { IconValue } from '#components/shared/icon_value';
 import {
 	getRadiusClass,
 	type Radius,
@@ -34,8 +36,8 @@ const ICON_SIZE_CLASSES: Record<ControlSize, string> = {
 };
 
 export type IconButtonBaseProps = ComponentPropsWithRef<'button'> & {
-	/** UnoCSS icon class drawn in the button (`i-mdi-close`), hidden from assistive technologies. */
-	icon: string;
+	/** The icon, hidden from assistive technologies: an icon class (`i-mdi-close`) or an element such as an `<svg>`. */
+	icon: IconValue;
 	/** The accessible name of the button: there is no visible text to give it one. */
 	'aria-label': string;
 	/** Text drawn next to the icon. Keep `aria-label` in step with it. */
@@ -106,9 +108,10 @@ export function IconButtonRoot(iconButtonProps: Readonly<IconButtonRootProps>) {
 			{...props}
 			{...slotAttribute(slotName)}
 		>
-			<span
-				className={clsx(icon, ICON_SIZE_CLASSES[size], children && 'ms-mr-1')}
-				{...slotAttribute('icon-button-icon')}
+			<DecorativeIcon
+				icon={icon}
+				className={clsx(ICON_SIZE_CLASSES[size], children && 'ms-mr-1')}
+				slot="icon-button-icon"
 			/>
 			{children}
 		</button>

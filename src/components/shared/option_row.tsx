@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 import { type ReactNode } from 'react';
 
+import { DecorativeIcon } from '#components/shared/decorative_icon';
 import { FIELD_DESCRIPTION_TEXT } from '#components/shared/field_styles';
 import { IconColorSlot } from '#components/shared/icon_color_slot';
 import {
@@ -88,10 +89,10 @@ export function OptionRow({
 							colorClassName={iconColorClassName}
 							slot={`${slotPrefix}-option-icon-color`}
 						>
-							<span
-								className={clsx(item.icon, 'ms-icon-size-4 ms-shrink-0')}
-								aria-hidden
-								{...slotAttribute(`${slotPrefix}-option-icon`)}
+							<DecorativeIcon
+								icon={item.icon}
+								className="ms-icon-size-4 ms-shrink-0"
+								slot={`${slotPrefix}-option-icon`}
 							/>
 						</IconColorSlot>
 					)}

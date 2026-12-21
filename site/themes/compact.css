@@ -31,6 +31,18 @@
 	--ms-light-color-on-selected: oklch(100% 0 0);
 	--ms-light-color-highlight: oklch(90% 0.16 100);
 	--ms-light-color-on-highlight: oklch(20% 0.02 260);
+	--ms-light-color-avatar-1: oklch(46% 0.15 250);
+	--ms-light-color-on-avatar-1: oklch(99% 0.01 80);
+	--ms-light-color-avatar-2: oklch(86% 0.11 80);
+	--ms-light-color-on-avatar-2: oklch(25% 0.05 80);
+	--ms-light-color-avatar-3: oklch(46% 0.15 160);
+	--ms-light-color-on-avatar-3: oklch(99% 0.01 80);
+	--ms-light-color-avatar-4: oklch(86% 0.11 350);
+	--ms-light-color-on-avatar-4: oklch(25% 0.05 350);
+	--ms-light-color-avatar-5: oklch(46% 0.15 295);
+	--ms-light-color-on-avatar-5: oklch(99% 0.01 80);
+	--ms-light-color-avatar-6: oklch(86% 0.11 205);
+	--ms-light-color-on-avatar-6: oklch(25% 0.05 205);
 	--ms-light-color-backdrop: oklch(15% 0.02 260 / 70%);
 
 	/* Colours, dark mode */
@@ -57,6 +69,18 @@
 	--ms-dark-color-on-selected: oklch(14% 0.02 260);
 	--ms-dark-color-highlight: oklch(52% 0.11 100);
 	--ms-dark-color-on-highlight: oklch(97% 0.04 100);
+	--ms-dark-color-avatar-1: oklch(50% 0.15 250);
+	--ms-dark-color-on-avatar-1: oklch(99% 0.01 80);
+	--ms-dark-color-avatar-2: oklch(80% 0.11 80);
+	--ms-dark-color-on-avatar-2: oklch(25% 0.05 80);
+	--ms-dark-color-avatar-3: oklch(50% 0.15 160);
+	--ms-dark-color-on-avatar-3: oklch(99% 0.01 80);
+	--ms-dark-color-avatar-4: oklch(80% 0.11 350);
+	--ms-dark-color-on-avatar-4: oklch(25% 0.05 350);
+	--ms-dark-color-avatar-5: oklch(50% 0.15 295);
+	--ms-dark-color-on-avatar-5: oklch(99% 0.01 80);
+	--ms-dark-color-avatar-6: oklch(80% 0.11 205);
+	--ms-dark-color-on-avatar-6: oklch(25% 0.05 205);
 	--ms-dark-color-backdrop: oklch(8% 0.01 260 / 75%);
 
 	/* Radii: almost square, and the pill shapes follow */

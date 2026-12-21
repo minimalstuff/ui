@@ -4,6 +4,30 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ## [Unreleased]
 
+## [6.2.2] - 2026-12-21
+
+### Fixed
+
+- `Combobox` and `MultiCombobox`: the list is no longer clipped by a scrolling container such as the body of a `Modal`. It is drawn above it (fixed position) and follows the field, and the scroll position of a capped list no longer jumps back when the page scrolls or resizes. A list taller than its container no longer makes the container scroll. Nothing to change in your code.
+- `Combobox` and `MultiCombobox`: Tab from the field goes straight to the next control. A list long enough to scroll was an extra tab stop in browsers that make scroll containers focusable, and inside a `Modal` the next Tab then jumped back to the first control.
+
+## [6.2.1] - 2026-12-21
+
+### Fixed
+
+- `Combobox` and `MultiCombobox`: the dropdown panel now opens above the field when there is not enough room below it (and more above), for example near the bottom of a full-screen modal on a phone, and its list scrolls inside the room available instead of running off screen. The room is measured in the visible viewport (an on-screen keyboard counts) and re-measured on resize and scroll. Nothing to change in your code.
+
+## [6.2.0] - 2026-12-20
+
+### Added
+
+- Every `icon` prop (and `startIcon`, `endIcon`, `menuIcon` of `Button` and `SplitButton`) accepts an element, such as an inline `<svg>`, as well as an icon class. The library sizes it like an icon class and hides it from screen readers. This lets an app that has no UnoCSS or Tailwind icon generator use its own SVGs; the README says so.
+- `SidebarLink`, `SidebarButton` and `SidebarMenu` no longer need an `icon` or an `avatar`. An entry with neither reserves no space for a graphic in the open column, and shows the initial of its label in the narrowed `collapsed="icons"` and `"rail"` columns.
+- `AppBar` takes `stackBelow` (`'md'`, `'lg'`, `'xl'` or `'never'`, the default): below that width the `title` moves to its own full-width row under `start` and `end`. It needs a `start` or an `end`. Also settable through `UIProvider`.
+- `AppBar` takes `size`: `'sm'` (the default, unchanged) or `'md'`, a taller bar of about 48px in 14px text that holds 32px controls without overflow. Also settable through `UIProvider`.
+- `Input` takes `startIcon` (a class or an element) and `end` (any content, such as a `Kbd`), drawn inside the field frame. They are decoration: clicks go through to the field, and neither changes its accessible name or the label's target. New `data-ms-slot` names `input-frame`, `input-start-icon` and `input-end`.
+- `Avatar` takes `color="auto"`: the colour comes from the name, always the same for the same name, among six categorical colours (also settable through `UIProvider`). The 12 new base colours `avatar-1` to `avatar-6` and `on-avatar-1` to `on-avatar-6` make the contract 36 base colours; each pair keeps a 4.5:1 contrast in both modes and neighbouring colours alternate in luminosity. A theme that sets all its base colours by hand should add them, a stock or partial theme needs nothing.
+
 ## [6.1.0] - 2026-12-20
 
 ### Added
@@ -838,7 +862,10 @@ No user-visible changes.
 - Hooks: `useClientOnly` and the `withClientOnly` HOC run logic or render only on the client, `useIsClient` tells whether the component is mounted on the client, and `useRunAfterAnimation` runs a callback once a CSS animation ends.
 - Utilities and types: `applyTheme` applies the light or dark theme to the document, and the `Theme` type.
 
-[Unreleased]: https://github.com/minimalstuff/ui/compare/6.1.0...HEAD
+[Unreleased]: https://github.com/minimalstuff/ui/compare/6.2.2...HEAD
+[6.2.2]: https://github.com/minimalstuff/ui/compare/6.2.1...6.2.2
+[6.2.1]: https://github.com/minimalstuff/ui/compare/6.2.0...6.2.1
+[6.2.0]: https://github.com/minimalstuff/ui/compare/6.1.0...6.2.0
 [6.1.0]: https://github.com/minimalstuff/ui/compare/6.0.0...6.1.0
 [6.0.0]: https://github.com/minimalstuff/ui/compare/6.0.0-next.4...6.0.0
 [6.0.0-next.4]: https://github.com/minimalstuff/ui/compare/6.0.0-next.3...6.0.0-next.4

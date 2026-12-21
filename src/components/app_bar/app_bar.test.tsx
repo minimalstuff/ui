@@ -75,4 +75,60 @@ describe('AppBar', () => {
 		const { container } = renderAppBar();
 		expect(await axe(container)).toHaveNoViolations();
 	});
+
+	describe('size', () => {
+		test('should keep the compact bar by default', () => {
+			renderAppBar();
+			expect(screen.getByRole('banner')).toHaveClass(
+				'ms-min-h-8',
+				'ms-text-xs'
+			);
+		});
+
+		test('should make a taller bar with larger text for size md', () => {
+			renderAppBar({ size: 'md' });
+			const banner = screen.getByRole('banner');
+			expect(banner).toHaveClass('ms-min-h-12', 'ms-text-sm');
+			expect(banner).not.toHaveClass('ms-min-h-8');
+		});
+	});
+
+	describe('stackBelow', () => {
+		test('should keep the three columns at every width by default', () => {
+			renderAppBar();
+			expect(screen.getByRole('banner')).not.toHaveClass('ms-app-bar-stack-md');
+		});
+
+		test('should stack the title under start and end below the breakpoint', () => {
+			renderAppBar({ stackBelow: 'md' });
+			expect(screen.getByRole('banner')).toHaveClass('ms-app-bar-stack-md');
+			expect(screen.getByText('Dashboard')).toHaveClass(
+				'ms-app-bar-stack-title-md'
+			);
+		});
+
+		test.each(['lg', 'xl'] as const)(
+			'should follow the %s breakpoint',
+			(stackBelow) => {
+				renderAppBar({ stackBelow });
+				expect(screen.getByRole('banner')).toHaveClass(
+					`ms-app-bar-stack-${stackBelow}`
+				);
+			}
+		);
+
+		test('should not stack a title that has neither start nor end', () => {
+			render(<AppBar title="Dashboard" stackBelow="md" />);
+			expect(screen.getByRole('banner')).not.toHaveClass('ms-app-bar-stack-md');
+		});
+
+		test('should keep the reading order of start, title and end', () => {
+			renderAppBar({ stackBelow: 'md' });
+			const order = Array.from(
+				screen.getByRole('banner').children,
+				(child) => child.textContent
+			);
+			expect(order).toEqual(['Home', 'Dashboard', 'Settings']);
+		});
+	});
 });

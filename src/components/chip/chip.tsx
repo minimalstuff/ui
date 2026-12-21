@@ -7,6 +7,8 @@ import {
 	chipBadgeClasses,
 	chipClasses,
 } from '#components/chip/chip_styles';
+import { DecorativeIcon } from '#components/shared/decorative_icon';
+import type { IconValue } from '#components/shared/icon_value';
 import { slotAttribute } from '#components/shared/ui_slot';
 import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 
@@ -18,8 +20,8 @@ export interface ChipProps
 		ChipDefaults {
 	/** Whether the chip is on, exposed as `aria-pressed`. A pressed chip shows a checkmark. */
 	pressed: boolean;
-	/** Icon class of a decorative icon, after the checkmark. */
-	icon?: string;
+	/** A decorative icon after the checkmark: an icon class (for example `i-mdi-home`) or an element such as an `<svg>`. */
+	icon?: IconValue;
 	/** A count or short mark at the end; it is part of the accessible name. */
 	badge?: ReactNode;
 }
@@ -68,10 +70,10 @@ export function Chip(chipProps: Readonly<ChipProps>) {
 				/>
 			)}
 			{icon && (
-				<span
-					aria-hidden="true"
-					className={clsx(icon, 'ms-shrink-0', iconSizeClassName)}
-					{...slotAttribute('chip-icon')}
+				<DecorativeIcon
+					icon={icon}
+					className={clsx('ms-shrink-0', iconSizeClassName)}
+					slot="chip-icon"
 				/>
 			)}
 			{children}

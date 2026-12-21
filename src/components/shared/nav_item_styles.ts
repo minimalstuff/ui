@@ -40,4 +40,6 @@ export const STACKED_NAV_ITEM_DRAWING: NavItemDrawing = {
 	badgeClasses: NAV_ITEM_BADGE_CLASSES,
 	labelClasses: NAV_ITEM_LABEL_CLASSES,
 	iconClasses: 'ms-icon-size-6',
+	initialClasses:
+		'ms-flex ms-icon-size-6 ms-items-center ms-justify-center ms-text-sm ms-font-semibold',
 };

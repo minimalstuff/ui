@@ -1779,6 +1779,16 @@ const ROWS = [
 		mount: (defaults) =>
 			mountInProvider(defaults, <AppBar start="S" title="T" end="E" />),
 		checks: {
+			size: {
+				defaults: { AppBar: { size: 'md' } },
+				slot: 'app-bar',
+				hasClasses: ['ms-min-h-12'],
+			},
+			stackBelow: {
+				defaults: { AppBar: { stackBelow: 'lg' } },
+				slot: 'app-bar',
+				hasClasses: ['ms-app-bar-stack-lg'],
+			},
 			startClassName: {
 				defaults: { AppBar: { startClassName: 'from-provider' } },
 				slot: 'app-bar-start',

@@ -31,6 +31,18 @@
 	--ms-light-color-on-selected: oklch(99% 0.01 80);
 	--ms-light-color-highlight: oklch(89% 0.12 90);
 	--ms-light-color-on-highlight: oklch(30% 0.06 80);
+	--ms-light-color-avatar-1: oklch(46% 0.15 250);
+	--ms-light-color-on-avatar-1: oklch(99% 0.01 80);
+	--ms-light-color-avatar-2: oklch(86% 0.11 80);
+	--ms-light-color-on-avatar-2: oklch(25% 0.05 80);
+	--ms-light-color-avatar-3: oklch(46% 0.15 160);
+	--ms-light-color-on-avatar-3: oklch(99% 0.01 80);
+	--ms-light-color-avatar-4: oklch(86% 0.11 350);
+	--ms-light-color-on-avatar-4: oklch(25% 0.05 350);
+	--ms-light-color-avatar-5: oklch(46% 0.15 295);
+	--ms-light-color-on-avatar-5: oklch(99% 0.01 80);
+	--ms-light-color-avatar-6: oklch(86% 0.11 205);
+	--ms-light-color-on-avatar-6: oklch(25% 0.05 205);
 	--ms-light-color-backdrop: oklch(25% 0.03 50 / 55%);
 
 	/* Colours, dark mode */
@@ -57,6 +69,18 @@
 	--ms-dark-color-on-selected: oklch(14% 0.02 55);
 	--ms-dark-color-highlight: oklch(50% 0.09 85);
 	--ms-dark-color-on-highlight: oklch(96% 0.04 90);
+	--ms-dark-color-avatar-1: oklch(50% 0.15 250);
+	--ms-dark-color-on-avatar-1: oklch(99% 0.01 80);
+	--ms-dark-color-avatar-2: oklch(80% 0.11 80);
+	--ms-dark-color-on-avatar-2: oklch(25% 0.05 80);
+	--ms-dark-color-avatar-3: oklch(50% 0.15 160);
+	--ms-dark-color-on-avatar-3: oklch(99% 0.01 80);
+	--ms-dark-color-avatar-4: oklch(80% 0.11 350);
+	--ms-dark-color-on-avatar-4: oklch(25% 0.05 350);
+	--ms-dark-color-avatar-5: oklch(50% 0.15 295);
+	--ms-dark-color-on-avatar-5: oklch(99% 0.01 80);
+	--ms-dark-color-avatar-6: oklch(80% 0.11 205);
+	--ms-dark-color-on-avatar-6: oklch(25% 0.05 205);
 	--ms-dark-color-backdrop: oklch(12% 0.02 55 / 65%);
 
 	/* Radii: a rounder scale, and families that sit higher on it */

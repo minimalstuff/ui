@@ -19,16 +19,17 @@ export const sidebarLinkDocs = defineComponentDocs<SidebarLinkState>({
 		isActive = false,
 		count,
 		hasActions = false,
+		hasIcon = true,
 		...props
 	}) => (
 		<SidebarEntryFrame
 			mode={mode}
-			label={`Link ${mode} ${isActive ? 'current' : 'idle'} ${count ?? 'no count'} ${hasActions ? 'actions' : 'plain'} ${props.radius ?? 'default'} ${props.unstyled ? 'unstyled' : 'styled'}`}
+			label={`Link ${mode} ${isActive ? 'current' : 'idle'} ${count ?? 'no count'} ${hasActions ? 'actions' : 'plain'} ${hasIcon ? 'icon' : 'no icon'} ${props.radius ?? 'default'} ${props.unstyled ? 'unstyled' : 'styled'}`}
 		>
 			<SidebarLink
 				{...props}
 				href="https://example.com/inbox"
-				icon="ms-icon-info"
+				icon={hasIcon ? 'ms-icon-info' : undefined}
 				aria-current={isActive ? 'page' : undefined}
 				end={
 					count === undefined ? undefined : (

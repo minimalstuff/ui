@@ -136,7 +136,7 @@ export function Combobox(comboboxProps: Readonly<ComboboxProps>) {
 	const [query, setQuery] = useState('');
 	const [isFiltering, setIsFiltering] = useState(false);
 	const [isOpen, setIsOpen] = useState(false);
-	const dropdownRef = useDropdownViewportFit(isOpen);
+	const { layerRef, panelRef } = useDropdownViewportFit(isOpen);
 
 	const lowercasedLabels = useMemo(
 		() =>
@@ -371,38 +371,43 @@ export function Combobox(comboboxProps: Readonly<ComboboxProps>) {
 				)}
 				{isOpen && (
 					<div
-						ref={dropdownRef}
-						className={clsx(
-							'ms-absolute ms-z-10 ms-mt-1',
-							dropdownClassName ? 'ms-min-w-full' : 'ms-w-full',
-							'ms-text-sm ms-shadow-floating',
-							!unstyled && [
-								'ms-border',
-								'ms-scheme ms-font-base',
-								FLOATING_BG,
-								FLOATING_BORDER,
-								getRadiusClass(radius, 'floating'),
-							],
-							dropdownClassName
-						)}
-						{...slotAttribute('combobox-dropdown')}
+						ref={layerRef}
+						className="ms-fixed ms-z-50 ms-pointer-events-none"
 					>
-						<ListboxOptions
-							ref={listboxRef}
-							slotPrefix="combobox"
-							id={listboxId}
-							options={filteredOptions}
-							activeIndex={activeIndex}
-							isWindowed={isWindowed}
-							labelOverflow={optionLabelOverflow}
-							initialVisibleIndex={selectedOptionIndex}
-							noResultsText={noResultsText ?? labels.noResults}
-							aria-labelledby={label && !ariaLabel ? labelId : undefined}
-							aria-label={ariaLabel}
-							getOptionState={getOptionState}
-							renderOptionContent={renderOptionLabel}
-							onOptionClick={handleOptionClick}
-						/>
+						<div
+							ref={panelRef}
+							className={clsx(
+								'ms-absolute ms-top-full ms-pointer-events-auto ms-mt-1 ms-flex ms-flex-col',
+								dropdownClassName ? 'ms-min-w-full' : 'ms-w-full',
+								'ms-text-sm ms-shadow-floating',
+								!unstyled && [
+									'ms-border',
+									'ms-scheme ms-font-base',
+									FLOATING_BG,
+									FLOATING_BORDER,
+									getRadiusClass(radius, 'floating'),
+								],
+								dropdownClassName
+							)}
+							{...slotAttribute('combobox-dropdown')}
+						>
+							<ListboxOptions
+								ref={listboxRef}
+								slotPrefix="combobox"
+								id={listboxId}
+								options={filteredOptions}
+								activeIndex={activeIndex}
+								isWindowed={isWindowed}
+								labelOverflow={optionLabelOverflow}
+								initialVisibleIndex={selectedOptionIndex}
+								noResultsText={noResultsText ?? labels.noResults}
+								aria-labelledby={label && !ariaLabel ? labelId : undefined}
+								aria-label={ariaLabel}
+								getOptionState={getOptionState}
+								renderOptionContent={renderOptionLabel}
+								onOptionClick={handleOptionClick}
+							/>
+						</div>
 					</div>
 				)}
 			</div>

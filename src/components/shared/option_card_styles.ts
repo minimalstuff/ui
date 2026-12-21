@@ -6,6 +6,7 @@ import {
 	CONTROL_FOCUS_RING_COLOR,
 	CONTROL_FOCUS_RING_ERROR_COLOR,
 } from '#components/shared/focus_styles';
+import type { IconValue } from '#components/shared/icon_value';
 import {
 	getRadiusClass,
 	type Radius,
@@ -25,7 +26,8 @@ export interface ChoiceOption {
 	 */
 	accessibleLabel?: string;
 	description?: string;
-	icon?: string;
+	/** A decorative icon before the label: an icon class (for example `i-mdi-home`) or an element such as an `<svg>`. */
+	icon?: IconValue;
 	disabled?: boolean;
 	/** BCP 47 language of `label` and `description`, set as their `lang` attribute when it differs from the page's. */
 	lang?: string;

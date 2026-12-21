@@ -1,6 +1,7 @@
 import { Avatar } from '#components/avatar/avatar';
 import type { AvatarDefaults, AvatarProps } from '#components/avatar/avatar';
 import { AVATAR_STATES } from '#components/avatar/avatar.states';
+import { AutoColorExample } from '#components/avatar/examples/auto_color.example';
 import { BrokenPictureExample } from '#components/avatar/examples/broken_picture.example';
 import { NextToNameExample } from '#components/avatar/examples/next_to_name.example';
 import { defineComponentDocs } from '#site/docs_format.ts';
@@ -42,7 +43,15 @@ export const avatarDocs = defineComponentDocs<AvatarDocsProps>({
 		{
 			kind: 'choice',
 			prop: 'color',
-			options: ['primary', 'neutral', 'danger', 'success', 'warning', 'info'],
+			options: [
+				'primary',
+				'neutral',
+				'danger',
+				'success',
+				'warning',
+				'info',
+				'auto',
+			],
 		},
 		{
 			kind: 'choice',
@@ -53,7 +62,7 @@ export const avatarDocs = defineComponentDocs<AvatarDocsProps>({
 		{ kind: 'toggle', prop: 'unstyled' },
 	],
 	states: AVATAR_STATES,
-	contrastPairs: ['on-tone'],
+	contrastPairs: ['on-tone', 'on-fixed'],
 	examples: [
 		{
 			name: 'Next to the name',
@@ -61,6 +70,13 @@ export const avatarDocs = defineComponentDocs<AvatarDocsProps>({
 				'The name is written beside the avatar: `decorative` keeps the screen reader from reading it twice.',
 			component: NextToNameExample,
 			source: EXAMPLE_SOURCES['./examples/next_to_name.example.tsx'],
+		},
+		{
+			name: 'Automatic colour',
+			description:
+				'`color="auto"` picks one of six colours from the name: the same name always gets the same one.',
+			component: AutoColorExample,
+			source: EXAMPLE_SOURCES['./examples/auto_color.example.tsx'],
 		},
 		{
 			name: 'Broken picture',

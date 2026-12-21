@@ -9,6 +9,7 @@ import {
 } from '#components/sidebar/examples/demo_args.example';
 import { SidebarDemoPage } from '#components/sidebar/examples/demo_page.example';
 import { SidebarDemoPreview } from '#components/sidebar/examples/demo_preview.example';
+import { EntriesWithoutIconExample } from '#components/sidebar/examples/entries_without_icon.example';
 import { Sidebar } from '#components/sidebar/sidebar';
 import { SidebarProvider } from '#components/sidebar/sidebar_provider';
 import type { SidebarSide } from '#components/sidebar/sidebar_side';
@@ -317,4 +318,21 @@ describe('Sidebar', () => {
 			});
 		}
 	);
+
+	it('should give an entry without an icon no room for a graphic in the open column', () => {
+		render(<EntriesWithoutIconExample />);
+
+		const opened = within(
+			screen.getByRole('navigation', { name: 'Without icons, hidden' })
+		);
+		const graphics = opened
+			.getByRole('link', { name: 'Tunnels' })
+			.querySelectorAll('[data-ms-slot="sidebar-link-icon"]');
+		const widths = [...graphics].map(
+			(graphic) => graphic.getBoundingClientRect().width
+		);
+
+		expect(opened.getByRole('link', { name: 'Tunnels' })).toBeVisible();
+		expect(widths.every((width) => width === 0)).toBe(true);
+	});
 });

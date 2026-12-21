@@ -12,7 +12,9 @@ import {
 	type ButtonColor,
 	type ButtonVariant,
 } from '#components/shared/button_styles';
+import { DecorativeIcon } from '#components/shared/decorative_icon';
 import { FIELD_DESCRIPTION_TEXT } from '#components/shared/field_styles';
+import type { IconValue } from '#components/shared/icon_value';
 import { joinIds } from '#components/shared/join_ids';
 import { type Radius } from '#components/shared/radius';
 import { type ControlSize } from '#components/shared/sizes';
@@ -60,10 +62,10 @@ export type ButtonProps = Omit<ComponentPropsWithRef<'button'>, 'children'> & {
 	 * Leave it `undefined` for a regular button (no attribute).
 	 */
 	pressed?: boolean | undefined;
-	/** Icon class drawn before the label (`i-mdi-plus`), hidden from assistive technologies. Replaced by the spinner while `loading`. */
-	startIcon?: string | undefined;
-	/** Icon class drawn after the label (`i-mdi-arrow-right`), hidden from assistive technologies. Not drawn while `loading`. */
-	endIcon?: string | undefined;
+	/** Icon drawn before the label, hidden from assistive technologies: an icon class (`i-mdi-plus`) or an element such as an `<svg>`. Replaced by the spinner while `loading`. */
+	startIcon?: IconValue | undefined;
+	/** Icon drawn after the label, hidden from assistive technologies: an icon class (`i-mdi-arrow-right`) or an element such as an `<svg>`. Not drawn while `loading`. */
+	endIcon?: IconValue | undefined;
 } & ButtonDefaults;
 
 /** The props of `ButtonBase`: those of `Button`, plus the slot it renders when it is a part of another component. */
@@ -170,10 +172,10 @@ export function ButtonBase(buttonProps: Readonly<ButtonBaseProps>) {
 				</>
 			)}
 			{!loading && startIcon && (
-				<span
-					className={clsx(startIcon, iconSizeClass)}
-					aria-hidden="true"
-					{...slotAttribute('button-icon')}
+				<DecorativeIcon
+					icon={startIcon}
+					className={iconSizeClass}
+					slot="button-icon"
 				/>
 			)}
 			{children}
@@ -181,10 +183,10 @@ export function ButtonBase(buttonProps: Readonly<ButtonBaseProps>) {
 				<span className="ms-sr-only">{labels.loading}</span>
 			)}
 			{!loading && endIcon && (
-				<span
-					className={clsx(endIcon, iconSizeClass)}
-					aria-hidden="true"
-					{...slotAttribute('button-icon')}
+				<DecorativeIcon
+					icon={endIcon}
+					className={iconSizeClass}
+					slot="button-icon"
 				/>
 			)}
 		</button>

@@ -2,6 +2,10 @@ import { CharacterCountExample } from '#components/input/examples/character_coun
 import { ControlledCharacterCountExample } from '#components/input/examples/controlled_character_count.example';
 import { ErrorWithCharacterCountExample } from '#components/input/examples/error_with_character_count.example';
 import { ExternalDescriptionExample } from '#components/input/examples/external_description.example';
+import { WithEndExample } from '#components/input/examples/with_end.example';
+import { WithStartIconExample } from '#components/input/examples/with_start_icon.example';
+import { WithStartIconAndEndExample } from '#components/input/examples/with_start_icon_and_end.example';
+import { WithStartIconAsSvgExample } from '#components/input/examples/with_start_icon_as_svg.example';
 import { Input } from '#components/input/input';
 import type { InputDefaults, InputProps } from '#components/input/input';
 import { INPUT_STATES } from '#components/input/input.states';
@@ -30,6 +34,7 @@ type InputDocsProps = InputDefaults &
 		| 'minLength'
 		| 'maxLength'
 		| 'showCharCount'
+		| 'startIcon'
 	>;
 
 function hasLengthLimit(props: Readonly<InputDocsProps>): boolean {
@@ -60,6 +65,7 @@ export const inputDocs = defineComponentDocs<InputDocsProps>({
 		{ kind: 'text', prop: 'description' },
 		{ kind: 'text', prop: 'error' },
 		{ kind: 'text', prop: 'placeholder', initial: 'Type here' },
+		{ kind: 'text', prop: 'startIcon' },
 		{ kind: 'toggle', prop: 'showCharCount' },
 		{ kind: 'toggle', prop: 'required' },
 		{ kind: 'toggle', prop: 'disabled' },
@@ -95,6 +101,34 @@ export const inputDocs = defineComponentDocs<InputDocsProps>({
 			component: ErrorWithCharacterCountExample,
 			source:
 				EXAMPLE_SOURCES['./examples/error_with_character_count.example.tsx'],
+		},
+		{
+			name: 'Start icon',
+			description:
+				'`startIcon` draws a decorative icon at the start of the field, inside its frame. It is hidden from screen readers and does not change the name of the field.',
+			component: WithStartIconExample,
+			source: EXAMPLE_SOURCES['./examples/with_start_icon.example.tsx'],
+		},
+		{
+			name: 'Start icon as an svg',
+			description:
+				'An element such as an `<svg>` works as well as an icon class, at the same size.',
+			component: WithStartIconAsSvgExample,
+			source: EXAMPLE_SOURCES['./examples/with_start_icon_as_svg.example.tsx'],
+		},
+		{
+			name: 'End content',
+			description:
+				'`end` puts content at the end of the field, such as a `Kbd` that tells the shortcut focusing it. It is inert: clicks go through to the field, so put no button here.',
+			component: WithEndExample,
+			source: EXAMPLE_SOURCES['./examples/with_end.example.tsx'],
+		},
+		{
+			name: 'Start icon and end',
+			description:
+				'The icon and the end content are decoration: the field keeps its label as name and takes every click.',
+			component: WithStartIconAndEndExample,
+			source: EXAMPLE_SOURCES['./examples/with_start_icon_and_end.example.tsx'],
 		},
 		{
 			name: 'External description',

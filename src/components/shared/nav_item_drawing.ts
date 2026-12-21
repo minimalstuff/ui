@@ -13,4 +13,6 @@ export type NavItemDrawing = Readonly<{
 	badgeClasses: string;
 	labelClasses: string;
 	iconClasses: string;
+	/** The initial of the label, drawn when an item has neither an icon nor an avatar. */
+	initialClasses: string;
 }>;
