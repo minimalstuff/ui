@@ -4,6 +4,10 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ## [Unreleased]
 
+### Fixed
+
+- `Combobox` and `MultiCombobox`: the dropdown panel now opens above the field when there is not enough room below it (and more above), for example near the bottom of a full-screen modal on a phone, and its list scrolls inside the room available instead of running off screen. The room is measured in the visible viewport (an on-screen keyboard counts) and re-measured on resize and scroll. Nothing to change in your code.
+
 ## [6.2.0] - 2026-12-20
 
 ### Added

@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { useDropdownViewportFit } from '#components/shared/use_dropdown_viewport_fit';
 
 const VIEWPORT_WIDTH = 1000;
+const VIEWPORT_HEIGHT = 600;
 
 function Harness({ isOpen }: Readonly<{ isOpen: boolean }>) {
 	const panelRef = useDropdownViewportFit(isOpen);
@@ -18,6 +19,25 @@ function mockPanelRect(left: number, width: number) {
 	} as DOMRect);
 }
 
+function mockVerticalRects(
+	panelTop: number,
+	panelHeight: number,
+	anchorTop: number
+) {
+	vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(
+		function (this: HTMLElement) {
+			const isPanel = this.dataset.testid === 'panel';
+			return {
+				left: 100,
+				right: 400,
+				width: 300,
+				top: isPanel ? panelTop : anchorTop,
+				height: isPanel ? panelHeight : 40,
+			} as DOMRect;
+		}
+	);
+}
+
 function renderPanel(isOpen = true): HTMLElement {
 	const { getByTestId } = render(<Harness isOpen={isOpen} />);
 	return getByTestId('panel');
@@ -27,6 +47,9 @@ describe('useDropdownViewportFit', () => {
 	beforeEach(() => {
 		vi.spyOn(document.documentElement, 'clientWidth', 'get').mockReturnValue(
 			VIEWPORT_WIDTH
+		);
+		vi.spyOn(document.documentElement, 'clientHeight', 'get').mockReturnValue(
+			VIEWPORT_HEIGHT
 		);
 	});
 
@@ -99,5 +122,59 @@ describe('useDropdownViewportFit', () => {
 		window.dispatchEvent(new Event('resize'));
 
 		expect(panel.style.left).toBe('-192px');
+	});
+
+	test('should leave the panel below the field when it has room', () => {
+		mockVerticalRects(150, 200, 100);
+
+		expect(renderPanel()).not.toHaveAttribute('style');
+	});
+
+	test('should open above the field when there is no room below and more above', () => {
+		mockVerticalRects(520, 240, 480);
+		const panel = renderPanel();
+
+		expect(panel.style.bottom).toBe('100%');
+		expect(panel.style.top).toBe('auto');
+		expect(panel.style.maxHeight).toBe('');
+	});
+
+	test('should cap the height to the room above when the list is taller than it', () => {
+		mockVerticalRects(420, 400, 380);
+		const panel = renderPanel();
+
+		expect(panel.style.bottom).toBe('100%');
+		expect(panel.style.maxHeight).toBe('372px');
+	});
+
+	test('should stay below and cap the height when below has more room than above', () => {
+		mockVerticalRects(120, 600, 80);
+		const panel = renderPanel();
+
+		expect(panel.style.bottom).toBe('');
+		expect(panel.style.maxHeight).toBe('472px');
+	});
+
+	test('should use the visual viewport so an on-screen keyboard counts', () => {
+		vi.stubGlobal('visualViewport', {
+			offsetTop: 0,
+			height: 300,
+			addEventListener: vi.fn<() => void>(),
+			removeEventListener: vi.fn<() => void>(),
+		});
+		mockVerticalRects(200, 200, 160);
+		const panel = renderPanel();
+
+		expect(panel.style.bottom).toBe('100%');
+	});
+
+	test('should fit again when a container scrolls', () => {
+		mockVerticalRects(150, 200, 100);
+		const panel = renderPanel();
+		mockVerticalRects(520, 240, 480);
+
+		document.dispatchEvent(new Event('scroll'));
+
+		expect(panel.style.bottom).toBe('100%');
 	});
 });

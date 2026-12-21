@@ -864,3 +864,83 @@ export const WideDropdownNarrowViewport: Story = {
 		}
 	},
 };
+
+const BOTTOM_VIEWPORT_HEIGHT = 480;
+const FIELD_BOTTOM_OFFSET = 56;
+
+async function openFruitPanel(canvasElement: HTMLElement) {
+	const canvas = within(canvasElement);
+	await userEvent.click(canvas.getByRole('combobox', { name: 'Fruit' }));
+	const listbox = await canvas.findByRole('listbox');
+	const panel = listbox.parentElement;
+	if (!panel) throw new Error('expected the listbox to sit in a panel');
+	return { panel, field: canvas.getByRole('combobox', { name: 'Fruit' }) };
+}
+
+export const OpensUpwardNearViewportBottom: Story = {
+	tags: ['!dev', '!autodocs'],
+	parameters: { layout: 'fullscreen' },
+	decorators: [
+		(Story) => (
+			<div
+				style={{
+					position: 'fixed',
+					bottom: FIELD_BOTTOM_OFFSET,
+					left: 16,
+					width: 240,
+				}}
+			>
+				<Story />
+			</div>
+		),
+	],
+	args: { label: 'Fruit' },
+	play: async ({ canvasElement }) => {
+		const previousWidth = window.innerWidth;
+		const previousHeight = window.innerHeight;
+		await setViewport(NARROW_VIEWPORT_WIDTH, BOTTOM_VIEWPORT_HEIGHT);
+		try {
+			const { panel, field } = await openFruitPanel(canvasElement);
+
+			await waitFor(async () => {
+				const panelRect = panel.getBoundingClientRect();
+				await expect(panelRect.bottom).toBeLessThanOrEqual(
+					field.getBoundingClientRect().top
+				);
+				await expect(panelRect.top).toBeGreaterThanOrEqual(VIEWPORT_GUTTER);
+			});
+		} finally {
+			await setViewport(previousWidth, previousHeight);
+		}
+	},
+};
+
+export const StaysBelowWhenThereIsRoom: Story = {
+	tags: ['!dev', '!autodocs'],
+	parameters: { layout: 'fullscreen' },
+	decorators: [
+		(Story) => (
+			<div style={{ position: 'fixed', top: 16, left: 16, width: 240 }}>
+				<Story />
+			</div>
+		),
+	],
+	args: { label: 'Fruit' },
+	play: async ({ canvasElement }) => {
+		const previousWidth = window.innerWidth;
+		const previousHeight = window.innerHeight;
+		await setViewport(NARROW_VIEWPORT_WIDTH, NARROW_VIEWPORT_HEIGHT);
+		try {
+			const { panel, field } = await openFruitPanel(canvasElement);
+
+			await waitFor(async () => {
+				await expect(panel.getBoundingClientRect().top).toBeGreaterThanOrEqual(
+					field.getBoundingClientRect().bottom
+				);
+				await expect(panel).not.toHaveStyle({ bottom: '100%' });
+			});
+		} finally {
+			await setViewport(previousWidth, previousHeight);
+		}
+	},
+};

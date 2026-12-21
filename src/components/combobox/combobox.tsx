@@ -360,7 +360,7 @@ export function Combobox(comboboxProps: Readonly<ComboboxProps>) {
 					<div
 						ref={dropdownRef}
 						className={clsx(
-							'ms-absolute ms-z-10 ms-mt-1',
+							'ms-absolute ms-z-10 ms-mt-1 ms-flex ms-flex-col',
 							dropdownClassName ? 'ms-min-w-full' : 'ms-w-full',
 							'ms-text-sm ms-shadow-floating',
 							!unstyled && [

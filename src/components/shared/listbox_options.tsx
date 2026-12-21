@@ -59,7 +59,7 @@ type ListboxOptionsProps = {
 };
 
 const STATUS_ANNOUNCE_DELAY_MS = 50;
-const LISTBOX_CLASSES = 'ms-max-h-60 ms-overflow-auto ms-py-1';
+const LISTBOX_CLASSES = 'ms-max-h-60 ms-min-h-0 ms-overflow-auto ms-py-1';
 const TRUNCATING_LISTBOX_CLASSES = 'ms-w-0 ms-min-w-full';
 
 function getRowsHeight(rowCount: number, rowHeight: number): string {
