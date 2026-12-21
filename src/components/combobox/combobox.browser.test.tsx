@@ -350,7 +350,7 @@ describe('Combobox', () => {
 		expect(getActiveOptionPosition(combobox)).toBe(1);
 	});
 
-	it('should announce "No results found" when the query matches nothing', async () => {
+	it('should announce the no results message when the query matches nothing', async () => {
 		render(<Combobox label="Fruit" options={FRUIT_OPTIONS} />);
 		const combobox = screen.getByRole('combobox', { name: 'Fruit' });
 

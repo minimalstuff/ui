@@ -194,7 +194,7 @@ describe('MultiCombobox', () => {
 		expect(trigger).toHaveAttribute('aria-expanded', 'false');
 	});
 
-	it('should announce "No results found" when the search matches nothing', async () => {
+	it('should announce the no results message when the search matches nothing', async () => {
 		render(<MultiCombobox label="Fruits" options={FRUIT_OPTIONS} />);
 
 		await userEvent.click(screen.getByRole('combobox', { name: 'Fruits' }));
