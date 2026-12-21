@@ -1,7 +1,7 @@
 import type { NavRailDefaults } from '#components/nav_rail/nav_rail';
 import type { StateManifest } from '#storybook/states/state_manifest.ts';
 
-type NavRailState = NavRailDefaults & {
+export type NavRailState = NavRailDefaults & {
 	currentIndex?: number;
 	hasHeaderAndFooter?: boolean;
 };

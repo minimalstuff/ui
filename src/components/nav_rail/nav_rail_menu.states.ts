@@ -1,7 +1,7 @@
 import type { NavRailMenuDefaults } from '#components/nav_rail/nav_rail_menu';
 import type { StateManifest } from '#storybook/states/state_manifest.ts';
 
-type NavRailMenuState = NavRailMenuDefaults & {
+export type NavRailMenuState = NavRailMenuDefaults & {
 	isMenuOpen?: boolean;
 	hasAvatar?: boolean;
 	count?: number;
@@ -16,6 +16,6 @@ export const NAV_RAIL_MENU_STATES: StateManifest<NavRailMenuState> = {
 		{ name: 'with count', props: { count: 3 } },
 		{ name: 'radius none', props: { radius: 'none' } },
 		{ name: 'unstyled', props: { unstyled: true } },
-		{ name: 'menu open', props: { isMenuOpen: true } },
+		{ name: 'open menu', props: { isMenuOpen: true } },
 	],
 };

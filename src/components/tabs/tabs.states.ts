@@ -4,7 +4,7 @@ import type {
 	StateManifest,
 } from '#storybook/states/state_manifest.ts';
 
-type TabsState = TabsDefaults & {
+export type TabsState = TabsDefaults & {
 	selectedIndex?: number;
 	hasDisabledTab?: boolean;
 	hasIcons?: boolean;

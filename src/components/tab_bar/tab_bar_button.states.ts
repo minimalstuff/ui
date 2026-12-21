@@ -1,7 +1,7 @@
 import type { TabBarButtonDefaults } from '#components/tab_bar/tab_bar_button';
 import type { StateManifest } from '#storybook/states/state_manifest.ts';
 
-type TabBarButtonState = TabBarButtonDefaults & {
+export type TabBarButtonState = TabBarButtonDefaults & {
 	isExpanded?: boolean;
 	count?: number;
 };

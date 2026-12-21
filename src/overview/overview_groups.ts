@@ -4,12 +4,9 @@ import * as BottomSheetStories from '#components/bottom_sheet/bottom_sheet.stori
 import * as DrawerStories from '#components/drawer/drawer.stories';
 import * as ConfirmModalStories from '#components/modal/confirm_modal.stories';
 import * as ModalStories from '#components/modal/modal.stories';
-import * as NavRailStories from '#components/nav_rail/nav_rail.stories';
 import * as PopoverStories from '#components/popover/popover.stories';
 import * as SidePanelStories from '#components/side_panel/side_panel.stories';
 import * as SidebarStories from '#components/sidebar/sidebar.stories';
-import * as TabBarStories from '#components/tab_bar/tab_bar.stories';
-import * as TabsStories from '#components/tabs/tabs.stories';
 import * as ToasterStories from '#components/toast/toaster.stories';
 import * as TooltipStories from '#components/tooltip/tooltip.stories';
 import { OVERVIEW_BUTTON } from '#overview/overview_button';
@@ -32,6 +29,9 @@ import {
 	OVERVIEW_INPUT,
 	OVERVIEW_KBD,
 	OVERVIEW_MENU,
+	OVERVIEW_NAV_RAIL,
+	OVERVIEW_TAB_BAR,
+	OVERVIEW_TABS,
 	OVERVIEW_MULTI_COMBOBOX,
 	OVERVIEW_NOTICE,
 	OVERVIEW_RADIO_OPTIONS,
@@ -45,7 +45,6 @@ import {
 	OVERVIEW_TOOLBAR,
 } from '#overview/overview_ported';
 
-const Tabs = composeStory(TabsStories.Default, TabsStories.default);
 const Modal = composeStory(ModalStories.Default, ModalStories.default);
 const ConfirmModal = composeStory(
 	ConfirmModalStories.Default,
@@ -53,8 +52,6 @@ const ConfirmModal = composeStory(
 );
 const Drawer = composeStory(DrawerStories.Default, DrawerStories.default);
 const Tooltip = composeStory(TooltipStories.Default, TooltipStories.default);
-const NavRail = composeStory(NavRailStories.Default, NavRailStories.default);
-const TabBar = composeStory(TabBarStories.Default, TabBarStories.default);
 const Popover = composeStory(PopoverStories.Default, PopoverStories.default);
 const Toaster = composeStory(ToasterStories.Default, ToasterStories.default);
 const BottomSheet = composeStory(
@@ -107,10 +104,10 @@ export const OVERVIEW_GROUPS: readonly OverviewGroup[] = [
 			{ name: 'Kbd', Story: OVERVIEW_KBD },
 			{ name: 'Notice', Story: OVERVIEW_NOTICE, isWide: true },
 			{ name: 'Highlight', Story: OVERVIEW_HIGHLIGHT },
-			{ name: 'Tabs', Story: Tabs },
-			{ name: 'NavRail', Story: NavRail },
+			{ name: 'Tabs', Story: OVERVIEW_TABS },
+			{ name: 'NavRail', Story: OVERVIEW_NAV_RAIL },
 			{ name: 'Sidebar', Story: Sidebar, isWide: true },
-			{ name: 'TabBar', Story: TabBar, isWide: true },
+			{ name: 'TabBar', Story: OVERVIEW_TAB_BAR, isWide: true },
 			{ name: 'Toolbar', Story: OVERVIEW_TOOLBAR },
 		],
 	},

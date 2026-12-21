@@ -21,6 +21,7 @@ import { Menu } from '#components/menu/menu';
 import { MenuItem } from '#components/menu_item/menu_item';
 import { MenuSeparator } from '#components/menu_separator/menu_separator';
 import { MultiCombobox } from '#components/multi_combobox/multi_combobox';
+import { DemoRail } from '#components/nav_rail/examples/demo_rail';
 import { Notice } from '#components/notice/notice';
 import { RadioOptions } from '#components/radio_options/radio_options';
 import { SegmentedControl } from '#components/segmented_control/segmented_control';
@@ -28,6 +29,8 @@ import { Select } from '#components/select/select';
 import { Spinner } from '#components/spinner/spinner';
 import { SplitButton } from '#components/split_button/split_button';
 import { Switch } from '#components/switch/switch';
+import { ShortLabelsExample } from '#components/tab_bar/examples/short_labels.example';
+import { Tabs } from '#components/tabs/tabs';
 import { Textarea } from '#components/textarea/textarea';
 import { ThemeToggle } from '#components/theme_toggle/theme_toggle';
 import { Toolbar } from '#components/toolbar/toolbar';
@@ -344,4 +347,31 @@ export function OverviewContextMenu() {
 			</section>
 		</ContextMenu>
 	);
+}
+
+const OVERVIEW_RAIL_HEIGHT = '22rem';
+
+const OVERVIEW_TAB_ITEMS = ['Tab 1', 'Tab 2', 'Tab 3'].map((title, index) => ({
+	title,
+	content: (
+		<p className="text-sm text-gray-700 dark:text-gray-300">
+			Content for tab {index + 1}.
+		</p>
+	),
+}));
+
+export function OverviewTabs() {
+	return (
+		<div className="w-96">
+			<Tabs items={OVERVIEW_TAB_ITEMS} />
+		</div>
+	);
+}
+
+export function OverviewNavRail() {
+	return <DemoRail height={OVERVIEW_RAIL_HEIGHT} />;
+}
+
+export function OverviewTabBar() {
+	return <ShortLabelsExample />;
 }

@@ -34,8 +34,11 @@ export interface TabItem {
 }
 
 export interface TabsProps extends TabsDefaults {
+	/** The tabs, in order: a `title` and the `content` of its panel, optionally with an `icon`, a `badge` or `disabled`. */
 	items: readonly TabItem[];
+	/** Index of the selected tab, for a controlled set. Pair it with `onChange`. */
 	value?: number;
+	/** Index of the tab selected first when `value` is not set. Defaults to `0`. */
 	defaultIndex?: number;
 	/**
 	 * Keeps every panel in the DOM and only hides the inactive ones, so React
@@ -51,6 +54,7 @@ export interface TabsProps extends TabsDefaults {
 	'aria-label'?: string;
 	/** Id of the element that names the tablist. Takes precedence over `aria-label`. */
 	'aria-labelledby'?: string;
+	/** Called with the index of the tab the user selects, by click or keyboard. */
 	onChange?: (index: number) => void;
 }
 

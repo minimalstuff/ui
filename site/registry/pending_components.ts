@@ -10,7 +10,7 @@ export const PENDING_COMPONENTS: Readonly<
 > = {
 	Actions: [],
 	Forms: [],
-	Display: ['NavRail', 'Sidebar', 'TabBar', 'Tabs'],
+	Display: ['Sidebar'],
 	Overlays: [
 		'BottomSheet',
 		'ConfirmModal',

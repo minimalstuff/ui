@@ -18,6 +18,9 @@ import {
 	OverviewInput,
 	OverviewKbd,
 	OverviewMenu,
+	OverviewNavRail,
+	OverviewTabBar,
+	OverviewTabs,
 	OverviewMultiCombobox,
 	OverviewNotice,
 	OverviewRadioOptions,
@@ -138,4 +141,13 @@ export const OVERVIEW_MENU = withId(OverviewMenu, 'components-menu--default');
 export const OVERVIEW_CONTEXT_MENU = withId(
 	OverviewContextMenu,
 	'components-contextmenu--default'
+);
+export const OVERVIEW_TABS = withId(OverviewTabs, 'components-tabs--default');
+export const OVERVIEW_NAV_RAIL = withId(
+	OverviewNavRail,
+	'components-navrail--default'
+);
+export const OVERVIEW_TAB_BAR = withId(
+	OverviewTabBar,
+	'components-tabbar--default'
 );
