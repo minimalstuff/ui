@@ -118,6 +118,7 @@ const styleSnapshotProject = {
 				movePointerOutOfStory,
 				forceStoryPseudoState,
 				clearStoryPseudoStates,
+				emulateStoryMedia,
 				writeStyleSnapshot,
 			},
 			instances: STYLE_SNAPSHOT_INSTANCES.map((instance) => ({
