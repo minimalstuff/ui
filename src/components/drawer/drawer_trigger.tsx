@@ -38,7 +38,9 @@ export function DrawerTrigger({
 				width={width}
 				onWidthChange={isResizable ? setWidth : undefined}
 			>
-				{isResizable && <p className="ms-mb-4">Width: {shownWidth}</p>}
+				{isResizable && (
+					<p style={{ marginBottom: '1rem' }}>Width: {shownWidth}</p>
+				)}
 				{children}
 			</Drawer>
 		</>
