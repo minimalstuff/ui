@@ -4,6 +4,11 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ## [Unreleased]
 
+### Fixed
+
+- `Combobox` and `MultiCombobox`: the list is no longer clipped by a scrolling container such as the body of a `Modal`. It is drawn above it (fixed position) and follows the field, and the scroll position of a capped list no longer jumps back when the page scrolls or resizes. A list taller than its container no longer makes the container scroll. Nothing to change in your code.
+- `Combobox` and `MultiCombobox`: Tab from the field goes straight to the next control. A list long enough to scroll was an extra tab stop in browsers that make scroll containers focusable, and inside a `Modal` the next Tab then jumped back to the first control.
+
 ## [6.2.1] - 2026-12-21
 
 ### Fixed

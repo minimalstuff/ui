@@ -90,6 +90,8 @@ function useStatusReady(): boolean {
  * the unmounted rows is a margin on the first and last mounted rows (listbox
  * padding would count against its max height, and spacer elements are not
  * options), and the active option stays mounted so `aria-activedescendant` always resolves.
+ * The listbox has `tabIndex={-1}` because browsers make a scroll container a
+ * tab stop, while focus must stay on the combobox and Tab must leave it.
  */
 export function ListboxOptions({
 	ref,
@@ -184,6 +186,7 @@ export function ListboxOptions({
 				ref={mergedRef}
 				id={id}
 				role="listbox"
+				tabIndex={-1}
 				aria-labelledby={ariaLabelledBy}
 				aria-label={ariaLabel}
 				aria-multiselectable={ariaMultiselectable}

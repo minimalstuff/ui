@@ -228,7 +228,7 @@ export function MultiCombobox(
 
 	const [query, setQuery] = useState('');
 	const [isOpen, setIsOpen] = useState(false);
-	const dropdownRef = useDropdownViewportFit(isOpen);
+	const { layerRef, panelRef } = useDropdownViewportFit(isOpen);
 
 	const selectedValueSet = useMemo(
 		() => new Set(selectedValues),
@@ -557,118 +557,123 @@ export function MultiCombobox(
 				)}
 				{isOpen && (
 					<div
-						ref={dropdownRef}
-						onMouseDown={handlePanelMouseDown}
-						className={clsx(
-							'ms-absolute ms-z-10 ms-mt-1 ms-flex ms-flex-col',
-							dropdownClassName ? 'ms-min-w-full' : 'ms-w-full',
-							'ms-text-sm ms-shadow-floating',
-							!unstyled && [
-								'ms-border ms-overflow-hidden',
-								'ms-scheme ms-font-base',
-								FLOATING_BG,
-								FLOATING_BORDER,
-								getPanelRadiusClass(radius, 'floating'),
-							],
-							dropdownClassName
-						)}
-						{...slotAttribute('multi-combobox-dropdown')}
+						ref={layerRef}
+						className="ms-fixed ms-z-50 ms-pointer-events-none"
 					>
-						<input
-							ref={searchInputRef}
-							type="text"
-							autoFocus
-							role="combobox"
-							aria-expanded="true"
-							aria-autocomplete="list"
-							aria-haspopup="listbox"
-							autoComplete="off"
-							value={query}
-							onChange={handleSearchChange}
-							onKeyDown={handleKeyDown}
-							placeholder={searchPlaceholder ?? labels.search}
-							aria-label={resolveSearchFieldName(
-								label,
-								ariaLabel,
-								searchPlaceholder ?? labels.search
-							)}
-							aria-controls={listboxId}
-							aria-activedescendant={activeOptionId}
-							aria-describedby={
-								maxSelectedValues !== undefined ? maxHintId : undefined
-							}
+						<div
+							ref={panelRef}
+							onMouseDown={handlePanelMouseDown}
 							className={clsx(
-								'ms-w-full',
+								'ms-absolute ms-top-full ms-pointer-events-auto ms-mt-1 ms-flex ms-flex-col',
+								dropdownClassName ? 'ms-min-w-full' : 'ms-w-full',
+								'ms-text-sm ms-shadow-floating',
 								!unstyled && [
-									'ms-px-3 ms-py-2 ms-border-b ms-bg-transparent',
-									ACTIVE_ITEM_FOCUS_OUTLINE,
-									FIELD_TEXT_COLORS,
+									'ms-border ms-overflow-hidden',
+									'ms-scheme ms-font-base',
+									FLOATING_BG,
 									FLOATING_BORDER,
-								]
+									getPanelRadiusClass(radius, 'floating'),
+								],
+								dropdownClassName
 							)}
-							{...slotAttribute('multi-combobox-search')}
-						/>
-						{maxSelectedValues !== undefined && (
-							<div
-								id={maxHintId}
+							{...slotAttribute('multi-combobox-dropdown')}
+						>
+							<input
+								ref={searchInputRef}
+								type="text"
+								autoFocus
+								role="combobox"
+								aria-expanded="true"
+								aria-autocomplete="list"
+								aria-haspopup="listbox"
+								autoComplete="off"
+								value={query}
+								onChange={handleSearchChange}
+								onKeyDown={handleKeyDown}
+								placeholder={searchPlaceholder ?? labels.search}
+								aria-label={resolveSearchFieldName(
+									label,
+									ariaLabel,
+									searchPlaceholder ?? labels.search
+								)}
+								aria-controls={listboxId}
+								aria-activedescendant={activeOptionId}
+								aria-describedby={
+									maxSelectedValues !== undefined ? maxHintId : undefined
+								}
 								className={clsx(
-									'ms-px-3 ms-py-1 ms-text-xs',
-									!unstyled && ['ms-border-b', FLOATING_BORDER],
-									!unstyled && 'ms-text-ink-subtle'
+									'ms-w-full',
+									!unstyled && [
+										'ms-px-3 ms-py-2 ms-border-b ms-bg-transparent',
+										ACTIVE_ITEM_FOCUS_OUTLINE,
+										FIELD_TEXT_COLORS,
+										FLOATING_BORDER,
+									]
 								)}
-								{...slotAttribute('multi-combobox-hint')}
-							>
-								{(formatMaxSelectedHint ?? labels.maxSelectedHint)(
-									maxSelectedValues
-								)}
-							</div>
-						)}
-						<ListboxOptions
-							ref={listboxRef}
-							slotPrefix="multi-combobox"
-							id={listboxId}
-							options={filteredOptions}
-							activeIndex={activeIndex}
-							isWindowed={
-								optionLabelOverflow !== 'wrap' &&
-								isWindowedListbox(options.length)
-							}
-							labelOverflow={optionLabelOverflow}
-							noResultsText={noResultsText ?? labels.noResults}
-							aria-labelledby={label && !ariaLabel ? labelId : undefined}
-							aria-label={ariaLabel}
-							aria-multiselectable
-							getOptionState={getOptionState}
-							renderOptionContent={renderOptionContent}
-							onOptionClick={handleOptionClick}
-						/>
-						{maxSelectedValues !== undefined && (
-							<div
-								className={clsx(
-									'ms-flex ms-items-center ms-justify-between ms-px-3 ms-py-2',
-									!unstyled && ['ms-border-t', FLOATING_BORDER]
-								)}
-								{...slotAttribute('multi-combobox-footer')}
-							>
-								<span
-									className="ms-text-xs ms-text-ink-subtle"
-									{...slotAttribute('multi-combobox-count')}
-								>
-									{(formatSelectedCount ?? labels.selectedCount)(
-										selectedValues.length
+								{...slotAttribute('multi-combobox-search')}
+							/>
+							{maxSelectedValues !== undefined && (
+								<div
+									id={maxHintId}
+									className={clsx(
+										'ms-px-3 ms-py-1 ms-text-xs',
+										!unstyled && ['ms-border-b', FLOATING_BORDER],
+										!unstyled && 'ms-text-ink-subtle'
 									)}
-								</span>
-								<button
-									type="button"
-									disabled={selectedValues.length === 0}
-									onClick={handleFooterClearClick}
-									className="ms-text-xs ms-font-medium ms-text-primary-ink disabled:ms-opacity-disabled disabled:ms-cursor-not-allowed"
-									{...slotAttribute('multi-combobox-clear-all')}
+									{...slotAttribute('multi-combobox-hint')}
 								>
-									{clearText ?? labels.clear}
-								</button>
-							</div>
-						)}
+									{(formatMaxSelectedHint ?? labels.maxSelectedHint)(
+										maxSelectedValues
+									)}
+								</div>
+							)}
+							<ListboxOptions
+								ref={listboxRef}
+								slotPrefix="multi-combobox"
+								id={listboxId}
+								options={filteredOptions}
+								activeIndex={activeIndex}
+								isWindowed={
+									optionLabelOverflow !== 'wrap' &&
+									isWindowedListbox(options.length)
+								}
+								labelOverflow={optionLabelOverflow}
+								noResultsText={noResultsText ?? labels.noResults}
+								aria-labelledby={label && !ariaLabel ? labelId : undefined}
+								aria-label={ariaLabel}
+								aria-multiselectable
+								getOptionState={getOptionState}
+								renderOptionContent={renderOptionContent}
+								onOptionClick={handleOptionClick}
+							/>
+							{maxSelectedValues !== undefined && (
+								<div
+									className={clsx(
+										'ms-flex ms-items-center ms-justify-between ms-px-3 ms-py-2',
+										!unstyled && ['ms-border-t', FLOATING_BORDER]
+									)}
+									{...slotAttribute('multi-combobox-footer')}
+								>
+									<span
+										className="ms-text-xs ms-text-ink-subtle"
+										{...slotAttribute('multi-combobox-count')}
+									>
+										{(formatSelectedCount ?? labels.selectedCount)(
+											selectedValues.length
+										)}
+									</span>
+									<button
+										type="button"
+										disabled={selectedValues.length === 0}
+										onClick={handleFooterClearClick}
+										className="ms-text-xs ms-font-medium ms-text-primary-ink disabled:ms-opacity-disabled disabled:ms-cursor-not-allowed"
+										{...slotAttribute('multi-combobox-clear-all')}
+									>
+										{clearText ?? labels.clear}
+									</button>
+								</div>
+							)}
+						</div>
 					</div>
 				)}
 			</div>

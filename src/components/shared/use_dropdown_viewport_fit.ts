@@ -1,4 +1,8 @@
+import { autoUpdate } from '@floating-ui/react-dom';
 import { type RefObject, useLayoutEffect, useRef } from 'react';
+
+import { placeDropdownLayer } from '#components/shared/dropdown_layer';
+import { readVisibleRange } from '#components/shared/dropdown_visible_range';
 
 const VIEWPORT_GUTTER = 8;
 const MIN_PANEL_HEIGHT = 96;
@@ -48,21 +52,10 @@ function writeFit(panel: HTMLElement, fit: PanelFit): void {
 	for (const property of FIT_PROPERTIES) panel.style[property] = fit[property];
 }
 
-function readVisibleRange(): { top: number; bottom: number } {
-	const visualViewport = window.visualViewport;
-	if (visualViewport) {
-		return {
-			top: visualViewport.offsetTop,
-			bottom: visualViewport.offsetTop + visualViewport.height,
-		};
-	}
-	return { top: 0, bottom: document.documentElement.clientHeight };
-}
-
-function readGeometry(panel: HTMLElement): PanelGeometry {
+function readGeometry(panel: HTMLElement, layer: HTMLElement): PanelGeometry {
 	const { left, top, width, height } = panel.getBoundingClientRect();
 	const anchor = panel.offsetParent ?? panel.parentElement;
-	const visibleRange = readVisibleRange();
+	const visibleRange = readVisibleRange(layer);
 	return {
 		left,
 		width,
@@ -122,60 +115,83 @@ function computeFit(geometry: Readonly<PanelGeometry>): PanelFit {
 	};
 }
 
+const LAYER_PROPERTIES = ['width', 'height', 'left', 'top'] as const;
+
+type UseDropdownViewportFitReturn = {
+	layerRef: RefObject<HTMLDivElement | null>;
+	panelRef: RefObject<HTMLDivElement | null>;
+};
+
+function clearLayer(layer: HTMLElement): void {
+	for (const property of LAYER_PROPERTIES) layer.style[property] = '';
+}
+
+function findListbox(panel: HTMLElement): HTMLElement | null {
+	return panel.querySelector<HTMLElement>('[role="listbox"]');
+}
+
+function applyFit(
+	panel: HTMLElement,
+	layer: HTMLElement,
+	appliedFit: PanelFit
+): PanelFit {
+	const listbox = findListbox(panel);
+	const scrollTop = listbox?.scrollTop ?? 0;
+	if (!isNoFit(appliedFit)) writeFit(panel, NO_FIT);
+	const nextFit = computeFit(readGeometry(panel, layer));
+	if (!isNoFit(appliedFit) || !isNoFit(nextFit)) writeFit(panel, nextFit);
+	if (listbox && listbox.scrollTop !== scrollTop) listbox.scrollTop = scrollTop;
+	return nextFit;
+}
+
 /**
- * Keeps an open dropdown panel inside the visible viewport. Horizontally, a
- * panel wider than the field is moved left with an inline `left` (never a
- * transform, which would create a containing block) and capped to the
- * viewport width (`min-width` too, since a consumer `min-w-*` would beat the
- * cap), so its left edge never goes below the gutter. Vertically, a panel
- * that does not fit below its field opens above it when there is more room
- * there, and its height is capped to the room available on the chosen side
- * (the visual viewport is used, so an on-screen keyboard counts); the panel is
- * a flex column, so its listbox scrolls inside. A panel that already fits gets
- * no inline style. It fits again on window and visual viewport resize, on
- * scroll of the page or of any container, and when the panel or its container
- * changes size. Only a previously applied fit is cleared before measuring, and
- * a pass that ends where it started leaves the size unchanged, so the
- * observers settle. Attach the returned ref to the panel.
+ * Keeps an open dropdown panel inside the visible screen, drawn above any
+ * scrolling container such as the body of a modal. The panel stays where it is
+ * in the DOM, inside `layerRef`: a fixed layer that mirrors the field (its
+ * parent element) with inline width, height, left and top, so the panel,
+ * absolutely positioned in it, is not clipped by the overflow of the field's
+ * ancestors. Horizontally, a panel wider than the field is moved left with an
+ * inline `left` (never a transform, which would create a containing block) and
+ * capped to the viewport width (`min-width` too, since a consumer `min-w-*`
+ * would beat the cap), so its left edge never goes below the gutter.
+ * Vertically, a panel that does not fit below its field opens above it when
+ * there is more room there, and its height is capped to the room available on
+ * the chosen side (the visual viewport is used, so an on-screen keyboard
+ * counts, narrowed by the ancestors that still clip a fixed element, see
+ * `readVisibleRange`); the panel is a flex column, so its listbox scrolls
+ * inside, and a re-fit keeps the listbox scroll position. A panel that already
+ * fits gets no inline style. `autoUpdate` fits again on ancestor scroll and
+ * resize, visual viewport changes, size changes of the field or the panel, and
+ * layout shifts that move the field. Only a previously applied fit is cleared
+ * before measuring, and a pass that ends where it started leaves the sizes
+ * unchanged, so the observers settle. Attach `layerRef` to the fixed layer and
+ * `panelRef` to the panel inside it; the inline styles are cleared on close.
  */
 export function useDropdownViewportFit(
 	isOpen: boolean
-): RefObject<HTMLDivElement | null> {
+): UseDropdownViewportFitReturn {
+	const layerRef = useRef<HTMLDivElement | null>(null);
 	const panelRef = useRef<HTMLDivElement | null>(null);
 
 	useLayoutEffect(() => {
+		const layer = layerRef.current;
 		const panel = panelRef.current;
-		if (!isOpen || !panel) return;
+		const anchor = layer?.parentElement;
+		if (!isOpen || !layer || !panel || !anchor) return;
 		let appliedFit = NO_FIT;
 
-		const fitPanel = () => {
-			if (!isNoFit(appliedFit)) writeFit(panel, NO_FIT);
-			const nextFit = computeFit(readGeometry(panel));
-			if (!isNoFit(appliedFit) || !isNoFit(nextFit)) writeFit(panel, nextFit);
-			appliedFit = nextFit;
+		const update = () => {
+			placeDropdownLayer(layer, anchor);
+			appliedFit = applyFit(panel, layer, appliedFit);
 		};
 
-		fitPanel();
-		const visualViewport = window.visualViewport;
-		window.addEventListener('resize', fitPanel);
-		window.addEventListener('scroll', fitPanel, true);
-		visualViewport?.addEventListener('resize', fitPanel);
-		visualViewport?.addEventListener('scroll', fitPanel);
-		const observer =
-			typeof ResizeObserver === 'undefined'
-				? null
-				: new ResizeObserver(fitPanel);
-		observer?.observe(panel);
-		if (panel.parentElement) observer?.observe(panel.parentElement);
+		const stopTracking = autoUpdate(anchor, panel, update);
 		return () => {
-			window.removeEventListener('resize', fitPanel);
-			window.removeEventListener('scroll', fitPanel, true);
-			visualViewport?.removeEventListener('resize', fitPanel);
-			visualViewport?.removeEventListener('scroll', fitPanel);
-			observer?.disconnect();
+			stopTracking();
+			clearLayer(layer);
 			writeFit(panel, NO_FIT);
 		};
 	}, [isOpen]);
 
-	return panelRef;
+	return { layerRef, panelRef };
 }

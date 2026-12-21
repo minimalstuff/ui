@@ -7,6 +7,7 @@ type KnownNonClassLiteral = {
 const DOM_EVENT = 'DOM event name';
 const STYLE_VALUE = 'value of an inline style property';
 const FLOATING_STRATEGY = 'positioning strategy passed to floating-ui';
+const CSS_PROPERTY_NAME = 'name of a CSS property read from a computed style';
 const VARIANT_VALUE = 'value of a component prop, not a class';
 const ARIA_ROLE = 'ARIA role';
 const HTML_ELEMENT = 'HTML element name';
@@ -44,9 +45,24 @@ const KNOWN_NON_CLASS_LITERALS: readonly KnownNonClassLiteral[] = [
 		reason: DOM_EVENT,
 	},
 	{
-		filePath: 'src/components/shared/use_dropdown_viewport_fit.ts',
-		value: 'resize',
-		reason: DOM_EVENT,
+		filePath: 'src/components/shared/dropdown_visible_range.ts',
+		value: 'transform',
+		reason: CSS_PROPERTY_NAME,
+	},
+	{
+		filePath: 'src/components/shared/dropdown_visible_range.ts',
+		value: 'filter',
+		reason: CSS_PROPERTY_NAME,
+	},
+	{
+		filePath: 'src/components/shared/dropdown_visible_range.ts',
+		value: 'backdrop-filter',
+		reason: CSS_PROPERTY_NAME,
+	},
+	{
+		filePath: 'src/components/shared/dropdown_visible_range.ts',
+		value: 'visible',
+		reason: STYLE_VALUE,
 	},
 	{
 		filePath: 'src/components/shared/listbox_option.tsx',
