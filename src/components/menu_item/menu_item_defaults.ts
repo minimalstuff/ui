@@ -17,5 +17,6 @@ export type MenuItemDefaults = {
 	 * through `className`.
 	 */
 	unstyled?: boolean;
+	/** Class on the row, merged after the library's classes (or alone when `unstyled`). */
 	className?: string;
 };

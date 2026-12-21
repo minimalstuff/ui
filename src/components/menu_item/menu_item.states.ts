@@ -1,7 +1,7 @@
 import type { MenuItemDefaults } from '#components/menu_item/menu_item';
 import type { StateManifest } from '#storybook/states/state_manifest.ts';
 
-type MenuItemState = MenuItemDefaults & {
+export type MenuItemState = MenuItemDefaults & {
 	icon?: string;
 	trailing?: string;
 	danger?: boolean;

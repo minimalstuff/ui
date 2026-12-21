@@ -1,9 +1,7 @@
 import { composeStory } from '@storybook/react-vite';
 
 import * as BottomSheetStories from '#components/bottom_sheet/bottom_sheet.stories';
-import * as ContextMenuStories from '#components/context_menu/context_menu.stories';
 import * as DrawerStories from '#components/drawer/drawer.stories';
-import * as MenuStories from '#components/menu/menu.stories';
 import * as ConfirmModalStories from '#components/modal/confirm_modal.stories';
 import * as ModalStories from '#components/modal/modal.stories';
 import * as NavRailStories from '#components/nav_rail/nav_rail.stories';
@@ -27,11 +25,13 @@ import {
 	OVERVIEW_CHECKBOX_OPTIONS,
 	OVERVIEW_CHIP,
 	OVERVIEW_COMBOBOX,
+	OVERVIEW_CONTEXT_MENU,
 	OVERVIEW_COPY_BUTTON,
 	OVERVIEW_HIGHLIGHT,
 	OVERVIEW_ICON_BUTTON,
 	OVERVIEW_INPUT,
 	OVERVIEW_KBD,
+	OVERVIEW_MENU,
 	OVERVIEW_MULTI_COMBOBOX,
 	OVERVIEW_NOTICE,
 	OVERVIEW_RADIO_OPTIONS,
@@ -52,11 +52,6 @@ const ConfirmModal = composeStory(
 	ConfirmModalStories.default
 );
 const Drawer = composeStory(DrawerStories.Default, DrawerStories.default);
-const Menu = composeStory(MenuStories.Default, MenuStories.default);
-const ContextMenu = composeStory(
-	ContextMenuStories.Default,
-	ContextMenuStories.default
-);
 const Tooltip = composeStory(TooltipStories.Default, TooltipStories.default);
 const NavRail = composeStory(NavRailStories.Default, NavRailStories.default);
 const TabBar = composeStory(TabBarStories.Default, TabBarStories.default);
@@ -129,8 +124,8 @@ export const OVERVIEW_GROUPS: readonly OverviewGroup[] = [
 			{ name: 'SidePanel', Story: SidePanel },
 			{ name: 'Popover', Story: Popover },
 			{ name: 'Toaster', Story: Toaster },
-			{ name: 'Menu', Story: Menu },
-			{ name: 'ContextMenu', Story: ContextMenu },
+			{ name: 'Menu', Story: OVERVIEW_MENU },
+			{ name: 'ContextMenu', Story: OVERVIEW_CONTEXT_MENU },
 			{ name: 'Tooltip', Story: Tooltip },
 		],
 	},

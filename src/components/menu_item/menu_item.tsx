@@ -23,8 +23,8 @@ export type { MenuItemDefaults } from '#components/menu_item/menu_item_defaults'
  * keeps it out of the menu's keyboard navigation just like a disabled
  * button. `UIProvider` can set its radius and classes for every item.
  *
- * Works standalone outside a `Menu`/`ContextMenu` too (e.g. in isolation in
- * Storybook): `onClick` still fires, it just won't auto-close anything.
+ * Works standalone outside a `Menu`/`ContextMenu` too (e.g. in isolation on
+ * the docs site): `onClick` still fires, it just won't auto-close anything.
  */
 export function MenuItem(menuItemProps: Readonly<MenuItemProps>) {
 	const mergedProps = useComponentDefaults<typeof menuItemProps>(

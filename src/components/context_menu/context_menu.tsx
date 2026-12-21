@@ -35,6 +35,7 @@ export interface ContextMenuProps extends ContextMenuDefaults {
 	children: ReactNode;
 	/** `MenuItem` elements shown in the menu. */
 	items: ReactNode;
+	/** Ref to the area element that listens to right-clicks. */
 	ref?: Ref<HTMLDivElement>;
 	/** Names the menu for assistive tech, since there is no trigger element to label it from. */
 	'aria-label'?: string;
@@ -81,7 +82,7 @@ function resolveAnchorPoint(event: MouseEvent): { x: number; y: number } {
  * right-click, but only once the wrapped area (or something inside it) can
  * hold focus — give `children` a focusable element, or a `tabIndex={0}` plus
  * a `role` and `aria-label` on the wrapper itself, or Shift+F10 has nothing
- * to fire on. See `context_menu.stories.tsx`'s `Default` story.
+ * to fire on. See the docs page's "Keyboard" example.
  *
  * For a menu anchored to a specific button (e.g. a kebab icon) instead of a
  * right-click, use `Menu`.

@@ -8,6 +8,7 @@ import type {
 import type { MenuItemDefaults } from '#components/menu_item/menu_item_defaults';
 
 export type MenuItemBaseProps = {
+	/** UnoCSS icon class shown before the label, e.g. `i-mdi-pencil`. */
 	icon?: string;
 	/**
 	 * Content pinned to the end of the row, dimmed by default — a `Kbd`, the
@@ -20,12 +21,16 @@ export type MenuItemBaseProps = {
 	 * is usually what you want; pass already-hidden content if it is not.
 	 */
 	trailing?: ReactNode;
+	/** Marks a destructive action with the danger colour. */
 	danger?: boolean;
+	/** Makes the row inert: it cannot be clicked and the keyboard navigation skips it. */
 	disabled?: boolean;
+	/** The label of the row. */
 	children: ReactNode;
 } & MenuItemDefaults;
 
 export type MenuItemButtonProps = MenuItemBaseProps & {
+	/** Runs when the row is chosen; the enclosing menu then closes. A `MenuItem` takes either this or `href`. */
 	onClick: (event: MouseEvent<HTMLButtonElement>) => void;
 	/**
 	 * Turns the item into one option of a choice: it reports as
@@ -37,14 +42,19 @@ export type MenuItemButtonProps = MenuItemBaseProps & {
 	href?: never;
 	target?: never;
 	rel?: never;
+	/** Ref to the underlying `<button>`. */
 	ref?: Ref<HTMLButtonElement>;
 };
 
 export type MenuItemLinkProps = MenuItemBaseProps & {
+	/** Turns the row into a native link to this address; it is mutually exclusive with `onClick`. */
 	href: string;
+	/** Where the link opens, like the native `target` attribute. */
 	target?: HTMLAttributeAnchorTarget;
+	/** Relationship of the link, like the native `rel` attribute. */
 	rel?: string;
 	onClick?: never;
+	/** Ref to the underlying `<a>`. */
 	ref?: Ref<HTMLAnchorElement>;
 };
 

@@ -11,11 +11,13 @@ import {
 	OverviewCheckboxOptions,
 	OverviewChip,
 	OverviewCombobox,
+	OverviewContextMenu,
 	OverviewCopyButton,
 	OverviewHighlight,
 	OverviewIconButton,
 	OverviewInput,
 	OverviewKbd,
+	OverviewMenu,
 	OverviewMultiCombobox,
 	OverviewNotice,
 	OverviewRadioOptions,
@@ -131,4 +133,9 @@ export const OVERVIEW_SEGMENTED_CONTROL = withId(
 export const OVERVIEW_SWITCH = withId(
 	OverviewSwitch,
 	'components-switch--default'
+);
+export const OVERVIEW_MENU = withId(OverviewMenu, 'components-menu--default');
+export const OVERVIEW_CONTEXT_MENU = withId(
+	OverviewContextMenu,
+	'components-contextmenu--default'
 );

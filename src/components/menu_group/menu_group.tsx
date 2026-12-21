@@ -6,7 +6,9 @@ import { slotAttribute } from '#components/shared/ui_slot';
 import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 
 export interface MenuGroupProps extends MenuGroupDefaults {
+	/** Group title: it names the items for assistive tech. */
 	label: ReactNode;
+	/** The `MenuItem`s the label covers. */
 	children: ReactNode;
 }
 

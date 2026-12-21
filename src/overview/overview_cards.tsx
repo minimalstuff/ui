@@ -11,12 +11,15 @@ import { Checkbox } from '#components/checkbox/checkbox';
 import { CheckboxOptions } from '#components/checkbox_options/checkbox_options';
 import { Chip } from '#components/chip/chip';
 import { Combobox } from '#components/combobox/combobox';
+import { ContextMenu } from '#components/context_menu/context_menu';
 import { CopyButton } from '#components/copy_button/copy_button';
 import { Highlight } from '#components/highlight/highlight';
 import { IconButton } from '#components/icon_button/icon_button';
 import { Input } from '#components/input/input';
 import { Kbd } from '#components/kbd/kbd';
+import { Menu } from '#components/menu/menu';
 import { MenuItem } from '#components/menu_item/menu_item';
+import { MenuSeparator } from '#components/menu_separator/menu_separator';
 import { MultiCombobox } from '#components/multi_combobox/multi_combobox';
 import { Notice } from '#components/notice/notice';
 import { RadioOptions } from '#components/radio_options/radio_options';
@@ -286,5 +289,59 @@ export function OverviewSwitch() {
 		<div className="w-80">
 			<Switch aria-label="Enable notifications" />
 		</div>
+	);
+}
+
+export function OverviewMenu() {
+	return (
+		<Menu
+			trigger={
+				<IconButton icon="i-mdi-dots-vertical" aria-label="Options" size="sm" />
+			}
+		>
+			<MenuItem icon="i-mdi-arrow-up" onClick={doNothing}>
+				Move up
+			</MenuItem>
+			<MenuItem icon="i-mdi-arrow-down" onClick={doNothing}>
+				Move down
+			</MenuItem>
+			<MenuSeparator />
+			<MenuItem icon="i-mdi-delete" danger onClick={doNothing}>
+				Delete
+			</MenuItem>
+		</Menu>
+	);
+}
+
+export function OverviewContextMenu() {
+	return (
+		<ContextMenu
+			aria-label="File actions"
+			items={
+				<>
+					<MenuItem icon="i-mdi-pencil" onClick={doNothing}>
+						Edit
+					</MenuItem>
+					<MenuItem icon="i-mdi-content-copy" onClick={doNothing}>
+						Duplicate
+					</MenuItem>
+					<MenuItem icon="i-mdi-delete" danger onClick={doNothing}>
+						Delete
+					</MenuItem>
+				</>
+			}
+		>
+			<section
+				// oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- the card needs a keyboard-focusable target to exercise the context menu key
+				tabIndex={0}
+				aria-label="File"
+				className="flex h-32 w-64 flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed border-gray-300 text-center text-sm text-gray-700 dark:border-gray-600 dark:text-gray-300"
+			>
+				<span>Right-click me</span>
+				<span className="text-xs">
+					Right-click, or focus and press Shift+F10
+				</span>
+			</section>
+		</ContextMenu>
 	);
 }

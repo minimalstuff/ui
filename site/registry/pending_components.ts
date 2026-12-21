@@ -14,9 +14,7 @@ export const PENDING_COMPONENTS: Readonly<
 	Overlays: [
 		'BottomSheet',
 		'ConfirmModal',
-		'ContextMenu',
 		'Drawer',
-		'Menu',
 		'Modal',
 		'Popover',
 		'SidePanel',

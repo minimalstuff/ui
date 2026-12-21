@@ -56,7 +56,9 @@ interface TriggerProps {
 }
 
 export interface MenuProps extends MenuDefaults {
+	/** The element that opens the menu, typically an `IconButton`. It receives the click, keyboard and ARIA handling. */
 	trigger: ReactElement;
+	/** The `MenuItem`s, optionally wrapped in `MenuGroup`s and split by `MenuSeparator`s. */
 	children: ReactNode;
 	/**
 	 * Keeps the menu closed (and closes it if open): the trigger's click and
