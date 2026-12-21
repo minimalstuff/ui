@@ -130,7 +130,7 @@ jobs:
           TAG=$([[ "$VERSION" == *-* ]] && echo "next" || echo "latest")
           npm publish "$RUNNER_TEMP/package/$TARBALL" --tag "$TAG"
 
-  storybook:
+  site:
     needs: publish
     uses: ./.github/workflows/github_pages_publish.yml
     permissions:

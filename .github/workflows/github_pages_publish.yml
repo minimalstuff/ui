@@ -1,4 +1,4 @@
-name: Build and Publish Storybook to GitHub Pages
+name: Build and Publish the docs site to GitHub Pages
 
 on:
   push:
@@ -50,24 +50,36 @@ jobs:
         working-directory: stable
         run: pnpm install --frozen-lockfile
 
-      - name: Build stable Storybook
+      - name: Build the stable site
         working-directory: stable
         env:
+          SITE_BASE: /ui/
+          SITE_CHANNEL: stable
           STORYBOOK_CHANNEL: stable
-        run: pnpm run build-storybook -o ../site
+        run: |
+          # A release cut before the docs site existed still publishes its Storybook.
+          if [[ -n "$(node -p "require('./package.json').scripts?.['docs:build'] ?? ''")" ]]; then
+            pnpm run docs:build
+            cp -r site-dist ../pages
+          else
+            pnpm run build-storybook -o ../pages
+          fi
 
       - name: Install dependencies (next)
         run: pnpm install --frozen-lockfile
 
-      - name: Build next Storybook
+      - name: Build the next site
         env:
-          STORYBOOK_CHANNEL: next
-        run: pnpm run build-storybook -o site/next
+          SITE_BASE: /ui/next/
+          SITE_CHANNEL: next
+        run: |
+          pnpm run docs:build
+          cp -r site-dist pages/next
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
-          path: 'site'
+          path: 'pages'
 
   deploy:
     needs: build

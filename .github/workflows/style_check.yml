@@ -44,7 +44,7 @@ jobs:
       - name: Build
         run: pnpm run build
 
-      - name: Look at this shard of the stories on the built stylesheet
+      - name: Look at this shard of the browser tests on the built stylesheet
         run: node scripts/verify_style_runtime.ts --out reports --shard ${{ matrix.shard }}/8
 
       - name: Keep the reports of this shard
