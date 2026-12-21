@@ -21,6 +21,15 @@ export const APP_BAR_STATES: StateManifest<AppBarState> = {
 			props: { size: 'md', hasStart: true, hasTitle: true, hasEnd: true },
 		},
 		{
+			name: 'stack below md',
+			props: {
+				stackBelow: 'md',
+				hasStart: true,
+				hasTitle: true,
+				hasEnd: true,
+			},
+		},
+		{
 			name: 'stack below lg',
 			props: {
 				stackBelow: 'lg',
