@@ -4,6 +4,8 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ## [Unreleased]
 
+## [6.4.0] - 2026-12-23
+
 ### Added
 
 - `toast.loading()`: a toast with a spinner that stays until dismissed (or for the `duration` you give). Show `toast.success` (or another tone) with its id to replace it in place.
@@ -872,7 +874,8 @@ No user-visible changes.
 - Hooks: `useClientOnly` and the `withClientOnly` HOC run logic or render only on the client, `useIsClient` tells whether the component is mounted on the client, and `useRunAfterAnimation` runs a callback once a CSS animation ends.
 - Utilities and types: `applyTheme` applies the light or dark theme to the document, and the `Theme` type.
 
-[Unreleased]: https://github.com/minimalstuff/ui/compare/6.3.0...HEAD
+[Unreleased]: https://github.com/minimalstuff/ui/compare/6.4.0...HEAD
+[6.4.0]: https://github.com/minimalstuff/ui/compare/6.3.0...6.4.0
 [6.3.0]: https://github.com/minimalstuff/ui/compare/6.2.2...6.3.0
 [6.2.2]: https://github.com/minimalstuff/ui/compare/6.2.1...6.2.2
 [6.2.1]: https://github.com/minimalstuff/ui/compare/6.2.0...6.2.1
