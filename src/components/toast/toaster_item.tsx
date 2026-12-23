@@ -48,6 +48,7 @@ function ToasterItemView({
 		message,
 		description,
 		tone,
+		isLoading,
 		duration,
 		action,
 		revision,
@@ -153,6 +154,7 @@ function ToasterItemView({
 		>
 			<ToasterItemContent
 				tone={tone}
+				isLoading={isLoading}
 				message={message}
 				description={description}
 				action={action}

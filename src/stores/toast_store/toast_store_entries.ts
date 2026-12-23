@@ -13,6 +13,7 @@ export interface ToastStoreEntry {
 	message: ReactNode;
 	description?: string;
 	tone: AlertTone;
+	isLoading?: boolean;
 	duration: number;
 	action?: ToastAction;
 	radius?: Radius;

@@ -8,7 +8,7 @@ export type ToasterState = ToasterDefaults & {
 	tone?: ToasterTone;
 	hasDescription?: boolean;
 	hasAction?: boolean;
-	isPersistent?: boolean;
+	isLoading?: boolean;
 };
 
 /** The toast store keeps five toasts at once, so a gallery cannot show more. */
@@ -29,9 +29,6 @@ export const TOASTER_STATES: StateManifest<ToasterState> = {
 			name: 'tone error with description and action',
 			props: { tone: 'error', hasDescription: true, hasAction: true },
 		},
-		{
-			name: 'persistent',
-			props: { tone: 'info', isPersistent: true },
-		},
+		{ name: 'loading', props: { tone: 'info', isLoading: true } },
 	],
 };

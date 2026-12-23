@@ -4,6 +4,10 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ## [Unreleased]
 
+### Added
+
+- `toast.loading()`: a toast with a spinner that stays until dismissed (or for the `duration` you give). Show `toast.success` (or another tone) with its id to replace it in place.
+
 ## [6.3.0] - 2026-12-21
 
 ### Changed

@@ -367,6 +367,56 @@ describe('Toaster timer bar', () => {
 	});
 });
 
+describe('Toaster loading icon', () => {
+	function getIcons(): Element[] {
+		return Array.from(
+			getRegion().querySelectorAll('[data-ms-slot="toaster-icon"]')
+		);
+	}
+
+	test('should draw the hidden spinner instead of the tone icon when loading', () => {
+		render(<Toaster />);
+		act(() => {
+			toast.loading('Reconnecting');
+		});
+
+		const [animated, still] = getIcons();
+
+		expect(getIcons()).toHaveLength(2);
+		expect(animated).toHaveClass(
+			'ms-icon-loading-dots',
+			'ms-spinner-animated',
+			'ms-text-info-ink'
+		);
+		expect(still).toHaveClass('ms-icon-loading', 'ms-spinner-static');
+		expect(animated).toHaveAttribute('aria-hidden', 'true');
+		expect(still).toHaveAttribute('aria-hidden', 'true');
+	});
+
+	test('should draw the tone icon once a success replaces the loading toast', () => {
+		render(<Toaster />);
+		act(() => {
+			toast.loading('Reconnecting', { id: 'connection' });
+		});
+
+		act(() => {
+			toast.success('Reconnected', { id: 'connection' });
+		});
+
+		expect(getIcons()).toHaveLength(1);
+		expect(getIcons()[0]).toHaveClass('ms-icon-success');
+	});
+
+	test('should draw no icon for an unstyled loading toast', () => {
+		render(<Toaster unstyled />);
+		act(() => {
+			toast.loading('Reconnecting');
+		});
+
+		expect(getIcons()).toEqual([]);
+	});
+});
+
 describe('Toaster radius and unstyled', () => {
 	function showEntry(overrides: { radius?: 'xl'; unstyled?: boolean }) {
 		act(() => {

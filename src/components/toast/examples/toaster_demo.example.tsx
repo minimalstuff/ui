@@ -15,6 +15,7 @@ import type { ToasterState } from '#components/toast/toaster.states';
 
 const PERSISTENT_DURATION = 0;
 const TIMED_DURATION_MS = 600_000;
+const LOADING_RESOLVE_DELAY_MS = 2000;
 const BUTTON_ROW_STYLE: CSSProperties = {
 	display: 'flex',
 	flexWrap: 'wrap',
@@ -96,6 +97,14 @@ function openSheet(): void {
 
 function ignoreAction(): void {}
 
+function showLoadingThenSuccess(): void {
+	const id = toast.loading('Uploading the file.');
+	setTimeout(
+		() => toast.success('File uploaded.', { id }),
+		LOADING_RESOLVE_DELAY_MS
+	);
+}
+
 /** The buttons that show toasts, and the `Toaster` that renders them with the props of the playground. */
 export function ToasterDemo(props: Readonly<ToasterDefaults>) {
 	const [persistentCount, setPersistentCount] = useState(0);
@@ -135,6 +144,9 @@ export function ToasterDemo(props: Readonly<ToasterDefaults>) {
 				>
 					Error
 				</Button>
+				<Button color="neutral" onClick={showLoadingThenSuccess}>
+					Loading
+				</Button>
 				<Button
 					variant="outline"
 					onClick={() =>
@@ -172,16 +184,20 @@ export function ToasterStateDemo({
 	tone = 'info',
 	hasDescription = false,
 	hasAction = false,
-	isPersistent = false,
+	isLoading = false,
 	...defaults
 }: Readonly<ToasterState>) {
 	useEffect(() => {
+		if (isLoading) {
+			toast.loading('Toast loading');
+			return;
+		}
 		toast[tone](`Toast ${tone}`, {
 			description: hasDescription ? 'More about this toast.' : undefined,
 			action: hasAction ? { label: 'Undo', onClick: ignoreAction } : undefined,
-			duration: isPersistent ? PERSISTENT_DURATION : TIMED_DURATION_MS,
+			duration: TIMED_DURATION_MS,
 		});
-	}, [tone, hasDescription, hasAction, isPersistent]);
+	}, [tone, hasDescription, hasAction, isLoading]);
 
 	return (
 		<>

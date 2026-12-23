@@ -4,8 +4,6 @@ import { type ReactNode } from 'react';
 import { AlertDismissButton } from '#components/alert/alert_dismiss_button';
 import {
 	ALERT_BUTTON_COLORS,
-	ALERT_ICON_COLOR_CLASSES,
-	ALERT_DEFAULT_ICONS,
 	ALERT_TONE_CLASSES,
 } from '#components/alert/alert_styles';
 import { type AlertTone } from '#components/alert/alert_tone';
@@ -15,9 +13,11 @@ import { getPanelRadiusClass, type Radius } from '#components/shared/radius';
 import { slotAttribute } from '#components/shared/ui_slot';
 import { ToastTimerBar } from '#components/toast/toast_timer_bar';
 import { type ToastAction } from '#components/toast/toast_types';
+import { ToasterItemIcon } from '#components/toast/toaster_item_icon';
 
 interface ToasterItemContentProps {
 	tone: AlertTone;
+	isLoading?: boolean;
 	message: ReactNode;
 	description?: string;
 	action?: ToastAction;
@@ -34,6 +34,7 @@ interface ToasterItemContentProps {
 /** @internal visual content of one toast, not part of the public API. */
 export function ToasterItemContent({
 	tone,
+	isLoading = false,
 	message,
 	description,
 	action,
@@ -58,17 +59,7 @@ export function ToasterItemContent({
 			)}
 			{...slotAttribute('toaster-content')}
 		>
-			{!unstyled && (
-				<span
-					aria-hidden="true"
-					className={clsx(
-						'ms-h-5 ms-w-5 ms-shrink-0',
-						ALERT_DEFAULT_ICONS[tone],
-						ALERT_ICON_COLOR_CLASSES[tone]
-					)}
-					{...slotAttribute('toaster-icon')}
-				/>
-			)}
+			{!unstyled && <ToasterItemIcon tone={tone} isLoading={isLoading} />}
 			<div className="ms-min-w-0 ms-flex-1 ms-break-words">
 				<div data-ms-toast-text="">
 					<div

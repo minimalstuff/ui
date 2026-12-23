@@ -42,7 +42,7 @@ export interface ToastMessageOptions {
 	id?: string;
 	/** Secondary text shown under the message. */
 	description?: string;
-	/** Milliseconds before the toast dismisses itself. Defaults to 5000 for info and success; warning, error and any toast with an action stay until dismissed. An explicit value always wins; `0` or `Infinity` keeps the toast. Give a toast with an action a duration only when that action is also available elsewhere in the page. */
+	/** Milliseconds before the toast dismisses itself. Defaults to 5000 for info and success; warning, error, loading and any toast with an action stay until dismissed. An explicit value always wins; `0` or `Infinity` keeps the toast. Give a toast with an action a duration only when that action is also available elsewhere in the page. */
 	duration?: number;
 	/** Button shown in the toast; the toast is dismissed after it runs. */
 	action?: ToastAction;
@@ -59,6 +59,8 @@ export interface ToastFunction {
 	warning(message: string, options?: Readonly<ToastMessageOptions>): string;
 	/** Shows an error toast and returns its id. It stays until dismissed unless a duration is given. */
 	error(message: string, options?: Readonly<ToastMessageOptions>): string;
+	/** Shows an info toast with a spinner as its icon and returns its id. It stays until dismissed, or replaced by showing another toast with the same id, unless a duration is given. */
+	loading(message: string, options?: Readonly<ToastMessageOptions>): string;
 	/** Dismisses the toast with this id; an unknown id is ignored. Without id, dismisses every toast. */
 	dismiss(id?: string): void;
 }

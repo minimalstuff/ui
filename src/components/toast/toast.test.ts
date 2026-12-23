@@ -70,6 +70,33 @@ describe('toast', () => {
 		expect(getEntries()[0]).toMatchObject({ description: 'Details', action });
 	});
 
+	it('should show a persistent info toast marked as loading when toast.loading is called', () => {
+		toast.loading('Reconnecting');
+
+		expect(getEntries()[0]).toMatchObject({
+			message: 'Reconnecting',
+			tone: 'info',
+			isLoading: true,
+			duration: Infinity,
+		});
+	});
+
+	it('should use the explicit duration when one is given to toast.loading', () => {
+		toast.loading('Reconnecting', { duration: 1200 });
+
+		expect(getEntries()[0]?.duration).toBe(1200);
+	});
+
+	it('should drop the loading state when a success with the same id replaces it', () => {
+		const id = toast.loading('Reconnecting');
+
+		toast.success('Reconnected', { id });
+
+		expect(getEntries()).toHaveLength(1);
+		expect(getEntries()[0]).toMatchObject({ tone: 'success', duration: 5000 });
+		expect(getEntries()[0]?.isLoading).toBeUndefined();
+	});
+
 	it('should keep one entry at revision 1 when the same id is shown twice', () => {
 		toast('First', { id: 'same' });
 		toast('Second', { id: 'same' });
