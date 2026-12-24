@@ -1,6 +1,6 @@
 {
 	"name": "@minimalstuff/ui",
-	"version": "6.4.0",
+	"version": "6.4.1",
 	"description": "A small, unambitious React component library, styled with UnoCSS and focused on accessibility.",
 	"license": "MIT",
 	"repository": {
