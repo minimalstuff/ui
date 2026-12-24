@@ -1,7 +1,8 @@
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 
+import { ConfirmModal } from '#components/modal/confirm_modal';
 import { AsyncConfirmExample } from '#components/modal/examples/async_confirm.example';
 import { ModalProvider } from '#components/modal_provider/modal_provider';
 import { expectFocusOn } from '#testing/play_helpers.ts';
@@ -37,5 +38,21 @@ describe('ConfirmModal', () => {
 		expect(alertDialog.contains(document.activeElement)).toBe(true);
 
 		await waitFor(() => expect(body.queryByRole('alertdialog')).toBeNull());
+	});
+
+	it('should wrap a word longer than the dialog instead of scrolling sideways', async () => {
+		render(<ModalProvider />);
+		act(() => {
+			void ConfirmModal.call({
+				title: 'Delete the booking',
+				children: `Booked for ${'LongName'.repeat(25)}.`,
+			});
+		});
+
+		const content = await screen.findByText(/^Booked for/);
+		expect(content.scrollWidth).toBe(content.clientWidth);
+
+		await userEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+		await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull());
 	});
 });

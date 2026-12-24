@@ -4,6 +4,10 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ## [Unreleased]
 
+### Fixed
+
+- `ConfirmModal`, `Modal`, `Drawer`, `BottomSheet` and `SidePanel`: a very long word in the body (a name without spaces, a URL) now wraps instead of making the dialog scroll sideways. Nothing to change in your code.
+
 ## [6.4.0] - 2026-12-23
 
 ### Added
