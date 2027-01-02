@@ -8,6 +8,8 @@ const WIDE_RADIUS = /^(?:calc\(infinity\s*\*\s*1px\)|3\.40282e\+?38px)$/;
 const COLOR_KEYWORDS =
 	/\b(?:transparent|currentColor|CanvasText|canvastext|inherit|initial|unset|none|inset)\b/g;
 const COLOR_MIX_OPENING = /color-mix\(\s*in (?:oklab|srgb)\s*,/g;
+/** A gradient of token colours is as themeable as the colours themselves. */
+const GRADIENT_OPENING = /linear-gradient\(/g;
 const PERCENTAGE = /[\d.]+%/g;
 const TRANSPARENT_HEXADECIMAL = /#0{4}(?:0{4})?/g;
 const COMPOSITION_ONLY = /^[\s,()]*$/;
@@ -47,6 +49,7 @@ function isColorValue(value: string): boolean {
 	const remainder = stripTokenReads(value)
 		.replace(NESTING_TOKEN_READ_OPENING, '(')
 		.replace(COLOR_MIX_OPENING, '')
+		.replace(GRADIENT_OPENING, '(')
 		.replace(COLOR_KEYWORDS, '')
 		.replace(TRANSPARENT_HEXADECIMAL, '')
 		.replace(PERCENTAGE, '');
@@ -75,6 +78,11 @@ function isShadowValue(value: string): boolean {
 
 function isTokenOrConstant(value: string, constant: RegExp): boolean {
 	return isTokenComposition(value) || constant.test(value.trim());
+}
+
+function isEffectValue(value: string): boolean {
+	if (value.startsWith('linear-gradient(')) return isColorValue(value);
+	return isTokenOrConstant(value, EFFECT_CONSTANT);
 }
 
 /**
@@ -134,7 +142,7 @@ export function isStyleValueAllowed(
 				SINGLE_SPACING_STEP.test(value.trim())
 			);
 		case 'effect':
-			return isTokenOrConstant(value, EFFECT_CONSTANT);
+			return isEffectValue(value);
 		case 'shadow':
 			return isShadowValue(value);
 		case 'spacing':

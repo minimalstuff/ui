@@ -34,7 +34,7 @@ const SIDEBAR_PINNED_CONTENT_REASON =
 
 const SLOT_EXCEPTIONS: readonly SlotException[] = [
 	{ selector: '.ms-sidebar-width', reason: SIDEBAR_PINNED_CONTENT_REASON },
-	...['icons', 'rail'].flatMap((mode) =>
+	...['icons', 'rail', 'rail-sm'].flatMap((mode) =>
 		['left', 'right'].map((side) => ({
 			selector: `.ms-sidebar-${mode}-width-${side}`,
 			reason: SIDEBAR_PINNED_CONTENT_REASON,

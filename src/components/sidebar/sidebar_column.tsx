@@ -27,7 +27,7 @@ import { useColumnFocusMemory } from '#components/sidebar/use_column_focus_memor
 import { useSidebarCollapseFocus } from '#components/sidebar/use_sidebar_collapse_focus';
 import { useSidebarContext } from '#components/sidebar/use_sidebar_context';
 import { useSidebarMotion } from '#components/sidebar/use_sidebar_motion';
-import { useSidebarNarrowedMode } from '#components/sidebar/use_sidebar_narrowed_mode';
+import { useSidebarNarrowedDrawing } from '#components/sidebar/use_sidebar_narrowed_drawing';
 
 const DEFAULT_MIN_WIDTH = 200;
 const DEFAULT_MAX_WIDTH = 500;
@@ -51,8 +51,8 @@ export function SidebarColumn({
 	const { isOpen, isOverlay, sidebarId, overlayBelow } = useSidebarContext();
 	const columnRef = useRef<HTMLElement>(null);
 	const isCollapsed = !isOverlay && !isOpen;
-	const narrowedMode = useSidebarNarrowedMode();
-	const isHidden = isCollapsed && narrowedMode === null;
+	const narrowedDrawing = useSidebarNarrowedDrawing();
+	const isHidden = isCollapsed && narrowedDrawing === null;
 	const isMoving = useSidebarMotion(isCollapsed, columnRef);
 	const { hasFocusRef, onFocus, onBlur } = useColumnFocusMemory();
 	useSidebarCollapseFocus({
@@ -71,14 +71,14 @@ export function SidebarColumn({
 		panelRef: columnRef,
 	});
 	const shownWidthStyle =
-		isNarrowViewport || narrowedMode ? undefined : widthStyle;
-	const widthClassName = narrowedMode
-		? NARROWED_WIDTH_CLASSES[narrowedMode][side]
+		isNarrowViewport || narrowedDrawing ? undefined : widthStyle;
+	const widthClassName = narrowedDrawing
+		? NARROWED_WIDTH_CLASSES[narrowedDrawing][side]
 		: 'ms-sidebar-width';
-	const anchorClassName = narrowedMode
+	const anchorClassName = narrowedDrawing
 		? NARROWED_ANCHOR_CLASSES[side]
 		: CONTENT_ANCHOR_CLASSES[side];
-	const shownHandle = isOverlay || narrowedMode ? null : handle;
+	const shownHandle = isOverlay || narrowedDrawing ? null : handle;
 	// The handle hangs over the edge: the content clips itself in the column's place.
 	const canHandleOverhang = shownHandle !== null && !isHidden && !isMoving;
 
@@ -127,7 +127,7 @@ export function SidebarColumn({
 						columnRef={columnRef}
 						hasFocusRef={hasFocusRef}
 						isHidden={isHidden}
-						isNarrowed={narrowedMode !== null}
+						narrowedDrawing={narrowedDrawing}
 						label={label}
 						unstyled={unstyled}
 						hasEndHandle={shownHandle !== null && side === 'left'}

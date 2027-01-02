@@ -214,6 +214,21 @@ function mountSidebarEntry(
 	);
 }
 
+function mountSidebarCollapsingTo(
+	defaults: UIComponentDefaults,
+	collapsed: 'icons' | 'rail',
+	isOpen: boolean
+): void {
+	mountInProvider(
+		defaults,
+		<SidebarProvider isOpen={isOpen} onOpenChange={noop}>
+			<Sidebar label="Main" collapsed={collapsed}>
+				Body
+			</Sidebar>
+		</SidebarProvider>
+	);
+}
+
 /** Hovers the entry of a column collapsed to icons, and expects no tooltip. */
 function mountIconsSidebarWithoutTooltip(defaults: UIComponentDefaults): void {
 	mountSidebarEntry(
@@ -1409,6 +1424,18 @@ const ROWS = [
 				slot: 'sidebar',
 				hasClasses: ['ms-sidebar-icons-width-left'],
 				mount: (defaults) => mountSidebar(defaults, { isOpen: false }),
+			},
+			collapseBelow: {
+				defaults: { Sidebar: { collapseBelow: 100_000 } },
+				slot: 'sidebar',
+				hasClasses: ['ms-sidebar-icons-width-left'],
+				mount: (defaults) => mountSidebarCollapsingTo(defaults, 'icons', true),
+			},
+			railSize: {
+				defaults: { Sidebar: { railSize: 'sm' } },
+				slot: 'sidebar',
+				hasClasses: ['ms-sidebar-rail-sm-width-left'],
+				mount: (defaults) => mountSidebarCollapsingTo(defaults, 'rail', false),
 			},
 			collapsedTooltips: {
 				defaults: { Sidebar: { collapsedTooltips: false } },

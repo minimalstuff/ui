@@ -1,5 +1,7 @@
+import { AutoCollapseExample } from '#components/sidebar/examples/auto_collapse.example';
 import { CustomClassesExample } from '#components/sidebar/examples/custom_classes.example';
 import { EntriesWithoutIconExample } from '#components/sidebar/examples/entries_without_icon.example';
+import { FineRailExample } from '#components/sidebar/examples/fine_rail.example';
 import { FullAppExample } from '#components/sidebar/examples/full_app.example';
 import { HiddenExample } from '#components/sidebar/examples/hidden.example';
 import { IconsExample } from '#components/sidebar/examples/icons.example';
@@ -60,6 +62,7 @@ export const sidebarDocs = defineComponentDocs<SidebarState>({
 	),
 	controls: [
 		{ kind: 'choice', prop: 'collapsed', options: ['icons', 'rail', 'hidden'] },
+		{ kind: 'choice', prop: 'railSize', options: ['sm', 'md'] },
 		{ kind: 'toggle', prop: 'collapsedTooltips' },
 		{ kind: 'choice', prop: 'side', options: ['left', 'right'] },
 		{ kind: 'toggle', prop: 'isResizable' },
@@ -100,6 +103,20 @@ export const sidebarDocs = defineComponentDocs<SidebarState>({
 			description: 'Folded to a `rail`: each icon above its label.',
 			component: RailExample,
 			source: EXAMPLE_SOURCES['./examples/rail.example.tsx'],
+		},
+		{
+			name: 'Folded to a thin rail',
+			description:
+				'`railSize="sm"`: a thinner rail, labels on two lines, a tooltip on the cut ones, and a shadow while more entries are below.',
+			component: FineRailExample,
+			source: EXAMPLE_SOURCES['./examples/fine_rail.example.tsx'],
+		},
+		{
+			name: 'Folding by itself',
+			description:
+				'`collapseBelow={1100}` on the provider: narrower than that the column folds, whatever the preference. Resize the window.',
+			component: AutoCollapseExample,
+			source: EXAMPLE_SOURCES['./examples/auto_collapse.example.tsx'],
 		},
 		{
 			name: 'Hidden when folded',

@@ -4,6 +4,12 @@ All notable changes to @minimalstuff/ui are written here for the people who use 
 
 ## [Unreleased]
 
+### Added
+
+- `SidebarProvider` takes `collapseBelow`, a window width in px below which the column collapses by itself. A toggle made below it is temporary: `onOpenChange` is not called and the saved preference is left as it is. The drawer of `overlayBelow` takes precedence.
+- `Sidebar` takes `railSize="sm"` with `collapsed="rail"`: a 76px rail that highlights the whole entry, wraps labels on two lines then cuts them, and shows a shadow while more entries are below.
+- On a `sm` rail, a cut label is shown in a tooltip on hover and keyboard focus (`collapsedTooltips={false}` turns it off).
+
 ## [6.4.1] - 2026-12-24
 
 ### Fixed

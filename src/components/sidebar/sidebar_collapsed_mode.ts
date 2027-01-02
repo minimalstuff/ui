@@ -7,3 +7,6 @@ export type SidebarCollapsedMode = 'icons' | 'rail' | 'hidden';
 
 /** The modes that keep the column, narrower. */
 export type SidebarNarrowedMode = Exclude<SidebarCollapsedMode, 'hidden'>;
+
+/** How a narrowed column draws: the `sm` rail has a drawing of its own. */
+export type SidebarNarrowedDrawing = SidebarNarrowedMode | 'rail-sm';

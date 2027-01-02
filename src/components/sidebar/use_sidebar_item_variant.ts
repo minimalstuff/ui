@@ -3,7 +3,7 @@ import clsx from 'clsx';
 import type { NavItemVariant } from '#components/shared/nav_item_variant';
 import { getRadiusClass, type Radius } from '#components/shared/radius';
 import { SIDEBAR_ITEM_DRAWINGS } from '#components/sidebar/sidebar_item_drawings';
-import { useSidebarNarrowedMode } from '#components/sidebar/use_sidebar_narrowed_mode';
+import { useSidebarNarrowedDrawing } from '#components/sidebar/use_sidebar_narrowed_drawing';
 
 const PART_SLOTS = {
 	link: {
@@ -28,7 +28,7 @@ export function useSidebarItemVariant(
 	part: keyof typeof PART_SLOTS,
 	radius: Radius | undefined
 ): NavItemVariant {
-	const drawingName = useSidebarNarrowedMode() ?? 'line';
+	const drawingName = useSidebarNarrowedDrawing() ?? 'line';
 	const { drawing, activeItemClasses, activePillClasses } =
 		SIDEBAR_ITEM_DRAWINGS[drawingName];
 

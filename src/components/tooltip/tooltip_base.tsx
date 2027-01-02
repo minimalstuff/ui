@@ -108,6 +108,13 @@ export interface TooltipProps extends TooltipDefaults {
 	ref?: Ref<HTMLSpanElement>;
 }
 
+type TooltipBaseProps = TooltipProps & {
+	/** Asked once when the pointer or the focus enters the trigger, which it receives. */
+	shouldOpen?: ((trigger: Element) => boolean) | undefined;
+	/** Wraps long content instead of keeping it on one line. */
+	isWrapping?: boolean;
+};
+
 /**
  * @internal `Tooltip` without the `UIProvider` defaults of its type, for the
  * tooltips the library renders inside another component (the one of an
@@ -134,7 +141,9 @@ export function TooltipBase({
 	hoverable = false,
 	portalContainer,
 	ref,
-}: Readonly<TooltipProps>) {
+	shouldOpen,
+	isWrapping = false,
+}: Readonly<TooltipBaseProps>) {
 	const { isMounted, isVisible, setIsVisible, open, close, panelRef } =
 		useOverlayState();
 	const [showTemporary, setShowTemporary] = useState(false);
@@ -234,8 +243,13 @@ export function TooltipBase({
 		onTemporaryShow?.();
 	};
 
+	const isOpenRefused = () => {
+		const trigger = triggerElement?.firstElementChild;
+		return shouldOpen !== undefined && !(trigger && shouldOpen(trigger));
+	};
+
 	const handleShow = () => {
-		if (disabled) return;
+		if (disabled || isOpenRefused()) return;
 		setIsOpenRequested(true);
 		open(isPositioned);
 	};
@@ -394,7 +408,7 @@ export function TooltipBase({
 							data-state={isVisible ? 'open' : 'closed'}
 							{...slotAttribute('tooltip-panel')}
 							className={clsx(
-								'ms-whitespace-nowrap',
+								isWrapping ? 'ms-tooltip-wrap' : 'ms-whitespace-nowrap',
 								!unstyled && [
 									'ms-px-3 ms-py-1.5 ms-text-sm',
 									'ms-scheme ms-font-base ms-text-on-surface-inverse ms-bg-surface-inverse ms-shadow-floating',

@@ -242,3 +242,15 @@ test('should allow the two loops of the spinner ring and no other period', () =>
 		false
 	);
 });
+
+test('should allow a gradient between token colours and refuse one with a free colour', () => {
+	expect(
+		isStyleValueAllowed(
+			'effect',
+			'linear-gradient(transparent,var(--ms-color-backdrop))'
+		)
+	).toBe(true);
+	expect(
+		isStyleValueAllowed('effect', 'linear-gradient(transparent,red)')
+	).toBe(false);
+});

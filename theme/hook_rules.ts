@@ -26,6 +26,7 @@ const SIDE_PANEL_BORDER_COLOR = 'var(--ms-color-border)';
 const SIDE_PANEL_WIDTH_SM = '22.5rem';
 const SIDE_PANEL_WIDTH_MD = '26.25rem';
 const SIDE_PANEL_WIDTH_LG = '32.5rem';
+const FINE_SIDEBAR_RAIL_WIDTH = 'calc(var(--ms-spacing) * 19)';
 const UNTITLED_MODAL_PADDING_TOP = 'calc(var(--ms-spacing) * 6)';
 const MODAL_MAX_HEIGHT_FROM_SM =
 	'calc(100vh - calc(var(--ms-spacing) * 40) - env(safe-area-inset-top) - env(safe-area-inset-bottom))';
@@ -103,16 +104,17 @@ function buildBadgeToneDefinitions(color: string): HookRuleDefinition[] {
 	]);
 }
 
-/** A rail has the width of a `NavRail`. Each edge adds its own safe area, which the content pads. */
+/** A rail has the width of a `NavRail`, a `sm` one is thinner with the same hook. Each edge adds its own safe area, which the content pads. */
 function listNarrowedSidebarWidths(): readonly HookRuleDefinition[] {
 	const hooks = [
 		['icons', '--ms-sidebar-icons-width'],
 		['rail', '--ms-nav-rail-width'],
-	];
-	return hooks.flatMap(([mode, hook]) =>
+		['rail-sm', '--ms-nav-rail-width', FINE_SIDEBAR_RAIL_WIDTH],
+	] as const;
+	return hooks.flatMap(([mode, hook, fallback]) =>
 		['left', 'right'].map((side): HookRuleDefinition => [
 			`ms-sidebar-${mode}-width-${side}`,
-			[['width', hook, undefined, undefined, `env(safe-area-inset-${side})`]],
+			[['width', hook, fallback, undefined, `env(safe-area-inset-${side})`]],
 		])
 	);
 }

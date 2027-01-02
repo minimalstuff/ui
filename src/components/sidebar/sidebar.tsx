@@ -12,6 +12,7 @@ export type { SidebarProps } from '#components/sidebar/sidebar_props';
 export type { SidebarCollapsedMode } from '#components/sidebar/sidebar_collapsed_mode';
 export type { SidebarDefaults } from '#components/sidebar/sidebar_defaults';
 export type { SidebarOverlayBelow } from '#components/sidebar/sidebar_overlay_below';
+export type { SidebarRailSize } from '#components/sidebar/sidebar_rail_size';
 export type { SidebarSide } from '#components/sidebar/sidebar_side';
 
 /**
@@ -31,6 +32,7 @@ export function Sidebar(sidebarProps: Readonly<SidebarProps>) {
 	const {
 		collapsed = 'hidden',
 		collapsedTooltips = true,
+		railSize = 'md',
 		side = 'left',
 		as = 'nav',
 		unstyled = false,
@@ -42,10 +44,11 @@ export function Sidebar(sidebarProps: Readonly<SidebarProps>) {
 	const appearance = useMemo(
 		() => ({
 			collapsedMode: collapsed,
+			railSize,
 			side,
 			hasCollapsedTooltips: collapsedTooltips,
 		}),
-		[collapsed, side, collapsedTooltips]
+		[collapsed, railSize, side, collapsedTooltips]
 	);
 
 	return (

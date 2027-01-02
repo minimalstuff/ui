@@ -40,12 +40,22 @@ const NARROWED_STATES = SIDES.flatMap((side) =>
 	)
 );
 
+const FINE_RAIL_STATES = SIDES.map((side) =>
+	createState(`${side} sm rail`, {
+		side,
+		collapsed: 'rail',
+		railSize: 'sm',
+		isOpen: false,
+	})
+);
+
 export const SIDEBAR_STATES: StateManifest<SidebarState> = {
 	component: 'Sidebar',
 	pseudoStates: ['hover', 'active', 'focus-visible'],
 	states: [
 		...SIDE_STATES,
 		...NARROWED_STATES,
+		...FINE_RAIL_STATES,
 		createState('column from md', { overlayBelow: 'md' }),
 		createState('column from lg', { overlayBelow: 'lg' }),
 		createState('column from xl', { overlayBelow: 'xl' }),

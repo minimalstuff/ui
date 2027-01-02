@@ -1,7 +1,8 @@
 import { type ReactElement, type ReactNode } from 'react';
 
+import { isLabelCut } from '#components/sidebar/is_label_cut';
 import { useSidebarAppearance } from '#components/sidebar/use_sidebar_appearance';
-import { useSidebarNarrowedMode } from '#components/sidebar/use_sidebar_narrowed_mode';
+import { useSidebarNarrowedDrawing } from '#components/sidebar/use_sidebar_narrowed_drawing';
 import { TooltipBase } from '#components/tooltip/tooltip_base';
 
 type SidebarItemTooltipProps = {
@@ -13,9 +14,10 @@ type SidebarItemTooltipProps = {
 };
 
 /**
- * @internal the label of an entry reduced to its icon, on hover and focus. It is
- * visual only, the entry being named by its own hidden label, and always wraps
- * the entry so that collapsing the column does not mount it again.
+ * @internal the label of an entry reduced to its icon, or cut on a `sm` rail, on
+ * hover and focus. It is visual only, the entry being named by its own label,
+ * and always wraps the entry so that collapsing the column does not mount it
+ * again.
  */
 export function SidebarItemTooltip({
 	label,
@@ -24,15 +26,19 @@ export function SidebarItemTooltip({
 	children,
 }: Readonly<SidebarItemTooltipProps>) {
 	const { side, hasCollapsedTooltips } = useSidebarAppearance();
-	const isShownAsIcon = useSidebarNarrowedMode() === 'icons';
+	const drawing = useSidebarNarrowedDrawing();
+	const isFineRail = drawing === 'rail-sm';
+	const hasTooltip = drawing === 'icons' || isFineRail;
 
 	return (
 		<TooltipBase
 			content={label}
 			position={side === 'left' ? 'right' : 'left'}
-			disabled={isDisabled || !isShownAsIcon || !hasCollapsedTooltips}
+			disabled={isDisabled || !hasTooltip || !hasCollapsedTooltips}
+			shouldOpen={isFineRail ? isLabelCut : undefined}
+			isWrapping={isFineRail}
 			describeChild={false}
-			// The only visible label of the entry: the pointer can reach it (WCAG 1.4.13).
+			// The only full visible label of the entry: the pointer can reach it (WCAG 1.4.13).
 			hoverable
 			unstyled={unstyled}
 			className="ms-min-w-0 ms-flex-1"

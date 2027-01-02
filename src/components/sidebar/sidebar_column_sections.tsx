@@ -3,13 +3,14 @@ import { type ReactNode, type RefObject } from 'react';
 
 import { useKeyboardScrollRegion } from '#components/modal/use_keyboard_scroll_region';
 import { slotAttribute } from '#components/shared/ui_slot';
+import { type SidebarNarrowedDrawing } from '#components/sidebar/sidebar_collapsed_mode';
 import type { ResolvedSidebarProps } from '#components/sidebar/sidebar_props';
 import {
-	CONTENT_PADDING_CLASSES,
-	FOOTER_STYLE_CLASSES,
+	FINE_RAIL_SECTION_CLASSES,
 	HEADER_CLASSES,
-	HEADER_PADDING_CLASSES,
 	NARROWED_CONTENT_CLASSES,
+	SCROLL_SHADOW_CLASSES,
+	SECTION_CLASSES,
 } from '#components/sidebar/sidebar_styles';
 import { useSidebarContext } from '#components/sidebar/use_sidebar_context';
 import { useSidebarRemovalFocus } from '#components/sidebar/use_sidebar_removal_focus';
@@ -29,8 +30,8 @@ type SidebarColumnSectionsProps = Pick<
 	hasFocusRef: RefObject<boolean>;
 	/** `true` when the column is collapsed out of view. */
 	isHidden: boolean;
-	/** `true` when the column is collapsed to icons or to a rail. */
-	isNarrowed: boolean;
+	/** `null` unless the column is collapsed to icons or to a rail. */
+	narrowedDrawing: SidebarNarrowedDrawing | null;
 	/** Keeps the scrollbar clear of a resize handle on the right edge. */
 	hasEndHandle: boolean;
 };
@@ -49,7 +50,7 @@ export function SidebarColumnSections({
 	columnRef,
 	hasFocusRef,
 	isHidden,
-	isNarrowed,
+	narrowedDrawing,
 }: Readonly<SidebarColumnSectionsProps>) {
 	const { sidebarId } = useSidebarContext();
 	const { ref, scrollableProps, focusClassName } = useKeyboardScrollRegion({
@@ -60,6 +61,8 @@ export function SidebarColumnSections({
 		() => (hasFocusRef.current ? columnRef.current : null),
 		sidebarId
 	);
+	const isFineRail = narrowedDrawing === 'rail-sm';
+	const paddings = isFineRail ? FINE_RAIL_SECTION_CLASSES : SECTION_CLASSES;
 
 	return (
 		<>
@@ -67,7 +70,7 @@ export function SidebarColumnSections({
 				<div
 					className={clsx(
 						HEADER_CLASSES,
-						!unstyled && HEADER_PADDING_CLASSES,
+						!unstyled && paddings.header,
 						headerClassName
 					)}
 					{...slotAttribute('sidebar-header')}
@@ -80,9 +83,10 @@ export function SidebarColumnSections({
 				{...scrollableProps}
 				className={clsx(
 					'ms-flex-1 ms-overflow-y-auto ms-min-h-0',
-					!unstyled && CONTENT_PADDING_CLASSES,
+					!unstyled && paddings.content,
 					hasEndHandle && ['ms-mr-1', !unstyled && '!ms-pr-1'],
-					isNarrowed && NARROWED_CONTENT_CLASSES,
+					narrowedDrawing !== null && NARROWED_CONTENT_CLASSES,
+					isFineRail && !unstyled && SCROLL_SHADOW_CLASSES,
 					focusClassName,
 					contentClassName
 				)}
@@ -94,7 +98,7 @@ export function SidebarColumnSections({
 				<div
 					className={clsx(
 						'ms-flex-shrink-0',
-						!unstyled && FOOTER_STYLE_CLASSES,
+						!unstyled && paddings.footer,
 						footerClassName
 					)}
 					{...slotAttribute('sidebar-footer')}

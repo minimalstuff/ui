@@ -2,15 +2,20 @@ import type { PanelResizeDefaults } from '#components/shared/panel_resize/panel_
 import { type Radius } from '#components/shared/radius';
 import { type SidebarCollapsedMode } from '#components/sidebar/sidebar_collapsed_mode';
 import { type SidebarOverlayBelow } from '#components/sidebar/sidebar_overlay_below';
+import { type SidebarRailSize } from '#components/sidebar/sidebar_rail_size';
 import { type SidebarSide } from '#components/sidebar/sidebar_side';
 
 /** The props of `Sidebar` and `SidebarProvider` that `UIProvider` can set for every sidebar. */
 export type SidebarDefaults = PanelResizeDefaults & {
 	/** Read by `SidebarProvider`. `md` when omitted. */
 	overlayBelow?: SidebarOverlayBelow;
+	/** Read by `SidebarProvider`: window width, in px, below which the column collapses by itself. Never when omitted. */
+	collapseBelow?: number;
 	/** `hidden` when omitted. */
 	collapsed?: SidebarCollapsedMode;
-	/** Whether the entries of a column collapsed to `icons` show their label in a tooltip. `true` when omitted. */
+	/** The size of a column collapsed to a `rail`. `md` when omitted; `sm` is thinner, highlights the whole entry, wraps labels on two lines and shows the cut ones in a tooltip. */
+	railSize?: SidebarRailSize;
+	/** Whether the entries of a column collapsed to `icons` show their label in a tooltip, and those of a `sm` rail their cut label. `true` when omitted. */
 	collapsedTooltips?: boolean;
 	/** The edge of the page the sidebar is on. `left` when omitted. */
 	side?: SidebarSide;

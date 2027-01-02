@@ -8,6 +8,7 @@ import {
 /** An entry outside a `Sidebar` draws as in an expanded one. */
 const OUTSIDE_SIDEBAR_APPEARANCE: SidebarAppearance = {
 	collapsedMode: 'hidden',
+	railSize: 'md',
 	side: 'left',
 	hasCollapsedTooltips: true,
 };

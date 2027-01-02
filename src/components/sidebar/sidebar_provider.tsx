@@ -5,6 +5,7 @@ import { type SidebarCollapsedMode } from '#components/sidebar/sidebar_collapsed
 import { SidebarContext } from '#components/sidebar/sidebar_context';
 import { type SidebarOverlayBelow } from '#components/sidebar/sidebar_overlay_below';
 import { useIsOverlay } from '#components/sidebar/use_is_overlay';
+import { useSidebarColumnOpen } from '#components/sidebar/use_sidebar_column_open';
 import { useComponentDefaults } from '#components/ui_provider/use_component_defaults';
 
 export type SidebarProviderProps = {
@@ -13,6 +14,14 @@ export type SidebarProviderProps = {
 	onOpenChange: (isOpen: boolean) => void;
 	/** `md` when omitted. */
 	overlayBelow?: SidebarOverlayBelow;
+	/**
+	 * Window width, in px, below which the column collapses by itself; at that
+	 * width and above it follows `isOpen`. A toggle made below it is temporary:
+	 * `onOpenChange` is not called, and the choice is forgotten when the window
+	 * crosses the width. The drawer of `overlayBelow` takes precedence. Never
+	 * when omitted.
+	 */
+	collapseBelow?: number;
 	children: ReactNode;
 };
 
@@ -25,11 +34,21 @@ export function SidebarProvider({
 	isOpen,
 	onOpenChange,
 	overlayBelow: overlayBelowProp,
+	collapseBelow: collapseBelowProp,
 	children,
 }: Readonly<SidebarProviderProps>) {
-	const { overlayBelow = 'md' } = useComponentDefaults<{
+	const { overlayBelow = 'md', collapseBelow } = useComponentDefaults<{
 		overlayBelow?: SidebarOverlayBelow | undefined;
-	}>('Sidebar', { overlayBelow: overlayBelowProp });
+		collapseBelow?: number | undefined;
+	}>('Sidebar', {
+		overlayBelow: overlayBelowProp,
+		collapseBelow: collapseBelowProp,
+	});
+	const { isColumnOpen, toggleColumn } = useSidebarColumnOpen({
+		isOpen,
+		onOpenChange,
+		collapseBelow,
+	});
 	const isOverlay = useIsOverlay(overlayBelow);
 	const [isOverlayOpen, setIsOverlayOpen] = useState(false);
 	const sidebarId = useId();
@@ -40,12 +59,12 @@ export function SidebarProvider({
 
 	const toggle = useStableCallback(() => {
 		if (isOverlay) setIsOverlayOpen((wasOpen) => !wasOpen);
-		else onOpenChange(!isOpen);
+		else toggleColumn();
 	});
 	const close = useCallback(() => setIsOverlayOpen(false), []);
 	const contextValue = useMemo(
 		() => ({
-			isOpen,
+			isOpen: isColumnOpen,
 			isOverlay,
 			isOverlayOpen,
 			toggle,
@@ -56,7 +75,7 @@ export function SidebarProvider({
 			reportCollapsedMode,
 		}),
 		[
-			isOpen,
+			isColumnOpen,
 			isOverlay,
 			isOverlayOpen,
 			toggle,

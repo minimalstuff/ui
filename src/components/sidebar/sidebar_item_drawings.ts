@@ -3,10 +3,10 @@ import clsx from 'clsx';
 import { ACTIVE_ITEM_FOCUS_OUTLINE } from '#components/shared/focus_styles';
 import type { NavItemDrawing } from '#components/shared/nav_item_drawing';
 import { STACKED_NAV_ITEM_DRAWING } from '#components/shared/nav_item_styles';
-import type { SidebarNarrowedMode } from '#components/sidebar/sidebar_collapsed_mode';
+import type { SidebarNarrowedDrawing } from '#components/sidebar/sidebar_collapsed_mode';
 
 /** A row when the column is expanded, else the drawing of the narrowed mode. */
-export type SidebarItemDrawingName = 'line' | SidebarNarrowedMode;
+export type SidebarItemDrawingName = 'line' | SidebarNarrowedDrawing;
 
 type SidebarItemDrawing = Readonly<{
 	drawing: NavItemDrawing;
@@ -88,12 +88,38 @@ const RAIL_DRAWING: NavItemDrawing = {
 	),
 };
 
+/** The `sm` rail: highlighted as a whole, its label on two lines at most, then cut. */
+const FINE_RAIL_DRAWING: NavItemDrawing = {
+	...HIGHLIGHTED_DRAWING,
+	layoutClasses:
+		'ms-group ms-relative ms-flex ms-min-w-0 ms-flex-1 ms-flex-col ms-items-center ms-justify-center ms-gap-0.75 ms-text-center',
+	styleClasses: clsx(
+		'ms-min-h-8.5 ms-px-0.5 ms-pt-1.5 ms-pb-1.25 ms-text-ink-subtle ms-no-underline ms-transition-colors ms-duration-normal',
+		'[&:not([aria-current=page]):not([aria-pressed=true]):not([aria-expanded=true]):hover]:ms-bg-neutral-soft',
+		'[&:not([aria-current=page]):not([aria-pressed=true]):not([aria-expanded=true]):hover]:ms-text-ink',
+		ACTIVE_ITEM_FOCUS_OUTLINE
+	),
+	pillLayoutClasses:
+		'ms-relative ms-order-first ms-flex ms-h-5.5 ms-w-6 ms-shrink-0 ms-items-center ms-justify-center',
+	badgeClasses:
+		'ms-sidebar-compact-badge ms-absolute -ms-top-1 ms-left-3.5 ms-flex',
+	labelClasses: 'ms-sidebar-fine-rail-label',
+};
+
 export const SIDEBAR_ITEM_DRAWINGS: Readonly<
 	Record<SidebarItemDrawingName, SidebarItemDrawing>
 > = {
 	line: { drawing: LINE_DRAWING, ...HIGHLIGHTED_ITEM },
 	icons: {
 		drawing: ICONS_DRAWING,
+		activeItemClasses: clsx(
+			HIGHLIGHTED_ITEM.activeItemClasses,
+			FORCED_COLORS_ACTIVE_CLASSES
+		),
+		activePillClasses: '',
+	},
+	'rail-sm': {
+		drawing: FINE_RAIL_DRAWING,
 		activeItemClasses: clsx(
 			HIGHLIGHTED_ITEM.activeItemClasses,
 			FORCED_COLORS_ACTIVE_CLASSES

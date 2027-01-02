@@ -4,7 +4,7 @@ import { type SidebarCollapsedMode } from '#components/sidebar/sidebar_collapsed
 import { type SidebarOverlayBelow } from '#components/sidebar/sidebar_overlay_below';
 
 export type SidebarContextValue = {
-	/** Whether the column is expanded, as the app holds it. */
+	/** Whether the column is expanded on screen: the preference of the app, unless the window is below `collapseBelow`. */
 	isOpen: boolean;
 	/** `true` below the breakpoint, where the sidebar opens over the page. */
 	isOverlay: boolean;

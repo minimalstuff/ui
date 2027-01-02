@@ -193,6 +193,7 @@ export {
 	type SidebarDefaults,
 	type SidebarOverlayBelow,
 	type SidebarProps,
+	type SidebarRailSize,
 	type SidebarSide,
 } from './sidebar/sidebar';
 export {

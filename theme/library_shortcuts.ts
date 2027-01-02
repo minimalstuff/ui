@@ -192,6 +192,13 @@ export const LIBRARY_SHORTCUTS: Readonly<Record<string, string>> = {
 	// A counter sits on the corner of its icon once collapsed, so a `Badge` is drawn smaller there.
 	'ms-sidebar-compact-badge':
 		'[&_[data-ms-slot=badge]]:ms-h-3.5 [&_[data-ms-slot=badge]]:ms-min-w-3.5 [&_[data-ms-slot=badge]]:ms-px-0.25',
+	// Two lines, hyphenated, then cut: the label of a `sm` rail entry.
+	'ms-sidebar-fine-rail-label':
+		'ms-line-clamp-2 ms-max-w-full ms-self-stretch ms-hyphens-auto ms-[overflow-wrap:anywhere] ms-[hyphenate-limit-chars:10] ms-text-[length:calc(var(--ms-spacing)*2.75)] ms-leading-[calc(var(--ms-spacing)*3.25)]',
+	// The first gradient scrolls with the entries and covers the shadow once the last one shows.
+	'ms-sidebar-scroll-shadow':
+		'ms-[background-image:linear-gradient(var(--ms-color-surface),var(--ms-color-surface)),linear-gradient(transparent,color-mix(in_oklab,var(--ms-color-backdrop)_27%,transparent))] ms-[background-position:bottom] ms-[background-size:100%_calc(var(--ms-spacing)*5),100%_calc(var(--ms-spacing)*3)] ms-[background-repeat:no-repeat] ms-[background-attachment:local,scroll]',
+	'ms-tooltip-wrap': 'ms-w-max ms-max-w-60 ms-[overflow-wrap:anywhere]',
 	'ms-sidebar-inset-left': 'ms-pr-[var(--ms-border-width)]',
 	'ms-sidebar-inset-right': 'ms-pl-[var(--ms-border-width)]',
 	...buildSidebarShortcuts('md'),
