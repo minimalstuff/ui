@@ -46,6 +46,7 @@ const FINE_RAIL_STATES = SIDES.map((side) =>
 		collapsed: 'rail',
 		railSize: 'sm',
 		isOpen: false,
+		hasHeaderAndFooter: true,
 	})
 );
 

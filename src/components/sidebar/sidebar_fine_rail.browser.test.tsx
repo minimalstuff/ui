@@ -26,6 +26,7 @@ type PageProps = Pick<SidebarProps, 'collapsedTooltips'> & {
 	initiallyOpen?: boolean;
 	onOpenChange?: (isOpen: boolean) => void;
 	entryCount?: number;
+	overlayBelow?: 'md' | 'never';
 };
 
 function stayOnPage(event: MouseEvent): void {
@@ -38,6 +39,7 @@ function Page({
 	initiallyOpen = false,
 	onOpenChange = ignoreOpenChange,
 	entryCount = 0,
+	overlayBelow = 'md',
 	...sidebarProps
 }: Readonly<PageProps>) {
 	const [isOpen, setIsOpen] = useState(initiallyOpen);
@@ -56,6 +58,7 @@ function Page({
 			isOpen={isOpen}
 			onOpenChange={handleOpenChange}
 			collapseBelow={COLLAPSE_BELOW_PX}
+			overlayBelow={overlayBelow}
 		>
 			<div className="flex h-dvh items-start">
 				<Sidebar
@@ -146,17 +149,17 @@ describe('Sidebar thin rail', () => {
 			await waitFor(() => expect(queryTooltip()).toBeNull());
 		}));
 
-	it('should show the tooltip when a cut name takes keyboard focus', () =>
-		withViewport(DESKTOP_VIEWPORT, async () => {
-			render(<Page />);
-			getEntry(SHORT_NAME).focus();
+	// No viewport change: the tooltip is still open when the style check looks at the page.
+	it('should show the tooltip when a cut name takes keyboard focus', async () => {
+		render(<Page overlayBelow="never" />);
+		getEntry(SHORT_NAME).focus();
 
-			await realUserEvent.keyboard('{Tab}');
+		await realUserEvent.keyboard('{Tab}');
 
-			expect(
-				await getPortalScope(document.body).findByRole('tooltip')
-			).toHaveTextContent(CUT_NAME);
-		}));
+		expect(
+			await getPortalScope(document.body).findByRole('tooltip')
+		).toHaveTextContent(CUT_NAME);
+	});
 
 	it('should show no tooltip when collapsedTooltips is false', () =>
 		withViewport(DESKTOP_VIEWPORT, async () => {
