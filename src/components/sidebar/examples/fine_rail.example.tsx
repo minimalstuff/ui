@@ -1,5 +1,6 @@
 import { useState } from 'react';
 
+import { Badge } from '#components/badge/badge';
 import { Sidebar } from '#components/sidebar/sidebar';
 import { SidebarLink } from '#components/sidebar/sidebar_link';
 import { SidebarProvider } from '#components/sidebar/sidebar_provider';
@@ -41,6 +42,14 @@ export function FineRailExample() {
 							key={collection}
 							href={`#${encodeURIComponent(collection)}`}
 							icon="ms-icon-check"
+							aria-current={collection === 'Recipes' ? 'page' : undefined}
+							end={
+								collection === 'Inbox' ? (
+									<Badge shape="count" size="xs" variant="solid">
+										12
+									</Badge>
+								) : undefined
+							}
 						>
 							{collection}
 						</SidebarLink>

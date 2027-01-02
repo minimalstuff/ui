@@ -105,6 +105,6 @@ export const SECTION_CLASSES: SidebarSectionPaddings = {
 /** Thinner sides, so the labels of a `sm` rail keep their room. */
 export const FINE_RAIL_SECTION_CLASSES: SidebarSectionPaddings = {
 	header: 'ms-px-1.25 ms-pt-2',
-	content: 'ms-px-1.25 ms-py-2',
+	content: 'ms-px-1.25 ms-py-3',
 	footer: clsx('ms-mx-1.25', FOOTER_BORDER_CLASSES),
 };

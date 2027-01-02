@@ -94,7 +94,7 @@ const FINE_RAIL_DRAWING: NavItemDrawing = {
 	layoutClasses:
 		'ms-group ms-relative ms-flex ms-min-w-0 ms-flex-1 ms-flex-col ms-items-center ms-justify-center ms-gap-0.75 ms-text-center',
 	styleClasses: clsx(
-		'ms-min-h-8.5 ms-px-0.5 ms-pt-1.5 ms-pb-1.25 ms-text-ink-subtle ms-no-underline ms-transition-colors ms-duration-normal',
+		'ms-min-h-8.5 ms-px-0.5 ms-pt-1.5 ms-pb-1.25 ms-font-medium ms-text-ink-subtle ms-no-underline ms-transition-colors ms-duration-normal',
 		'[&:not([aria-current=page]):not([aria-pressed=true]):not([aria-expanded=true]):hover]:ms-bg-neutral-soft',
 		'[&:not([aria-current=page]):not([aria-pressed=true]):not([aria-expanded=true]):hover]:ms-text-ink',
 		ACTIVE_ITEM_FOCUS_OUTLINE
